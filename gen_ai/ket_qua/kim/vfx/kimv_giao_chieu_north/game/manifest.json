@@ -1,0 +1,36 @@
+{
+ "app": "tools/vet_kim.py",
+ "name": "kimv_giao_chieu north",
+ "fps": 16,
+ "frames": 14,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 13,
+   "frame": {
+    "w": 276,
+    "h": 300
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 13,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -151,
+    "y": -216
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "app": "tools/vet_kim.py",
+ "name": "kimv_kiem_j3 south",
+ "fps": 16,
+ "frames": 13,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 9,
+   "frame": {
+    "w": 276,
+    "h": 280
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 9,
+     "columns": 9,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -138,
+    "y": -199
+   }
+  }
+ ]
+}

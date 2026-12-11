@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://88gr4htcb1v3"
+path="res://.godot/imported/phong.obj-f515a662593505b646ce7ec931a7d52e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/phong.obj-f515a662593505b646ce7ec931a7d52e.mesh"]
+
+source_file="res://canh/khoi/phong.obj"
+dest_files=["res://.godot/imported/phong.obj-f515a662593505b646ce7ec931a7d52e.mesh", "res://.godot/imported/phong.obj-f515a662593505b646ce7ec931a7d52e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

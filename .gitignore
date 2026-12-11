@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Tep ZIP tai tu PixelLab: da giai nen san trong thu muc dl/, tai lai duoc bang tools/tai_nv9.sh
+gen_ai/**/*.zip
+# Rac he thong / tam
+Thumbs.db
+desktop.ini
+*.tmp
+__pycache__/
+*.pyc
+# 5 game J2ME dich nguoc (ma nguon + file goc): khong dua len. Nhac / ban do / hinh da gom san trong kho/
+games-project/

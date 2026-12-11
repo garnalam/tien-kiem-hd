@@ -1,0 +1,36 @@
+{
+  "group_id": "7892b27f-2992-4e4e-bf30-6e9f9c5e39ce",
+  "states": [
+    {
+      "character": {
+        "id": "30ed374e-fc46-4b62-bcfe-22fd9fbf7558",
+        "name": "Idle",
+        "prompt": "young female imperial sword maiden of the Metal nation, chibi xianxia RPG heroine, long dark purple hair, ornate golden sun headdress with hanging golden tassels, white and silver armored robe with gold trim, golden lion-head pauldron on one shoulder, sun disc emblem on chest and on the deep navy front panel, gold belt, armored silver boots. Hands empty at her sides; her straight jian sword with a golden guard and white tassel is sheathed on her BACK, only the hilt visible above the shoulder, nothing at the hips.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T12:23:43.919195+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T12:27:07.161711"
+}

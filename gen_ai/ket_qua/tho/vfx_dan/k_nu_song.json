@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 1.png",
+   "frame": {
+    "x": 112,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 2.png",
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 3.png",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 4.png",
+   "frame": {
+    "x": 0,
+    "y": 84,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 5.png",
+   "frame": {
+    "x": 112,
+    "y": 84,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 6.png",
+   "frame": {
+    "x": 224,
+    "y": 84,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 7.png",
+   "frame": {
+    "x": 336,
+    "y": 84,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 8.png",
+   "frame": {
+    "x": 0,
+    "y": 168,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 9.png",
+   "frame": {
+    "x": 112,
+    "y": 168,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 10.png",
+   "frame": {
+    "x": 224,
+    "y": 168,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  },
+  {
+   "filename": "tho-dan-son-ha-khuc-song-lon-k-nu 11.png",
+   "frame": {
+    "x": 336,
+    "y": 168,
+    "w": 112,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 84
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "tho-dan-son-ha-khuc-song-lon-k-nu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 448,
+   "h": 252
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 56,
+   "y": 42
+  },
+  "frameTags": [
+   {
+    "name": "tho-dan-son-ha-khuc-song-lon-k-nu",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

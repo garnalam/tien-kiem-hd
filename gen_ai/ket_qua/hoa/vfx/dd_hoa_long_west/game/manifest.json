@@ -1,0 +1,60 @@
+{
+ "app": "tools/vet_hoa_long.py",
+ "name": "Hoa dai dao K west - hoa long tram",
+ "fps": 16,
+ "frames": 20,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "depth": "back",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 15,
+   "frame": {
+    "w": 368,
+    "h": 336
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 15,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -190,
+    "y": -217
+   }
+  },
+  {
+   "name": "front",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 15,
+   "frame": {
+    "w": 368,
+    "h": 336
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 15,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -190,
+    "y": -217
+   }
+  }
+ ]
+}

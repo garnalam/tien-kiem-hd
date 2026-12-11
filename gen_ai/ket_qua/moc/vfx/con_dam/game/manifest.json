@@ -1,0 +1,94 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Moc con J1 - dam luc",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 16,
+ "loop": false,
+ "canvas": {
+  "w": 240,
+  "h": 150
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 150,
+  "y": 130
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 6,
+   "frame": {
+    "w": 81,
+    "h": 67
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -90,
+    "y": -61
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 16,
+   "frame": {
+    "w": 134,
+    "h": 81
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 16,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -90,
+    "y": -75
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 9,
+   "frames": 6,
+   "frame": {
+    "w": 81,
+    "h": 67
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -90,
+    "y": -61
+   }
+  }
+ ]
+}

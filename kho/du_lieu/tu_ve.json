@@ -1,0 +1,30 @@
+[
+ {
+  "ten": "anh_hung_di_chuyen",
+  "anh": "res://nhan_vat/di_chuyen.png",
+  "loai": "tu_ve",
+  "o": [
+   72,
+   72
+  ],
+  "ghi": "dung/di/chay 4 huong"
+ },
+ {
+  "ten": "anh_hung_combo",
+  "anh": "res://chien_dau/combo.png",
+  "loai": "tu_ve",
+  "ghi": "chem 3 don, chieu, hat, dam, nga, luot"
+ },
+ {
+  "ten": "kiem_khi",
+  "anh": "res://chien_dau/kiem_khi.png",
+  "loai": "tu_ve",
+  "he": "kim"
+ },
+ {
+  "ten": "vet_dam",
+  "anh": "res://chien_dau/vet_dam.png",
+  "loai": "tu_ve",
+  "he": "kim"
+ }
+]

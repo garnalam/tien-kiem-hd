@@ -1,0 +1,36 @@
+{
+  "group_id": "b8616767-5dfb-43db-8b73-9a123b768bc4",
+  "states": [
+    {
+      "character": {
+        "id": "38fcc5d7-2a71-41e2-bd49-720b113358e9",
+        "name": "Idle",
+        "prompt": "young female twin-saber warrior of the Earth nation, chibi xianxia RPG heroine with the SAME body height and head size as the style character, very long wavy dark reddish-brown hair with a high bun, a gold mountain crown and a yellow ribbon, amber eyes, gold earrings, cream fur collar, sleeveless dark brown and bronze-gold armored bodice, gold square belt buckle, bronze-gold banded arm guards, ochre yellow front panel with brown chevrons, dark olive tattered skirt panels with high slits, armored bronze-gold knee boots. Hands empty at her sides. Two broad curved dao sabers in brown leather scabbards are strapped CROSSED in an X on her BACK: both gold-guarded hilts stick up clearly above her LEFT and RIGHT shoulders. Nothing in her hands.",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T07:53:07.650786+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T07:55:35.580918"
+}

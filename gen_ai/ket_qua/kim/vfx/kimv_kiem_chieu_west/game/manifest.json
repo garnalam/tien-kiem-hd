@@ -1,0 +1,36 @@
+{
+ "app": "tools/vet_kim.py",
+ "name": "kimv_kiem_chieu west",
+ "fps": 16,
+ "frames": 17,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 14,
+   "frame": {
+    "w": 276,
+    "h": 268
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 14,
+     "columns": 14,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -128,
+    "y": -188
+   }
+  }
+ ]
+}

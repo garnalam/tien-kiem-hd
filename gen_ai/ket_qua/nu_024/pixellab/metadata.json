@@ -1,0 +1,109 @@
+{
+  "group_id": "7512e7de-c497-4c4f-a0c2-071f904bb516",
+  "states": [
+    {
+      "character": {
+        "id": "f1dfb264-201e-4ab5-a574-444a50831acd",
+        "name": "Idle",
+        "prompt": "young woman cultivator, chibi, very long dark blue-violet hair with a pale teal ribbon ornament, layered white and gray robe with wide long sleeves and dark red trim, teal sash, xianxia sorceress",
+        "size": {
+          "width": 72,
+          "height": 72
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T11:28:49.552909+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "nga": {
+            "south-west": [
+              "Idle/animations/nga/south-west/frame_000.png",
+              "Idle/animations/nga/south-west/frame_001.png",
+              "Idle/animations/nga/south-west/frame_002.png",
+              "Idle/animations/nga/south-west/frame_003.png",
+              "Idle/animations/nga/south-west/frame_004.png",
+              "Idle/animations/nga/south-west/frame_005.png",
+              "Idle/animations/nga/south-west/frame_006.png"
+            ]
+          },
+          "trung_don": {
+            "south-west": [
+              "Idle/animations/trung_don/south-west/frame_000.png",
+              "Idle/animations/trung_don/south-west/frame_001.png",
+              "Idle/animations/trung_don/south-west/frame_002.png",
+              "Idle/animations/trung_don/south-west/frame_003.png",
+              "Idle/animations/trung_don/south-west/frame_004.png",
+              "Idle/animations/trung_don/south-west/frame_005.png"
+            ]
+          },
+          "B_day_chuong": {
+            "south-west": [
+              "Idle/animations/B_day_chuong/south-west/frame_000.png",
+              "Idle/animations/B_day_chuong/south-west/frame_001.png",
+              "Idle/animations/B_day_chuong/south-west/frame_002.png",
+              "Idle/animations/B_day_chuong/south-west/frame_003.png",
+              "Idle/animations/B_day_chuong/south-west/frame_004.png",
+              "Idle/animations/B_day_chuong/south-west/frame_005.png",
+              "Idle/animations/B_day_chuong/south-west/frame_006.png",
+              "Idle/animations/B_day_chuong/south-west/frame_007.png",
+              "Idle/animations/B_day_chuong/south-west/frame_008.png"
+            ]
+          },
+          "C_ha_phep": {
+            "south-west": [
+              "Idle/animations/C_ha_phep/south-west/frame_000.png",
+              "Idle/animations/C_ha_phep/south-west/frame_001.png",
+              "Idle/animations/C_ha_phep/south-west/frame_002.png",
+              "Idle/animations/C_ha_phep/south-west/frame_003.png",
+              "Idle/animations/C_ha_phep/south-west/frame_004.png",
+              "Idle/animations/C_ha_phep/south-west/frame_005.png",
+              "Idle/animations/C_ha_phep/south-west/frame_006.png",
+              "Idle/animations/C_ha_phep/south-west/frame_007.png",
+              "Idle/animations/C_ha_phep/south-west/frame_008.png"
+            ]
+          },
+          "D_thi_phap_khung_xuong": {
+            "south-west": [
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_000.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_001.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_002.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_003.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_004.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_005.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_006.png",
+              "Idle/animations/D_thi_phap_khung_xuong/south-west/frame_007.png"
+            ]
+          },
+          "A_phat_tay_ao": {
+            "south-west": [
+              "Idle/animations/A_phat_tay_ao/south-west/frame_000.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_001.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_002.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_003.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_004.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_005.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_006.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_007.png",
+              "Idle/animations/A_phat_tay_ao/south-west/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T11:34:47.993829"
+}

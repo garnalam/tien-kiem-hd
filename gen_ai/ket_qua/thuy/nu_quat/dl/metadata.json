@@ -1,0 +1,36 @@
+{
+  "group_id": "299f97a9-1e9b-404f-97fc-4e95c6db0eba",
+  "states": [
+    {
+      "character": {
+        "id": "6a67423f-fc9b-49ce-b821-a480b5cdcc0b",
+        "name": "Idle",
+        "prompt": "young female fan dancer of the Water nation, chibi xianxia RPG heroine, very long dark indigo-navy hair in a high looped bun with a pale blue-white flower, silver hairpins with hanging white pearls and teal tassels, violet eyes, white pearl earrings, off-shoulder white silk dress with a deep blue bodice, flowing white and pale blue outer robe with wide sleeves, blue fish-scale patterned skirt panel, white-and-blue wave pattern at the hem, aqua jade disc at the waist with a teal tassel and long strings of white pearls, flowing teal silk ribbons. Hands empty at her sides; her large CLOSED folding war fan with silver steel ribs and a blue wave-painted cover is strapped diagonally on her BACK, the closed fan tip sticking up behind the shoulder, nothing in her hands.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T17:12:44.258375+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T17:14:57.689542"
+}

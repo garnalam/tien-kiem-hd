@@ -1,0 +1,36 @@
+{
+  "group_id": "a6a2005d-a7eb-4498-baca-53ee875d3da8",
+  "states": [
+    {
+      "character": {
+        "id": "2c50f72b-95aa-4231-9f6f-484bd4e4e1f5",
+        "name": "Idle",
+        "prompt": "young male guzheng scholar-musician of the Earth nation, chibi xianxia RPG hero with the SAME body height and head size as the style character, slender build, handsome calm clean-shaven face, amber eyes, long dark brown hair half tied up into a top bun with a small gold crown and a long gold hairpin with a jade green tassel, cream fur stole over the shoulders, one bronze-gold shoulder guard with a mountain zigzag pattern, light olive-green inner robe, cream wide-sleeved scholar overcoat, brown leather strap diagonally across the chest, wide gold belt with a square mountain buckle and a jade bead with a yellow tassel hanging in front, ochre yellow front panel with brown chevrons, brown robe skirt, bronze-gold banded bracers, bronze-gold boots. NOT old, NO beard. Hands empty at his sides. His long dark rosewood guzheng zither with bronze-gold end caps carved with a mountain zigzag emblem is strapped on his BACK, standing almost upright and slightly tilted: its top end with the gold cap sticks up clearly above his LEFT shoulder behind his head, its bottom end shows behind his right hip, the thin strings visible. Nothing in his hands.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T15:40:25.587373+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T15:42:34.604277"
+}

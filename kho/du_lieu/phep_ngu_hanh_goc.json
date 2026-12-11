@@ -1,0 +1,302 @@
+[
+ {
+  "ten_goc": "剑影",
+  "ten": "Kiếm Ảnh",
+  "he": "kim",
+  "mo_ta_goc": "对单体敌人造成a%金属性伤害"
+ },
+ {
+  "ten_goc": "铄金",
+  "ten": "Thước Kim",
+  "he": "kim",
+  "mo_ta_goc": "对两个敌人造成a%金属性伤害，b%几率造成封魔"
+ },
+ {
+  "ten_goc": "真元护体",
+  "ten": "Chân Nguyên Hộ Thể",
+  "he": "kim",
+  "mo_ta_goc": "指定单体队友所受物理伤害减少a%，持续三回合"
+ },
+ {
+  "ten_goc": "金光耀眼",
+  "ten": "Kim Quang Diệu Nhãn",
+  "he": "kim",
+  "mo_ta_goc": "降低单体敌人的命中率a%，持续三个回合"
+ },
+ {
+  "ten_goc": "金刚不坏",
+  "ten": "Kim Cương Bất Hoại",
+  "he": "kim",
+  "mo_ta_goc": "单体队友下一回合不受任何伤害"
+ },
+ {
+  "ten_goc": "财源广进",
+  "ten": "Tài Nguyên Quảng Tiến",
+  "he": "kim",
+  "mo_ta_goc": "对所有敌人造成a%金属性伤害，同时获得伤害值2%的金钱"
+ },
+ {
+  "ten_goc": "镜反",
+  "ten": "Kính Phản",
+  "he": "kim",
+  "mo_ta_goc": "单体队友三回合内反弹受到法术伤害的a%"
+ },
+ {
+  "ten_goc": "白驹过隙",
+  "ten": "Bạch Câu Quá Khích",
+  "he": "kim",
+  "mo_ta_goc": "全体队友速度增加a%"
+ },
+ {
+  "ten_goc": "天罡战气",
+  "ten": "Thiên Cương Chiến Khí",
+  "he": "kim",
+  "mo_ta_goc": "单体队友接下来三回合攻击必定暴击"
+ },
+ {
+  "ten_goc": "挥金如雨",
+  "ten": "Huy Kim Như Vũ",
+  "he": "kim",
+  "mo_ta_goc": "对全体敌人造成a%法术伤害，消耗b金钱"
+ },
+ {
+  "ten_goc": "旋风",
+  "ten": "Toàn Phong",
+  "he": "moc",
+  "mo_ta_goc": "对单体敌人造成a%木属性伤害"
+ },
+ {
+  "ten_goc": "毒雾",
+  "ten": "Độc Vụ",
+  "he": "moc",
+  "mo_ta_goc": "对两个敌人造成a%木属性伤害，同时三回合内每回合扣减生命值，扣减数为血上限的b%"
+ },
+ {
+  "ten_goc": "荆棘护体",
+  "ten": "Kinh Cức Hộ Thể",
+  "he": "moc",
+  "mo_ta_goc": "单体队友三回合内反弹受到物理伤害的a%"
+ },
+ {
+  "ten_goc": "浮云流风",
+  "ten": "Phù Vân Lưu Phong",
+  "he": "moc",
+  "mo_ta_goc": "大幅增加单体队友的速度a%"
+ },
+ {
+  "ten_goc": "气定神闲",
+  "ten": "Khí Định Thần Nhàn",
+  "he": "moc",
+  "mo_ta_goc": "单体队友法术攻击增加a%"
+ },
+ {
+  "ten_goc": "春风拂面",
+  "ten": "Xuân Phong Phất Diện",
+  "he": "moc",
+  "mo_ta_goc": "所有敌人命中降低a%"
+ },
+ {
+  "ten_goc": "瘴气",
+  "ten": "Chướng Khí",
+  "he": "moc",
+  "mo_ta_goc": "所有敌人封魔，持续3回合，对boss无效"
+ },
+ {
+  "ten_goc": "道法自然",
+  "ten": "Đạo Pháp Tự Nhiên",
+  "he": "moc",
+  "mo_ta_goc": "对所有敌人造成a%木属性伤害，其中b%转化为血量"
+ },
+ {
+  "ten_goc": "吸血藤蔓",
+  "ten": "Hấp Huyết Đằng Mạn",
+  "he": "moc",
+  "mo_ta_goc": "所有队友法攻增加a%"
+ },
+ {
+  "ten_goc": "仙乐袅袅",
+  "ten": "Tiên Nhạc Niểu Niểu",
+  "he": "moc",
+  "mo_ta_goc": ""
+ },
+ {
+  "ten_goc": "冰锥",
+  "ten": "Băng Chùy",
+  "he": "thuy",
+  "mo_ta_goc": "对单体敌人造成a%水属性伤害"
+ },
+ {
+  "ten_goc": "冰雨",
+  "ten": "Băng Vũ",
+  "he": "thuy",
+  "mo_ta_goc": "对两个敌人造成a%水属性伤害，有b%几率造成定身"
+ },
+ {
+  "ten_goc": "水润",
+  "ten": "Thủy Nhuận",
+  "he": "thuy",
+  "mo_ta_goc": "自己的单体队友回复a点血量"
+ },
+ {
+  "ten_goc": "净衣咒",
+  "ten": "Tịnh Y Chú",
+  "he": "thuy",
+  "mo_ta_goc": "去除单体队友所有异常状态"
+ },
+ {
+  "ten_goc": "雾影蒙蒙",
+  "ten": "Vụ Ảnh Mông Mông",
+  "he": "thuy",
+  "mo_ta_goc": "降低指定敌人的法术攻击a%"
+ },
+ {
+  "ten_goc": "复生",
+  "ten": "Phục Sinh",
+  "he": "thuy",
+  "mo_ta_goc": "复活单个队友，恢复血a%"
+ },
+ {
+  "ten_goc": "大海潮音",
+  "ten": "Đại Hải Triều Âm",
+  "he": "thuy",
+  "mo_ta_goc": "单个队友每回合回复a点法力值，持续b回合，"
+ },
+ {
+  "ten_goc": "水雾",
+  "ten": "Thủy Vụ",
+  "he": "thuy",
+  "mo_ta_goc": "单体队友下回合不受任何伤害"
+ },
+ {
+  "ten_goc": "五气连波",
+  "ten": "Ngũ Khí Liên Ba",
+  "he": "thuy",
+  "mo_ta_goc": "所有队友，每回合结束时自动回复a点血，持续b回合"
+ },
+ {
+  "ten_goc": "狂涛巨浪",
+  "ten": "Cuồng Đào Cự Lãng",
+  "he": "thuy",
+  "mo_ta_goc": "对所有敌人造成a%水属性伤害"
+ },
+ {
+  "ten_goc": "玄火",
+  "ten": "Huyền Hỏa",
+  "he": "hoa",
+  "mo_ta_goc": "对单体敌人造成a%火属性伤害"
+ },
+ {
+  "ten_goc": "焚甲",
+  "ten": "Phần Giáp",
+  "he": "hoa",
+  "mo_ta_goc": "对两个敌人造成a%火属性伤害，降低目标的物防和法防b%"
+ },
+ {
+  "ten_goc": "怒火中烧",
+  "ten": "Nộ Hỏa Trung Thiêu",
+  "he": "hoa",
+  "mo_ta_goc": "提高单体队友物攻数值a%，同时提高自身受到的伤害b%"
+ },
+ {
+  "ten_goc": "烈火焚心",
+  "ten": "Liệt Hỏa Phần Tâm",
+  "he": "hoa",
+  "mo_ta_goc": "单体敌人混乱，持续三回合"
+ },
+ {
+  "ten_goc": "火羽护身",
+  "ten": "Hỏa Vũ Hộ Thân",
+  "he": "hoa",
+  "mo_ta_goc": "增加单体队友法防a%"
+ },
+ {
+  "ten_goc": "烈火焚金",
+  "ten": "Liệt Hỏa Phần Kim",
+  "he": "hoa",
+  "mo_ta_goc": "所有敌人物防降低a%"
+ },
+ {
+  "ten_goc": "三昧真火",
+  "ten": "Tam Muội Chân Hỏa",
+  "he": "hoa",
+  "mo_ta_goc": "对所有敌人造成a%火属性伤害"
+ },
+ {
+  "ten_goc": "嗜血怒焰",
+  "ten": "Thị Huyết Nộ Diễm",
+  "he": "hoa",
+  "mo_ta_goc": "对敌方单体造成a%火属性伤，减少自身血量上限b%的血"
+ },
+ {
+  "ten_goc": "万千劫火",
+  "ten": "Vạn Thiên Kiếp Hỏa",
+  "he": "hoa",
+  "mo_ta_goc": "全体队友物理攻击增加a%"
+ },
+ {
+  "ten_goc": "凤凰涅磐",
+  "ten": "Phượng Hoàng Niết Bàn",
+  "he": "hoa",
+  "mo_ta_goc": "以牺牲自己生命的代价，直接使敌方单体受到血量a%的伤害"
+ },
+ {
+  "ten_goc": "地裂",
+  "ten": "Địa Liệt",
+  "he": "tho",
+  "mo_ta_goc": "对单体敌人造成a%土属性伤害"
+ },
+ {
+  "ten_goc": "落石",
+  "ten": "Lạc Thạch",
+  "he": "tho",
+  "mo_ta_goc": "对两个敌人造成a%土属性伤害，b%几率造成目标混乱"
+ },
+ {
+  "ten_goc": "飞沙走石",
+  "ten": "Phi Sa Tẩu Thạch",
+  "he": "tho",
+  "mo_ta_goc": "降低单体敌人法防a%"
+ },
+ {
+  "ten_goc": "泥足深陷",
+  "ten": "Nê Túc Thâm Hãm",
+  "he": "tho",
+  "mo_ta_goc": "降低单体敌人的速度a%"
+ },
+ {
+  "ten_goc": "高墙深垒",
+  "ten": "Cao Tường Thâm Lũy",
+  "he": "tho",
+  "mo_ta_goc": "增加单体队友物防a%"
+ },
+ {
+  "ten_goc": "神州陆沉",
+  "ten": "Thần Châu Lục Trầm",
+  "he": "tho",
+  "mo_ta_goc": "所有敌人速度下降a%"
+ },
+ {
+  "ten_goc": "斗转星移",
+  "ten": "Đấu Chuyển Tinh Di",
+  "he": "tho",
+  "mo_ta_goc": "单体队友受到伤害时，伤害值的a%转化为法力，持续b回合"
+ },
+ {
+  "ten_goc": "山陵崩摧",
+  "ten": "Sơn Lăng Băng Tồi",
+  "he": "tho",
+  "mo_ta_goc": "对所有敌人造成a%土属性伤害"
+ },
+ {
+  "ten_goc": "一息尚存",
+  "ten": "Nhất Tức Thượng Tồn",
+  "he": "tho",
+  "mo_ta_goc": "单体队友下一次受到致死伤害时，至少保留1点血"
+ },
+ {
+  "ten_goc": "天塌地陷",
+  "ten": "Thiên Tháp Địa Hãm",
+  "he": "tho",
+  "mo_ta_goc": "对全部敌人造成伤害，伤害值不定，自身受伤越重，造成的伤害越高"
+ }
+]

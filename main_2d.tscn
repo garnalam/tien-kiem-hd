@@ -1,0 +1,2356 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://canh/nen.png" id="nen"]
+[ext_resource type="PackedScene" path="res://nhan_vat/nhan_vat.tscn" id="nv"]
+[ext_resource type="Script" path="res://canh/may_quay.gd" id="mq"]
+[ext_resource type="Script" path="res://canh/hieu_ung.gd" id="hu"]
+[ext_resource type="Texture2D" path="res://canh/thong.png" id="thong"]
+[ext_resource type="Texture2D" path="res://canh/phong.png" id="phong"]
+[ext_resource type="Texture2D" path="res://canh/cay_to.png" id="cay_to"]
+[ext_resource type="Texture2D" path="res://canh/cay_co.png" id="cay_co"]
+[ext_resource type="Texture2D" path="res://canh/cay_hoa.png" id="cay_hoa"]
+[ext_resource type="Texture2D" path="res://canh/bui.png" id="bui"]
+[ext_resource type="Texture2D" path="res://canh/hoa_do.png" id="hoa_do"]
+[ext_resource type="Texture2D" path="res://canh/den_da.png" id="den_da"]
+[ext_resource type="Texture2D" path="res://canh/su_tu.png" id="su_tu"]
+[ext_resource type="Texture2D" path="res://canh/hang_vai.png" id="hang_vai"]
+[ext_resource type="Texture2D" path="res://canh/sap_hang.png" id="sap_hang"]
+[ext_resource type="Texture2D" path="res://canh/nha.png" id="nha"]
+[ext_resource type="Texture2D" path="res://canh/nha_nho.png" id="nha_nho"]
+[ext_resource type="Texture2D" path="res://canh/dinh.png" id="dinh"]
+[ext_resource type="Texture2D" path="res://canh/lau.png" id="lau"]
+
+[sub_resource type="BoxShape3D" id="box_thong"]
+size = Vector3(0.70, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_phong"]
+size = Vector3(0.80, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_cay_to"]
+size = Vector3(1.20, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_cay_co"]
+size = Vector3(1.20, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_cay_hoa"]
+size = Vector3(0.80, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_bui"]
+size = Vector3(1.24, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_hoa_do"]
+size = Vector3(1.66, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_den_da"]
+size = Vector3(0.70, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_su_tu"]
+size = Vector3(0.80, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_hang_vai"]
+size = Vector3(2.34, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_sap_hang"]
+size = Vector3(2.62, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_nha"]
+size = Vector3(4.89, 2, 2.4)
+
+[sub_resource type="BoxShape3D" id="box_nha_nho"]
+size = Vector3(2.94, 2, 2.2)
+
+[sub_resource type="BoxShape3D" id="box_dinh"]
+size = Vector3(3.97, 2, 2.4)
+
+[sub_resource type="BoxShape3D" id="box_lau"]
+size = Vector3(7.30, 2, 4)
+
+[sub_resource type="StandardMaterial3D" id="mat_nen"]
+albedo_texture = ExtResource("nen")
+texture_filter = 0
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="mesh_nen"]
+material = SubResource("mat_nen")
+size = Vector2(60, 52)
+
+[sub_resource type="Environment" id="mt"]
+background_mode = 1
+background_color = Color(0.62, 0.76, 0.86, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.72, 0.9, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.3
+glow_bloom = 0.0
+fog_enabled = true
+fog_light_color = Color(0.72, 0.8, 0.84, 1)
+fog_density = 0.0015
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
+
+
+[sub_resource type="CameraAttributesPractical" id="lay_net"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 26.0
+dof_blur_far_transition = 8.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 16.0
+dof_blur_near_transition = 3.0
+dof_blur_amount = 0.06
+
+[sub_resource type="StandardMaterial3D" id="mat_canh"]
+albedo_color = Color(1, 0.55, 0.68, 1)
+shading_mode = 0
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="mesh_canh"]
+material = SubResource("mat_canh")
+size = Vector2(0.09, 0.09)
+
+[node name="Main" type="Node3D"]
+
+[node name="MoiTruong" type="WorldEnvironment" parent="."]
+environment = SubResource("mt")
+camera_attributes = SubResource("lay_net")
+script = ExtResource("hu")
+
+[node name="MatTroi" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -35, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="MatDat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -2)
+mesh = SubResource("mesh_nen")
+
+[node name="NhanVat" parent="." instance=ExtResource("nv")]
+position = Vector3(0, 0, 1)
+
+[node name="MayQuay" type="Camera3D" parent="." node_paths=PackedStringArray("muc_tieu")]
+position = Vector3(0, 12.6, 18.2)
+rotation_degrees = Vector3(-33, 0, 0)
+current = true
+fov = 30.0
+script = ExtResource("mq")
+muc_tieu = NodePath("../NhanVat")
+
+[node name="CanhHoa" type="CPUParticles3D" parent="."]
+position = Vector3(0, 8, -2)
+amount = 40
+lifetime = 9.0
+preprocess = 9.0
+mesh = SubResource("mesh_canh")
+emission_shape = 3
+emission_box_extents = Vector3(20, 1, 13)
+direction = Vector3(1, -0.6, 0.2)
+spread = 20.0
+gravity = Vector3(0, -0.06, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.1
+
+[node name="VatThe" type="Node3D" parent="."]
+
+[node name="lau_000" type="StaticBody3D" parent="VatThe"]
+position = Vector3(0.00, 0, -9.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/lau_000"]
+position = Vector3(0, 4.229, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("lau")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/lau_000"]
+position = Vector3(0, 1, -1.75)
+shape = SubResource("box_lau")
+
+[node name="nha_001" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-11.00, 0, -8.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/nha_001"]
+position = Vector3(0, 2.083, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("nha")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/nha_001"]
+position = Vector3(0, 1, -0.95)
+shape = SubResource("box_nha")
+
+[node name="nha_002" type="StaticBody3D" parent="VatThe"]
+position = Vector3(11.00, 0, -8.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/nha_002"]
+position = Vector3(0, 2.083, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("nha")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/nha_002"]
+position = Vector3(0, 1, -0.95)
+shape = SubResource("box_nha")
+
+[node name="nha_nho_003" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-15.50, 0, -8.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/nha_nho_003"]
+position = Vector3(0, 2.792, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("nha_nho")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/nha_nho_003"]
+position = Vector3(0, 1, -0.85)
+shape = SubResource("box_nha_nho")
+
+[node name="nha_nho_004" type="StaticBody3D" parent="VatThe"]
+position = Vector3(15.50, 0, -8.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/nha_nho_004"]
+position = Vector3(0, 2.792, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("nha_nho")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/nha_nho_004"]
+position = Vector3(0, 1, -0.85)
+shape = SubResource("box_nha_nho")
+
+[node name="dinh_005" type="StaticBody3D" parent="VatThe"]
+position = Vector3(12.00, 0, 6.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/dinh_005"]
+position = Vector3(0, 2.479, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("dinh")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/dinh_005"]
+position = Vector3(0, 1, -0.95)
+shape = SubResource("box_dinh")
+
+[node name="cay_to_006" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-13.00, 0, 7.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_to_006"]
+position = Vector3(0, 2.833, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_to")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_to_006"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_to")
+
+[node name="su_tu_007" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.00, 0, -6.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/su_tu_007"]
+position = Vector3(0, 1.188, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("su_tu")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/su_tu_007"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_su_tu")
+
+[node name="den_da_008" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.00, 0, 4.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/den_da_008"]
+position = Vector3(0, 0.979, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("den_da")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/den_da_008"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_den_da")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/den_da_008"]
+position = Vector3(0, 1.5, 0.4)
+light_color = Color(1, 0.7, 0.35, 1)
+light_energy = 0.6
+omni_range = 3.5
+
+[node name="den_da_009" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.00, 0, -2.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/den_da_009"]
+position = Vector3(0, 0.979, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("den_da")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/den_da_009"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_den_da")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/den_da_009"]
+position = Vector3(0, 1.5, 0.4)
+light_color = Color(1, 0.7, 0.35, 1)
+light_energy = 0.6
+omni_range = 3.5
+
+[node name="su_tu_010" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.00, 0, -6.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/su_tu_010"]
+position = Vector3(0, 1.188, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("su_tu")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/su_tu_010"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_su_tu")
+
+[node name="den_da_011" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.00, 0, 4.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/den_da_011"]
+position = Vector3(0, 0.979, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("den_da")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/den_da_011"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_den_da")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/den_da_011"]
+position = Vector3(0, 1.5, 0.4)
+light_color = Color(1, 0.7, 0.35, 1)
+light_energy = 0.6
+omni_range = 3.5
+
+[node name="den_da_012" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.00, 0, -2.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/den_da_012"]
+position = Vector3(0, 0.979, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("den_da")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/den_da_012"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_den_da")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/den_da_012"]
+position = Vector3(0, 1.5, 0.4)
+light_color = Color(1, 0.7, 0.35, 1)
+light_energy = 0.6
+omni_range = 3.5
+
+[node name="sap_hang_013" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-7.20, 0, -4.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/sap_hang_013"]
+position = Vector3(0, 2.000, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("sap_hang")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/sap_hang_013"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_sap_hang")
+
+[node name="hang_vai_014" type="StaticBody3D" parent="VatThe"]
+position = Vector3(7.20, 0, -4.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/hang_vai_014"]
+position = Vector3(0, 1.812, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("hang_vai")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/hang_vai_014"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_hang_vai")
+
+[node name="phong_015" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-10.50, 0, -4.60)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_015"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_015"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_016" type="StaticBody3D" parent="VatThe"]
+position = Vector3(10.50, 0, -4.60)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_016"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_016"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_hoa_017" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-16.00, 0, -4.40)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_hoa_017"]
+position = Vector3(0, 2.062, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_hoa")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_hoa_017"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_hoa")
+
+[node name="cay_hoa_018" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.50, 0, -4.40)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_hoa_018"]
+position = Vector3(0, 2.062, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_hoa")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_hoa_018"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_hoa")
+
+[node name="cay_hoa_019" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-10.50, 0, 9.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_hoa_019"]
+position = Vector3(0, 2.062, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_hoa")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_hoa_019"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_hoa")
+
+[node name="phong_020" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.00, 0, 10.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_020"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_020"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="hoa_do_021" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.70, 0, 5.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/hoa_do_021"]
+position = Vector3(0, 0.938, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("hoa_do")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/hoa_do_021"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_hoa_do")
+
+[node name="hoa_do_022" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.70, 0, 8.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/hoa_do_022"]
+position = Vector3(0, 0.938, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("hoa_do")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/hoa_do_022"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_hoa_do")
+
+[node name="hoa_do_023" type="StaticBody3D" parent="VatThe"]
+position = Vector3(9.70, 0, 5.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/hoa_do_023"]
+position = Vector3(0, 0.938, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("hoa_do")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/hoa_do_023"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_hoa_do")
+
+[node name="bui_024" type="StaticBody3D" parent="VatThe"]
+position = Vector3(9.70, 0, 9.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/bui_024"]
+position = Vector3(0, 0.833, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("bui")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/bui_024"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_bui")
+
+[node name="bui_025" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-17.00, 0, 5.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/bui_025"]
+position = Vector3(0, 0.833, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("bui")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/bui_025"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_bui")
+
+[node name="hoa_do_026" type="StaticBody3D" parent="VatThe"]
+position = Vector3(17.50, 0, 5.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/hoa_do_026"]
+position = Vector3(0, 0.938, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("hoa_do")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/hoa_do_026"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_hoa_do")
+
+[node name="thong_027" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-28.24, 0, -13.57)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_027"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_027"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_028" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.35, 0, -13.67)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_028"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_028"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_029" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.26, 0, -13.70)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_029"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_029"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_030" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.88, 0, -13.43)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_030"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_030"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_031" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-16.82, 0, -13.07)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_031"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_031"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_032" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-13.55, 0, -13.86)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_032"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_032"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_033" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-11.42, 0, -13.67)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_033"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_033"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_034" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-8.03, 0, -13.75)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_034"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_034"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_035" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.42, 0, -13.40)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_035"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_035"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_036" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.31, 0, -13.95)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_036"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_036"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_037" type="StaticBody3D" parent="VatThe"]
+position = Vector3(8.75, 0, -13.26)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_037"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_037"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_038" type="StaticBody3D" parent="VatThe"]
+position = Vector3(11.48, 0, -13.14)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_038"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_038"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_039" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.93, 0, -13.86)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_039"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_039"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_040" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.99, 0, -13.19)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_040"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_040"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_041" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.07, 0, -13.99)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_041"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_041"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_042" type="StaticBody3D" parent="VatThe"]
+position = Vector3(22.05, 0, -13.26)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_042"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_042"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_043" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.45, 0, -13.54)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_043"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_043"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_044" type="StaticBody3D" parent="VatThe"]
+position = Vector3(27.59, 0, -13.66)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_044"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_044"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_045" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.62, 0, -15.02)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_045"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_045"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_046" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-24.11, 0, -15.80)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_046"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_046"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_047" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-21.86, 0, -15.50)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_047"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_047"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_048" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-18.53, 0, -15.30)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_048"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_048"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_049" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-16.25, 0, -15.11)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_049"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_049"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_050" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-12.62, 0, -15.88)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_050"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_050"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_051" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.73, 0, -15.47)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_051"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_051"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_052" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-7.72, 0, -15.31)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_052"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_052"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_053" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-4.47, 0, -15.45)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_053"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_053"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_054" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-1.77, 0, -15.16)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_054"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_054"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_055" type="StaticBody3D" parent="VatThe"]
+position = Vector3(0.85, 0, -15.78)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_055"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_055"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_056" type="StaticBody3D" parent="VatThe"]
+position = Vector3(4.03, 0, -15.73)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_056"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_056"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_057" type="StaticBody3D" parent="VatThe"]
+position = Vector3(6.12, 0, -15.73)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_057"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_057"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_058" type="StaticBody3D" parent="VatThe"]
+position = Vector3(9.10, 0, -15.95)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_058"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_058"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_059" type="StaticBody3D" parent="VatThe"]
+position = Vector3(11.97, 0, -15.67)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_059"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_059"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_060" type="StaticBody3D" parent="VatThe"]
+position = Vector3(15.15, 0, -15.46)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_060"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_060"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_061" type="StaticBody3D" parent="VatThe"]
+position = Vector3(17.99, 0, -15.02)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_061"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_061"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_062" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.50, 0, -15.68)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_062"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_062"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_063" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.28, 0, -15.85)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_063"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_063"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_064" type="StaticBody3D" parent="VatThe"]
+position = Vector3(26.58, 0, -15.20)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_064"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_064"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_065" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.26, 0, -18.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_065"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_065"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_066" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.01, 0, -17.77)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_066"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_066"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_067" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-20.07, 0, -17.84)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_067"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_067"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_068" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-17.26, 0, -17.72)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_068"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_068"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_069" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-14.89, 0, -17.94)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_069"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_069"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_070" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-11.95, 0, -18.18)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_070"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_070"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_071" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.23, 0, -17.85)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_071"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_071"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_072" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-6.39, 0, -17.91)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_072"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_072"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_073" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-3.87, 0, -17.87)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_073"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_073"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_074" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-0.94, 0, -18.44)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_074"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_074"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_075" type="StaticBody3D" parent="VatThe"]
+position = Vector3(2.11, 0, -17.82)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_075"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_075"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_076" type="StaticBody3D" parent="VatThe"]
+position = Vector3(4.37, 0, -17.70)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_076"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_076"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_077" type="StaticBody3D" parent="VatThe"]
+position = Vector3(8.02, 0, -17.73)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_077"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_077"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_078" type="StaticBody3D" parent="VatThe"]
+position = Vector3(10.81, 0, -18.03)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_078"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_078"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_079" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.22, 0, -18.02)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_079"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_079"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_080" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.50, 0, -18.43)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_080"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_080"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_081" type="StaticBody3D" parent="VatThe"]
+position = Vector3(18.82, 0, -17.97)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_081"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_081"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_082" type="StaticBody3D" parent="VatThe"]
+position = Vector3(21.34, 0, -18.33)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_082"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_082"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_083" type="StaticBody3D" parent="VatThe"]
+position = Vector3(24.08, 0, -17.55)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_083"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_083"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_084" type="StaticBody3D" parent="VatThe"]
+position = Vector3(27.02, 0, -18.14)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_084"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_084"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_085" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.55, 0, -11.35)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_085"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_085"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_086" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.85, 0, -8.14)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_086"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_086"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_087" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.94, 0, -5.41)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_087"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_087"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_088" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.75, 0, -2.05)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_088"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_088"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_089" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.94, 0, 0.98)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_089"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_089"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_090" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-20.31, 0, 3.65)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_090"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_090"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_091" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.84, 0, 7.02)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_091"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_091"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_092" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-20.15, 0, 10.02)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_092"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_092"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_093" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.70, 0, 13.06)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_093"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_093"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_094" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-20.08, 0, 15.56)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_094"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_094"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_095" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.77, 0, -10.96)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_095"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_095"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_096" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.71, 0, -8.23)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_096"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_096"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_097" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.51, 0, -4.86)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_097"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_097"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_098" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.64, 0, -2.08)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_098"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_098"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_099" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.14, 0, 0.87)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_099"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_099"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_100" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.26, 0, 3.88)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_100"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_100"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_101" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.26, 0, 6.80)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_101"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_101"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_102" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.92, 0, 10.11)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_102"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_102"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_103" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.82, 0, 12.89)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_103"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_103"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_104" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.51, 0, 15.69)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_104"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_104"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_105" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.48, 0, -11.30)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_105"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_105"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_106" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.50, 0, -8.05)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_106"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_106"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_107" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.03, 0, -5.00)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_107"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_107"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_108" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.53, 0, -1.94)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_108"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_108"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_109" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.24, 0, 0.94)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_109"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_109"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_110" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.61, 0, 3.57)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_110"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_110"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_111" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.99, 0, 7.01)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_111"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_111"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_112" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.20, 0, 10.24)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_112"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_112"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_113" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.05, 0, 13.43)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_113"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_113"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_114" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.06, 0, 16.27)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_114"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_114"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_115" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.54, 0, -11.28)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_115"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_115"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_116" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.09, 0, -8.48)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_116"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_116"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_117" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.51, 0, -4.75)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_117"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_117"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_118" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.47, 0, -1.82)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_118"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_118"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="cay_co_119" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.98, 0, 0.55)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_119"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_119"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_120" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.41, 0, 3.64)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_120"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_120"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_121" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.38, 0, 7.37)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_121"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_121"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_122" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.78, 0, 9.69)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_122"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_122"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_123" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.62, 0, 13.04)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_123"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_123"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_124" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.50, 0, 15.88)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_124"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_124"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="cay_co_125" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.07, 0, -10.99)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_125"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_125"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_126" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.22, 0, -8.19)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_126"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_126"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_127" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.44, 0, -4.70)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_127"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_127"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_128" type="StaticBody3D" parent="VatThe"]
+position = Vector3(22.77, 0, -2.37)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_128"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_128"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_129" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.04, 0, 0.87)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_129"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_129"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_130" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.19, 0, 4.21)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_130"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_130"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_131" type="StaticBody3D" parent="VatThe"]
+position = Vector3(22.84, 0, 7.30)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_131"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_131"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_132" type="StaticBody3D" parent="VatThe"]
+position = Vector3(22.95, 0, 10.21)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_132"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_132"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_133" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.28, 0, 12.51)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_133"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_133"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="thong_134" type="StaticBody3D" parent="VatThe"]
+position = Vector3(22.89, 0, 16.06)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_134"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_134"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_135" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.44, 0, -11.28)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_135"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_135"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="phong_136" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.75, 0, -7.79)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_136"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_136"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="phong_137" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.89, 0, -4.77)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_137"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_137"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_138" type="StaticBody3D" parent="VatThe"]
+position = Vector3(26.45, 0, -2.44)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_138"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_138"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_139" type="StaticBody3D" parent="VatThe"]
+position = Vector3(26.43, 0, 0.62)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_139"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_139"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_140" type="StaticBody3D" parent="VatThe"]
+position = Vector3(26.44, 0, 3.57)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_140"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_140"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="phong_141" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.62, 0, 7.42)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/phong_141"]
+position = Vector3(0, 2.354, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("phong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/phong_141"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_phong")
+
+[node name="thong_142" type="StaticBody3D" parent="VatThe"]
+position = Vector3(26.00, 0, 10.17)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_142"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_142"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")
+
+[node name="cay_co_143" type="StaticBody3D" parent="VatThe"]
+position = Vector3(26.36, 0, 13.03)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/cay_co_143"]
+position = Vector3(0, 2.625, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("cay_co")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/cay_co_143"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_cay_co")
+
+[node name="thong_144" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.57, 0, 16.42)
+
+[node name="Hinh" type="Sprite3D" parent="VatThe/thong_144"]
+position = Vector3(0, 2.521, 0)
+pixel_size = 0.04167
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("thong")
+
+[node name="VaCham" type="CollisionShape3D" parent="VatThe/thong_144"]
+position = Vector3(0, 1, -0.10)
+shape = SubResource("box_thong")

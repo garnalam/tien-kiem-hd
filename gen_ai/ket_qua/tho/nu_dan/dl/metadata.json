@@ -1,0 +1,36 @@
+{
+  "group_id": "e91f7f11-a8b4-4699-9a93-b64818f87f4c",
+  "states": [
+    {
+      "character": {
+        "id": "34bf67ed-c9fe-4d5b-8712-bc6f7bf93b91",
+        "name": "Idle",
+        "prompt": "young female guzheng war musician of the Earth nation, chibi xianxia RPG heroine with the SAME body height and head size as the style character, very long wavy dark reddish-brown hair with a high bun, a gold mountain crown and a yellow ribbon, amber eyes, gold earrings, cream fur collar, sleeveless dark brown and bronze-gold armored bodice, brown leather strap diagonally across the chest, gold square belt buckle, bronze-gold banded arm guards, ochre yellow front panel with brown chevrons, dark olive tattered skirt panels with high slits, armored bronze-gold knee boots. Hands empty at her sides. Her long dark rosewood guzheng zither with bronze-gold end caps carved with a mountain zigzag emblem is strapped on her BACK, standing almost upright and slightly tilted: its top end with the gold cap sticks up clearly above her RIGHT shoulder behind her head, its bottom end shows behind her left hip, the thin strings visible. Nothing in her hands.",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T15:40:24.857748+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T15:42:32.381394"
+}

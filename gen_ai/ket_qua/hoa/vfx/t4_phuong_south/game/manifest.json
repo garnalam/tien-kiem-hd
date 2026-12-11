@@ -1,0 +1,60 @@
+{
+ "app": "tools/vet_hoa_phuong.py",
+ "name": "Hoa phi tieu K south - phuong hoa tieu vu",
+ "fps": 16,
+ "frames": 17,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "depth": "back",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 12,
+   "frame": {
+    "w": 348,
+    "h": 348
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 12,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -177,
+    "y": -204
+   }
+  },
+  {
+   "name": "front",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 12,
+   "frame": {
+    "w": 348,
+    "h": 348
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 12,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -177,
+    "y": -204
+   }
+  }
+ ]
+}

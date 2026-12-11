@@ -1,0 +1,9 @@
+west {"ref":"upload:1a09fe7c-b778-4ad1-a595-97cf702c675a","upload_id":"1a09fe7c-b778-4ad1-a595-97cf702c675a","width":184,"height":132,"n_frames":1,"expires_in_days":3}
+south {"ref":"upload:d36bca38-7861-4c5e-b129-284d57bd35fe","upload_id":"d36bca38-7861-4c5e-b129-284d57bd35fe","width":132,"height":132,"n_frames":1,"expires_in_days":3}
+north {"ref":"upload:00e493e2-f419-4c06-ae73-f1144059d433","upload_id":"00e493e2-f419-4c06-ae73-f1144059d433","width":132,"height":132,"n_frames":1,"expires_in_days":3}
+jj_west "ref":"upload:6fa308d0-d13d-4d98-91ed-33cec56ff537" "n_frames":13 
+jj_south "ref":"upload:7ee627d7-6048-4d8a-b729-bf42d5fc59d5" "n_frames":13 
+jj_north "ref":"upload:c42b856d-bdbe-4757-b0d5-a9986eefd326" "n_frames":11 
+k_west "ref":"upload:6bcb408d-3913-41ca-badb-709e840ec333" "n_frames":17 
+k_south "ref":"upload:2d8a9403-e7a7-45c9-a762-88231d8540c2" "n_frames":16 
+k_north "ref":"upload:d52afcb1-6be1-479f-8d60-c7d31e4489b5" "n_frames":17 

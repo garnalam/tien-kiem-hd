@@ -1,0 +1,279 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Tho song dao K ngang - loc cat",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 17,
+ "loop": false,
+ "canvas": {
+  "w": 280,
+  "h": 180
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 190,
+  "y": 140
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 15,
+   "frame": {
+    "w": 158,
+    "h": 88
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -113,
+    "y": -67
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 17,
+   "frame": {
+    "w": 160,
+    "h": 106
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -113,
+    "y": -85
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 4,
+   "frame": {
+    "w": 134,
+    "h": 54
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -113,
+    "y": -35
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 15,
+   "frame": {
+    "w": 147,
+    "h": 88
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 15,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -102,
+    "y": -67
+   }
+  },
+  {
+   "name": "part-charge_up",
+   "title": "the charge up part",
+   "role": "cast",
+   "part": "charge_up",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 5,
+   "frame": {
+    "w": 50,
+    "h": 49
+   },
+   "sheets": [
+    {
+     "file": "part-charge_up.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -25,
+    "y": -66
+   }
+  },
+  {
+   "name": "part-combo_slash",
+   "title": "the combo slash part",
+   "role": "impact",
+   "part": "combo_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 3,
+   "frame": {
+    "w": 78,
+    "h": 68
+   },
+   "sheets": [
+    {
+     "file": "part-combo_slash.png",
+     "first_frame": 0,
+     "frames": 3,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -33,
+    "y": -67
+   }
+  },
+  {
+   "name": "part-crater_dust",
+   "title": "the crater dust part",
+   "role": "linger",
+   "part": "crater_dust",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 12,
+   "frames": 4,
+   "frame": {
+    "w": 51,
+    "h": 56
+   },
+   "sheets": [
+    {
+     "file": "part-crater_dust.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -35
+   }
+  },
+  {
+   "name": "part-rest",
+   "title": "the layers in no part",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 14,
+   "frames": 2,
+   "frame": {
+    "w": 16,
+    "h": 16
+   },
+   "sheets": [
+    {
+     "file": "part-rest.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -48,
+    "y": -46
+   }
+  },
+  {
+   "name": "part-gai1",
+   "title": "the earth spike part",
+   "role": "impact",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 14,
+   "frames": 2,
+   "frame": {
+    "w": 78,
+    "h": 48
+   },
+   "sheets": [
+    {
+     "file": "part-gai1.png",
+     "first_frame": 0,
+     "frames": 2,
+     "columns": 2,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -92,
+    "y": -30
+   }
+  },
+  {
+   "name": "part-gai2",
+   "title": "the earth spike part",
+   "role": "impact",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 15,
+   "frames": 1,
+   "frame": {
+    "w": 43,
+    "h": 43
+   },
+   "sheets": [
+    {
+     "file": "part-gai2.png",
+     "first_frame": 0,
+     "frames": 1,
+     "columns": 1,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -113,
+    "y": -24
+   }
+  }
+ ]
+}

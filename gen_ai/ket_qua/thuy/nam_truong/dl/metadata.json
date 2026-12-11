@@ -1,0 +1,36 @@
+{
+  "group_id": "71345d60-ef42-4718-87e0-eb72cdfc0419",
+  "states": [
+    {
+      "character": {
+        "id": "6e201c45-800e-405e-a0ce-7a1c860f8ffa",
+        "name": "Idle",
+        "prompt": "young male water mage of the Water nation, chibi xianxia RPG hero, long messy dark violet-black hair with a high topknot held by a silver crown set with a jade-green gem and a hanging teal tassel, blue eyes, layered scholar robe: white wide sleeves, deep royal-blue cross-collar robe with silver-blue fish-scale embroidery, light blue inner panel, silver belt with a round aqua jade buckle and strings of white pearls, flowing teal silk ribbons around the arms and waist, white-and-blue wave pattern at the hem, dark navy boots. Hands empty at his sides; his tall silver mage staff, topped with a curling wave-shaped silver ornament holding a glowing blue orb with pearl strings and teal tassels, is strapped diagonally on his BACK, the orb top sticking up behind the shoulder, nothing in his hands.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T17:12:43.650690+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T17:14:54.866866"
+}

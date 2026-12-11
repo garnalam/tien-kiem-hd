@@ -1,0 +1,36 @@
+{
+  "group_id": "6a107fa1-080a-4226-a224-8cf894335871",
+  "states": [
+    {
+      "character": {
+        "id": "bf45b0ce-a7be-4106-b7fd-5c61c2074848",
+        "name": "Idle",
+        "prompt": "young male axe warrior of the Earth nation, chibi xianxia RPG hero with the SAME body height and head size as the style character, wild spiky dark reddish-brown hair in a high ponytail tied with a gold band, gold headband with a mountain emblem, fierce amber eyes, thick cream fur collar, dark brown and bronze-gold armored coat with ochre yellow mountain-zigzag patterns, bronze-gold banded arm guards, wide belt with a square gold buckle, ochre yellow front panel with brown chevrons, dark olive tattered half-cape, dark brown trousers, heavy bronze-gold armored boots. Hands empty at his sides. His massive great battle axe is strapped DIAGONALLY on his BACK with the AXE HEAD UP: the big crescent steel axe head with a short back spike and gold socket sticks up clearly above his RIGHT shoulder, the dark wooden haft with gold bands runs down behind his back to below his left hip. Nothing in his hands.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T07:53:06.993173+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T07:55:33.388340"
+}
