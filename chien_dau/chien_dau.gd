@@ -40,7 +40,9 @@ func _ready() -> void:
 	for n in get_parent().get_children():
 		if n is WorldEnvironment:
 			moi_truong = n.environment
-	mau_canh = moi_truong.adjustment_saturation
+	# Cảnh không có WorldEnvironment thì bỏ qua phần nhạt màu lúc chậm, không crash
+	if moi_truong:
+		mau_canh = moi_truong.adjustment_saturation
 	fov_goc = may_quay.fov
 	var bang := BANG.new()
 	bang.nguoi = nguoi
@@ -81,7 +83,7 @@ func quai_chet(q: Node3D) -> void:
 	var cho: Vector3 = q.nha
 	no(q.position + Vector3(0, 1, -0.2), 1.3)
 	rung(0.2)
-	await get_tree().create_timer(hoi_sinh).timeout
+	await get_tree().create_timer(hoi_sinh, false, true).timeout
 	await get_tree().physics_frame
 	_tha(loai, cho)
 
@@ -114,7 +116,8 @@ func _ve_cham(delta: float) -> void:
 	if do_cham == muc:
 		return
 	do_cham = move_toward(do_cham, muc, delta * (12.0 if muc > 0.0 else 5.0))
-	moi_truong.adjustment_saturation = lerpf(mau_canh, 0.55, do_cham)
+	if moi_truong:
+		moi_truong.adjustment_saturation = lerpf(mau_canh, 0.55, do_cham)
 	may_quay.fov = lerpf(fov_goc, fov_goc * 0.93, smoothstep(0.0, 1.0, do_cham))
 	man.visible = do_cham > 0.0
 	man.material.set_shader_parameter("luc", do_cham)
@@ -336,7 +339,7 @@ func tha_kiem(cho: Vector3, sat_thuong: float, loai := "kiem") -> void:
 		_roi(loai + "_nho", cho + Vector3(cos(g) * 1.7 * r, 0, sin(g) * 1.2 * r), 1.3, 0.1 + i * (0.025 if mua else 0.05), 0.7)
 	_roi(loai + "_lon", cho, 1.0, GIO_ROI - 0.2, 0.55)
 	vong_phep(cho, 5.6, 1.1, mau_vong(loai))
-	await get_tree().create_timer(GIO_ROI, true, true).timeout
+	await get_tree().create_timer(GIO_ROI, false, true).timeout
 	rung(0.45)
 	song_dat(cho, 1.7)
 	no(cho + Vector3(0, 0.7, -0.3), 1.6, mau)
@@ -786,13 +789,13 @@ func moc_linh_tran(cho: Vector3, sat: float) -> void:
 		for i: int in vong[0]:
 			var g: float = TAU * (i + 0.5 * (vong[0] % 2)) / vong[0] + randf_range(-0.12, 0.12)
 			var p: Vector3 = cho + Vector3(cos(g), 0, sin(g)) * vong[1] * randf_range(0.92, 1.08)
-			get_tree().create_timer(vong[2] + randf_range(0.0, 0.05)).timeout.connect(_re_cay.bind(p, randf() < 0.5))
+			get_tree().create_timer(vong[2] + randf_range(0.0, 0.05), false, true).timeout.connect(_re_cay.bind(p, randf() < 0.5))
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
 		var v := q.position - cho
 		v.y = 0.0
 		if not q.con_song() or v.length() > 3.9:
 			continue
-		get_tree().create_timer(0.06 + v.length() * 0.045).timeout.connect(_moc_linh_trung.bind(q, v, sat))
+		get_tree().create_timer(0.06 + v.length() * 0.045, false, true).timeout.connect(_moc_linh_trung.bind(q, v, sat))
 
 
 func _re_cay(p: Vector3, lat: bool) -> void:
@@ -831,7 +834,7 @@ func thuy_lao(cho: Vector3, huong: Vector3, sat: float) -> void:
 		b.nguoi = nguoi
 		b.q = ds[i]
 		b.sat = sat
-		get_tree().create_timer(i * 0.07).timeout.connect(_tha_bong.bind(b))
+		get_tree().create_timer(i * 0.07, false, true).timeout.connect(_tha_bong.bind(b))
 
 
 func _tha_bong(b: Node3D) -> void:
