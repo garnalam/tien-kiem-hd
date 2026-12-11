@@ -1,0 +1,60 @@
+{
+ "app": "tools/vet_hoa_dai_dao.py",
+ "name": "Hoa dai dao JJ_ngang west - vet lua",
+ "fps": 16,
+ "frames": 11,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "depth": "back",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 188,
+    "h": 144
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 5,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -101,
+    "y": -117
+   }
+  },
+  {
+   "name": "front",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 188,
+    "h": 144
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 5,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -101,
+    "y": -117
+   }
+  }
+ ]
+}

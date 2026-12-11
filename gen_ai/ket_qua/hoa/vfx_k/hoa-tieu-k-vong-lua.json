@@ -1,0 +1,443 @@
+{
+ "frames": [
+  {
+   "filename": "hoa-tieu-k-vong-lua 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 1.png",
+   "frame": {
+    "x": 105,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 2.png",
+   "frame": {
+    "x": 210,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 3.png",
+   "frame": {
+    "x": 315,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 4.png",
+   "frame": {
+    "x": 0,
+    "y": 78,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 5.png",
+   "frame": {
+    "x": 105,
+    "y": 78,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 6.png",
+   "frame": {
+    "x": 210,
+    "y": 78,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 7.png",
+   "frame": {
+    "x": 315,
+    "y": 78,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 8.png",
+   "frame": {
+    "x": 0,
+    "y": 156,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 9.png",
+   "frame": {
+    "x": 105,
+    "y": 156,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 10.png",
+   "frame": {
+    "x": 210,
+    "y": 156,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 11.png",
+   "frame": {
+    "x": 315,
+    "y": 156,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 12.png",
+   "frame": {
+    "x": 0,
+    "y": 234,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 13.png",
+   "frame": {
+    "x": 105,
+    "y": 234,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 14.png",
+   "frame": {
+    "x": 210,
+    "y": 234,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  },
+  {
+   "filename": "hoa-tieu-k-vong-lua 15.png",
+   "frame": {
+    "x": 315,
+    "y": 234,
+    "w": 105,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 105,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 105,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.5047619047619047,
+    "y": 0.717948717948718
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "hoa-tieu-k-vong-lua.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 420,
+   "h": 312
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 53,
+   "y": 56
+  },
+  "frameTags": [
+   {
+    "name": "hoa-tieu-k-vong-lua",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "frames": [
+  {
+   "filename": "thuy-quat-k-bang-vo 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 1.png",
+   "frame": {
+    "x": 93,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 2.png",
+   "frame": {
+    "x": 186,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 3.png",
+   "frame": {
+    "x": 279,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 4.png",
+   "frame": {
+    "x": 0,
+    "y": 121,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 5.png",
+   "frame": {
+    "x": 93,
+    "y": 121,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 6.png",
+   "frame": {
+    "x": 186,
+    "y": 121,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 7.png",
+   "frame": {
+    "x": 279,
+    "y": 121,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 8.png",
+   "frame": {
+    "x": 0,
+    "y": 242,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  },
+  {
+   "filename": "thuy-quat-k-bang-vo 9.png",
+   "frame": {
+    "x": 93,
+    "y": 242,
+    "w": 93,
+    "h": 121
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 93,
+    "h": 121
+   },
+   "sourceSize": {
+    "w": 93,
+    "h": 121
+   },
+   "pivot": {
+    "x": 0.5268817204301075,
+    "y": 0.36363636363636365
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "thuy-quat-k-bang-vo.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 372,
+   "h": 363
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 49,
+   "y": 44
+  },
+  "frameTags": [
+   {
+    "name": "thuy-quat-k-bang-vo",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ]
+ }
+}

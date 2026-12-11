@@ -1,0 +1,443 @@
+{
+ "frames": [
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 1.png",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 2.png",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 3.png",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 4.png",
+   "frame": {
+    "x": 0,
+    "y": 112,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 5.png",
+   "frame": {
+    "x": 72,
+    "y": 112,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 6.png",
+   "frame": {
+    "x": 144,
+    "y": 112,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 7.png",
+   "frame": {
+    "x": 216,
+    "y": 112,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 8.png",
+   "frame": {
+    "x": 0,
+    "y": 224,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 9.png",
+   "frame": {
+    "x": 72,
+    "y": 224,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 10.png",
+   "frame": {
+    "x": 144,
+    "y": 224,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 11.png",
+   "frame": {
+    "x": 216,
+    "y": 224,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 12.png",
+   "frame": {
+    "x": 0,
+    "y": 336,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 13.png",
+   "frame": {
+    "x": 72,
+    "y": 336,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 14.png",
+   "frame": {
+    "x": 144,
+    "y": 336,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  },
+  {
+   "filename": "hoa-dai-dao-k-cot-lua 15.png",
+   "frame": {
+    "x": 216,
+    "y": 336,
+    "w": 72,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8928571428571429
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "hoa-dai-dao-k-cot-lua.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 288,
+   "h": 448
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 36,
+   "y": 100
+  },
+  "frameTags": [
+   {
+    "name": "hoa-dai-dao-k-cot-lua",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -1,0 +1,443 @@
+{
+ "frames": [
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 1.png",
+   "frame": {
+    "x": 78,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 2.png",
+   "frame": {
+    "x": 156,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 3.png",
+   "frame": {
+    "x": 234,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 4.png",
+   "frame": {
+    "x": 0,
+    "y": 120,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 5.png",
+   "frame": {
+    "x": 78,
+    "y": 120,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 6.png",
+   "frame": {
+    "x": 156,
+    "y": 120,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 7.png",
+   "frame": {
+    "x": 234,
+    "y": 120,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 8.png",
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 9.png",
+   "frame": {
+    "x": 78,
+    "y": 240,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 10.png",
+   "frame": {
+    "x": 156,
+    "y": 240,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 11.png",
+   "frame": {
+    "x": 234,
+    "y": 240,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 12.png",
+   "frame": {
+    "x": 0,
+    "y": 360,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 13.png",
+   "frame": {
+    "x": 78,
+    "y": 360,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 14.png",
+   "frame": {
+    "x": 156,
+    "y": 360,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  },
+  {
+   "filename": "thuy-quat-k-bang-phong-toan 15.png",
+   "frame": {
+    "x": 234,
+    "y": 360,
+    "w": 78,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 120
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.8916666666666667
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "thuy-quat-k-bang-phong-toan.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 312,
+   "h": 480
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 39,
+   "y": 107
+  },
+  "frameTags": [
+   {
+    "name": "thuy-quat-k-bang-phong-toan",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ]
+ }
+}

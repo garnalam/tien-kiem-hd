@@ -1,0 +1,7 @@
+kim/concept_nu_giao "ref":"upload:2ae1a8e6-086f-41ca-932b-bc07d5c73326"
+kim/concept_nam_kiem "ref":"upload:7dd02ac7-e3fc-413e-92af-e397ed31e47c"
+moc/concept_nu_cung "ref":"upload:8ec9c850-462d-4aea-8b63-c25fd8f9e2c7"
+moc/concept_nam_gay "ref":"upload:31d65b0d-9db8-4d68-b671-47112df7e0a0"
+hoa/concept_nu_dai_dao "ref":"upload:6dd6f894-0559-4f32-b934-f9a69c00be2b"
+hoa/concept_nam_tieu "ref":"upload:99c1cc92-8683-4302-a030-d99f8a7f10ec"
+tho/concept_nu_riu "ref":"upload:a93e6f6d-54ce-44a6-85a1-6fb44b765751"

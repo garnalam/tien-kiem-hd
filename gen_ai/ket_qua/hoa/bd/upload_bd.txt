@@ -1,0 +1,10 @@
+nam_dd_west upload:0c9ae326-a89c-4927-9d5c-d14314f9f834
+nam_dd_south upload:fff025d8-b74f-4988-b38d-7be928ba1332
+nam_dd_north upload:38f539d4-7ad4-44dc-b8d9-d954a2094c8a
+nu_t4_west upload:e6037817-0597-4178-9d47-1eafc328d8ad
+nu_t4_south upload:7a814735-3feb-4e04-b904-3a60dd70dfc4
+nu_t4_north upload:b9583da3-a73c-4d13-a20f-f493deb8fda5
+nu_t4kvk_west {"ref":"upload:9df66066-c0e6-4927-8a5d-03beb23700a7","upload_id":"9df66066-c0e6-4927-8a5d-03beb23700a7","width":128,"height":128,"n_frames":1,"expires_in_days":3}
+nu_t4kvk_south {"ref":"upload:f1cdb1f6-c143-4f9c-a3d3-c6d79c63db0c","upload_id":"f1cdb1f6-c143-4f9c-a3d3-c6d79c63db0c","width":128,"height":128,"n_frames":1,"expires_in_days":3}
+nu_t4kvk_north {"ref":"upload:cf2eb304-1976-4656-ad93-9fadfbd538c7","upload_id":"cf2eb304-1976-4656-ad93-9fadfbd538c7","width":128,"height":128,"n_frames":1,"expires_in_days":3}
+{"ref":"upload:6b947bb3-c66b-4def-ba66-c4c23402e4c0","upload_id":"6b947bb3-c66b-4def-ba66-c4c23402e4c0","width":144,"height":144,"n_frames":1,"expires_in_days":3}

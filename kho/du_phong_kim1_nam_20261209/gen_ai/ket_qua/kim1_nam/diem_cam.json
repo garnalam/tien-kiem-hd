@@ -1,0 +1,43 @@
+{
+ "chem1_ngang": [
+  {
+   "tay": [
+    18,
+    33
+   ],
+   "goc": -130.4,
+   "truoc": true
+  },
+  {
+   "tay": [
+    45,
+    49
+   ],
+   "goc": 25.1,
+   "truoc": true
+  },
+  {
+   "tay": [
+    57,
+    51
+   ],
+   "goc": 0.0,
+   "truoc": true
+  },
+  {
+   "tay": [
+    26,
+    59
+   ],
+   "goc": 146.8,
+   "truoc": true
+  }
+ ],
+ "_vu_khi": {
+  "file": "kiem_mau.png",
+  "cam": [
+   6,
+   8
+  ]
+ }
+}

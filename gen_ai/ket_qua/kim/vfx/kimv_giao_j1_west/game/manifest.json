@@ -1,0 +1,36 @@
+{
+ "app": "tools/vet_kim.py",
+ "name": "kimv_giao_j1 west",
+ "fps": 16,
+ "frames": 13,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 12,
+   "frame": {
+    "w": 272,
+    "h": 272
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 12,
+     "columns": 12,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -136,
+    "y": -182
+   }
+  }
+ ]
+}

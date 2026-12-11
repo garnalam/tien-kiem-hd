@@ -1,0 +1,60 @@
+{
+ "app": "tools/vet_hoa_bua_dat.py",
+ "name": "Hoa dai dao JJJ north - lua bung mat dat",
+ "fps": 16,
+ "frames": 13,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "depth": "back",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 5,
+   "frame": {
+    "w": 280,
+    "h": 272
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 5,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -146,
+    "y": -186
+   }
+  },
+  {
+   "name": "front",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 8,
+   "frames": 5,
+   "frame": {
+    "w": 280,
+    "h": 272
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 5,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -146,
+    "y": -186
+   }
+  }
+ ]
+}

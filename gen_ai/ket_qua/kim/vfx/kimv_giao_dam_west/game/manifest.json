@@ -1,0 +1,36 @@
+{
+ "app": "tools/vet_kim.py",
+ "name": "kimv_giao_dam west",
+ "fps": 16,
+ "frames": 9,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 3,
+   "frames": 6,
+   "frame": {
+    "w": 272,
+    "h": 272
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 6,
+     "columns": 6,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -136,
+    "y": -182
+   }
+  }
+ ]
+}

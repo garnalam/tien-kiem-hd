@@ -1,0 +1,391 @@
+{
+ "frames": [
+  {
+   "filename": "moc-cung-k-day-leo-troi 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 1.png",
+   "frame": {
+    "x": 82,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 2.png",
+   "frame": {
+    "x": 164,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 3.png",
+   "frame": {
+    "x": 246,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 4.png",
+   "frame": {
+    "x": 0,
+    "y": 62,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 5.png",
+   "frame": {
+    "x": 82,
+    "y": 62,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 6.png",
+   "frame": {
+    "x": 164,
+    "y": 62,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 7.png",
+   "frame": {
+    "x": 246,
+    "y": 62,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 8.png",
+   "frame": {
+    "x": 0,
+    "y": 124,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 9.png",
+   "frame": {
+    "x": 82,
+    "y": 124,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 10.png",
+   "frame": {
+    "x": 164,
+    "y": 124,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 11.png",
+   "frame": {
+    "x": 246,
+    "y": 124,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 12.png",
+   "frame": {
+    "x": 0,
+    "y": 186,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  },
+  {
+   "filename": "moc-cung-k-day-leo-troi 13.png",
+   "frame": {
+    "x": 82,
+    "y": 186,
+    "w": 82,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 62
+   },
+   "pivot": {
+    "x": 0.4878048780487805,
+    "y": 0.7741935483870968
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "moc-cung-k-day-leo-troi.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 328,
+   "h": 248
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 40,
+   "y": 48
+  },
+  "frameTags": [
+   {
+    "name": "moc-cung-k-day-leo-troi",
+    "from": 0,
+    "to": 13,
+    "direction": "forward"
+   }
+  ]
+ }
+}

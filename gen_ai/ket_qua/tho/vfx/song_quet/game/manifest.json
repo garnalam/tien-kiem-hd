@@ -1,0 +1,148 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Tho song dao J2 - lien chem",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 13,
+ "loop": false,
+ "canvas": {
+  "w": 110,
+  "h": 92
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 55,
+  "y": 89
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 62,
+    "h": 44
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -55
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 13,
+   "frame": {
+    "w": 104,
+    "h": 67
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -52,
+    "y": -67
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 62,
+    "h": 44
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -55
+   }
+  },
+  {
+   "name": "part-debris_burst",
+   "title": "the debris burst part",
+   "role": "linger",
+   "part": "debris_burst",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 29,
+    "h": 22
+   },
+   "sheets": [
+    {
+     "file": "part-debris_burst.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -19,
+    "y": -33
+   }
+  },
+  {
+   "name": "part-combo_slash",
+   "title": "the combo slash part",
+   "role": "impact",
+   "part": "combo_slash",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 4,
+   "frame": {
+    "w": 62,
+    "h": 32
+   },
+   "sheets": [
+    {
+     "file": "part-combo_slash.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -30,
+    "y": -55
+   }
+  }
+ ]
+}

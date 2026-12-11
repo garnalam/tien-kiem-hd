@@ -1,0 +1,94 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Tho riu J1 - chem dat",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 13,
+ "loop": false,
+ "canvas": {
+  "w": 129,
+  "h": 145
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 82,
+  "y": 80
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 4,
+   "frame": {
+    "w": 69,
+    "h": 85
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -76,
+    "y": -71
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 13,
+   "frame": {
+    "w": 120,
+    "h": 91
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -76,
+    "y": -77
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 4,
+   "frame": {
+    "w": 69,
+    "h": 85
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 4,
+     "columns": 2,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -76,
+    "y": -71
+   }
+  }
+ ]
+}

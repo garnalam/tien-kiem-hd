@@ -1,0 +1,495 @@
+{
+ "frames": [
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 1.png",
+   "frame": {
+    "x": 133,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 2.png",
+   "frame": {
+    "x": 266,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 3.png",
+   "frame": {
+    "x": 399,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 4.png",
+   "frame": {
+    "x": 532,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 5.png",
+   "frame": {
+    "x": 0,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 6.png",
+   "frame": {
+    "x": 133,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 7.png",
+   "frame": {
+    "x": 266,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 8.png",
+   "frame": {
+    "x": 399,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 9.png",
+   "frame": {
+    "x": 532,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 10.png",
+   "frame": {
+    "x": 0,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 11.png",
+   "frame": {
+    "x": 133,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 12.png",
+   "frame": {
+    "x": 266,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 13.png",
+   "frame": {
+    "x": 399,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 14.png",
+   "frame": {
+    "x": 532,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 15.png",
+   "frame": {
+    "x": 0,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 16.png",
+   "frame": {
+    "x": 133,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-riu-k-coc-da-nut-vang 17.png",
+   "frame": {
+    "x": 266,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "pivot": {
+    "x": 0.5037593984962406,
+    "y": 0.7349397590361446
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "tho-riu-k-coc-da-nut-vang.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 665,
+   "h": 332
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 67,
+   "y": 61
+  },
+  "frameTags": [
+   {
+    "name": "tho-riu-k-coc-da-nut-vang",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ]
+ }
+}

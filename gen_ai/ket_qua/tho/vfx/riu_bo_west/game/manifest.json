@@ -1,0 +1,200 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Tho riu J3 ngang - bo dat",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 13,
+ "loop": false,
+ "canvas": {
+  "w": 200,
+  "h": 150
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 108,
+  "y": 114
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 78,
+    "h": 45
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -83,
+    "y": -34
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 13,
+   "frame": {
+    "w": 134,
+    "h": 92
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -83,
+    "y": -81
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 69,
+    "h": 45
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -78,
+    "y": -34
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 78,
+    "h": 37
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -83,
+    "y": -29
+   }
+  },
+  {
+   "name": "part-earth_spike",
+   "title": "the earth spike part",
+   "role": "impact",
+   "part": "earth_spike",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 78,
+    "h": 44
+   },
+   "sheets": [
+    {
+     "file": "part-earth_spike.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -83,
+    "y": -34
+   }
+  },
+  {
+   "name": "part-ground_cracks",
+   "title": "the ground cracks part",
+   "role": "impact",
+   "part": "ground_cracks",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 69,
+    "h": 25
+   },
+   "sheets": [
+    {
+     "file": "part-ground_cracks.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -78,
+    "y": -14
+   }
+  },
+  {
+   "name": "part-crater_dust",
+   "title": "the crater dust part",
+   "role": "linger",
+   "part": "crater_dust",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 6,
+   "frames": 5,
+   "frame": {
+    "w": 53,
+    "h": 26
+   },
+   "sheets": [
+    {
+     "file": "part-crater_dust.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 3,
+     "rows": 2
+    }
+   ],
+   "offset": {
+    "x": -71,
+    "y": -18
+   }
+  }
+ ]
+}

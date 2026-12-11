@@ -1,0 +1,60 @@
+{
+ "app": "tools/vet_hoa_dai_dao.py",
+ "name": "Hoa dai dao J1 north - vet lua",
+ "fps": 16,
+ "frames": 10,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "depth": "back",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 5,
+   "frame": {
+    "w": 176,
+    "h": 148
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 5,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -95,
+    "y": -125
+   }
+  },
+  {
+   "name": "front",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 5,
+   "frame": {
+    "w": 176,
+    "h": 148
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 5,
+     "columns": 5,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -95,
+    "y": -125
+   }
+  }
+ ]
+}

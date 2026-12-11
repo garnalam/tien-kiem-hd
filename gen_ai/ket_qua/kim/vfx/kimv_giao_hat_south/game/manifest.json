@@ -1,0 +1,36 @@
+{
+ "app": "tools/vet_kim.py",
+ "name": "kimv_giao_hat south",
+ "fps": 16,
+ "frames": 12,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 8,
+   "frame": {
+    "w": 304,
+    "h": 324
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 8,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -151,
+    "y": -225
+   }
+  }
+ ]
+}

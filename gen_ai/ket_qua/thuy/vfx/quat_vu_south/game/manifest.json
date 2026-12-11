@@ -1,0 +1,119 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Thuy quat K xuong - vu quat",
+ "fps": 16,
+ "frame_ms": 63,
+ "frames": 17,
+ "loop": false,
+ "canvas": {
+  "w": 260,
+  "h": 210
+ },
+ "anchor": {
+  "kind": "feet",
+  "x": 130,
+  "y": 120
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 13,
+   "frame": {
+    "w": 134,
+    "h": 129
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -64,
+    "y": -41
+   }
+  },
+  {
+   "name": "whole-with-sprite",
+   "title": "the whole effect with the sprite in it",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 5,
+   "frames": 17,
+   "frame": {
+    "w": 134,
+    "h": 161
+   },
+   "sheets": [
+    {
+     "file": "whole-with-sprite.png",
+     "first_frame": 0,
+     "frames": 17,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -64,
+    "y": -73
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 8,
+   "frame": {
+    "w": 74,
+    "h": 16
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 8,
+     "columns": 3,
+     "rows": 3
+    }
+   ],
+   "offset": {
+    "x": -37,
+    "y": -41
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 7,
+   "frames": 13,
+   "frame": {
+    "w": 134,
+    "h": 124
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 13,
+     "columns": 4,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -64,
+    "y": -36
+   }
+  }
+ ]
+}

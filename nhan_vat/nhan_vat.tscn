@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://nhan_vat/nhan_vat.gd" id="1"]
+[ext_resource type="Shader" path="res://nhan_vat/khoi.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://nhan_vat/di_chuyen.png" id="3"]
+[ext_resource type="Texture2D" path="res://nhan_vat/di_chuyen_khoi.png" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="vc"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="ShaderMaterial" id="mat"]
+render_priority = 0
+shader = ExtResource("2")
+shader_parameter/anh = ExtResource("3")
+shader_parameter/khoi = ExtResource("4")
+shader_parameter/lat = 1.0
+
+[sub_resource type="Gradient" id="gr"]
+colors = PackedColorArray(0, 0, 0, 0.5, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="gt"]
+gradient = SubResource("gr")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="mb"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("gt")
+
+[sub_resource type="PlaneMesh" id="pb"]
+material = SubResource("mb")
+size = Vector2(1.5, 0.9)
+
+[node name="NhanVat" type="CharacterBody3D"]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Hinh" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(0.88, 0, 0, 0, 1.05, 0, 0, 0, 1, 0, 1.41, 0)
+material_override = SubResource("mat")
+pixel_size = 0.0416667
+texture_filter = 0
+
+[node name="BongChan" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("pb")
+
+[node name="VaCham" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("vc")

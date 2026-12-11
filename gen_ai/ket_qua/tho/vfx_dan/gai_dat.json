@@ -1,0 +1,495 @@
+{
+ "frames": [
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 1.png",
+   "frame": {
+    "x": 65,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 2.png",
+   "frame": {
+    "x": 130,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 3.png",
+   "frame": {
+    "x": 195,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 4.png",
+   "frame": {
+    "x": 260,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 5.png",
+   "frame": {
+    "x": 0,
+    "y": 40,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 6.png",
+   "frame": {
+    "x": 65,
+    "y": 40,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 7.png",
+   "frame": {
+    "x": 130,
+    "y": 40,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 8.png",
+   "frame": {
+    "x": 195,
+    "y": 40,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 9.png",
+   "frame": {
+    "x": 260,
+    "y": 40,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 10.png",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 11.png",
+   "frame": {
+    "x": 65,
+    "y": 80,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 12.png",
+   "frame": {
+    "x": 130,
+    "y": 80,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 13.png",
+   "frame": {
+    "x": 195,
+    "y": 80,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 14.png",
+   "frame": {
+    "x": 260,
+    "y": 80,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 15.png",
+   "frame": {
+    "x": 0,
+    "y": 120,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 16.png",
+   "frame": {
+    "x": 65,
+    "y": 120,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  },
+  {
+   "filename": "tho-dan-gai-dat-jjj-nu 17.png",
+   "frame": {
+    "x": 130,
+    "y": 120,
+    "w": 65,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 40
+   },
+   "pivot": {
+    "x": 0.49230769230769234,
+    "y": 0.7
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "tho-dan-gai-dat-jjj-nu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 325,
+   "h": 160
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 32,
+   "y": 28
+  },
+  "frameTags": [
+   {
+    "name": "tho-dan-gai-dat-jjj-nu",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ]
+ }
+}

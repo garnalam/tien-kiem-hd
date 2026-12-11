@@ -1,0 +1,83 @@
+{
+  "group_id": "5968b240-5fd9-43f1-a2b6-ef112478c4ee",
+  "states": [
+    {
+      "character": {
+        "id": "5d701539-c6e4-4184-a5ec-650d4cc16a4a",
+        "name": "Idle",
+        "prompt": "young male sect disciple swordsman, chibi, long brown hair in a topknot with a white jade crown, white and pale blue layered robe with a blue sash, white boots, xianxia style",
+        "size": {
+          "width": 72,
+          "height": 72
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T11:25:32.968095+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "A_chem_khung_xuong": {
+            "south-west": [
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_000.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_001.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_002.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_003.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_004.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_005.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_006.png",
+              "Idle/animations/A_chem_khung_xuong/south-west/frame_007.png"
+            ]
+          },
+          "D_da_xoay": {
+            "south-west": [
+              "Idle/animations/D_da_xoay/south-west/frame_000.png",
+              "Idle/animations/D_da_xoay/south-west/frame_001.png",
+              "Idle/animations/D_da_xoay/south-west/frame_002.png",
+              "Idle/animations/D_da_xoay/south-west/frame_003.png"
+            ]
+          },
+          "B_chem_v3": {
+            "south-west": [
+              "Idle/animations/B_chem_v3/south-west/frame_000.png",
+              "Idle/animations/B_chem_v3/south-west/frame_001.png",
+              "Idle/animations/B_chem_v3/south-west/frame_002.png",
+              "Idle/animations/B_chem_v3/south-west/frame_003.png",
+              "Idle/animations/B_chem_v3/south-west/frame_004.png",
+              "Idle/animations/B_chem_v3/south-west/frame_005.png",
+              "Idle/animations/B_chem_v3/south-west/frame_006.png",
+              "Idle/animations/B_chem_v3/south-west/frame_007.png",
+              "Idle/animations/B_chem_v3/south-west/frame_008.png"
+            ]
+          },
+          "C_dam_v3": {
+            "south-west": [
+              "Idle/animations/C_dam_v3/south-west/frame_000.png",
+              "Idle/animations/C_dam_v3/south-west/frame_001.png",
+              "Idle/animations/C_dam_v3/south-west/frame_002.png",
+              "Idle/animations/C_dam_v3/south-west/frame_003.png",
+              "Idle/animations/C_dam_v3/south-west/frame_004.png",
+              "Idle/animations/C_dam_v3/south-west/frame_005.png",
+              "Idle/animations/C_dam_v3/south-west/frame_006.png",
+              "Idle/animations/C_dam_v3/south-west/frame_007.png",
+              "Idle/animations/C_dam_v3/south-west/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T11:27:57.936171"
+}

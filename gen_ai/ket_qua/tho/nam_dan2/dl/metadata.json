@@ -1,0 +1,36 @@
+{
+  "group_id": "0f1640a5-7691-4698-8f30-741af6af7913",
+  "states": [
+    {
+      "character": {
+        "id": "e61c032a-1f73-422e-adad-672b34df4f4e",
+        "name": "Idle",
+        "prompt": "young male guzheng scholar-swordsman-musician of the Earth nation, chibi xianxia RPG hero with the SAME body height, head size and broad heroic stance as the style character, a confident handsome young man about 20, sharp fierce amber eyes, clean-shaven, long dark brown hair half tied up into a top bun with a small gold crown and a long gold hairpin with a jade green tassel, strands of hair over the forehead, thick cream fur stole over the shoulders, a big bronze-gold shoulder guard with a mountain zigzag pattern on his right shoulder, light olive-green inner robe, cream wide-sleeved scholar overcoat with gold trim, brown leather strap diagonally across the chest, wide gold belt with a square mountain buckle and a jade bead with a yellow tassel hanging in front, ochre yellow front panel with brown chevrons, brown robe skirt, bronze-gold banded bracers, bronze-gold boots. NOT old, NO beard, not a child. Hands empty at his sides. His long dark rosewood guzheng zither with bronze-gold end caps carved with a mountain zigzag emblem is strapped on his BACK, standing almost upright and slightly tilted: its top end with the gold cap sticks up clearly above his LEFT shoulder behind his head, its bottom end shows behind his right hip, the thin strings visible; in side views the long zither is still clearly visible behind his back. Nothing in his hands.",
+        "size": {
+          "width": 124,
+          "height": 124
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T15:43:24.448937+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T15:45:59.976277"
+}

@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "kim-giao-k-giao-vang-bay 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 1.png",
+   "frame": {
+    "x": 193,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 2.png",
+   "frame": {
+    "x": 386,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 3.png",
+   "frame": {
+    "x": 579,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 4.png",
+   "frame": {
+    "x": 0,
+    "y": 78,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 5.png",
+   "frame": {
+    "x": 193,
+    "y": 78,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 6.png",
+   "frame": {
+    "x": 386,
+    "y": 78,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 7.png",
+   "frame": {
+    "x": 579,
+    "y": 78,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 8.png",
+   "frame": {
+    "x": 0,
+    "y": 156,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 9.png",
+   "frame": {
+    "x": 193,
+    "y": 156,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 10.png",
+   "frame": {
+    "x": 386,
+    "y": 156,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "kim-giao-k-giao-vang-bay 11.png",
+   "frame": {
+    "x": 579,
+    "y": 156,
+    "w": 193,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 193,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 193,
+    "h": 78
+   },
+   "pivot": {
+    "x": 0.8497409326424871,
+    "y": 0.5
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "kim-giao-k-giao-vang-bay.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 772,
+   "h": 234
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 164,
+   "y": 39
+  },
+  "frameTags": [
+   {
+    "name": "kim-giao-k-giao-vang-bay",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -1,0 +1,443 @@
+{
+ "frames": [
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 1.png",
+   "frame": {
+    "x": 77,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 2.png",
+   "frame": {
+    "x": 154,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 3.png",
+   "frame": {
+    "x": 231,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 4.png",
+   "frame": {
+    "x": 0,
+    "y": 91,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 5.png",
+   "frame": {
+    "x": 77,
+    "y": 91,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 6.png",
+   "frame": {
+    "x": 154,
+    "y": 91,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 7.png",
+   "frame": {
+    "x": 231,
+    "y": 91,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 8.png",
+   "frame": {
+    "x": 0,
+    "y": 182,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 9.png",
+   "frame": {
+    "x": 77,
+    "y": 182,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 10.png",
+   "frame": {
+    "x": 154,
+    "y": 182,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 11.png",
+   "frame": {
+    "x": 231,
+    "y": 182,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 12.png",
+   "frame": {
+    "x": 0,
+    "y": 273,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 13.png",
+   "frame": {
+    "x": 77,
+    "y": 273,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 14.png",
+   "frame": {
+    "x": 154,
+    "y": 273,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  },
+  {
+   "filename": "thuy-truong-k-bong-nuoc-nhot 15.png",
+   "frame": {
+    "x": 231,
+    "y": 273,
+    "w": 77,
+    "h": 91
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 91
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 91
+   },
+   "pivot": {
+    "x": 0.4935064935064935,
+    "y": 0.5714285714285714
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "thuy-truong-k-bong-nuoc-nhot.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 308,
+   "h": 364
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 38,
+   "y": 52
+  },
+  "frameTags": [
+   {
+    "name": "thuy-truong-k-bong-nuoc-nhot",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ]
+ }
+}

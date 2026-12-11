@@ -1,0 +1,6 @@
+nam_riu_north.png "ref":"upload:948b9599-aeee-4768-a8ed-29250c1a2e79"
+nam_riu_south.png "ref":"upload:a22e4b7a-8314-41d3-a435-cdc2b7981a41"
+nam_riu_west.png "ref":"upload:4da4a2a8-e7cd-4f43-bc40-e5371fff0840"
+nu_song_dao_north.png "ref":"upload:94258f5b-6c7d-4d69-b07b-aa9df456151f"
+nu_song_dao_south.png "ref":"upload:1c9d9064-90c4-4cf5-970b-ad999afe756a"
+nu_song_dao_west.png "ref":"upload:ac8392b1-15d3-4a06-8e3f-df112c6a5231"

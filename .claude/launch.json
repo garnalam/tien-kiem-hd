@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kho-tai-nguyen",
+      "runtimeExecutable": "C:/Users/itadori-tran/anaconda3/python.exe",
+      "runtimeArgs": ["-I", "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "C:/Users/itadori-tran/Documents/tien-kiem-hd/kho"],
+      "port": 8765
+    }
+  ]
+}

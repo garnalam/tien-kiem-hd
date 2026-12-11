@@ -1,0 +1,17 @@
+{
+ "o": [
+  448,
+  432
+ ],
+ "le": 24,
+ "cot": 2,
+ "hang": 2,
+ "ti_le_goc": 4,
+ "chan": 78,
+ "ngoc": 54,
+ "so_khung": {
+  "chem1_ngang": 4,
+  "chem1_xuong": 4,
+  "chem1_len": 4
+ }
+}

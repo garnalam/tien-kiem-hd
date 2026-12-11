@@ -1,0 +1,443 @@
+{
+ "frames": [
+  {
+   "filename": "moc-cung-k-gai-no 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 1.png",
+   "frame": {
+    "x": 165,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 2.png",
+   "frame": {
+    "x": 330,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 3.png",
+   "frame": {
+    "x": 495,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 4.png",
+   "frame": {
+    "x": 0,
+    "y": 143,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 5.png",
+   "frame": {
+    "x": 165,
+    "y": 143,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 6.png",
+   "frame": {
+    "x": 330,
+    "y": 143,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 7.png",
+   "frame": {
+    "x": 495,
+    "y": 143,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 8.png",
+   "frame": {
+    "x": 0,
+    "y": 286,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 9.png",
+   "frame": {
+    "x": 165,
+    "y": 286,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 10.png",
+   "frame": {
+    "x": 330,
+    "y": 286,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 11.png",
+   "frame": {
+    "x": 495,
+    "y": 286,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 12.png",
+   "frame": {
+    "x": 0,
+    "y": 429,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 13.png",
+   "frame": {
+    "x": 165,
+    "y": 429,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 14.png",
+   "frame": {
+    "x": 330,
+    "y": 429,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  },
+  {
+   "filename": "moc-cung-k-gai-no 15.png",
+   "frame": {
+    "x": 495,
+    "y": 429,
+    "w": 165,
+    "h": 143
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 165,
+    "h": 143
+   },
+   "sourceSize": {
+    "w": 165,
+    "h": 143
+   },
+   "pivot": {
+    "x": 0.4909090909090909,
+    "y": 0.6293706293706294
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "moc-cung-k-gai-no.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 660,
+   "h": 572
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 81,
+   "y": 90
+  },
+  "frameTags": [
+   {
+    "name": "moc-cung-k-gai-no",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ]
+ }
+}

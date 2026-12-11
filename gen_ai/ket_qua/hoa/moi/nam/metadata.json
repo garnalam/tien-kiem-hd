@@ -1,0 +1,65 @@
+{
+  "group_id": "1ccc52ac-77ab-43f7-b1b8-50fc7e9da60c",
+  "states": [
+    {
+      "character": {
+        "id": "32f3c2b4-8da8-4eee-bdfa-ab256c58f8d4",
+        "name": "Idle",
+        "prompt": "young male great-guandao warrior of the Fire nation, chibi xianxia RPG hero with the SAME body height and head size as the style character, wild spiky dark reddish-brown hair in a high ponytail tied with a gold band, long red ribbons, gold headband with a flame emblem, fierce amber eyes, thick cream fur collar, dark crimson and black armored coat with gold trim, red and gold banded arm guards, wide gold ornate belt, crimson front panel with gold chevrons, dark red half-cape with orange-yellow flame pattern at the hem, dark brown trousers, heavy gold armored boots. Hands empty at his sides. His massive great guandao is strapped DIAGONALLY on his BACK with the BLADE UP: the big wide crescent steel blade with a notched back spine, gold collar and red tassel sticks up clearly above his RIGHT shoulder, the long dark wooden pole crosses his back and its iron butt spike shows near his left calf. Nothing in his hands.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T12:47:40.566836+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "c25b760d-1b48-4d08-932a-6cf36bf92919",
+        "name": "Dao sau lung",
+        "prompt": "young male great-guandao warrior of the Fire nation, chibi xianxia RPG hero with the SAME body height and head size as the style character, wild spiky dark reddish-brown hair in a high ponytail tied with a gold band, long red ribbons, gold headband with a flame emblem, fierce amber eyes, thick cream fur collar, dark crimson and black armored coat with gold trim, red and gold banded arm guards, wide gold ornate belt, crimson front panel with gold chevrons, dark red half-cape with orange-yellow flame pattern at the hem, dark brown trousers, heavy gold armored boots. Hands empty at his sides. His massive great guandao is strapped on his BACK, diagonally: the long dark wooden pole runs behind his back from below his left hip up past his right shoulder, and the big wide crescent steel blade with a notched back spine, gold collar and red tassel sticks up above his shoulder behind his head. The iron butt spike shows near his left calf. Nothing in his hands.",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T12:50:52.108067+00:00"
+      },
+      "folder": "Dao_sau_lung",
+      "frames": {
+        "rotations": {
+          "south": "Dao_sau_lung/rotations/south.png",
+          "south-east": "Dao_sau_lung/rotations/south-east.png",
+          "east": "Dao_sau_lung/rotations/east.png",
+          "north-east": "Dao_sau_lung/rotations/north-east.png",
+          "north": "Dao_sau_lung/rotations/north.png",
+          "north-west": "Dao_sau_lung/rotations/north-west.png",
+          "west": "Dao_sau_lung/rotations/west.png",
+          "south-west": "Dao_sau_lung/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T12:52:57.802471"
+}

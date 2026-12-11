@@ -1,0 +1,9 @@
+dau_south upload:ab0fc6a9-a2da-4b49-8b56-b9dbd2049671
+dau_west upload:472291d7-83d2-4c1b-9a2b-79db1cbb697a
+dau_north upload:6cf37990-2507-49c0-9a5b-6a3429b20d9d
+j1c_west upload:478d28d3-3e88-4e8e-8f23-a9a150ccda64
+j1c_south upload:990436ed-d79e-40c6-a537-10151f858ead
+j1c_north upload:656865a4-fa79-4102-af1f-ca2a1cce9c88
+j2c_west upload:f59a2140-7248-4d98-84a7-c3c74e3c19a0
+j2c_south upload:d23dca2b-0c14-4231-b78e-d33ea5a58dfa
+j2c_north upload:21e103fe-6344-4bbf-b3c8-1c8648545efc

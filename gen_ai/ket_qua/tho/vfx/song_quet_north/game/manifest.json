@@ -1,0 +1,60 @@
+{
+ "app": "tools/vet_j_sau_song_dao.py",
+ "name": "Tho song dao J2 len - hai vet quet",
+ "fps": 16,
+ "frames": 11,
+ "loop": false,
+ "anchor": {
+  "kind": "feet"
+ },
+ "clips": [
+  {
+   "name": "behind",
+   "depth": "back",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 7,
+   "frame": {
+    "w": 140,
+    "h": 132
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 7,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -70,
+    "y": -97
+   }
+  },
+  {
+   "name": "whole",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 4,
+   "frames": 7,
+   "frame": {
+    "w": 140,
+    "h": 132
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 7,
+     "columns": 7,
+     "rows": 1
+    }
+   ],
+   "offset": {
+    "x": -70,
+    "y": -97
+   }
+  }
+ ]
+}

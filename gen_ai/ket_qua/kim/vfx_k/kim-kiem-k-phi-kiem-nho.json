@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 1.png",
+   "frame": {
+    "x": 111,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 2.png",
+   "frame": {
+    "x": 222,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 3.png",
+   "frame": {
+    "x": 333,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 4.png",
+   "frame": {
+    "x": 0,
+    "y": 31,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 5.png",
+   "frame": {
+    "x": 111,
+    "y": 31,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 6.png",
+   "frame": {
+    "x": 222,
+    "y": 31,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 7.png",
+   "frame": {
+    "x": 333,
+    "y": 31,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 8.png",
+   "frame": {
+    "x": 0,
+    "y": 62,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 9.png",
+   "frame": {
+    "x": 111,
+    "y": 62,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 10.png",
+   "frame": {
+    "x": 222,
+    "y": 62,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  },
+  {
+   "filename": "kim-kiem-k-phi-kiem-nho 11.png",
+   "frame": {
+    "x": 333,
+    "y": 62,
+    "w": 111,
+    "h": 31
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 31
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 31
+   },
+   "pivot": {
+    "x": 0.954954954954955,
+    "y": 3.3548387096774195
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "kim-kiem-k-phi-kiem-nho.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 444,
+   "h": 93
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 106,
+   "y": 104
+  },
+  "frameTags": [
+   {
+    "name": "kim-kiem-k-phi-kiem-nho",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

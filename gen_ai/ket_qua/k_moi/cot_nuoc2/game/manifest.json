@@ -1,0 +1,94 @@
+{
+ "app": "PixelLab VFX Creator",
+ "name": "Thuy long - cot nuoc phun that",
+ "fps": 20,
+ "frame_ms": 50,
+ "frames": 30,
+ "loop": false,
+ "canvas": {
+  "w": 176,
+  "h": 232
+ },
+ "anchor": {
+  "kind": "origin",
+  "x": 88,
+  "y": 206
+ },
+ "clips": [
+  {
+   "name": "whole",
+   "title": "the whole effect, no sprite",
+   "depth": "both",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 29,
+   "frame": {
+    "w": 150,
+    "h": 187
+   },
+   "sheets": [
+    {
+     "file": "whole.png",
+     "first_frame": 0,
+     "frames": 29,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -75,
+    "y": -161
+   }
+  },
+  {
+   "name": "behind",
+   "title": "everything behind the sprite",
+   "depth": "behind",
+   "loop": false,
+   "start_frame": 0,
+   "frames": 29,
+   "frame": {
+    "w": 150,
+    "h": 181
+   },
+   "sheets": [
+    {
+     "file": "behind.png",
+     "first_frame": 0,
+     "frames": 29,
+     "columns": 6,
+     "rows": 5
+    }
+   ],
+   "offset": {
+    "x": -75,
+    "y": -158
+   }
+  },
+  {
+   "name": "front",
+   "title": "everything in front of the sprite",
+   "depth": "front",
+   "loop": false,
+   "start_frame": 1,
+   "frames": 20,
+   "frame": {
+    "w": 123,
+    "h": 187
+   },
+   "sheets": [
+    {
+     "file": "front.png",
+     "first_frame": 0,
+     "frames": 20,
+     "columns": 5,
+     "rows": 4
+    }
+   ],
+   "offset": {
+    "x": -61,
+    "y": -161
+   }
+  }
+ ]
+}

@@ -1,0 +1,470 @@
+{
+  "group_id": "ec88ee36-c9a0-43e5-99ee-e9e475f38098",
+  "states": [
+    {
+      "character": {
+        "id": "6400e0a1-2b5b-47df-835f-bbbcf3a71722",
+        "name": "Idle",
+        "prompt": "young female fire glaive warrior of the Fire nation, chibi xianxia RPG heroine, long wavy red-brown hair in a high bun with a gold crown and red ribbon, gold forehead band, white fur collar, black and crimson dress with gold trim, flame-patterned crimson skirt panels and tails, red and gold armored boots, empty hands, a long guandao glaive with a big curved flame-etched blade and red tassel carried diagonally on her back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-11T03:41:30.374222+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "J1_dd_nu_ngang": {
+            "west": [
+              "Idle/animations/J1_dd_nu_ngang/west/frame_000.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_001.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_002.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_003.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_004.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_005.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_006.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_007.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_008.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_009.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_010.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_011.png",
+              "Idle/animations/J1_dd_nu_ngang/west/frame_012.png"
+            ]
+          },
+          "nga": {
+            "west": [
+              "Idle/animations/nga/west/frame_000.png",
+              "Idle/animations/nga/west/frame_001.png",
+              "Idle/animations/nga/west/frame_002.png",
+              "Idle/animations/nga/west/frame_003.png",
+              "Idle/animations/nga/west/frame_004.png",
+              "Idle/animations/nga/west/frame_005.png",
+              "Idle/animations/nga/west/frame_006.png",
+              "Idle/animations/nga/west/frame_007.png",
+              "Idle/animations/nga/west/frame_008.png"
+            ]
+          },
+          "J3_dd_nu_xuong": {
+            "south": [
+              "Idle/animations/J3_dd_nu_xuong/south/frame_000.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_001.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_002.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_003.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_004.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_005.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_006.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_007.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_008.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_009.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_010.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_011.png",
+              "Idle/animations/J3_dd_nu_xuong/south/frame_012.png"
+            ]
+          },
+          "J2_dd_nu_ngang": {
+            "west": [
+              "Idle/animations/J2_dd_nu_ngang/west/frame_000.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_001.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_002.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_003.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_004.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_005.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_006.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_007.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_008.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_009.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_010.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_011.png",
+              "Idle/animations/J2_dd_nu_ngang/west/frame_012.png"
+            ]
+          },
+          "J3_dd_nu_len": {
+            "north": [
+              "Idle/animations/J3_dd_nu_len/north/frame_000.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_001.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_002.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_003.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_004.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_005.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_006.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_007.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_008.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_009.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_010.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_011.png",
+              "Idle/animations/J3_dd_nu_len/north/frame_012.png"
+            ]
+          },
+          "K_dd_nu_xuong": {
+            "south": [
+              "Idle/animations/K_dd_nu_xuong/south/frame_000.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_001.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_002.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_003.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_004.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_005.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_006.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_007.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_008.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_009.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_010.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_011.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_012.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_013.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_014.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_015.png",
+              "Idle/animations/K_dd_nu_xuong/south/frame_016.png"
+            ]
+          },
+          "J3_dd_nu_ngang": {
+            "west": [
+              "Idle/animations/J3_dd_nu_ngang/west/frame_000.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_001.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_002.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_003.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_004.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_005.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_006.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_007.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_008.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_009.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_010.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_011.png",
+              "Idle/animations/J3_dd_nu_ngang/west/frame_012.png"
+            ]
+          },
+          "J2_dd_nu_len": {
+            "north": [
+              "Idle/animations/J2_dd_nu_len/north/frame_000.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_001.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_002.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_003.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_004.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_005.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_006.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_007.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_008.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_009.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_010.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_011.png",
+              "Idle/animations/J2_dd_nu_len/north/frame_012.png"
+            ]
+          },
+          "J2_dd_nu_xuong": {
+            "south": [
+              "Idle/animations/J2_dd_nu_xuong/south/frame_000.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_001.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_002.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_003.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_004.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_005.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_006.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_007.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_008.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_009.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_010.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_011.png",
+              "Idle/animations/J2_dd_nu_xuong/south/frame_012.png"
+            ]
+          },
+          "K_dd_nu_ngang": {
+            "west": [
+              "Idle/animations/K_dd_nu_ngang/west/frame_000.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_001.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_002.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_003.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_004.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_005.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_006.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_007.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_008.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_009.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_010.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_011.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_012.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_013.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_014.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_015.png",
+              "Idle/animations/K_dd_nu_ngang/west/frame_016.png"
+            ]
+          },
+          "J1_dd_nu_xuong": {
+            "south": [
+              "Idle/animations/J1_dd_nu_xuong/south/frame_000.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_001.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_002.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_003.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_004.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_005.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_006.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_007.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_008.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_009.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_010.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_011.png",
+              "Idle/animations/J1_dd_nu_xuong/south/frame_012.png"
+            ]
+          },
+          "K_dd_nu_len": {
+            "north": [
+              "Idle/animations/K_dd_nu_len/north/frame_000.png",
+              "Idle/animations/K_dd_nu_len/north/frame_001.png",
+              "Idle/animations/K_dd_nu_len/north/frame_002.png",
+              "Idle/animations/K_dd_nu_len/north/frame_003.png",
+              "Idle/animations/K_dd_nu_len/north/frame_004.png",
+              "Idle/animations/K_dd_nu_len/north/frame_005.png",
+              "Idle/animations/K_dd_nu_len/north/frame_006.png",
+              "Idle/animations/K_dd_nu_len/north/frame_007.png",
+              "Idle/animations/K_dd_nu_len/north/frame_008.png",
+              "Idle/animations/K_dd_nu_len/north/frame_009.png",
+              "Idle/animations/K_dd_nu_len/north/frame_010.png",
+              "Idle/animations/K_dd_nu_len/north/frame_011.png",
+              "Idle/animations/K_dd_nu_len/north/frame_012.png",
+              "Idle/animations/K_dd_nu_len/north/frame_013.png",
+              "Idle/animations/K_dd_nu_len/north/frame_014.png",
+              "Idle/animations/K_dd_nu_len/north/frame_015.png",
+              "Idle/animations/K_dd_nu_len/north/frame_016.png"
+            ]
+          },
+          "J1_dd_nu_len": {
+            "north": [
+              "Idle/animations/J1_dd_nu_len/north/frame_000.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_001.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_002.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_003.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_004.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_005.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_006.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_007.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_008.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_009.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_010.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_011.png",
+              "Idle/animations/J1_dd_nu_len/north/frame_012.png"
+            ]
+          },
+          "J3_dd_nu2_len": {
+            "north": [
+              "Idle/animations/J3_dd_nu2_len/north/frame_000.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_001.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_002.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_003.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_004.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_005.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_006.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_007.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_008.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_009.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_010.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_011.png",
+              "Idle/animations/J3_dd_nu2_len/north/frame_012.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "b8d5c8da-dac9-4775-b95f-764d1b3fef26",
+        "name": "Khong vu khi",
+        "prompt": "young female fire warrior of the Fire nation, chibi xianxia RPG heroine, long wavy red-brown hair in a high bun with a gold crown and red ribbon, gold forehead band, white fur collar, black and crimson dress with gold trim, flame-patterned crimson skirt panels and tails, red and gold armored boots, empty hands, bare back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-11T03:51:35.219193+00:00"
+      },
+      "folder": "Khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Khong_vu_khi/rotations/south.png",
+          "south-east": "Khong_vu_khi/rotations/south-east.png",
+          "east": "Khong_vu_khi/rotations/east.png",
+          "north-east": "Khong_vu_khi/rotations/north-east.png",
+          "north": "Khong_vu_khi/rotations/north.png",
+          "north-west": "Khong_vu_khi/rotations/north-west.png",
+          "west": "Khong_vu_khi/rotations/west.png",
+          "south-west": "Khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {
+          "dung8": {
+            "north": [
+              "Khong_vu_khi/animations/dung8/north/frame_000.png",
+              "Khong_vu_khi/animations/dung8/north/frame_001.png",
+              "Khong_vu_khi/animations/dung8/north/frame_002.png",
+              "Khong_vu_khi/animations/dung8/north/frame_003.png",
+              "Khong_vu_khi/animations/dung8/north/frame_004.png",
+              "Khong_vu_khi/animations/dung8/north/frame_005.png",
+              "Khong_vu_khi/animations/dung8/north/frame_006.png",
+              "Khong_vu_khi/animations/dung8/north/frame_007.png"
+            ],
+            "south": [
+              "Khong_vu_khi/animations/dung8/south/frame_000.png",
+              "Khong_vu_khi/animations/dung8/south/frame_001.png",
+              "Khong_vu_khi/animations/dung8/south/frame_002.png",
+              "Khong_vu_khi/animations/dung8/south/frame_003.png",
+              "Khong_vu_khi/animations/dung8/south/frame_004.png",
+              "Khong_vu_khi/animations/dung8/south/frame_005.png",
+              "Khong_vu_khi/animations/dung8/south/frame_006.png",
+              "Khong_vu_khi/animations/dung8/south/frame_007.png"
+            ],
+            "west": [
+              "Khong_vu_khi/animations/dung8/west/frame_000.png",
+              "Khong_vu_khi/animations/dung8/west/frame_001.png",
+              "Khong_vu_khi/animations/dung8/west/frame_002.png",
+              "Khong_vu_khi/animations/dung8/west/frame_003.png",
+              "Khong_vu_khi/animations/dung8/west/frame_004.png",
+              "Khong_vu_khi/animations/dung8/west/frame_005.png",
+              "Khong_vu_khi/animations/dung8/west/frame_006.png",
+              "Khong_vu_khi/animations/dung8/west/frame_007.png"
+            ]
+          },
+          "di16": {
+            "south": [
+              "Khong_vu_khi/animations/di16/south/frame_000.png",
+              "Khong_vu_khi/animations/di16/south/frame_001.png",
+              "Khong_vu_khi/animations/di16/south/frame_002.png",
+              "Khong_vu_khi/animations/di16/south/frame_003.png",
+              "Khong_vu_khi/animations/di16/south/frame_004.png",
+              "Khong_vu_khi/animations/di16/south/frame_005.png",
+              "Khong_vu_khi/animations/di16/south/frame_006.png",
+              "Khong_vu_khi/animations/di16/south/frame_007.png",
+              "Khong_vu_khi/animations/di16/south/frame_008.png",
+              "Khong_vu_khi/animations/di16/south/frame_009.png",
+              "Khong_vu_khi/animations/di16/south/frame_010.png",
+              "Khong_vu_khi/animations/di16/south/frame_011.png",
+              "Khong_vu_khi/animations/di16/south/frame_012.png",
+              "Khong_vu_khi/animations/di16/south/frame_013.png",
+              "Khong_vu_khi/animations/di16/south/frame_014.png",
+              "Khong_vu_khi/animations/di16/south/frame_015.png"
+            ],
+            "west": [
+              "Khong_vu_khi/animations/di16/west/frame_000.png",
+              "Khong_vu_khi/animations/di16/west/frame_001.png",
+              "Khong_vu_khi/animations/di16/west/frame_002.png",
+              "Khong_vu_khi/animations/di16/west/frame_003.png",
+              "Khong_vu_khi/animations/di16/west/frame_004.png",
+              "Khong_vu_khi/animations/di16/west/frame_005.png",
+              "Khong_vu_khi/animations/di16/west/frame_006.png",
+              "Khong_vu_khi/animations/di16/west/frame_007.png",
+              "Khong_vu_khi/animations/di16/west/frame_008.png",
+              "Khong_vu_khi/animations/di16/west/frame_009.png",
+              "Khong_vu_khi/animations/di16/west/frame_010.png",
+              "Khong_vu_khi/animations/di16/west/frame_011.png",
+              "Khong_vu_khi/animations/di16/west/frame_012.png",
+              "Khong_vu_khi/animations/di16/west/frame_013.png",
+              "Khong_vu_khi/animations/di16/west/frame_014.png",
+              "Khong_vu_khi/animations/di16/west/frame_015.png"
+            ],
+            "north": [
+              "Khong_vu_khi/animations/di16/north/frame_000.png",
+              "Khong_vu_khi/animations/di16/north/frame_001.png",
+              "Khong_vu_khi/animations/di16/north/frame_002.png",
+              "Khong_vu_khi/animations/di16/north/frame_003.png",
+              "Khong_vu_khi/animations/di16/north/frame_004.png",
+              "Khong_vu_khi/animations/di16/north/frame_005.png",
+              "Khong_vu_khi/animations/di16/north/frame_006.png",
+              "Khong_vu_khi/animations/di16/north/frame_007.png",
+              "Khong_vu_khi/animations/di16/north/frame_008.png",
+              "Khong_vu_khi/animations/di16/north/frame_009.png",
+              "Khong_vu_khi/animations/di16/north/frame_010.png",
+              "Khong_vu_khi/animations/di16/north/frame_011.png",
+              "Khong_vu_khi/animations/di16/north/frame_012.png",
+              "Khong_vu_khi/animations/di16/north/frame_013.png",
+              "Khong_vu_khi/animations/di16/north/frame_014.png",
+              "Khong_vu_khi/animations/di16/north/frame_015.png"
+            ]
+          },
+          "trung_don2": {
+            "west": [
+              "Khong_vu_khi/animations/trung_don2/west/frame_000.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_001.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_002.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_003.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_004.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_005.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_006.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_007.png",
+              "Khong_vu_khi/animations/trung_don2/west/frame_008.png"
+            ]
+          },
+          "chay16": {
+            "north": [
+              "Khong_vu_khi/animations/chay16/north/frame_000.png",
+              "Khong_vu_khi/animations/chay16/north/frame_001.png",
+              "Khong_vu_khi/animations/chay16/north/frame_002.png",
+              "Khong_vu_khi/animations/chay16/north/frame_003.png",
+              "Khong_vu_khi/animations/chay16/north/frame_004.png",
+              "Khong_vu_khi/animations/chay16/north/frame_005.png",
+              "Khong_vu_khi/animations/chay16/north/frame_006.png",
+              "Khong_vu_khi/animations/chay16/north/frame_007.png",
+              "Khong_vu_khi/animations/chay16/north/frame_008.png",
+              "Khong_vu_khi/animations/chay16/north/frame_009.png",
+              "Khong_vu_khi/animations/chay16/north/frame_010.png",
+              "Khong_vu_khi/animations/chay16/north/frame_011.png",
+              "Khong_vu_khi/animations/chay16/north/frame_012.png",
+              "Khong_vu_khi/animations/chay16/north/frame_013.png",
+              "Khong_vu_khi/animations/chay16/north/frame_014.png",
+              "Khong_vu_khi/animations/chay16/north/frame_015.png"
+            ],
+            "west": [
+              "Khong_vu_khi/animations/chay16/west/frame_000.png",
+              "Khong_vu_khi/animations/chay16/west/frame_001.png",
+              "Khong_vu_khi/animations/chay16/west/frame_002.png",
+              "Khong_vu_khi/animations/chay16/west/frame_003.png",
+              "Khong_vu_khi/animations/chay16/west/frame_004.png",
+              "Khong_vu_khi/animations/chay16/west/frame_005.png",
+              "Khong_vu_khi/animations/chay16/west/frame_006.png",
+              "Khong_vu_khi/animations/chay16/west/frame_007.png",
+              "Khong_vu_khi/animations/chay16/west/frame_008.png",
+              "Khong_vu_khi/animations/chay16/west/frame_009.png",
+              "Khong_vu_khi/animations/chay16/west/frame_010.png",
+              "Khong_vu_khi/animations/chay16/west/frame_011.png",
+              "Khong_vu_khi/animations/chay16/west/frame_012.png",
+              "Khong_vu_khi/animations/chay16/west/frame_013.png",
+              "Khong_vu_khi/animations/chay16/west/frame_014.png",
+              "Khong_vu_khi/animations/chay16/west/frame_015.png"
+            ],
+            "south": [
+              "Khong_vu_khi/animations/chay16/south/frame_000.png",
+              "Khong_vu_khi/animations/chay16/south/frame_001.png",
+              "Khong_vu_khi/animations/chay16/south/frame_002.png",
+              "Khong_vu_khi/animations/chay16/south/frame_003.png",
+              "Khong_vu_khi/animations/chay16/south/frame_004.png",
+              "Khong_vu_khi/animations/chay16/south/frame_005.png",
+              "Khong_vu_khi/animations/chay16/south/frame_006.png",
+              "Khong_vu_khi/animations/chay16/south/frame_007.png",
+              "Khong_vu_khi/animations/chay16/south/frame_008.png",
+              "Khong_vu_khi/animations/chay16/south/frame_009.png",
+              "Khong_vu_khi/animations/chay16/south/frame_010.png",
+              "Khong_vu_khi/animations/chay16/south/frame_011.png",
+              "Khong_vu_khi/animations/chay16/south/frame_012.png",
+              "Khong_vu_khi/animations/chay16/south/frame_013.png",
+              "Khong_vu_khi/animations/chay16/south/frame_014.png",
+              "Khong_vu_khi/animations/chay16/south/frame_015.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-11T05:14:53.431177"
+}
