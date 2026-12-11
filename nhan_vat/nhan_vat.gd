@@ -553,9 +553,9 @@ func _tan_vet_dam() -> void:
 
 func _thuong(d: Vector2, delta: float) -> void:
 	var chay := Input.is_physical_key_pressed(KEY_SHIFT)
-	var muc := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di)
+	var van_muon := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di)
 	# Tăng tốc, phanh và đổi hướng trong khoảng 0,1 giây
-	van = van.move_toward(muc, (65.0 if d != Vector2.ZERO else 45.0) * delta)
+	van = van.move_toward(van_muon, (65.0 if d != Vector2.ZERO else 45.0) * delta)
 	if d != Vector2.ZERO:
 		_quay(d)
 	var nhanh := van.length()
@@ -802,6 +802,9 @@ func _xa_song_am(n: Vector3, sat: float, so: int, xuyen: bool, kieu: Dictionary)
 	for i in so:
 		if i > 0:
 			await get_tree().create_timer(0.09, false, true).timeout
+			# Bị đánh trúng / gục giữa chừng thì thôi xả tiếp
+			if trang_thai in [DAU, CHET]:
+				return
 		var lech := 0.0 if i == 0 else (0.3 if i % 2 == 1 else -0.3)
 		tran.ban_song_am(position + n * 0.6 + ngang * lech, n, sat, kieu.merged({"xuyen": xuyen, "nga": xuyen}))
 
@@ -996,6 +999,10 @@ func _chet() -> void:
 
 
 func _doi(tt: int) -> void:
+	# Chiêu K bị ngắt (lướt, trúng đòn) trước khi kịp ra gì thì trả lại kiếm khí và hồi chiêu
+	if trang_thai == CHIEU and tt != CHIEU and not da_trung and so_ao == 0:
+		them_kiem_khi(kiem_khi_chieu)
+		hoi_chieu = 0.0
 	trang_thai = tt
 	dong_ho = 0.0
 	da_trung = false
