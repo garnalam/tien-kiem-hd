@@ -33,6 +33,10 @@
 [ext_resource type="Texture2D" path="res://canh/trung_chau/pho_tay/nui_gan.png" id="t_nui_gan"]
 [ext_resource type="Texture2D" path="res://canh/trung_chau/pho_tay/co_ngoai.png" id="t_co_ngoai"]
 
+[ext_resource type="Script" path="res://canh/cong_canh.gd" id="s_cong"]
+
+[ext_resource type="Script" path="res://canh/canh_ben.gd" id="s_ben"]
+
 [sub_resource type="ShaderMaterial" id="mat_nen"]
 shader = ExtResource("sh_nen")
 shader_parameter/anh = ExtResource("nen")
@@ -190,6 +194,12 @@ albedo_color = Color(0.85, 0.9, 0.91, 1)
 [sub_resource type="QuadMesh" id="q_troi"]
 material = SubResource("m_troi")
 size = Vector2(220, 30)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Dong"]
+size = Vector3(1.6, 3, 5)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Tay"]
+size = Vector3(1.6, 3, 5)
 
 [node name="PhoTay" type="Node3D"]
 
@@ -782,3 +792,43 @@ mesh = SubResource("q_troi")
 position = Vector3(0, -0.06, 34.0)
 cast_shadow = 0
 mesh = SubResource("q_co_ngoai")
+
+[node name="Cong" type="Node3D" parent="."]
+
+[node name="Dong" type="Area3D" parent="Cong"]
+position = Vector3(22.0, 0, 1.8)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/quang_truong/quang_truong.tscn"
+cong_den = "Tay"
+vao = Vector3(-2.6, 0, 0)
+huong_vao = "trai"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Dong"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Dong")
+
+[node name="Tay" type="Area3D" parent="Cong"]
+position = Vector3(-22.5, 0, 1.8)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = ""
+cong_den = ""
+vao = Vector3(2.6, 0, 0)
+huong_vao = ""
+khoa = "Chưa mở: Tây môn → Rừng Phong Đỏ"
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Tay"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Tay")
+
+[node name="Ben" type="Node3D" parent="."]
+
+[node name="quang_truong" type="Node3D" parent="Ben"]
+position = Vector3(48, 0, 0)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/quang_truong/quang_truong.tscn"
+nua = Vector2(24, 24)

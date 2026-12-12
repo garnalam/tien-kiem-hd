@@ -36,6 +36,10 @@
 [ext_resource type="Texture2D" path="res://canh/trung_chau/quang_truong/bang_mau.png" id="tex_mat_qt"]
 [ext_resource type="Texture2D" path="res://canh/trung_chau/bang_mau.png" id="tex_mat_tc"]
 
+[ext_resource type="Script" path="res://canh/cong_canh.gd" id="s_cong"]
+
+[ext_resource type="Script" path="res://canh/canh_ben.gd" id="s_ben"]
+
 [sub_resource type="ShaderMaterial" id="mat_nen"]
 shader = ExtResource("sh_nen")
 shader_parameter/anh = ExtResource("nen")
@@ -159,6 +163,21 @@ size = Vector3(4.6, 2.5, 4.6)
 
 [sub_resource type="BoxShape3D" id="box_16"]
 size = Vector3(3.6, 2.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Bac"]
+size = Vector3(5, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Tay"]
+size = Vector3(1.6, 3, 5)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Dong"]
+size = Vector3(1.6, 3, 5)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Nam"]
+size = Vector3(5, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="hop_cong_DiaCung"]
+size = Vector3(5.8, 3, 5.8)
 
 [node name="QuangTruong" type="Node3D"]
 
@@ -1303,3 +1322,106 @@ mesh = ExtResource("m_vung_dia_cung")
 [node name="VaCham0" type="CollisionShape3D" parent="VatThe/vung_dia_cung_091"]
 position = Vector3(0, 1.25, 0)
 shape = SubResource("box_15")
+
+[node name="Cong" type="Node3D" parent="."]
+
+[node name="Bac" type="Area3D" parent="Cong"]
+position = Vector3(0, 0, -8.3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/ngu_hanh_dien/ngu_hanh_dien.tscn"
+cong_den = "Nam"
+vao = Vector3(0, 0, 2.6)
+huong_vao = "xuong"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Bac"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Bac")
+
+[node name="Tay" type="Area3D" parent="Cong"]
+position = Vector3(-21.5, 0, 1.8)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/pho_tay/pho_tay.tscn"
+cong_den = "Dong"
+vao = Vector3(2.6, 0, 0)
+huong_vao = "phai"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Tay"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Tay")
+
+[node name="Dong" type="Area3D" parent="Cong"]
+position = Vector3(21.5, 0, 1.8)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/cho_dong/cho_dong.tscn"
+cong_den = "Tay"
+vao = Vector3(-2.6, 0, 0)
+huong_vao = "trai"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Dong"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Dong")
+
+[node name="Nam" type="Area3D" parent="Cong"]
+position = Vector3(0, 0, 15.0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/dich_tram/dich_tram.tscn"
+cong_den = "Bac"
+vao = Vector3(0, 0, -2.6)
+huong_vao = "len"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Nam"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Nam")
+
+[node name="DiaCung" type="Area3D" parent="Cong"]
+position = Vector3(14.5, 0, 10.5)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = ""
+cong_den = ""
+vao = Vector3(0, 0, 0)
+huong_vao = ""
+khoa = "Chưa mở: Địa cung"
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/DiaCung"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_DiaCung")
+
+[node name="Ben" type="Node3D" parent="."]
+
+[node name="ngu_hanh_dien" type="Node3D" parent="Ben"]
+position = Vector3(0, 0, -44)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/ngu_hanh_dien/ngu_hanh_dien.tscn"
+nua = Vector2(24, 20)
+
+[node name="pho_tay" type="Node3D" parent="Ben"]
+position = Vector3(-48, 0, 0)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/pho_tay/pho_tay.tscn"
+nua = Vector2(24, 20)
+
+[node name="cho_dong" type="Node3D" parent="Ben"]
+position = Vector3(48, 0, 0)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/cho_dong/cho_dong.tscn"
+nua = Vector2(24, 20)
+
+[node name="dich_tram" type="Node3D" parent="Ben"]
+position = Vector3(0, 0, 44)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/dich_tram/dich_tram.tscn"
+nua = Vector2(24, 20)

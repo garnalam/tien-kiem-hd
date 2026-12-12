@@ -39,6 +39,10 @@
 [ext_resource type="Texture2D" path="res://canh/trung_chau/ngu_hanh_dien/dan_moc_dong.png" id="tex_mat_dan_moc"]
 [ext_resource type="Texture2D" path="res://canh/trung_chau/ngu_hanh_dien/dan_thuy_dong.png" id="tex_mat_dan_thuy"]
 
+[ext_resource type="Script" path="res://canh/cong_canh.gd" id="s_cong"]
+
+[ext_resource type="Script" path="res://canh/canh_ben.gd" id="s_ben"]
+
 [sub_resource type="ShaderMaterial" id="mat_nen"]
 shader = ExtResource("sh_nen")
 shader_parameter/anh = ExtResource("nen")
@@ -183,6 +187,15 @@ size = Vector3(0.8, 2.5, 0.8)
 
 [sub_resource type="BoxShape3D" id="box_6"]
 size = Vector3(1.2, 2.5, 1.0)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Nam"]
+size = Vector3(5, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Bac"]
+size = Vector3(4, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Dong"]
+size = Vector3(1.6, 3, 4)
 
 [node name="NguHanhDien" type="Node3D"]
 
@@ -1377,3 +1390,70 @@ mesh = ExtResource("m_bui")
 [node name="VaCham0" type="CollisionShape3D" parent="VatThe/bui_100"]
 position = Vector3(0, 1.25, 0)
 shape = SubResource("box_0")
+
+[node name="Cong" type="Node3D" parent="."]
+
+[node name="Nam" type="Area3D" parent="Cong"]
+position = Vector3(0, 0, 14.6)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/quang_truong/quang_truong.tscn"
+cong_den = "Bac"
+vao = Vector3(0, 0, -2.6)
+huong_vao = "len"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Nam"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Nam")
+
+[node name="Bac" type="Area3D" parent="Cong"]
+position = Vector3(0, 0, -3.9)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/hau_uyen/hau_uyen.tscn"
+cong_den = "Nam"
+vao = Vector3(2.8, 0, 1.6)
+huong_vao = "xuong"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Bac"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Bac")
+
+[node name="Dong" type="Area3D" parent="Cong"]
+position = Vector3(21.0, 0, 1.85)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/trung_chau/thien_co_cac/thien_co_cac.tscn"
+cong_den = "Tay"
+vao = Vector3(-2.6, 0, 0)
+huong_vao = "trai"
+khoa = ""
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Dong"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Dong")
+
+[node name="Ben" type="Node3D" parent="."]
+
+[node name="quang_truong" type="Node3D" parent="Ben"]
+position = Vector3(0, 0, 44)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/quang_truong/quang_truong.tscn"
+nua = Vector2(24, 24)
+
+[node name="hau_uyen" type="Node3D" parent="Ben"]
+position = Vector3(0, 0, -56.6667)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/hau_uyen/hau_uyen.tscn"
+nua = Vector2(24, 24)
+
+[node name="thien_co_cac" type="Node3D" parent="Ben"]
+position = Vector3(48, 0, 0)
+script = ExtResource("s_ben")
+canh = "res://canh/trung_chau/thien_co_cac/thien_co_cac.tscn"
+nua = Vector2(24, 24)

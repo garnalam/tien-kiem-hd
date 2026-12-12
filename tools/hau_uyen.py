@@ -422,3 +422,4 @@ c = c.replace('rotation_degrees = Vector3(-48, -35, 0)', 'rotation_degrees = Vec
 c = c.replace('light_energy = 0.8' + NL + 'shadow_enabled', 'light_energy = 0.95' + NL + 'shadow_enabled').replace('ambient_light_energy = 0.42', 'ambient_light_energy = 0.34')
 open(OUT + 'hau_uyen.tscn', 'w', encoding='utf8', newline='\n').write(c)
 print(n, 'vat the,', len(hop), 'hop chan nuoc, phuong an', PA)
+import noi_ban_do; noi_ban_do.them('hau_uyen', OUT + 'hau_uyen.tscn')   # cong chuyen canh (13/12)

@@ -152,3 +152,4 @@ for i, k in enumerate(DAN_DONG):
                               'shader_parameter/so_khung = 16', 'shader_parameter/fps = 10.0', f'shader_parameter/lech = {i * 3.7:.1f}']))
 open(OUT + 'ngu_hanh_dien.tscn', 'w', encoding='utf8', newline=NL).write(c)
 print(n, 'vat the')
+import noi_ban_do; noi_ban_do.them('ngu_hanh_dien', OUT + 'ngu_hanh_dien.tscn')   # cong chuyen canh (13/12)

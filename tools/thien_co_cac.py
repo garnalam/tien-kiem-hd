@@ -388,3 +388,4 @@ nhan(-1, -2, 'Bang cao thi'); nhan(-9, -5, 'Ke sach'); nhan(-9, 8, 'Bia da'); nh
 nhan(16.7, 1, 'Ho vuong'); nhan(-19, 4.6, '<- Ngu Hanh Dien'); nhan(0, 21, 'v Cho Dong'); nhan(0, -21.5, 'Tuong bac + rung + nui')
 so.save(VT + 'so_do_buoc1.png')
 print('buoc 1 xong', nen.size)
+import noi_ban_do; noi_ban_do.them('thien_co_cac', OUT + 'thien_co_cac.tscn')   # cong chuyen canh (13/12)

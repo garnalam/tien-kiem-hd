@@ -101,3 +101,4 @@ n = viet_canh(G, 'QuangTruong', RES + 'nen.png', W0, D0, spawn=(0, 7), gioi_min=
               vat_lieu={'mat_qt': (RES + 'bang_mau.png', MOI), 'mat_tc': ('res://canh/trung_chau/bang_mau.png', TC)},
               hop_va_cham=HV, den=('cot_den_2',), out=OUT + 'quang_truong.tscn')
 print(n, 'vat the')
+import noi_ban_do; noi_ban_do.them('quang_truong', OUT + 'quang_truong.tscn')   # cong chuyen canh (13/12)
