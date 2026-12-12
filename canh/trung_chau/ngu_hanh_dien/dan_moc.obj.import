@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c6rb10b27wct3"
+path="res://.godot/imported/dan_moc.obj-53672cef6a20203df4649561d55a8754.mesh"
+
+[deps]
+
+files=["res://.godot/imported/dan_moc.obj-53672cef6a20203df4649561d55a8754.mesh"]
+
+source_file="res://canh/trung_chau/ngu_hanh_dien/dan_moc.obj"
+dest_files=["res://.godot/imported/dan_moc.obj-53672cef6a20203df4649561d55a8754.mesh", "res://.godot/imported/dan_moc.obj-53672cef6a20203df4649561d55a8754.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://3k1l5c6khrk8"
+path="res://.godot/imported/sap_tim.obj-e7e622d186b66a89a1aefe331a4d13fa.mesh"
+
+[deps]
+
+files=["res://.godot/imported/sap_tim.obj-e7e622d186b66a89a1aefe331a4d13fa.mesh"]
+
+source_file="res://canh/trung_chau/cho_dong/sap_tim.obj"
+dest_files=["res://.godot/imported/sap_tim.obj-e7e622d186b66a89a1aefe331a4d13fa.mesh", "res://.godot/imported/sap_tim.obj-e7e622d186b66a89a1aefe331a4d13fa.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

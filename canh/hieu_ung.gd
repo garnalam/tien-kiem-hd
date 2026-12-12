@@ -1,7 +1,10 @@
 extends WorldEnvironment
-## F1 làm mờ xa, F2 phát sáng, F3 đổ bóng góc, F4 ẩn/hiện bảng này, F5 hoa lá.
+## F1 làm mờ xa, F2 phát sáng, F3 đổ bóng góc, F4 ẩn/hiện bảng này, F5 hoa lá, F6 góc nhìn (máy quay lo).
+## Làm mờ xa lùi theo góc nhìn để nhân vật luôn nét.
 
 var chu := Label.new()
+var mo_xa := 0.0
+var mo_gan := 0.0
 @onready var khong_khi: Node = get_node_or_null("../KhongKhi")
 
 
@@ -12,15 +15,25 @@ func _ready() -> void:
 	chu.add_theme_constant_override("outline_size", 6)
 	chu.add_theme_color_override("font_outline_color", Color.BLACK)
 	lop.add_child(chu)
+	if camera_attributes:
+		mo_xa = camera_attributes.dof_blur_far_distance
+		mo_gan = camera_attributes.dof_blur_near_distance
 
 
 func _process(_delta: float) -> void:
-	chu.text = "FPS %d\nF1 Làm mờ: %s\nF2 Phát sáng: %s\nF3 Bóng góc: %s\nF5 Hoa lá: %s\nF4 Ẩn bảng" % [
+	var mq := get_viewport().get_camera_3d()
+	var goc := ""
+	if mq and mq.has_method("ten_goc"):
+		goc = "\nF6 Góc nhìn: " + mq.ten_goc()
+		if camera_attributes:
+			camera_attributes.dof_blur_far_distance = mo_xa * float(mq.get("ti_le"))
+			camera_attributes.dof_blur_near_distance = mo_gan * float(mq.get("ti_le"))
+	chu.text = "FPS %d\nF1 Làm mờ: %s\nF2 Phát sáng: %s\nF3 Bóng góc: %s\nF5 Hoa lá: %s%s\nF4 Ẩn bảng" % [
 		Engine.get_frames_per_second(),
 		_ten(camera_attributes.dof_blur_far_enabled),
 		_ten(environment.glow_enabled),
 		_ten(environment.ssao_enabled),
-		_ten(khong_khi != null and khong_khi.bat)]
+		_ten(khong_khi != null and khong_khi.bat), goc]
 
 
 func _ten(bat: bool) -> String:

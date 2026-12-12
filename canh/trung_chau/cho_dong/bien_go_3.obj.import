@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clano4eunwo0f"
+path="res://.godot/imported/bien_go_3.obj-13e059675ee8d46e1dbf31ecef59c22f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bien_go_3.obj-13e059675ee8d46e1dbf31ecef59c22f.mesh"]
+
+source_file="res://canh/trung_chau/cho_dong/bien_go_3.obj"
+dest_files=["res://.godot/imported/bien_go_3.obj-13e059675ee8d46e1dbf31ecef59c22f.mesh", "res://.godot/imported/bien_go_3.obj-13e059675ee8d46e1dbf31ecef59c22f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

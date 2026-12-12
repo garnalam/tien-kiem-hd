@@ -5,6 +5,8 @@ extends Node3D
 @export var may_quay: Camera3D
 ## Giây chờ trước khi con quái khác mọc lại.
 @export var hoi_sinh := 8.0
+## Bản đồ trong thành (chợ, phố, cung điện) tắt đi: không thả quái.
+@export var co_quai := true
 
 const QUAI := preload("res://chien_dau/quai.gd")
 const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
@@ -49,8 +51,9 @@ func _ready() -> void:
 	lop.add_child(bang)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	for q in THA:
-		_tha(q[0], q[1])
+	if co_quai:
+		for q in THA:
+			_tha(q[0], q[1])
 
 
 func _tha(loai: String, cho: Vector3) -> void:
