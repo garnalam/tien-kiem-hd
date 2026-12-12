@@ -1,0 +1,495 @@
+{
+ "frames": [
+  {
+   "filename": "gon-song-ho-ngoc-bich 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 1.png",
+   "frame": {
+    "x": 112,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 2.png",
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 3.png",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 4.png",
+   "frame": {
+    "x": 448,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 5.png",
+   "frame": {
+    "x": 0,
+    "y": 87,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 6.png",
+   "frame": {
+    "x": 112,
+    "y": 87,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 7.png",
+   "frame": {
+    "x": 224,
+    "y": 87,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 8.png",
+   "frame": {
+    "x": 336,
+    "y": 87,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 9.png",
+   "frame": {
+    "x": 448,
+    "y": 87,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 10.png",
+   "frame": {
+    "x": 0,
+    "y": 174,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 11.png",
+   "frame": {
+    "x": 112,
+    "y": 174,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 12.png",
+   "frame": {
+    "x": 224,
+    "y": 174,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 13.png",
+   "frame": {
+    "x": 336,
+    "y": 174,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 14.png",
+   "frame": {
+    "x": 448,
+    "y": 174,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 15.png",
+   "frame": {
+    "x": 0,
+    "y": 261,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 16.png",
+   "frame": {
+    "x": 112,
+    "y": 261,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  },
+  {
+   "filename": "gon-song-ho-ngoc-bich 17.png",
+   "frame": {
+    "x": 224,
+    "y": 261,
+    "w": 112,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 87
+   },
+   "pivot": {
+    "x": 0.5089285714285714,
+    "y": 0.5057471264367817
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "gon-song-ho-ngoc-bich.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 560,
+   "h": 348
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 57,
+   "y": 44
+  },
+  "frameTags": [
+   {
+    "name": "gon-song-ho-ngoc-bich",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ]
+ }
+}

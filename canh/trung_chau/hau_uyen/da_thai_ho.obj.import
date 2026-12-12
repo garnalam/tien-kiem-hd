@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bv32qv4adp8ah"
+path="res://.godot/imported/da_thai_ho.obj-2da760e76be4bb0e2bf4ef43abc785ae.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_thai_ho.obj-2da760e76be4bb0e2bf4ef43abc785ae.mesh"]
+
+source_file="res://canh/trung_chau/hau_uyen/da_thai_ho.obj"
+dest_files=["res://.godot/imported/da_thai_ho.obj-2da760e76be4bb0e2bf4ef43abc785ae.mesh", "res://.godot/imported/da_thai_ho.obj-2da760e76be4bb0e2bf4ef43abc785ae.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

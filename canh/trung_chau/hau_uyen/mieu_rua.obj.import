@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cnml85057exg5"
+path="res://.godot/imported/mieu_rua.obj-de1865ab1dd18ca6e5b0b17dd4276184.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mieu_rua.obj-de1865ab1dd18ca6e5b0b17dd4276184.mesh"]
+
+source_file="res://canh/trung_chau/hau_uyen/mieu_rua.obj"
+dest_files=["res://.godot/imported/mieu_rua.obj-de1865ab1dd18ca6e5b0b17dd4276184.mesh", "res://.godot/imported/mieu_rua.obj-de1865ab1dd18ca6e5b0b17dd4276184.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

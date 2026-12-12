@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cdnqhr1ducjts"
+path="res://.godot/imported/truc.obj-71f0c3772db48ae3c3b0668262f70936.mesh"
+
+[deps]
+
+files=["res://.godot/imported/truc.obj-71f0c3772db48ae3c3b0668262f70936.mesh"]
+
+source_file="res://canh/trung_chau/thien_co_cac/truc.obj"
+dest_files=["res://.godot/imported/truc.obj-71f0c3772db48ae3c3b0668262f70936.mesh", "res://.godot/imported/truc.obj-71f0c3772db48ae3c3b0668262f70936.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

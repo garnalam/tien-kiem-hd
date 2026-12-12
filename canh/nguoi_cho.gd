@@ -1,0 +1,137 @@
+extends Node3D
+## Người trong chợ (không đánh nhau): đi dạo theo lối rồi dừng ngó hàng, hoặc đứng bán và mời chào.
+## Ảnh: ô 160, chân ở (80, 140), 8 khung mỗi hàng. Hàng: 0 đứng-lên, 1 đứng-xuống, 2 đứng-trái,
+## 3 đi-lên, 4 đi-xuống, 5 đi-trái, 6 (nếu có) động tác riêng nhìn xuống: mời chào, khuấy nồi, nhào lộn...
+
+const SHADER := preload("res://nhan_vat/khoi.gdshader")   # cùng cách tô sáng với nhân vật chính
+const O := 160
+## PixelLab vẽ người cao ~105 điểm ảnh, nhân vật chính ~70: thu lại cho cùng cỡ.
+const TI := 0.68
+const HANG := {"len": 0, "xuong": 1, "trai": 2}
+
+@export var anh: Texture2D
+@export var khoi: Texture2D
+## To nhỏ so với người lớn (trẻ con < 1).
+@export var co := 1.0
+## Đơn vị mỗi giây khi đi.
+@export var toc := 1.3
+## Các điểm đi lần lượt rồi quay vòng; để trống thì đứng một chỗ.
+@export var duong: PackedVector3Array
+## Hướng nhìn khi đứng yên: len / xuong / trai / phai.
+@export var huong_dung := "xuong"
+## Lúc đứng, bao nhiêu phần thời gian làm động tác riêng (hàng 6).
+@export var rieng := 0.4
+## Tới mỗi điểm thì có bao nhiêu phần dừng lại ngó hàng.
+@export var hay_dung := 0.4
+
+var hinh: Sprite3D
+var vl: ShaderMaterial
+var so_hang := 6
+var vi := 0
+var nghi := 0.0
+var dong_ho := 0.0
+var khung := 0.0
+var dang := "dung"
+var huong := "xuong"
+var phai := false
+
+
+func _ready() -> void:
+	so_hang = anh.get_height() / O
+	hinh = Sprite3D.new()
+	hinh.texture = anh
+	hinh.hframes = anh.get_width() / O
+	hinh.vframes = so_hang
+	hinh.pixel_size = 0.0416667
+	hinh.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	# Đổ bóng thật xuống đất như nhân vật chính (tắt bóng thì trông như tờ giấy cắm xuống)
+	hinh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	hinh.scale = Vector3(0.88, 1.05, 1.0) * co * TI
+	hinh.position.y = 60.0 * 0.0416667 * 1.05 * co * TI
+	vl = ShaderMaterial.new()
+	vl.shader = SHADER
+	vl.set_shader_parameter("anh", anh)
+	vl.set_shader_parameter("khoi", khoi)
+	hinh.material_override = vl
+	add_child(hinh)
+	var bong := get_tree().current_scene.get_node_or_null("NhanVat/BongChan")
+	if bong:
+		var b: Node3D = bong.duplicate()
+		b.scale = Vector3.ONE * 0.8 * co
+		add_child(b)
+	add_to_group("nguoi_cho")
+	khung = randf() * 8.0
+	dong_ho = randf() * 3.0
+	_dat_huong_dung()
+	if duong.size() > 1:
+		vi = randi() % duong.size()
+		position = duong[vi]
+		vi = (vi + 1) % duong.size()
+
+
+## Đẩy ra khỏi người đứng quá gần (người chợ khác, nhân vật chính) để không chồng lên nhau.
+func _tranh() -> Vector3:
+	var d := Vector3.ZERO
+	var ai: Array = get_tree().get_nodes_in_group("nguoi_cho")
+	var nv := get_tree().current_scene.get_node_or_null("NhanVat")
+	if nv:
+		ai.append(nv)
+	for n: Node3D in ai:
+		if n == self:
+			continue
+		var c := position - n.position
+		c.y = 0.0
+		var l := c.length()
+		if l < 1.3 and l > 0.001:
+			d += c / l * (1.3 - l) * 2.5
+	return d
+
+
+func _dat_huong_dung() -> void:
+	huong = "trai" if huong_dung == "phai" else huong_dung
+	phai = huong_dung == "phai"
+
+
+func _process(delta: float) -> void:
+	if duong.size() > 1 and nghi <= 0.0:
+		var den := duong[vi] - position
+		den.y = 0.0
+		if den.length() < 0.15:
+			vi = (vi + 1) % duong.size()
+			if randf() < hay_dung:
+				nghi = randf_range(1.5, 4.5)
+				dong_ho = 0.0
+				huong = ["len", "xuong", "trai", "trai"].pick_random()
+				phai = randf() < 0.5
+		else:
+			var b := den.normalized() * toc * delta
+			position += b if b.length() < den.length() else den
+			position += _tranh() * delta
+			dang = "di"
+			if absf(den.x) > absf(den.z):
+				huong = "trai"
+				phai = den.x > 0.0
+			else:
+				huong = "len" if den.z < 0.0 else "xuong"
+	else:
+		nghi -= delta
+		dong_ho -= delta
+		if dong_ho <= 0.0:
+			# Đứng: xen kẽ thở và động tác riêng (chỉ khi có hàng 6 và đang nhìn xuống)
+			dang = "rieng" if so_hang > 6 and randf() < rieng else "dung"
+			if dang == "rieng":
+				huong = "xuong"
+				phai = false
+			elif duong.size() <= 1:
+				_dat_huong_dung()
+			dong_ho = randf_range(2.0, 4.0)
+	var fps: float = {"dung": 6.0, "di": 10.0 * toc / 1.3, "rieng": 9.0}[dang]
+	khung = fmod(khung + delta * fps, 8.0)
+	var h: int = HANG[huong]
+	if dang == "di":
+		h += 3
+	elif dang == "rieng":
+		h = 6
+	hinh.frame = h * hinh.hframes + int(khung)
+	hinh.flip_h = phai
+	vl.set_shader_parameter("lat", -1.0 if phai else 1.0)

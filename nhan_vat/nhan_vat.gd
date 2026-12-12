@@ -26,11 +26,8 @@ extends CharacterBody3D
 @export var gio_phan_cong := 1.4      # né xong còn bao lâu để phản công
 
 ## Các nhân vật chơi được: [ảnh đi/đứng/chạy, bản đồ khối, tên ảnh đòn đánh trong chien_dau/].
-## Bấm F2 trong game để đổi qua lại. Nhân vật mới từ kho: tools/nhan_vat_kho.py rồi thêm 1 dòng ở đây.
+## Bấm F2 trong game để đổi qua lại. Chỉ gồm 20 nhân vật của 10 phái; các bản thử cũ (goc, bach_y, nu_024) đã bỏ khỏi danh sách.
 const BO_HINH := {
-	"goc": ["res://nhan_vat/di_chuyen.png", "res://nhan_vat/di_chuyen_khoi.png", "combo"],
-	"bach_y": ["res://nhan_vat/bach_y_di_chuyen.png", "res://nhan_vat/bach_y_di_chuyen_khoi.png", "bach_y_combo"],
-	"nu_024": ["res://nhan_vat/nu_024_di_chuyen.png", "res://nhan_vat/nu_024_di_chuyen_khoi.png", "nu_024_combo"],
 	"kim_giao": ["res://nhan_vat/kim_giao_di_chuyen.png", "res://nhan_vat/kim_giao_di_chuyen_khoi.png", "kim_giao_combo"],
 	"kim_kiem": ["res://nhan_vat/kim_kiem_di_chuyen.png", "res://nhan_vat/kim_kiem_di_chuyen_khoi.png", "kim_kiem_combo"],
 	"moc_cung": ["res://nhan_vat/moc_cung_di_chuyen.png", "res://nhan_vat/moc_cung_di_chuyen_khoi.png", "moc_cung_combo"],
@@ -55,7 +52,7 @@ const BO_HINH := {
 	"hoa_tieu4_nam": ["res://nhan_vat/hoa_tieu4_nam_di_chuyen.png", "res://nhan_vat/hoa_tieu4_nam_di_chuyen_khoi.png", "hoa_tieu4_nam_combo"],
 	"tho_riu_nu": ["res://nhan_vat/tho_riu_nu_di_chuyen.png", "res://nhan_vat/tho_riu_nu_di_chuyen_khoi.png", "tho_riu_nu_combo"],
 }
-var bo_hinh := "goc"
+var bo_hinh := "kim_giao"
 ## Tỉ lệ riêng từng nhân vật cho mọi người đứng cao, to đầu như nhau (11/12/2026).
 ## Kim, Mộc, Thủy làm trước nên vẽ nhỏ hơn Hỏa, Thổ khoảng 15%. Ai không có tên ở đây giữ 1.0.
 const CO_NGUOI := {

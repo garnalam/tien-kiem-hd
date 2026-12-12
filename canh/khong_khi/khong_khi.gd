@@ -2,6 +2,10 @@ extends Node3D
 ## Không khí của cảnh: hoa rơi, hạt sáng, bụi chân, bướm, đèn lung linh. F5 tắt/bật.
 
 @export var muc_tieu: CharacterBody3D
+## Ảnh cánh rơi riêng của cảnh (6 khung x 3 màu như canh_hoa.png); để trống thì dùng cánh hoa đào.
+@export var anh_hoa: Texture2D
+## Cây nào rụng hoa/lá: tên nút bắt đầu bằng một trong các tên này. Cảnh không có cây nào như vậy thì không rơi.
+@export var cay_roi: PackedStringArray = ["anh_dao", "cay_dao", "cay_hoa", "dao_co_thu", "ngan_hanh", "phong"]
 const ANH_BUOM := preload("res://canh/khong_khi/buom.png")
 const CHO_BUOM := [Vector3(9.4, 1.3, 6), Vector3(-9.4, 1.2, 6), Vector3(16.8, 1.3, 6), Vector3(-13, 1.3, -3.4), Vector3(12.5, 1.2, -3.2)]
 
@@ -17,6 +21,25 @@ var den: Array[Node] = []
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	den = get_parent().find_children("Den", "OmniLight3D", true, false)
+	var cay := PackedVector4Array()
+	for n in get_parent().get_children():
+		if n is Node3D and cay.size() < 24:
+			for ten in cay_roi:
+				if String(n.name).begins_with(ten):
+					var g := (n as Node3D).global_position
+					cay.append(Vector4(g.x, g.y, g.z, 1.6))
+					break
+	var pm := (hoa.process_material as ShaderMaterial)
+	pm.set_shader_parameter("so_cay", cay.size())
+	if cay.size() > 0:
+		cay.resize(24)
+		pm.set_shader_parameter("cay", cay)
+	if anh_hoa:
+		var q := (hoa.draw_pass_1 as QuadMesh).duplicate() as QuadMesh
+		var m := (q.material as ShaderMaterial).duplicate() as ShaderMaterial
+		m.set_shader_parameter("anh", anh_hoa)
+		q.material = m
+		hoa.draw_pass_1 = q
 	for i in CHO_BUOM.size():
 		var s := Sprite3D.new()
 		s.texture = ANH_BUOM

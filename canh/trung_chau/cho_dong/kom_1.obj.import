@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dxg0du7r2t3bi"
+path="res://.godot/imported/kom_1.obj-3e895217f5f850d51bbd28dc5b34f2e5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/kom_1.obj-3e895217f5f850d51bbd28dc5b34f2e5.mesh"]
+
+source_file="res://canh/trung_chau/cho_dong/kom_1.obj"
+dest_files=["res://.godot/imported/kom_1.obj-3e895217f5f850d51bbd28dc5b34f2e5.mesh", "res://.godot/imported/kom_1.obj-3e895217f5f850d51bbd28dc5b34f2e5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
