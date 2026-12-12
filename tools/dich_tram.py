@@ -152,6 +152,11 @@ MH['rao'] = m
 # ---------------- buoc 4: cay goc (anh dao cung map 6, rung theo gio) ----------------
 m = M(at); im = anh(NG + 'hau_uyen/ai/cay_hoa_D.png'); dai(m, im, 0, im.height, 0, 0, 86); MH['anh_dao'] = m
 rung(m, la=1., y0=1.2, y1=max(v[1] for v in m.v))
+# ---------------- buoc 5 (user chon kieu A 13/12: chuong ngua mai ngoi + gieng + den da; chuong A) ----------------
+VAT = dict(den_da=(0, .8), gieng=(1, 1.0), mang=(2, 1.0), rom_tron=(3, 1.0), thung_go=(4, 1.0), bao_tai=(5, .9), thung_ruou=(6, .85), cui=(7, .9),   # ty le so voi ngua/xe
+           cot_buoc=(8, 1.1), rao_ngan=(9, 1.1), tung=(10, 1.1), xo_yen=(11, .75), xe_cut=(12, .85), yen_ngua=(13, .9), doi_thung=(14, .8), lieu_bat=(15, 1.3))
+for k_, (i_, tl_) in VAT.items(): the(k_, f'lap_day/vat_{i_}.png', 80, tl_)
+TL_CHUONG = float(os.environ.get('TLC', '.9')); the('chuong', 'lap_day/chuong_0.png', 88, TL_CHUONG)
 # 13/12 user: 'lam ngua dong' -> PixelLab animate_image_pixminimax 16 khung/con (ai/ngua_dong/n{i}_{k}.png, k=0 la anh goc)
 # day: khung 0..15 + 8 khung nghi (khung 0) = 24, cat chung 1 khung bao cho ca con (day khung = mat dat)
 os.makedirs(OUT + 'dong', exist_ok=True); NGUA_KH = 24
@@ -171,10 +176,20 @@ add('tram', TRAM[0], TRAM[1]); add('quay_ve', QUAY[0], QUAY[1])
 # buoc 3: bai xe + rom + bang phia tay duong; ngua trong bai rao phia dong; co 2 cot Nam mon
 add('bang', -5.6, -13.4)                                                  # canh duong, truoc tram, khong de len xe
 for k_, x_, z_ in (('xe_0', -16.0, -1.6), ('xe_1_l', -8.6, -1.0), ('xe_2', -15.6, 6.6), ('xe_1', -8.4, 7.2)): add(k_, x_, z_)
-for k_, x_, z_ in (('rom_0', -20.0, -5.6), ('rom_5', -20.2, -1.6), ('rom_5', -20.0, 10.6), ('rom_0', -6.2, 12.6), ('rom_5', 18.8, -8.0)): add(k_, x_, z_)
+for k_, x_, z_ in (('rom_0', -20.0, -5.6), ('rom_5', -20.2, -1.6), ('rom_5', -20.0, 10.6), ('rom_0', -20.0, 6.6), ('rom_5', 19.0, -3.6)): add(k_, x_, z_)
 for k_, x_, z_ in (('ngua_0', 10.4, -5.6), ('ngua_1_l', 16.6, -5.0), ('ngua_4_l', 11.8, 2.6), ('ngua_8', 17.4, 4.4)): add(k_, x_, z_)
 add('rao', 0, 0)
 for cx, cz, _ in CO: add('anh_dao', cx, cz)
+# buoc 5: chuong ngua lam bo bac bai ngua; nam bai ngua: cot buoc + 2 ngua + mang, gieng; tay nam: bai hang (thung, bao, cui, lieu); den da + tung doc duong
+add('chuong', 13.5, -9.0)
+for z_ in (-6.0, 0.5, 13.0):
+    for x_ in (-3.2, 3.2): add('den_da', x_, z_)
+for x_ in (-3.6, 3.6): add('tung', x_, 7.0)                          # tung giua 2 den, khong dung linh Nam mon
+for k_, x_, z_ in (('cot_buoc', 8.4, 12.8), ('ngua_8_l', 10.2, 13.4), ('mang', 13.4, 13.6), ('cot_buoc', 18.6, 12.8), ('ngua_0', 16.8, 13.4),
+                   ('gieng', 7.6, 17.2), ('doi_thung', 9.4, 17.6), ('yen_ngua', 20.4, 16.6), ('xo_yen', 14.8, 16.0), ('rom_tron', 20.2, 11.4),
+                   ('rao_ngan', -18.4, 12.6), ('rao_ngan', -13.6, 12.6), ('thung_go', -19.6, 15.2), ('bao_tai', -17.2, 15.8), ('thung_ruou', -14.6, 15.4),
+                   ('bao_tai', -12.2, 16.4), ('cui', -15.8, 19.6), ('thung_go', -13.0, 20.2), ('xe_cut', -10.0, 18.6), ('lieu_bat', -6.4, 17.2),
+                   ('thung_go', -20.4, -13.8), ('bao_tai', -20.2, -11.0), ('rom_tron', -12.4, 10.8)): add(k_, x_, z_)
 Y_CO = HT + 1.5 - .25 - max(v[1] for v in MH['co'].v)                               # treo sat dinh cot (cot cao HT + 1.5)
 for x_ in GB: add('co', x_ + (-.3 if x_ < 0 else .3), ZS + .45, Y_CO)
 mesh = {k: RES + f'{k}.obj' for k in MH}
@@ -185,6 +200,8 @@ HV.update({k_: [(2.2, 1.2, 0, -.3)] for k_ in ('rom_0', 'rom_5')}); HV.update({f
 HV['rao'] = [(BN[1] - BN[0], .3, (BN[0] + BN[1]) / 2, z_) for z_ in (BN[2], BN[3])] + [(.3, BN[3] - BN[2], BN[1], (BN[2] + BN[3]) / 2),
             (.3, CUA_N[0] - BN[2], BN[0], (BN[2] + CUA_N[0]) / 2), (.3, BN[3] - CUA_N[1], BN[0], (CUA_N[1] + BN[3]) / 2)]
 HV['anh_dao'] = [(1.1, .9, 0, -.1)]
+HV.update({k_: [(64 * tl_ * U * .75, .8, 0, -.2)] for k_, (i_, tl_) in VAT.items()}); HV['den_da'] = [(.7, .7, 0, -.2)]; HV['tung'] = [(.9, .9, 0, -.2)]
+HV['chuong'] = [(320 * U * TL_CHUONG * .95, 2.4, 0, -1.2)]
 HV['tram'] = [((x1 - x0) * U * TL_TRAM, D_TRAM * TL_TRAM, 0, -D_TRAM * TL_TRAM / 2)]; HV['quay_ve'] = [(3.6, 1.6, 0, -.4)]
 n = viet_canh(G, 'DichTram', RES + 'nen.png', W0, D0, spawn=(DUONG[0], -20.0), gioi_min=(-22.0, -22.0), gioi_max=(22.0, 21.0),
               quai=False, cam_z=-20.0 + 30.2, vat=P, mesh=mesh, vat_lieu={'mat_dt': (RES + 'bang_mau.png', list(MH))}, hop_va_cham=HV, den=(), out=OUT + 'dich_tram.tscn')
@@ -227,12 +244,12 @@ NGUOI = [  # ten nut, anh, cac diem, thuoc tinh them
                              (5.0, -10.0, 0, ''), (-3.8, -7.6, 9, 'trai'), (1.2, -12.8, 0, '')], 'toc = 1.1'),        # dung ngam xe cho xe roi quay ra
     ('XemBang', 'tieu_thu', [(-5.0, -11.6, 7, 'len'), (-9.4, -15.2, 6, 'len'),                                         # doc bang, ngam tram
                              (-3.0, -16.6, 6, 'len')], 'toc = 0.9'),                                                   # ngong Bac mon (khong chen quay ve)
-    ('BaGia', 'ba_gia', [(-5.8, 3.2, 10, 'xuong'), (-12.6, 3.4, 8, 'xuong'), (-3.6, 6.0, 6, 'phai')], 'toc = 0.6'), # cho xe, ngo duong
+    ('BaGia', 'ba_gia', [(-5.8, 3.2, 10, 'xuong'), (-12.6, 3.4, 8, 'xuong'), (-5.0, 10.0, 6, 'phai')], 'toc = 0.6'), # cho xe, ngo duong
     ('PhuGanh', 'phu_ganh', [(-12.0, -14.4, 4, 'len'), (-11.8, 0.8, 0, ''), (-19.2, -0.2, 4, 'len'), (-11.8, 0.8, 0, ''),   # do hang o tram, lay rom
                              (-8.4, 0.8, 3, 'len'), (-11.8, 0.8, 0, '')], 'toc = 1.3'),                                # chat len xe
-    ('CoiNgua', 'ban_nam', [(9.3, 3.1, 7, 'phai'), (7.6, 0.2, 3, 'trai'), (13.4, -1.0, 0, ''), (12.7, -5.3, 7, 'trai'),  # cham tung con ngua, ngo cong
-                            (14.3, -4.7, 6, 'phai'), (18.4, -5.6, 3, 'len'), (19.6, -1.0, 0, ''), (19.7, 4.8, 7, 'trai'),  # lay rom, cho ngua an
-                            (14.5, 7.4, 0, ''), (8.2, 6.6, 0, '')], 'toc = 0.9'),                                       # vong phia nam, khong xuyen qua ngua
+    ('CoiNgua', 'ban_nam', [(9.3, 3.1, 7, 'phai'), (7.6, 0.2, 3, 'trai'), (13.4, -1.0, 0, ''), (12.7, -6.8, 6, 'len'),  # cham ngua, ngo cong, xem chuong
+                            (14.3, -6.6, 6, 'len'), (18.6, -5.6, 4, 'xuong'), (17.0, -2.2, 0, ''), (19.6, 1.0, 0, ''),      # lay rom
+                            (19.7, 4.8, 7, 'trai'), (14.5, 7.4, 0, ''), (8.2, 6.6, 0, '')], 'toc = 0.9'),                 # cho ngua an, vong nam                                       # vong phia nam, khong xuyen qua ngua
     ('TreCon', 'tre_con', [(5.4, 6.0, 6, 'phai'), (5.2, -4.0, 5, 'phai'), (5.6, -8.8, 4, 'phai'), (5.2, -4.0, 3, 'phai')], 'co = 0.8\ntoc = 1.9'),  # chay doc rao ngam ngua
 ]
 def pf(ds): return 'PackedFloat32Array(' + ', '.join(f'{d[2]:g}' for d in ds) + ')'
@@ -252,7 +269,7 @@ def _ngua(mo):
     return (f'[node name="NguaDong" type="Node3D" parent="VatThe/{n_}"]{NL}script = ExtResource("s_dong"){NL}anh = ExtResource("t_ngua{i_}"){NL}'
             f'so_khung = {NGUA_KH}{NL}fps = 6.0{NL}goc = 86.0{NL}bong = true' + (f'{NL}lat = true' if l_ else ''))
 c, n_ngua = _re.subn(r'\[node name="Hinh" type="MeshInstance3D" parent="VatThe/(ngua_(\d)(_l)?_\d+)"\]\nmaterial_override = [^\n]*\nmesh = [^\n]*', _ngua, c)
-assert n_ngua == 4, n_ngua
+assert n_ngua == 6, n_ngua
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1)
 nd = c.index('[node '); c = c[:nd] + (NL + NL).join(SR) + NL + NL + c[nd:]
 c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL
