@@ -15,6 +15,10 @@ extends Node3D
 @export var toc := 0.7
 ## Thu nhỏ/phóng to (gà vẽ to quá so với người).
 @export var ti := 1.0
+## Lật ngang hình (hình vẽ quay trái mà muốn quay phải, hoặc ngược lại).
+@export var lat := false
+## Đổ bóng xuống đất như nhân vật (ngựa, đồ đứng).
+@export var bong := false
 
 const U := 1.0 / 24.0
 
@@ -41,7 +45,8 @@ func _ready() -> void:
 	hinh.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	hinh.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	hinh.shaded = not sang
-	hinh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hinh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if bong else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hinh.flip_h = lat
 	var k := 1.0 / (0.839 * sin(th) + 0.545 * cos(th))   # lên màn hình 1 px ảnh = 1 px nền
 	hinh.scale = Vector3(1.0, k, 1.0) * ti
 	hinh.position = Vector3(0.0, h * U * k * 0.5 * ti, 0.02)
@@ -69,7 +74,7 @@ func _process(delta: float) -> void:
 				nghi = randf_range(1.5, 5.0)
 			else:
 				position += den.normalized() * minf(toc * delta, den.length())
-				hinh.flip_h = den.x > 0.0
+				hinh.flip_h = (den.x > 0.0) != lat
 				hang = 1
 	khung = fmod(khung + delta * fps, float(so_khung))
 	hinh.frame = hang * so_khung + int(khung)
