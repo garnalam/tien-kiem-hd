@@ -1,0 +1,89 @@
+extends CanvasLayer
+## Autoload "ChuyenCanh": đổi bản đồ khi bước vào cổng (canh/cong_canh.gd).
+## Màn hình tối dần -> nạp bản đồ mới -> đặt nhân vật trước cổng tương ứng -> sáng dần.
+
+const TOI := 0.35          # giây tối dần / sáng dần
+
+var man: ColorRect
+var chu: Label
+var dang := false
+var gio_chu := 0.0
+
+
+func _ready() -> void:
+	layer = 100
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	man = ColorRect.new()
+	man.color = Color(0, 0, 0, 0)
+	man.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	man.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(man)
+	chu = Label.new()
+	chu.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	chu.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	chu.position = Vector2(-300, 120)
+	chu.size = Vector2(600, 40)
+	chu.add_theme_font_size_override("font_size", 26)
+	chu.add_theme_color_override("font_outline_color", Color.BLACK)
+	chu.add_theme_constant_override("outline_size", 6)
+	chu.visible = false
+	add_child(chu)
+
+
+func _process(delta: float) -> void:
+	if gio_chu > 0.0:
+		gio_chu -= delta
+		chu.modulate.a = clampf(gio_chu / 0.5, 0.0, 1.0)
+		if gio_chu <= 0.0:
+			chu.visible = false
+
+
+## Hiện một dòng chữ giữa trên màn hình (cổng chưa mở...).
+func bao(noi_dung: String) -> void:
+	chu.text = noi_dung
+	chu.visible = true
+	gio_chu = 2.0
+
+
+## Sang bản đồ `canh` (đường dẫn .tscn), đứng trước cổng tên `cong` ở bản đồ đó.
+func di_toi(canh: String, cong: String) -> void:
+	if dang:
+		return
+	dang = true
+	var tw := create_tween()
+	tw.tween_property(man, "color:a", 1.0, TOI)
+	await tw.finished
+	get_tree().change_scene_to_file(canh)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_dat_cho(cong)
+	tw = create_tween()
+	tw.tween_property(man, "color:a", 0.0, TOI)
+	await tw.finished
+	dang = false
+
+
+func _dat_cho(cong: String) -> void:
+	var c := get_tree().current_scene
+	if c == null:
+		return
+	var g := c.get_node_or_null("Cong/" + cong) as Node3D
+	var nv := c.get_node_or_null("NhanVat") as Node3D
+	if g == null or nv == null:
+		push_warning("ChuyenCanh: không thấy cổng " + cong)
+		return
+	var den: Vector3 = g.global_position + g.vao
+	den.y = nv.global_position.y
+	nv.global_position = den
+	if "huong" in nv and g.huong_vao != "":          # hình nhân vật chỉ có len/xuong/trai; phải = trái lật ngang
+		nv.huong = "trai" if g.huong_vao == "phai" else g.huong_vao
+		if "hinh" in nv and nv.hinh:
+			nv.hinh.flip_h = g.huong_vao == "phai"
+	nv.reset_physics_interpolation()
+	var cam := c.get_node_or_null("MayQuay") as Node3D
+	if cam and "lech" in cam:
+		cam.global_position = den + cam.lech
+		if "ngo" in cam:
+			cam.ngo = Vector3.ZERO
+		cam.reset_physics_interpolation()
+	g.nghi = 0.8

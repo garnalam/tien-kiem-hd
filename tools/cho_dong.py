@@ -323,21 +323,21 @@ if BC == 'K':   # 12/12 user: 'can co nguoi va cho thi can co nhieu hoat anh don
     # 13/12 user: 'nguoi chi di qua di lai' -> moi nguoi co VIEC: (x, z, giay dung, nhin) - 0 giay = diem di qua (nhu Dich tram)
     # dau_bep, lam_xiec khong co hoat anh di -> dung tai cho lam viec (rieng)
     NGUOI = [  # ten nut, anh, (x, z) dung yen | [(x, z, giay, nhin)] co viec, them thuoc tinh
-        ('BanVai', 'ban_nu', [(-12.4, -4.4, 10, 'rieng'), (-12.6, -8.2, 5, 'len'), (-12.4, -4.4, 6, 'xuong')], 'rieng = 0.5\ntoc = 0.8'),   # moi khach, xep vai gia sau
+        ('BanVai', 'ban_nu', [(-12.4, -4.4, 10, 'rieng'), (-13.4, -8.2, 5, 'len'), (-12.4, -4.4, 6, 'xuong')], 'rieng = 0.5\ntoc = 0.8'),   # moi khach, xep vai gia sau
         ('BanSu', 'ban_nam', [(10.9, -4.4, 10, 'rieng'), (14.8, -3.6, 5, 'trai'), (10.9, -4.4, 6, 'xuong')], 'rieng = 0.5\ntoc = 0.8'),      # lau su, xem ke ben
         ('BanThuoc', 'ban_nam', [(-8.0, 9.4, 10, 'rieng'), (-3.8, 9.6, 5, 'trai'), (-10.8, 9.8, 5, 'len'), (-8.0, 9.4, 6, 'xuong')], 'rieng = 0.35\ntoc = 0.8'),  # boc thuoc, xem 2 sap
         ('DauBep', 'dau_bep', (4.3, 8.4), 'rieng = 0.75'),
         ('LamXiec', 'lam_xiec', (-5.6, 14.2), 'rieng = 0.6'),
         ('ThuSinh', 'thu_sinh', [(-21.0, 0.4, 0, ''), (-9.6, -3.0, 6, 'len'), (-1.0, -3.2, 5, 'len'), (-1.0, -0.6, 0, ''), (3.0, -0.6, 0, ''),   # tu Quang truong vao, xem lua
-                                 (3.0, -13.9, 0, ''), (7.6, -13.9, 7, 'len'), (3.0, -13.9, 0, ''), (3.0, 13.0, 0, ''), (9.4, 12.4, 9, 'len'),   # xem su o cua hieu, an o quan
+                                 (3.0, -13.9, 0, ''), (8.8, -13.9, 7, 'len'), (3.0, -13.9, 0, ''), (3.0, 13.0, 0, ''), (9.4, 12.4, 9, 'len'),   # xem su o cua hieu, an o quan
                                  (3.0, 13.0, 0, ''), (3.0, -0.6, 0, '')], 'toc = 1.1'),
-        ('TieuThu', 'tieu_thu', [(-7.2, -13.9, 6, 'len'), (-1.8, -13.9, 5, 'len'), (13.2, -13.9, 6, 'len'), (3.0, -13.9, 0, ''),   # dao cac cua hieu (le z -13.9: tranh cot day den)
+        ('TieuThu', 'tieu_thu', [(-7.2, -13.9, 6, 'len'), (-1.8, -13.9, 5, 'len'), (3.0, -13.9, 0, ''),   # dao cac cua hieu (le z -13.9: tranh cot day den)
                                  (3.0, -0.6, 0, ''), (8.4, -0.6, 0, ''), (8.4, -3.0, 5, 'len'), (8.4, -0.6, 0, ''), (3.0, -0.6, 0, ''), (3.0, -13.9, 0, '')], 'toc = 1.0'),
         ('BaGia', 'ba_gia', [(-5.6, 11.8, 6, 'len'), (-1.0, 13.4, 0, ''), (6.2, 12.6, 7, 'len'),                                  # mua thuoc, mua do an
                              (8.0, 16.4, 6, 'phai'), (-1.0, 13.4, 0, '')], 'toc = 0.7'),                                        # dung xem thay boi
         ('PhuGanh', 'phu_ganh', [(21.0, 0.4, 0, ''), (16.4, 0.6, 0, ''), (12.8, -3.4, 4, 'len'), (3.0, -0.4, 0, ''),            # vao Dong mon, giao su
-                                 (-5.2, -3.2, 4, 'len'), (-9.0, 2.8, 5, 'xuong'), (3.0, 0.6, 0, ''), (21.0, 0.6, 3, 'phai')], 'toc = 1.3'),  # giao lua, boc xe hang, ra
-        ('TreCon', 'tre_con', [(-3.0, 15.8, 6, 'trai'), (9.0, 15.6, 4, 'len'), (-8.6, 16.2, 5, 'phai')], 'co = 0.8\ntoc = 1.8'),   # xem xiec, duoi ga
+                                 (-5.2, -3.2, 4, 'len'), (-13.8, 1.4, 5, 'phai'), (3.0, 0.6, 0, ''), (21.0, 0.6, 3, 'phai')], 'toc = 1.3'),  # giao lua, boc xe hang, ra
+        ('TreCon', 'tre_con', [(-3.0, 15.8, 6, 'trai'), (7.4, 15.0, 4, 'phai'), (-8.6, 16.2, 5, 'phai')], 'co = 0.8\ntoc = 1.8'),   # xem xiec, duoi ga
         ('LinhTuan', 'linh_tuan', [(-15.0, -11.0, 7, 'xuong'), (-15.0, 0.6, 5, 'phai'), (-15.0, 12.0, 6, 'phai'), (-2.0, 18.6, 6, 'len'),  # tuan vong, dung ngo
                                    (3.0, 13.0, 0, ''), (3.0, 1.2, 5, 'xuong'), (-15.0, 0.6, 0, '')], 'toc = 1.0'),
     ]
@@ -373,3 +373,4 @@ nhan((LOI_BAC[0] + LOI_BAC[1]) / 2, -21.4, '^ Thien Co Cac'); nhan(-19.5, 5.4, '
 nhan(CHO[0], CHO[1], 'Gieng + sap cho'); nhan(0, 19.5, 'Sap + day den long'); nhan(-18.6, 18.6, 'Anh dao'); nhan(18.6, 18.6, 'Anh dao')
 so.save(VT + 'so_do_buoc1.png')
 print('buoc 1 xong', nen.size)
+import noi_ban_do; noi_ban_do.them('cho_dong', OUT + 'cho_dong.tscn')   # cong chuyen canh (13/12)

@@ -11,10 +11,14 @@ config_version=5
 [application]
 
 config/name="TienKiemHD"
-run/main_scene="res://main.tscn"
+run/main_scene="res://canh/trung_chau/quang_truong/quang_truong.tscn"
 run/max_fps=60
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+ChuyenCanh="*res://canh/chuyen_canh.gd"
 
 [display]
 

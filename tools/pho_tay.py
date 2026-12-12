@@ -247,3 +247,4 @@ nhan(-7.2, -12, 'Tiem ren'); nhan(9.2, -15, 'Quan tro'); nhan(9.2, -9, '(san tro
 nhan(-5.2, 12, 'Tiem thuoc'); nhan(13, 12, 'San da + sap'); nhan(0, 21.8, 'Phong do + bui'); nhan(0, -22.6, 'Cay + nha pho phia bac')
 so.save(VT + 'so_do_buoc1.png')
 print('buoc 1 xong', nen.size)
+import noi_ban_do; noi_ban_do.them('pho_tay', OUT + 'pho_tay.tscn')   # cong chuyen canh (13/12)

@@ -25,7 +25,7 @@ cot = lambda x: round((x + W0 / 2) / (T * U)); hang = lambda z: round((z + D0 / 
 XT, XE, ZB, ZS = -22.8, 22.8, -22.9, 24.4    # tuong bao 4 phia (cung so do map 5, 6)
 DUONG = (0.0, 4.4)                            # duong da toi doc giua: tam x, be rong (Quang truong -> Nam mon)
 TRAM = (-14.0, -18.6)                         # tram lon mai xanh: tam x, mat truoc z
-QUAY = (13.0, -17.6)                          # quay ve (nho)
+QUAY = (6.8, -17.6)                           # quay ve (nho); 13/12 doi tu x 13: mai chuong che (soat_canh)
 BAI_NGUA = (6.6, 20.4, -10.0, 9.6)            # bai ngua co rao: x0, x1, z0, z1 (nen dat)
 BAI_XE = (-20.4, -4.4, -9.0, 14.0)            # bai xe + rom (nen da, de do sau)
 CO = [(-19.4, 19.4, 1.4), (19.4, 19.4, 1.4), (19.6, -19.8, 1.3)]   # bai co goc (cay sau)
@@ -156,7 +156,7 @@ rung(m, la=1., y0=1.2, y1=max(v[1] for v in m.v))
 VAT = dict(den_da=(0, .8), gieng=(1, 1.0), mang=(2, 1.0), rom_tron=(3, 1.0), thung_go=(4, 1.0), bao_tai=(5, .9), thung_ruou=(6, .85), cui=(7, .9),   # ty le so voi ngua/xe
            cot_buoc=(8, 1.1), rao_ngan=(9, 1.1), tung=(10, 1.1), xo_yen=(11, .75), xe_cut=(12, .85), yen_ngua=(13, .9), doi_thung=(14, .8), lieu_bat=(15, 1.3))
 for k_, (i_, tl_) in VAT.items(): the(k_, f'lap_day/vat_{i_}.png', 80, tl_)
-TL_CHUONG = float(os.environ.get('TLC', '.9')); the('chuong', 'lap_day/chuong_0.png', 88, TL_CHUONG)
+TL_CHUONG = float(os.environ.get('TLC', '.8')); the('chuong', 'lap_day/chuong_0.png', 88, TL_CHUONG)   # .9: mai che co ban ve (soat_canh)
 # 13/12 user: 'lam ngua dong' -> PixelLab animate_image_pixminimax 16 khung/con (ai/ngua_dong/n{i}_{k}.png, k=0 la anh goc)
 # day: khung 0..15 + 8 khung nghi (khung 0) = 24, cat chung 1 khung bao cho ca con (day khung = mat dat)
 os.makedirs(OUT + 'dong', exist_ok=True); NGUA_KH = 24
@@ -176,20 +176,20 @@ add('tram', TRAM[0], TRAM[1]); add('quay_ve', QUAY[0], QUAY[1])
 # buoc 3: bai xe + rom + bang phia tay duong; ngua trong bai rao phia dong; co 2 cot Nam mon
 add('bang', -5.6, -13.4)                                                  # canh duong, truoc tram, khong de len xe
 for k_, x_, z_ in (('xe_0', -16.0, -1.6), ('xe_1_l', -8.6, -1.0), ('xe_2', -15.6, 6.6), ('xe_1', -8.4, 7.2)): add(k_, x_, z_)
-for k_, x_, z_ in (('rom_0', -20.0, -5.6), ('rom_5', -20.2, -1.6), ('rom_5', -20.0, 10.6), ('rom_0', -20.0, 6.6), ('rom_5', 19.0, -3.6)): add(k_, x_, z_)
-for k_, x_, z_ in (('ngua_0', 10.4, -5.6), ('ngua_1_l', 16.6, -5.0), ('ngua_4_l', 11.8, 2.6), ('ngua_8', 17.4, 4.4)): add(k_, x_, z_)
+for k_, x_, z_ in (('rom_0', -21.0, -7.6), ('rom_5', -20.2, -1.6), ('rom_5', -20.0, 10.6), ('rom_0', -20.0, 6.6), ('rom_5', 19.3, -0.8)): add(k_, x_, z_)
+for k_, x_, z_ in (('ngua_0', 10.4, -5.6), ('ngua_1_l', 16.6, -5.0), ('ngua_4_l', 11.8, 2.6), ('ngua_8', 16.0, 4.6)): add(k_, x_, z_)
 add('rao', 0, 0)
 for cx, cz, _ in CO: add('anh_dao', cx, cz)
 # buoc 5: chuong ngua lam bo bac bai ngua; nam bai ngua: cot buoc + 2 ngua + mang, gieng; tay nam: bai hang (thung, bao, cui, lieu); den da + tung doc duong
-add('chuong', 13.5, -9.0)
+add('chuong', 13.5, -8.4)
 for z_ in (-6.0, 0.5, 13.0):
     for x_ in (-3.2, 3.2): add('den_da', x_, z_)
 for x_ in (-3.6, 3.6): add('tung', x_, 7.0)                          # tung giua 2 den, khong dung linh Nam mon
 for k_, x_, z_ in (('cot_buoc', 8.4, 12.8), ('ngua_8_l', 10.2, 13.4), ('mang', 13.4, 13.6), ('cot_buoc', 18.6, 12.8), ('ngua_0', 16.8, 13.4),
-                   ('gieng', 7.6, 17.2), ('doi_thung', 9.4, 17.6), ('yen_ngua', 20.4, 16.6), ('xo_yen', 14.8, 16.0), ('rom_tron', 20.2, 11.4),
-                   ('rao_ngan', -18.4, 12.6), ('rao_ngan', -13.6, 12.6), ('thung_go', -19.6, 15.2), ('bao_tai', -17.2, 15.8), ('thung_ruou', -14.6, 15.4),
+                   ('gieng', 7.6, 17.2), ('doi_thung', 9.4, 17.6), ('yen_ngua', 16.8, 17.4), ('xo_yen', 11.8, 16.0), ('rom_tron', 13.6, 18.6),
+                   ('rao_ngan', -16.8, 12.6), ('rao_ngan', -13.6, 12.6), ('thung_go', -9.6, 14.0), ('bao_tai', -17.2, 15.8), ('thung_ruou', -14.6, 15.4),
                    ('bao_tai', -12.2, 16.4), ('cui', -15.8, 19.6), ('thung_go', -13.0, 20.2), ('xe_cut', -10.0, 18.6), ('lieu_bat', -6.4, 17.2),
-                   ('thung_go', -20.4, -13.8), ('bao_tai', -20.2, -11.0), ('rom_tron', -12.4, 10.8)): add(k_, x_, z_)
+                   ('thung_go', -20.4, -13.8), ('bao_tai', -20.4, -12.2), ('rom_tron', -12.4, 10.8)): add(k_, x_, z_)
 Y_CO = HT + 1.5 - .25 - max(v[1] for v in MH['co'].v)                               # treo sat dinh cot (cot cao HT + 1.5)
 for x_ in GB: add('co', x_ + (-.3 if x_ < 0 else .3), ZS + .45, Y_CO)
 mesh = {k: RES + f'{k}.obj' for k in MH}
@@ -238,17 +238,17 @@ def v3(ds): return 'PackedVector3Array(' + ', '.join(f'{x:g}, 0, {z:g}' for x, z
 NGUOI = [  # ten nut, anh, cac diem, thuoc tinh them
     ('LinhBac', 'linh_tuan', [(-3.6, -20.4, 14, 'xuong'), (3.6, -20.4, 14, 'xuong')], 'toc = 0.9'),          # 2 ben Bac mon, doi ben
     ('LinhNam', 'linh_tuan', [(3.8, 19.6, 14, 'xuong'), (-3.8, 19.6, 14, 'xuong')], 'toc = 0.9'),
-    ('BanVe', 'ban_nu', [(10.2, -16.0, 12, 'rieng'), (12.2, -15.8, 4, 'len'), (10.2, -16.0, 8, 'xuong')], 'toc = 0.8'),   # moi khach, sap ve tren quay
+    ('BanVe', 'ban_nu', [(4.0, -16.0, 12, 'rieng'), (6.0, -15.8, 4, 'len'), (4.0, -16.0, 8, 'xuong')], 'toc = 0.8'),   # moi khach, sap ve tren quay
     ('LuKhach', 'thu_sinh', [(1.2, -21.0, 0, ''), (1.2, -12.8, 0, ''), (-6.6, -11.4, 5, 'len'),                        # vao tu Bac mon, xem bang
-                             (1.4, -12.6, 0, ''), (10.6, -14.4, 6, 'len'),                                             # mua ve (doi mat co ban ve)
+                             (1.4, -12.6, 0, ''), (4.6, -14.2, 6, 'len'),                                             # mua ve (doi mat co ban ve)
                              (5.0, -10.0, 0, ''), (-3.8, -7.6, 9, 'trai'), (1.2, -12.8, 0, '')], 'toc = 1.1'),        # dung ngam xe cho xe roi quay ra
-    ('XemBang', 'tieu_thu', [(-5.0, -11.6, 7, 'len'), (-9.4, -15.2, 6, 'len'),                                         # doc bang, ngam tram
-                             (-3.0, -16.6, 6, 'len')], 'toc = 0.9'),                                                   # ngong Bac mon (khong chen quay ve)
-    ('BaGia', 'ba_gia', [(-5.8, 3.2, 10, 'xuong'), (-12.6, 3.4, 8, 'xuong'), (-5.0, 10.0, 6, 'phai')], 'toc = 0.6'), # cho xe, ngo duong
+    ('XemBang', 'tieu_thu', [(-5.0, -11.6, 7, 'len'), (-8.2, -12.2, 0, ''), (-9.4, -15.2, 6, 'len'),                 # doc bang, ngam tram
+                             (-3.0, -16.6, 6, 'len'), (-3.0, -12.4, 0, '')], 'toc = 0.9'),                              # vong quanh bang, khong xuyen                                                   # ngong Bac mon (khong chen quay ve)
+    ('BaGia', 'ba_gia', [(-5.8, 3.2, 10, 'xuong'), (-12.6, 3.4, 8, 'xuong'), (-5.4, 4.4, 0, ''), (-5.0, 10.0, 6, 'phai')], 'toc = 0.6'), # cho xe, ngo duong
     ('PhuGanh', 'phu_ganh', [(-12.0, -14.4, 4, 'len'), (-11.8, 0.8, 0, ''), (-19.2, -0.2, 4, 'len'), (-11.8, 0.8, 0, ''),   # do hang o tram, lay rom
-                             (-8.4, 0.8, 3, 'len'), (-11.8, 0.8, 0, '')], 'toc = 1.3'),                                # chat len xe
+                             (-5.2, -0.6, 3, 'trai'), (-11.8, 0.8, 0, '')], 'toc = 1.3'),                                # chat len xe
     ('CoiNgua', 'ban_nam', [(9.3, 3.1, 7, 'phai'), (7.6, 0.2, 3, 'trai'), (13.4, -1.0, 0, ''), (12.7, -6.8, 6, 'len'),  # cham ngua, ngo cong, xem chuong
-                            (14.3, -6.6, 6, 'len'), (18.6, -5.6, 4, 'xuong'), (17.0, -2.2, 0, ''), (19.6, 1.0, 0, ''),      # lay rom
+                            (14.3, -6.8, 6, 'len'), (18.8, -6.8, 0, ''), (19.0, -3.0, 4, 'xuong'), (17.2, -0.8, 0, ''),     # lay rom
                             (19.7, 4.8, 7, 'trai'), (14.5, 7.4, 0, ''), (8.2, 6.6, 0, '')], 'toc = 0.9'),                 # cho ngua an, vong nam                                       # vong phia nam, khong xuyen qua ngua
     ('TreCon', 'tre_con', [(5.4, 6.0, 6, 'phai'), (5.2, -4.0, 5, 'phai'), (5.6, -8.8, 4, 'phai'), (5.2, -4.0, 3, 'phai')], 'co = 0.8\ntoc = 1.9'),  # chay doc rao ngam ngua
 ]
@@ -293,3 +293,4 @@ nhan(DUONG[0], -21.6, '^ Quang truong'); nhan(DUONG[0], 22.6, 'Nam mon -> Hoang 
 for cx, cz, _ in CO: nhan(cx, cz, 'Cay')
 so.save(VT + 'so_do_buoc1.png')
 print('buoc 1 xong', nen.size)
+import noi_ban_do; noi_ban_do.them('dich_tram', OUT + 'dich_tram.tscn')   # cong chuyen canh (13/12)
