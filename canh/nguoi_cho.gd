@@ -23,6 +23,12 @@ const HANG := {"len": 0, "xuong": 1, "trai": 2}
 @export var rieng := 0.4
 ## Tới mỗi điểm thì có bao nhiêu phần dừng lại ngó hàng.
 @export var hay_dung := 0.4
+## Có việc ở từng điểm (cùng số phần tử với duong): đứng bao nhiêu giây (0 = đi qua luôn).
+@export var dung_tai: PackedFloat32Array
+## Nhìn hướng nào khi đứng ở điểm đó: len / xuong / trai / phai / rieng (làm động tác riêng); "" = giữ hướng đang đi.
+@export var nhin_tai: PackedStringArray
+## Chọn điểm có việc kế tiếp ngẫu nhiên thay vì đi vòng theo thứ tự.
+@export var ngau_nhien := false
 
 var hinh: Sprite3D
 var vl: ShaderMaterial
@@ -34,6 +40,8 @@ var khung := 0.0
 var dang := "dung"
 var huong := "xuong"
 var phai := false
+var nhin := ""          # hướng của việc đang làm ở điểm dừng
+var liec := 0.0         # còn bao lâu thì liếc đi chỗ khác / quay lại việc
 
 
 func _ready() -> void:
@@ -63,10 +71,14 @@ func _ready() -> void:
 	khung = randf() * 8.0
 	dong_ho = randf() * 3.0
 	_dat_huong_dung()
+	toc *= randf_range(0.9, 1.1)
 	if duong.size() > 1:
 		vi = randi() % duong.size()
 		position = duong[vi]
-		vi = (vi + 1) % duong.size()
+		if _co_viec():
+			_toi_diem(vi)          # bắt đầu ở một chỗ (có thể đang làm việc)
+		else:
+			vi = (vi + 1) % duong.size()
 
 
 ## Đẩy ra khỏi người đứng quá gần (người chợ khác, nhân vật chính) để không chồng lên nhau.
@@ -87,6 +99,45 @@ func _tranh() -> Vector3:
 	return d
 
 
+func _co_viec() -> bool:
+	return duong.size() > 1 and dung_tai.size() == duong.size()
+
+
+func _diem_ke(i: int) -> int:
+	var ke := (i + 1) % duong.size()
+	if not ngau_nhien or dung_tai[i] <= 0.0:
+		return ke
+	# ngẫu nhiên: sang một điểm có việc khác (điểm đi qua thì đi theo thứ tự)
+	var co: Array[int] = []
+	for j in duong.size():
+		if j != i and dung_tai[j] > 0.0:
+			co.append(j)
+	return co.pick_random() if co.size() > 0 else ke
+
+
+## Tới điểm i: điểm có việc thì đứng lại, quay đúng hướng việc đó.
+func _toi_diem(i: int) -> void:
+	vi = _diem_ke(i)
+	var t := dung_tai[i]
+	if t <= 0.0:
+		return
+	nghi = t * randf_range(0.7, 1.4)
+	nhin = nhin_tai[i] if i < nhin_tai.size() else ""
+	liec = randf_range(2.5, 6.0)
+	_quay_viec()
+
+
+func _quay_viec() -> void:
+	dang = "dung"
+	if nhin == "rieng" and so_hang > 6:
+		dang = "rieng"
+		huong = "xuong"
+		phai = false
+	elif nhin != "" and nhin != "rieng":
+		huong = "trai" if nhin == "phai" else nhin
+		phai = nhin == "phai"
+
+
 func _dat_huong_dung() -> void:
 	huong = "trai" if huong_dung == "phai" else huong_dung
 	phai = huong_dung == "phai"
@@ -97,8 +148,11 @@ func _process(delta: float) -> void:
 		var den := duong[vi] - position
 		den.y = 0.0
 		if den.length() < 0.15:
-			vi = (vi + 1) % duong.size()
-			if randf() < hay_dung:
+			if _co_viec():
+				_toi_diem(vi)
+			else:
+				vi = (vi + 1) % duong.size()
+			if not _co_viec() and randf() < hay_dung:
 				nghi = randf_range(1.5, 4.5)
 				dong_ho = 0.0
 				huong = ["len", "xuong", "trai", "trai"].pick_random()
@@ -116,7 +170,21 @@ func _process(delta: float) -> void:
 	else:
 		nghi -= delta
 		dong_ho -= delta
-		if dong_ho <= 0.0:
+		if _co_viec():
+			# đang làm việc ở điểm dừng: chủ yếu nhìn vào việc, thỉnh thoảng liếc quanh 1-2 giây rồi quay lại
+			liec -= delta
+			if liec <= 0.0:
+				if dang == "liec":
+					_quay_viec()
+					liec = randf_range(3.0, 7.0)
+				else:
+					var cu := huong + str(phai)
+					dang = "liec"
+					while huong + str(phai) == cu:
+						huong = ["len", "xuong", "trai"].pick_random()
+						phai = randf() < 0.5
+					liec = randf_range(0.8, 1.8)
+		elif dong_ho <= 0.0:
 			# Đứng: xen kẽ thở và động tác riêng (chỉ khi có hàng 6 và đang nhìn xuống)
 			dang = "rieng" if so_hang > 6 and randf() < rieng else "dung"
 			if dang == "rieng":
@@ -125,7 +193,7 @@ func _process(delta: float) -> void:
 			elif duong.size() <= 1:
 				_dat_huong_dung()
 			dong_ho = randf_range(2.0, 4.0)
-	var fps: float = {"dung": 6.0, "di": 10.0 * toc / 1.3, "rieng": 9.0}[dang]
+	var fps: float = {"dung": 6.0, "liec": 6.0, "di": 10.0 * toc / 1.3, "rieng": 9.0}[dang]
 	khung = fmod(khung + delta * fps, 8.0)
 	var h: int = HANG[huong]
 	if dang == "di":

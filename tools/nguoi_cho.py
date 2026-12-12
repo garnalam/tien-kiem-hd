@@ -41,7 +41,8 @@ def lam(ten):
             k = khung(a_, h_)
             if k: return k
         return [xoay[h]] * 8
-    hang = [lay('dung', h) for h in HUONG] + [lay('di', h) for h in HUONG]
+    # 13/12: 'di2' = lam lai 1 huong di bi hong (ban_nam di xuong bi quay nghieng) -> uu tien neu co
+    hang = [lay('dung', h) for h in HUONG] + [khung('di2', h) or lay('di', h) for h in HUONG]
     if any('/animations/rieng/' in n for n in ds): hang.append(lay('rieng', 'south'))
     sheet = Image.new('RGBA', (8 * O, len(hang) * O))
     for r, ks in enumerate(hang):
