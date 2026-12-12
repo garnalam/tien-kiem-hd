@@ -320,20 +320,32 @@ if BC == 'K':   # 12/12 user: 'can co nguoi va cho thi can co nhieu hoat anh don
     ER = ['[ext_resource type="Script" path="res://canh/nguoi_cho.gd" id="s_nguoi"]', '[ext_resource type="Script" path="res://canh/hinh_dong.gd" id="s_dong"]']
     def tex(p, i): ER.append(f'[ext_resource type="Texture2D" path="{p}" id="{i}"]'); return i
     def v3(ds): return 'PackedVector3Array(' + ', '.join(f'{x:g}, 0, {z:g}' for x, z in ds) + ')'
-    NGUOI = [  # ten nut, anh, (x, z) hoac duong di, them thuoc tinh
-        ('BanVai', 'ban_nu', (-12.4, -4.4), 'rieng = 0.5'), ('BanSu', 'ban_nam', (10.9, -4.4), 'rieng = 0.5'),
-        ('BanThuoc', 'ban_nam', (-8.0, 9.4), 'rieng = 0.35'), ('DauBep', 'dau_bep', (4.3, 8.4), 'rieng = 0.75'),
+    # 13/12 user: 'nguoi chi di qua di lai' -> moi nguoi co VIEC: (x, z, giay dung, nhin) - 0 giay = diem di qua (nhu Dich tram)
+    # dau_bep, lam_xiec khong co hoat anh di -> dung tai cho lam viec (rieng)
+    NGUOI = [  # ten nut, anh, (x, z) dung yen | [(x, z, giay, nhin)] co viec, them thuoc tinh
+        ('BanVai', 'ban_nu', [(-12.4, -4.4, 10, 'rieng'), (-12.6, -8.2, 5, 'len'), (-12.4, -4.4, 6, 'xuong')], 'rieng = 0.5\ntoc = 0.8'),   # moi khach, xep vai gia sau
+        ('BanSu', 'ban_nam', [(10.9, -4.4, 10, 'rieng'), (14.8, -3.6, 5, 'trai'), (10.9, -4.4, 6, 'xuong')], 'rieng = 0.5\ntoc = 0.8'),      # lau su, xem ke ben
+        ('BanThuoc', 'ban_nam', [(-8.0, 9.4, 10, 'rieng'), (-3.8, 9.6, 5, 'trai'), (-10.8, 9.8, 5, 'len'), (-8.0, 9.4, 6, 'xuong')], 'rieng = 0.35\ntoc = 0.8'),  # boc thuoc, xem 2 sap
+        ('DauBep', 'dau_bep', (4.3, 8.4), 'rieng = 0.75'),
         ('LamXiec', 'lam_xiec', (-5.6, 14.2), 'rieng = 0.6'),
-        ('ThuSinh', 'thu_sinh', [(-17, 0.6), (-3, 0.6), (-3, 3.2), (-17, 3.2)], 'toc = 1.1\nhay_dung = 0.5'),
-        ('TieuThu', 'tieu_thu', [(-11, -13.6), (0.2, -13.6), (6, -13.6), (13.6, -13.6)], 'toc = 1.0\nhay_dung = 0.6'),
-        ('BaGia', 'ba_gia', [(5.2, 13.2), (15.2, 13.2), (15.2, 4.6)], 'toc = 0.8\nhay_dung = 0.5'),
-        ('PhuGanh', 'phu_ganh', [(21, 3.4), (6, 3.4), (6, 0.4), (21, 0.4)], 'toc = 1.4\nhay_dung = 0.15'),
-        ('TreCon', 'tre_con', [(-8.4, 13.6), (-2.8, 13.4), (-3.4, 15.8), (-8.0, 16.0)], 'co = 0.8\ntoc = 1.8\nhay_dung = 0.3'),
-        ('LinhTuan', 'linh_tuan', [(-15.0, -11.0), (-15.0, 12.0)], 'toc = 1.0\nhay_dung = 0.2'),
+        ('ThuSinh', 'thu_sinh', [(-21.0, 0.4, 0, ''), (-9.6, -3.0, 6, 'len'), (-1.0, -3.2, 5, 'len'), (-1.0, -0.6, 0, ''), (3.0, -0.6, 0, ''),   # tu Quang truong vao, xem lua
+                                 (3.0, -13.9, 0, ''), (7.6, -13.9, 7, 'len'), (3.0, -13.9, 0, ''), (3.0, 13.0, 0, ''), (9.4, 12.4, 9, 'len'),   # xem su o cua hieu, an o quan
+                                 (3.0, 13.0, 0, ''), (3.0, -0.6, 0, '')], 'toc = 1.1'),
+        ('TieuThu', 'tieu_thu', [(-7.2, -13.9, 6, 'len'), (-1.8, -13.9, 5, 'len'), (13.2, -13.9, 6, 'len'), (3.0, -13.9, 0, ''),   # dao cac cua hieu (le z -13.9: tranh cot day den)
+                                 (3.0, -0.6, 0, ''), (8.4, -0.6, 0, ''), (8.4, -3.0, 5, 'len'), (8.4, -0.6, 0, ''), (3.0, -0.6, 0, ''), (3.0, -13.9, 0, '')], 'toc = 1.0'),
+        ('BaGia', 'ba_gia', [(-5.6, 11.8, 6, 'len'), (-1.0, 13.4, 0, ''), (6.2, 12.6, 7, 'len'),                                  # mua thuoc, mua do an
+                             (8.0, 16.4, 6, 'phai'), (-1.0, 13.4, 0, '')], 'toc = 0.7'),                                        # dung xem thay boi
+        ('PhuGanh', 'phu_ganh', [(21.0, 0.4, 0, ''), (16.4, 0.6, 0, ''), (12.8, -3.4, 4, 'len'), (3.0, -0.4, 0, ''),            # vao Dong mon, giao su
+                                 (-5.2, -3.2, 4, 'len'), (-9.0, 2.8, 5, 'xuong'), (3.0, 0.6, 0, ''), (21.0, 0.6, 3, 'phai')], 'toc = 1.3'),  # giao lua, boc xe hang, ra
+        ('TreCon', 'tre_con', [(-3.0, 15.8, 6, 'trai'), (9.0, 15.6, 4, 'len'), (-8.6, 16.2, 5, 'phai')], 'co = 0.8\ntoc = 1.8'),   # xem xiec, duoi ga
+        ('LinhTuan', 'linh_tuan', [(-15.0, -11.0, 7, 'xuong'), (-15.0, 0.6, 5, 'phai'), (-15.0, 12.0, 6, 'phai'), (-2.0, 18.6, 6, 'len'),  # tuan vong, dung ngo
+                                   (3.0, 13.0, 0, ''), (3.0, 1.2, 5, 'xuong'), (-15.0, 0.6, 0, '')], 'toc = 1.0'),
     ]
+    def pf(ds): return 'PackedFloat32Array(' + ', '.join(f'{d[2]:g}' for d in ds) + ')'
+    def ps(ds): return 'PackedStringArray(' + ', '.join(f'"{d[3]}"' for d in ds) + ')'
     for ten, a, cho, them in NGUOI:
         ta = tex(f'res://canh/nguoi/{a}.png', f'n_{ten}'); tk = tex(f'res://canh/nguoi/{a}_khoi.png', f'k_{ten}')
-        vt = f'position = Vector3({cho[0]:g}, 0, {cho[1]:g}){NL}' if isinstance(cho, tuple) else f'duong = {v3(cho)}{NL}'
+        vt = f'position = Vector3({cho[0]:g}, 0, {cho[1]:g}){NL}' if isinstance(cho, tuple) else f'duong = {v3([d[:2] for d in cho])}{NL}dung_tai = {pf(cho)}{NL}nhin_tai = {ps(cho)}{NL}'
         N_.append(f'[node name="{ten}" type="Node3D" parent="."]{NL}script = ExtResource("s_nguoi"){NL}{vt}anh = ExtResource("{ta}"){NL}khoi = ExtResource("{tk}"){NL}{them}')   # script phai dung truoc 'duong', khong thi Godot bo qua
     DONG = RES + 'dong/'
     for i, (x, z) in enumerate(((6.4, 7.2), (13.0, 9.6), (10.2, 7.2), (6.2, 10.6))):    # khoi_bep_i phu len bep_an_i

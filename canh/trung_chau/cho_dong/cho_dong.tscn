@@ -1320,24 +1320,33 @@ mesh = SubResource("q_tia")
 
 [node name="BanVai" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-position = Vector3(-12.4, 0, -4.4)
+duong = PackedVector3Array(-12.4, 0, -4.4, -12.6, 0, -8.2, -12.4, 0, -4.4)
+dung_tai = PackedFloat32Array(10, 5, 6)
+nhin_tai = PackedStringArray("rieng", "len", "xuong")
 anh = ExtResource("n_BanVai")
 khoi = ExtResource("k_BanVai")
 rieng = 0.5
+toc = 0.8
 
 [node name="BanSu" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-position = Vector3(10.9, 0, -4.4)
+duong = PackedVector3Array(10.9, 0, -4.4, 14.8, 0, -3.6, 10.9, 0, -4.4)
+dung_tai = PackedFloat32Array(10, 5, 6)
+nhin_tai = PackedStringArray("rieng", "trai", "xuong")
 anh = ExtResource("n_BanSu")
 khoi = ExtResource("k_BanSu")
 rieng = 0.5
+toc = 0.8
 
 [node name="BanThuoc" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-position = Vector3(-8, 0, 9.4)
+duong = PackedVector3Array(-8, 0, 9.4, -3.8, 0, 9.6, -10.8, 0, 9.8, -8, 0, 9.4)
+dung_tai = PackedFloat32Array(10, 5, 5, 6)
+nhin_tai = PackedStringArray("rieng", "trai", "len", "xuong")
 anh = ExtResource("n_BanThuoc")
 khoi = ExtResource("k_BanThuoc")
 rieng = 0.35
+toc = 0.8
 
 [node name="DauBep" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
@@ -1355,52 +1364,58 @@ rieng = 0.6
 
 [node name="ThuSinh" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-duong = PackedVector3Array(-17, 0, 0.6, -3, 0, 0.6, -3, 0, 3.2, -17, 0, 3.2)
+duong = PackedVector3Array(-21, 0, 0.4, -9.6, 0, -3, -1, 0, -3.2, -1, 0, -0.6, 3, 0, -0.6, 3, 0, -13.9, 7.6, 0, -13.9, 3, 0, -13.9, 3, 0, 13, 9.4, 0, 12.4, 3, 0, 13, 3, 0, -0.6)
+dung_tai = PackedFloat32Array(0, 6, 5, 0, 0, 0, 7, 0, 0, 9, 0, 0)
+nhin_tai = PackedStringArray("", "len", "len", "", "", "", "len", "", "", "len", "", "")
 anh = ExtResource("n_ThuSinh")
 khoi = ExtResource("k_ThuSinh")
 toc = 1.1
-hay_dung = 0.5
 
 [node name="TieuThu" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-duong = PackedVector3Array(-11, 0, -13.6, 0.2, 0, -13.6, 6, 0, -13.6, 13.6, 0, -13.6)
+duong = PackedVector3Array(-7.2, 0, -13.9, -1.8, 0, -13.9, 13.2, 0, -13.9, 3, 0, -13.9, 3, 0, -0.6, 8.4, 0, -0.6, 8.4, 0, -3, 8.4, 0, -0.6, 3, 0, -0.6, 3, 0, -13.9)
+dung_tai = PackedFloat32Array(6, 5, 6, 0, 0, 0, 5, 0, 0, 0)
+nhin_tai = PackedStringArray("len", "len", "len", "", "", "", "len", "", "", "")
 anh = ExtResource("n_TieuThu")
 khoi = ExtResource("k_TieuThu")
 toc = 1.0
-hay_dung = 0.6
 
 [node name="BaGia" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-duong = PackedVector3Array(5.2, 0, 13.2, 15.2, 0, 13.2, 15.2, 0, 4.6)
+duong = PackedVector3Array(-5.6, 0, 11.8, -1, 0, 13.4, 6.2, 0, 12.6, 8, 0, 16.4, -1, 0, 13.4)
+dung_tai = PackedFloat32Array(6, 0, 7, 6, 0)
+nhin_tai = PackedStringArray("len", "", "len", "phai", "")
 anh = ExtResource("n_BaGia")
 khoi = ExtResource("k_BaGia")
-toc = 0.8
-hay_dung = 0.5
+toc = 0.7
 
 [node name="PhuGanh" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-duong = PackedVector3Array(21, 0, 3.4, 6, 0, 3.4, 6, 0, 0.4, 21, 0, 0.4)
+duong = PackedVector3Array(21, 0, 0.4, 16.4, 0, 0.6, 12.8, 0, -3.4, 3, 0, -0.4, -5.2, 0, -3.2, -9, 0, 2.8, 3, 0, 0.6, 21, 0, 0.6)
+dung_tai = PackedFloat32Array(0, 0, 4, 0, 4, 5, 0, 3)
+nhin_tai = PackedStringArray("", "", "len", "", "len", "xuong", "", "phai")
 anh = ExtResource("n_PhuGanh")
 khoi = ExtResource("k_PhuGanh")
-toc = 1.4
-hay_dung = 0.15
+toc = 1.3
 
 [node name="TreCon" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-duong = PackedVector3Array(-8.4, 0, 13.6, -2.8, 0, 13.4, -3.4, 0, 15.8, -8, 0, 16)
+duong = PackedVector3Array(-3, 0, 15.8, 9, 0, 15.6, -8.6, 0, 16.2)
+dung_tai = PackedFloat32Array(6, 4, 5)
+nhin_tai = PackedStringArray("trai", "len", "phai")
 anh = ExtResource("n_TreCon")
 khoi = ExtResource("k_TreCon")
 co = 0.8
 toc = 1.8
-hay_dung = 0.3
 
 [node name="LinhTuan" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
-duong = PackedVector3Array(-15, 0, -11, -15, 0, 12)
+duong = PackedVector3Array(-15, 0, -11, -15, 0, 0.6, -15, 0, 12, -2, 0, 18.6, 3, 0, 13, 3, 0, 1.2, -15, 0, 0.6)
+dung_tai = PackedFloat32Array(7, 5, 6, 6, 0, 5, 0)
+nhin_tai = PackedStringArray("xuong", "phai", "phai", "len", "", "xuong", "")
 anh = ExtResource("n_LinhTuan")
 khoi = ExtResource("k_LinhTuan")
 toc = 1.0
-hay_dung = 0.2
 
 [node name="KhoiBep0" type="Node3D" parent="."]
 position = Vector3(6.4, 0, 7.2)
