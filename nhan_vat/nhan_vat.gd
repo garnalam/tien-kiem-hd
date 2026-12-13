@@ -1,9 +1,10 @@
 extends CharacterBody3D
-## Nhân vật chính: mũi tên/WASD đi, Shift chạy, J chém, K chiêu, L lướt né.
+## Nhân vật chính: mũi tên/WASD đi, Shift chạy, J chém, K chiêu, L lướt né, N lên / xuống ngựa.
 ## Giữ J gồng rồi thả ra kiếm khí; J-J-K hất tung quái; đang lướt bấm J thì đâm xuyên.
 
 @export var toc_do_di := 3.5
 @export var toc_do_chay := 6.5
+@export var toc_do_ngua := 10.5       # cưỡi ngựa phi
 ## Giới hạn vùng được đi trên bản đồ (x, z).
 @export var gioi_han_min := Vector2(-17, -12)
 @export var gioi_han_max := Vector2(17, 12)
@@ -131,6 +132,12 @@ var mau_khi := Color(0.25, 0.75, 1.3)   # màu ánh lên người lúc gồng
 var tran: Node3D          # chien_dau.gd tự gán
 
 @onready var hinh: AnimatedSprite3D = $Hinh
+## Cưỡi ngựa (13/12): ảnh nhan_vat/<bộ>_cuoi_ngua.png, ô 160x176, 6 hàng (dung/phi x len/xuong/trai), 8 khung.
+## Người cưỡi đã phóng theo CO_NGUOI lúc làm ảnh (tools/cuoi_ngua_game.py) nên ngựa luôn cùng một cỡ.
+const NGUA_O := Vector2i(160, 176)
+const NGUA_DAT := 166.0        # hàng điểm ảnh của mặt đất (chân ngựa) trong ô
+var cuoi := false
+var hinh_ngua: AnimatedSprite3D
 var hinh_danh: Sprite3D
 var vet: Sprite3D
 var vl_danh: ShaderMaterial
@@ -157,8 +164,21 @@ func _ready() -> void:
 	add_child(vet)
 	vl_vet = vet.material_override
 	vl_vet.set_shader_parameter("phat", 1.15)
+	hinh_ngua = AnimatedSprite3D.new()
+	hinh_ngua.pixel_size = hinh.pixel_size
+	hinh_ngua.texture_filter = hinh.texture_filter
+	hinh_ngua.material_override = (hinh.material_override as ShaderMaterial).duplicate()
+	hinh_ngua.scale = Vector3(0.88, 1.05, 1.0)
+	hinh_ngua.position.y = (NGUA_DAT - NGUA_O.y / 2.0) * hinh.pixel_size * 1.05
+	hinh_ngua.visible = false
+	add_child(hinh_ngua)
+	var nho := get_node_or_null("/root/ChuyenCanh")      # giữ nhân vật đang chọn + đang cưỡi khi sang bản đồ khác
+	if nho and nho.get("bo_hinh") and BO_HINH.has(nho.bo_hinh):
+		bo_hinh = nho.bo_hinh
 	_nap_hinh(bo_hinh)
 	hinh.play("dung_xuong")
+	if nho and nho.get("cuoi"):
+		len_ngua()
 
 
 ## Cắt ảnh thành 9 animation: dung_len, dung_xuong, dung_trai, di_len, ...
@@ -220,9 +240,64 @@ func _nap_hinh(ten_bo: String) -> void:
 	vet.hframes = cb.COT
 	vet.vframes = cb.HANG_VET
 	don = 0
+	_nap_ngua()
 	if bo.has_animation(dang):
 		hinh.play(dang)
 		hinh.frame = khung_cu
+
+
+## Nạp bộ hình cưỡi ngựa của nhân vật đang chọn (không có thì không cưỡi được).
+func _nap_ngua() -> void:
+	var p := "res://nhan_vat/%s_cuoi_ngua.png" % bo_hinh
+	if not ResourceLoader.exists(p):
+		hinh_ngua.sprite_frames = null
+		if cuoi:
+			xuong_ngua()
+		return
+	var anh: Texture2D = load(p)
+	var so: int = anh.get_width() / NGUA_O.x
+	var bo := SpriteFrames.new()
+	for k in 2:
+		for h in 3:
+			var ten: String = ["dung", "phi"][k] + "_" + HUONG_TEN[h]
+			bo.add_animation(ten)
+			bo.set_animation_speed(ten, [8.0, 14.0][k])
+			for i: int in so:
+				var kh := AtlasTexture.new()
+				kh.atlas = anh
+				kh.region = Rect2(i * NGUA_O.x, (k * 3 + h) * NGUA_O.y, NGUA_O.x, NGUA_O.y)
+				bo.add_frame(ten, kh)
+	hinh_ngua.sprite_frames = bo
+	var vl: ShaderMaterial = hinh_ngua.material_override
+	vl.set_shader_parameter("anh", anh)
+	vl.set_shader_parameter("khoi", load("res://nhan_vat/%s_cuoi_ngua_khoi.png" % bo_hinh))
+	hinh_ngua.play("dung_" + huong)
+
+
+func len_ngua() -> void:
+	if hinh_ngua.sprite_frames == null or trang_thai != THUONG:
+		return
+	cuoi = true
+	hinh_ngua.visible = true
+	hinh_ngua.flip_h = hinh.flip_h
+	hinh_ngua.play("dung_" + huong)
+	$BongChan.scale = Vector3(1.9, 1, 1.5)
+	_nho_ngua()
+
+
+func xuong_ngua() -> void:
+	cuoi = false
+	hinh_ngua.visible = false
+	$BongChan.scale = Vector3.ONE
+	van = van.limit_length(toc_do_chay)
+	_nho_ngua()
+
+
+func _nho_ngua() -> void:
+	var nho := get_node_or_null("/root/ChuyenCanh")
+	if nho:
+		nho.set("cuoi", cuoi)
+		nho.set("bo_hinh", bo_hinh)
 
 
 func _unhandled_key_input(e: InputEvent) -> void:
@@ -233,6 +308,13 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			return
 		var ten: Array = BO_HINH.keys()
 		_nap_hinh(ten[(ten.find(bo_hinh) + 1) % ten.size()])
+		_nho_ngua()
+		return
+	if e.physical_keycode == KEY_N:
+		if cuoi:
+			xuong_ngua()
+		else:
+			len_ngua()
 		return
 	match e.physical_keycode:
 		KEY_J: cho_bam = "chem"
@@ -280,7 +362,9 @@ func _physics_process(delta: float) -> void:
 	position.y = 0.0
 	hinh.material_override.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 	# Vừa bị đánh thì nhấp nháy, nhưng đang ra đòn thì luôn hiện rõ
-	hinh.visible = nhay <= 0.0 or trang_thai != THUONG or int(nhay * 16.0) % 2 == 0
+	hinh.visible = not cuoi and (nhay <= 0.0 or trang_thai != THUONG or int(nhay * 16.0) % 2 == 0)
+	if cuoi:
+		hinh_ngua.material_override.set_shader_parameter("lat", -1.0 if hinh_ngua.flip_h else 1.0)
 	hinh_danh.visible = trang_thai != THUONG
 	hinh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if trang_thai == THUONG \
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
@@ -289,6 +373,8 @@ func _physics_process(delta: float) -> void:
 func _nhan_lenh(d: Vector2) -> void:
 	if cho_bam == "" or trang_thai in [DAU, CHET]:
 		return
+	if cuoi:
+		xuong_ngua()       # đang cưỡi mà bấm đánh / lướt: nhảy xuống rồi làm luôn
 	# Lướt cắt ngang được đòn chém; các lệnh khác phải đợi đòn gần xong.
 	if cho_bam == "luot":
 		if hoi_luot > 0.0 or trang_thai == LUOT:
@@ -549,6 +635,9 @@ func _tan_vet_dam() -> void:
 
 
 func _thuong(d: Vector2, delta: float) -> void:
+	if cuoi:
+		_cuoi(d, delta)
+		return
 	var chay := Input.is_physical_key_pressed(KEY_SHIFT)
 	var van_muon := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di)
 	# Tăng tốc, phanh và đổi hướng trong khoảng 0,1 giây
@@ -562,6 +651,21 @@ func _thuong(d: Vector2, delta: float) -> void:
 		_dien("chay", nhanh / toc_do_chay)
 	else:
 		_dien("di", maxf(nhanh / toc_do_di, 0.5))
+
+
+## Cưỡi ngựa: đi đâu cũng phi (ngựa tăng tốc chậm hơn người, hãm cũng chậm hơn).
+func _cuoi(d: Vector2, delta: float) -> void:
+	van = van.move_toward(Vector3(d.x, 0, d.y) * toc_do_ngua, (28.0 if d != Vector2.ZERO else 22.0) * delta)
+	if d != Vector2.ZERO:
+		_quay(d)
+	hinh_ngua.flip_h = hinh.flip_h      # hàng "trai" là ngựa quay trái như hình người
+	var ten := ("phi_" if van.length() > 1.5 else "dung_") + huong
+	if hinh_ngua.animation != ten:
+		var kh := hinh_ngua.frame
+		hinh_ngua.play(ten)
+		if ten.begins_with("phi"):
+			hinh_ngua.frame = kh
+	hinh_ngua.speed_scale = clampf(van.length() / toc_do_ngua, 0.6, 1.0) if ten.begins_with("phi") else 1.0
 
 
 ## Đổi animation mà giữ nhịp chân, để quay hướng hay đi sang chạy không bị khựng.
@@ -959,6 +1063,8 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 	if bat_tu > 0.0 or trang_thai == CHET:
 		return false
 	mau = maxf(mau - luong, 0.0)
+	if cuoi:
+		xuong_ngua()
 	day = luc
 	bat_tu = 0.8
 	nhay = 0.8

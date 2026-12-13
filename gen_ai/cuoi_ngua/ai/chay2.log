@@ -1,0 +1,70 @@
+kim_kiem dung east xong
+kim_kiem dung north xong
+moc_cung dung east xong
+moc_cung dung north xong
+kim_giao dung north xong
+kim_giao dung east xong
+kim_kiem dung south xong
+moc_cung dung south xong
+moc_gay dung east xong
+moc_gay dung south xong
+moc_cung phi0 north xong
+LOI moc_cung north 'NoneType' object has no attribute 'group'
+LOI thuy_quat east 'NoneType' object has no attribute 'group'
+LOI thuy_quat south 'NoneType' object has no attribute 'group'
+kim_kiem phi0 north xong
+LOI kim_kiem north 'NoneType' object has no attribute 'group'
+LOI hoa_dai_dao south 'NoneType' object has no attribute 'group'
+LOI hoa_dai_dao north 'NoneType' object has no attribute 'group'
+moc_gay phi0 north xong
+thuy_truong dung east xong
+kim_giao phi0 north xong
+LOI hoa_tieu4 east 'NoneType' object has no attribute 'group'
+LOI hoa_tieu4 south 'NoneType' object has no attribute 'group'
+LOI moc_gay north 'NoneType' object has no attribute 'group'
+LOI kim_giao north 'NoneType' object has no attribute 'group'
+thuy_truong dung south xong
+LOI hoa_tieu4 north 'NoneType' object has no attribute 'group'
+LOI tho_riu east 'NoneType' object has no attribute 'group'
+LOI tho_riu south 'NoneType' object has no attribute 'group'
+LOI tho_dan_nu east 'NoneType' object has no attribute 'group'
+LOI tho_dan_nu south 'NoneType' object has no attribute 'group'
+LOI tho_dan_nu north 'NoneType' object has no attribute 'group'
+LOI tho_dan_nam east 'NoneType' object has no attribute 'group'
+LOI tho_riu north 'NoneType' object has no attribute 'group'
+LOI tho_dan_nam north 'NoneType' object has no attribute 'group'
+LOI tho_dan_nam south 'NoneType' object has no attribute 'group'
+LOI kim_giao_nu south 'NoneType' object has no attribute 'group'
+LOI kim_giao_nu east 'NoneType' object has no attribute 'group'
+LOI kim_giao_nu north 'NoneType' object has no attribute 'group'
+LOI kim_kiem_nam east 'NoneType' object has no attribute 'group'
+LOI kim_kiem_nam south 'NoneType' object has no attribute 'group'
+LOI moc_cung_nu east 'NoneType' object has no attribute 'group'
+LOI kim_kiem_nam north 'NoneType' object has no attribute 'group'
+LOI moc_cung_nu south 'NoneType' object has no attribute 'group'
+LOI moc_cung_nu north 'NoneType' object has no attribute 'group'
+LOI moc_gay_nam north 'NoneType' object has no attribute 'group'
+LOI moc_gay_nam east 'NoneType' object has no attribute 'group'
+LOI moc_gay_nam south 'NoneType' object has no attribute 'group'
+LOI thuy_truong_nu east 'NoneType' object has no attribute 'group'
+LOI thuy_truong_nu north 'NoneType' object has no attribute 'group'
+LOI thuy_quat_nam east 'NoneType' object has no attribute 'group'
+LOI thuy_quat_nam north 'NoneType' object has no attribute 'group'
+LOI thuy_quat_nam south 'NoneType' object has no attribute 'group'
+LOI hoa_dai_dao_nu south 'NoneType' object has no attribute 'group'
+LOI hoa_tieu4_nam east 'NoneType' object has no attribute 'group'
+LOI hoa_dai_dao_nu north 'NoneType' object has no attribute 'group'
+LOI hoa_tieu4_nam south 'NoneType' object has no attribute 'group'
+LOI hoa_tieu4_nam north 'NoneType' object has no attribute 'group'
+LOI tho_riu_nu south 'NoneType' object has no attribute 'group'
+LOI tho_riu_nu north 'NoneType' object has no attribute 'group'
+thuy_truong dung north xong
+thuy_quat dung north xong
+hoa_dai_dao dung east xong
+thuy_truong phi0 north xong
+thuy_truong_nu dung south xong
+thuy_quat phi0 north xong
+hoa_dai_dao_nu dung east xong
+thuy_truong phi north xong
+thuy_quat phi north xong
+XONG HET
