@@ -1,0 +1,65 @@
+{
+  "group_id": "f51555a8-2635-4d9c-be32-2c31eedaef2f",
+  "states": [
+    {
+      "character": {
+        "id": "2078d6c0-3fb1-42ff-b6c5-02e495f928b7",
+        "name": "Idle",
+        "prompt": "young male imperial spearman of the Metal nation, chibi xianxia RPG hero, messy black hair with a golden crown and tall white plume, white and silver scale armor with gold trim and sun emblem, golden lion pauldrons, navy blue cape, navy tabard with gold sun, silver greaves, empty hands, a long spear with a silver blade and red tassel carried diagonally on his back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:43:19.127434+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "7563a903-8aa2-403a-9d39-2caf000bbcc7",
+        "name": "Vu khi moi",
+        "prompt": "young male imperial spearman of the Metal nation, chibi xianxia RPG hero, messy black hair with a golden crown and tall white plume, white and silver scale armor with gold trim and sun emblem, golden lion pauldrons, navy blue cape, navy tabard with gold sun, silver greaves, empty hands, a heavy war spear with a long dark wooden shaft, a big broad leaf-shaped steel spearhead and a thick bushy red horsehair tuft under the head, carried diagonally on his back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T07:51:35.103659+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T07:52:44.097826"
+}

@@ -282,7 +282,8 @@ BO={
  # Nuoc Tho, nam dai riu (PixelLab bf45b0ce-a7be-4106-b7fd-5c61c2074848, o 112; khong vu khi 6ff769d9-6cef-4a4e-b321-0fca8d092bee)
  'tho_riu':dict(
     dl='gen_ai/ket_qua/tho/nam_riu/dl', trang_thai='Idle', vfx='gen_ai/ket_qua/tho/vfx',
-    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','trung_don2']),
+    # 13/12: riu khai son moi (Vu_khi_moi) gan bang tools/doi_vu_khi_game.py --lat -> khong tu gan lai riu cu
+    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','trung_don2'],tu_lam=True),
     di=[['dung8']*3,['di16']*3,['chay16']*3],
     goc={},
     sach=('trung_don2','J1_riu_ngang','J1_riu_xuong','J1_riu_len','J2_riu_ngang','J2_riu_xuong_v3','J2_riu_len_v3',
@@ -486,6 +487,7 @@ def ghep_vu_khi(B):
     Ket qua o <dl>/Ghep/animations/<hoat canh>/<huong> (xem tools/vu_khi_lung.py)."""
     import vu_khi_lung as vk
     g=B['ghep']; dl=B['dl']; co=f"{dl}/{g.get('co',B['trang_thai'])}/rotations"; kh=f"{dl}/{g['khong']}"
+    if g.get('tu_lam'): return   # Ghep da lam rieng (vu khi moi, tools/doi_vu_khi_game.py)
     for a in g['anim']:
         for h in sorted(os.listdir(f'{kh}/animations/{a}')):
             ra=f'{dl}/Ghep/animations/{a}/{h}'

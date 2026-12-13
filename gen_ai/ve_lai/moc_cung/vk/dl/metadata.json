@@ -1,0 +1,65 @@
+{
+  "group_id": "81eb607c-e182-4ea0-a179-48c43c71aa7d",
+  "states": [
+    {
+      "character": {
+        "id": "fe334e9e-1926-4f18-a96a-2f0e81a013f2",
+        "name": "Idle",
+        "prompt": "young male forest archer of the Wood nation, chibi xianxia RPG hero, tanned skin, messy brown hair tied in a high spiky ponytail with a green leaf ribbon, green eyes, cream scarf, short green hooded cloak with leaf patterns, cream tunic with brown leather belt and straps, brown trousers and leather boots, empty hands, a wooden longbow and a quiver of green-fletched arrows carried on his back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:43:18.914817+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "d5cbc132-a753-4fea-a1b7-e2639a1bad04",
+        "name": "Vu khi moi",
+        "prompt": "young male forest archer of the Wood nation, chibi xianxia RPG hero, tanned skin, messy brown hair tied in a high spiky ponytail with a green leaf ribbon, green eyes, cream scarf, short green hooded cloak with leaf patterns, cream tunic with brown leather belt and straps, brown trousers and leather boots, empty hands, a large dark horn recurve war bow with both tips curling backward and a brown leather-wrapped grip carried on his back, and a quiver of green-fletched arrows carried on his back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T07:51:34.206685+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T07:52:43.250202"
+}

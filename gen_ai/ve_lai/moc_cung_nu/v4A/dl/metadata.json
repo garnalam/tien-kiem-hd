@@ -1,0 +1,36 @@
+{
+  "group_id": "1c79391d-2062-4a94-8c53-54cbddc6d2dd",
+  "states": [
+    {
+      "character": {
+        "id": "d270b8c3-94ec-4975-ada9-62e680bfa220",
+        "name": "Idle",
+        "prompt": "young female forest archer of the Wood nation, chibi xianxia RPG heroine, long brown hair in a high ponytail with a feather and jade beads, green headband, short green and cream leaf-layered tunic dress, leather bracers, brown boots, empty hands, a wooden longbow and a quiver of green-fletched arrows carried on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:56:59.309770+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T06:58:46.984427"
+}
