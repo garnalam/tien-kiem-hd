@@ -1,0 +1,36 @@
+{
+  "group_id": "af18251e-7afb-4430-b8be-092daaae9cdb",
+  "states": [
+    {
+      "character": {
+        "id": "8426943f-b5b5-4361-87ce-6d4faf079148",
+        "name": "Idle",
+        "prompt": "young female wood staff fighter of the Wood nation, chibi xianxia RPG heroine, long straight dark brown hair in a top bun with a white flower and green leaves, small green forehead jewel, light green hanfu robe with a darker green layered skirt and a cream front panel, brown leather belt, empty hands, a long plain wooden staff carried diagonally on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:56:59.291296+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T06:58:57.632294"
+}

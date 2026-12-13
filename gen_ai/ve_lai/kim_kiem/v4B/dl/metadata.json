@@ -1,0 +1,36 @@
+{
+  "group_id": "11418c07-ae67-464f-8532-e1e0dcd72b3d",
+  "states": [
+    {
+      "character": {
+        "id": "f2292b55-c0f1-4c38-8ace-4354da654954",
+        "name": "Idle",
+        "prompt": "young female imperial swordswoman of the Metal nation, chibi xianxia RPG heroine, long straight dark violet hair with side locks and an ornate golden crown with hanging gold tassels, white and silver plate armor with gold trim, golden shoulder guards, white and silver layered skirt panels with gold edges, silver greaves, empty hands, a broad straight jian sword with a gold guard carried diagonally on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:57:01.983866+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T06:58:59.872862"
+}

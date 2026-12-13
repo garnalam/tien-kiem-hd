@@ -1,0 +1,65 @@
+{
+  "group_id": "5a82ea62-b250-4f9b-8aad-265e9a052ca0",
+  "states": [
+    {
+      "character": {
+        "id": "d75d272c-d8df-4429-82fe-202f33f8908d",
+        "name": "Idle",
+        "prompt": "young female forest archer of the Wood nation, chibi xianxia RPG heroine, long brown hair in a high ponytail with a feather and jade beads, green headband, short green and cream leaf-layered tunic dress, leather bracers, brown boots, empty hands, a wooden longbow and a quiver of green-fletched arrows carried on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:56:59.346339+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "69bafead-8c1a-4d76-9c42-e20303d85670",
+        "name": "Vu khi moi",
+        "prompt": "young female forest archer of the Wood nation, chibi xianxia RPG heroine, long brown hair in a high ponytail with a feather and jade beads, green headband, short green and cream leaf-layered tunic dress, leather bracers, brown boots, empty hands, an elegant wooden longbow wrapped in a living green vine with small leaves and little white flowers, and a quiver of green-fletched arrows carried on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T07:51:34.264972+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T07:52:42.545795"
+}

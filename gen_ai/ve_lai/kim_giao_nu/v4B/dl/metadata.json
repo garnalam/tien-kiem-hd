@@ -1,0 +1,36 @@
+{
+  "group_id": "1ecef1f9-16dd-45fe-8c75-d670bff94f88",
+  "states": [
+    {
+      "character": {
+        "id": "0f5cbe23-891b-4c24-8742-2a637ae9954a",
+        "name": "Idle",
+        "prompt": "young female imperial spearwoman of the Metal nation, chibi xianxia RPG heroine, dark brown hair in a high bun with a golden crown and white plume, white and silver scale armor with gold trim and sun emblem, golden lion pauldron, navy tabard with gold sun, empty hands, ONE single long spear (only one) with a silver blade and one red tassel, carried diagonally on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:56:59.975349+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T07:00:38.122645"
+}

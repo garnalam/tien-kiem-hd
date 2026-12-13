@@ -1,0 +1,36 @@
+{
+  "group_id": "e8f9fe5e-fdbb-44c3-8563-712667d890e7",
+  "states": [
+    {
+      "character": {
+        "id": "5237876b-7098-49c5-8bcc-3ea9a47e1637",
+        "name": "Idle",
+        "prompt": "young male imperial swordsman of the Metal nation, chibi xianxia RPG hero, long silver-white hair with a tall golden crown and white plume, white and silver scale armor with gold trim and sun emblem, golden lion pauldron, navy tabard with gold sun, empty hands, a straight double-edged jian sword with a gold guard and white tassel carried on his back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:43:18.969656+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T06:45:33.512287"
+}

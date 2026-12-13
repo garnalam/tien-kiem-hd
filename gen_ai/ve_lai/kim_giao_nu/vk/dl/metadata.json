@@ -1,0 +1,65 @@
+{
+  "group_id": "a618f87e-bfc1-4785-9424-63e30be31229",
+  "states": [
+    {
+      "character": {
+        "id": "e35475f5-b7ea-498b-850f-218152b3219a",
+        "name": "Idle",
+        "prompt": "young female imperial spearwoman of the Metal nation, chibi xianxia RPG heroine, dark brown hair in a high bun with a golden crown and white plume, white and silver scale armor with gold trim and sun emblem, golden lion pauldron, navy tabard with gold sun, empty hands, ONE single long spear (only one) with a silver blade and one red tassel, carried diagonally on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T06:57:00.191488+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "191b9fcd-b0ec-4f1f-b6f2-b0add539650f",
+        "name": "Vu khi moi",
+        "prompt": "young female imperial spearwoman of the Metal nation, chibi xianxia RPG heroine, dark brown hair in a high bun with a golden crown and white plume, white and silver scale armor with gold trim and sun emblem, golden lion pauldron, navy tabard with gold sun, empty hands, ONE single slender silver spear (only one) with a thin silver shaft, a long narrow needle-like silver spearhead and a white silk tassel, carried diagonally on her back, beautiful delicate oval face, large sparkling eyes with white highlights set close together near the center of the face, small nose, small pink mouth, soft blush",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T07:51:34.831987+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T07:52:42.344721"
+}
