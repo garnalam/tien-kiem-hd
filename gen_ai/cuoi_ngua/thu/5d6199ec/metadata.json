@@ -1,0 +1,36 @@
+{
+  "group_id": "245e5995-80e6-44a2-b7d8-d77663e619bc",
+  "states": [
+    {
+      "character": {
+        "id": "5d6199ec-14e1-4174-a6d6-86d3a992a5fa",
+        "name": "Idle",
+        "prompt": "chestnut brown war horse of ancient China, red saddle cloth with gold trim, black leather saddle with stirrups, bridle and reins, dark mane and tail, chibi xianxia RPG style, no rider",
+        "size": {
+          "width": 136,
+          "height": 136
+        },
+        "template_id": "horse",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-12T21:51:19.056892+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T21:54:16.142187"
+}

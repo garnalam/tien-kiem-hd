@@ -1,0 +1,83 @@
+{
+ "kim_giao": {
+  "goc": "62532e80-3ec4-4476-8351-bc38957b7b68",
+  "ngoi": "ea0dc646-1149-4642-b7a1-f158c96134d6"
+ },
+ "kim_kiem": {
+  "goc": "95a6279a-7bbf-4321-8bf4-c7ae88a2e2af",
+  "ngoi": "089f25ad-d684-40a5-8cdb-cc62d5f96a2b"
+ },
+ "moc_cung": {
+  "goc": "016101cd-3e9b-4d3c-91db-ec6dbef665a3",
+  "ngoi": "3daa32fd-d8bb-411a-87cc-3d4f624532f3"
+ },
+ "moc_gay": {
+  "goc": "bb0745bf-4ebf-476c-af6a-aa75d6e789d8",
+  "ngoi": "81836760-ae53-4eed-a79e-62d4958f97d4"
+ },
+ "thuy_truong": {
+  "goc": "9d6bdaee-293f-4322-8c62-b1a15b6adbf0",
+  "ngoi": "cdc01415-5efb-419e-9994-de505b0956a7"
+ },
+ "thuy_quat": {
+  "goc": "9c9d1d55-cb94-4499-a17e-21797e0df69c",
+  "ngoi": "addd6838-5bbb-4d17-b538-4a8ec072de48"
+ },
+ "hoa_dai_dao": {
+  "goc": "2999b80b-9a7d-4753-ba38-14e372e51250",
+  "ngoi": "b1b72e09-8081-46be-bf10-2047256fc247"
+ },
+ "hoa_tieu4": {
+  "goc": "09439b9e-4450-4d19-b27a-29d11e2b22ab",
+  "ngoi": "f88e06e7-dd90-4d83-8383-9827d9c7a28a"
+ },
+ "tho_riu": {
+  "goc": "5e25178d-8f04-4d7e-9d06-bcc382c9d442",
+  "ngoi": "b3d2e672-9f27-436b-a335-db17ff730c01"
+ },
+ "tho_dan_nu": {
+  "goc": "6c5e0a29-b43b-4548-9c9b-73ccf5e07ef0",
+  "ngoi": "39fdc77a-bac1-481e-ad6c-752f3a472f77"
+ },
+ "tho_dan_nam": {
+  "goc": "035ccabb-c1f5-4fc3-9397-046e4a127962",
+  "ngoi": "2871d55f-db34-4519-b200-2c0ac2392e90"
+ },
+ "kim_giao_nu": {
+  "goc": "1713770b-0f5b-470a-88f2-daad9ea364e2",
+  "ngoi": "832eb7e8-d30f-4082-8384-c6fc3415c55a"
+ },
+ "kim_kiem_nam": {
+  "goc": "4aa9f4c8-c0dd-44bb-a806-06ff792cf975",
+  "ngoi": "dbbd73b0-21ab-4c7b-8df1-961d99fd100e"
+ },
+ "moc_cung_nu": {
+  "goc": "9d9af13b-1cf7-4bcd-aaf9-92eabe4067cf",
+  "ngoi": "a9ce0aaf-3d27-4e97-b1c7-17ce0e50e399"
+ },
+ "moc_gay_nam": {
+  "goc": "7a0b56d9-840a-4ddd-be0c-f02a611267cd",
+  "ngoi": "26775944-035f-4152-b4ad-02de56002e3b"
+ },
+ "thuy_truong_nu": {
+  "goc": "d5b34a74-7cc6-497b-88fe-552924d16be2",
+  "ngoi": "6a3c5cb6-4e6a-4439-8e21-eb9890bb4812"
+ },
+ "thuy_quat_nam": {
+  "goc": "e07582b2-b9e5-405f-bb5f-711ebed381e0",
+  "ngoi": "b70ea566-d5bf-4618-96d8-c936511c85e4"
+ },
+ "hoa_dai_dao_nu": {
+  "goc": "6400e0a1-2b5b-47df-835f-bbbcf3a71722",
+  "ngoi": "38aca696-35e1-418a-893a-8d44970c8157"
+ },
+ "hoa_tieu4_nam": {
+  "goc": "fbdbcb9c-f00c-41d4-8af9-104476b33fe3",
+  "ngoi": "8673ba2c-9aab-4c2a-ac34-6f307dec68db"
+ },
+ "tho_riu_nu": {
+  "goc": "ef383b3e-c1fd-4b30-b012-319ebd5bf21b",
+  "ngoi": "8489a9dc-98ff-4684-9acb-9d23a3106b5f"
+ },
+ "_ngua": "450302de-0c61-4dd6-aa09-a9439e58b483"
+}

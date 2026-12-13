@@ -8,6 +8,8 @@ var man: ColorRect
 var chu: Label
 var dang := false
 var gio_chu := 0.0
+var bo_hinh := ""         # nhân vật đang chọn (F2), giữ qua các bản đồ
+var cuoi := false         # đang cưỡi ngựa
 
 
 func _ready() -> void:
