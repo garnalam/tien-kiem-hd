@@ -9,7 +9,7 @@ Game nhập vai hành động HD-2D làm bằng **Godot 4.7.2** (nhân vật pix
 4. Chạy bằng trình vẽ **Vulkan** (Forward+). Không dùng D3D12: từng làm treo máy.
    Dòng lệnh: `Godot --path . --rendering-driver vulkan`
 
-Trong game: **F2** đổi nhân vật (10 phái Kim, Mộc, Thủy, Hỏa, Thổ, mỗi phái nam + nữ), J đánh thường (J → JJ → JJJ), K chiêu.
+Trong game: **F2** đổi nhân vật (10 phái Kim, Mộc, Thủy, Hỏa, Thổ, mỗi phái nam + nữ), J đánh thường (J → JJ → JJJ), K chiêu, **1–5** kỹ năng trên thanh, **B** bảng kỹ năng (nâng bậc, đặt chiêu lên thanh).
 
 ## Thư mục
 | Thư mục | Nội dung |

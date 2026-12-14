@@ -33,6 +33,7 @@ var treo := 0.0       # bị nhốt trong bong bóng nước, lơ lửng ở đ�
 var cao_treo := 0.0
 var cham := 0.0        # bị làm chậm (lốc băng Thủy quạt)
 var troi := 0.0       # bị dây leo trói chân: đứng yên, không đánh được
+var hieu := {}        # hiệu ứng xấu từ kỹ năng: loại -> {con, luc, nhip} (gay_hieu_ung)
 var cao_nhay := 0.0
 var cao := 0.0        # đang bị hất cao bao nhiêu
 var vy := 0.0
@@ -108,6 +109,7 @@ func _physics_process(delta: float) -> void:
 		hinh.position.x = 0.06 if int(dung * 60.0) % 2 == 0 else -0.06
 		return
 	hinh.position.x = 0.0
+	_dem_hieu_ung(delta)
 	if troi > 0.0 and cao <= 0.0:
 		troi -= delta
 		velocity = Vector3.ZERO
@@ -117,7 +119,7 @@ func _physics_process(delta: float) -> void:
 	if cham > 0.0:
 		cham -= delta
 		that *= 0.4
-		vl.set_shader_parameter("bong", 0.45 if cham > 0.0 else 0.0)
+	_to_mau()
 	delta *= that
 	dong_ho += delta
 	nhip += delta
@@ -286,13 +288,21 @@ func trung_don(luong: float, luc: Vector3, to := false) -> bool:
 		luong *= 1.25
 		vy = -16.0 if to else maxf(vy, 3.4)
 	# Đã giơ tay chớp đỏ thì đòn nhẹ không ngắt được, phải né hoặc đánh nặng
+	# Kỹ năng: buff / nội tại của người đánh, quái bị phá giáp chịu thêm
+	luong *= nguoi.he_so_sat(self)
+	if hieu.has("pha_giap"):
+		luong *= 1.0 + hieu.pha_giap.luc
 	var li := _dang_chop() and not to and mau > luong
 	mau -= luong
 	if not li:
 		day = luc
 	_nhin(-luc.x)
 	tran.hien_so(position + Vector3(0, so.cao - 2.0 + cao, 0), str(roundi(luong)), Color(1.0, 0.9, 0.35) if to else Color.WHITE, 1.4 if to else 1.0)
-	tran.no(position + Vector3(0, so.cao * 0.4 + cao, 0.3) + luc * 0.04, 0.6)
+	# Tia trúng đòn: đòn thường màu gốc, chiêu vũ khí thì mang màu chiêu (lửa)
+	if nguoi.mau_no_kn.a > 0.0:
+		tran.no(position + Vector3(0, so.cao * 0.4 + cao, 0.3) + luc * 0.04, 0.6, nguoi.mau_no_kn, 1.0)
+	else:
+		tran.no(position + Vector3(0, so.cao * 0.4 + cao, 0.3) + luc * 0.04, 0.6)
 	vl.set_shader_parameter("trang", 1.0)
 	create_tween().tween_method(DUNG_HINH.chinh.bind(vl, "trang"), 1.0, 0.0, 0.18)
 	dung = 0.07 if to else 0.035
@@ -304,4 +314,110 @@ func trung_don(luong: float, luc: Vector3, to := false) -> bool:
 		collision_layer = 0
 		tran.quai_chet(self)
 	_ve_thanh()
+	nguoi.da_trung_quai(self, luong)
 	return true
+
+
+# ---------------- Hiệu ứng xấu của kỹ năng (docs/he_thong_ky_nang.md mục 2) ----------------
+
+const MAU_HIEU := {
+	"dot": Color(1.0, 0.5, 0.15), "chay_mau": Color(0.95, 0.15, 0.2), "doc": Color(0.45, 0.95, 0.3),
+	"pha_giap": Color(0.95, 0.85, 0.4), "cham": Color(0.45, 0.8, 1.0), "dong_bang": Color(0.6, 0.9, 1.0),
+	"choang": Color(1.0, 0.95, 0.5), "day_lui": Color(0.95, 0.8, 0.5),
+}
+const MAT_MAU := ["dot", "chay_mau", "doc"]   # mất máu mỗi NHIP_DOT giây, luc = máu mỗi lần
+const NHIP_DOT := 0.5
+const TEN_HIEU := {
+	"dot": "Đốt", "chay_mau": "Chảy máu", "doc": "Trúng độc", "pha_giap": "Phá giáp", "cham": "Chậm",
+	"dong_bang": "Đóng băng", "choang": "Choáng",
+}
+
+
+## Gây hiệu ứng xấu: dot / chay_mau / doc (mất máu theo nhịp), pha_giap (chịu thêm luc phần sát thương),
+## cham, dong_bang, choang (đứng yên), day_lui (luc = sức đẩy). Gây lại thì lấy thời gian và sức mạnh lớn hơn.
+func gay_hieu_ung(loai: String, giay: float, luc: float) -> void:
+	if not con_song():
+		return
+	match loai:
+		"cham":
+			lam_cham(giay)
+		"dong_bang":
+			lam_cham(giay + 1.0)
+			troi_chan(giay)
+		"choang":
+			troi_chan(giay)
+		"day_lui":
+			var v := position - nguoi.position
+			v.y = 0.0
+			day = v.normalized() * luc
+			return
+	var moi := not hieu.has(loai)
+	var cu: Dictionary = hieu.get(loai, {"con": 0.0, "luc": 0.0, "nhip": NHIP_DOT})
+	hieu[loai] = {"con": maxf(cu.con, giay), "luc": maxf(cu.luc, luc), "nhip": cu.nhip}
+	if moi and TEN_HIEU.has(loai):
+		tran.hien_so(position + Vector3(0, so.cao - 1.6 + cao, 0), TEN_HIEU[loai], MAU_HIEU[loai], 0.8)
+
+
+func dang_bi(loai: String) -> bool:
+	return hieu.has(loai)
+
+
+func _dem_hieu_ung(delta: float) -> void:
+	if hieu.is_empty() or not con_song():
+		return
+	for loai: String in hieu.keys():
+		var h: Dictionary = hieu[loai]
+		h.con -= delta
+		if loai in MAT_MAU:
+			h.nhip -= delta
+			if h.nhip <= 0.0:
+				h.nhip += NHIP_DOT
+				_mat_mau(h.luc, MAU_HIEU[loai])
+				if loai == "doc":
+					nguoi.hoi_mau(h.luc * 0.3)   # Mộc: độc kèm hút máu
+				if not con_song():
+					return
+		if h.con <= 0.0:
+			hieu.erase(loai)
+
+
+## Mất máu vì hiệu ứng: không văng, không ngắt đòn.
+func _mat_mau(luong: float, mau_chu: Color) -> void:
+	mau -= luong
+	tran.hien_so(position + Vector3(0, so.cao - 2.0 + cao, 0), str(roundi(luong)), mau_chu, 0.8)
+	_ve_thanh()
+	if mau <= 0.0:
+		collision_layer = 0
+		_doi(CHET)
+		tran.quai_chet(self)
+		_ve_thanh()
+
+
+## Màu phủ người theo hiệu ứng đang dính (băng, lửa, độc, máu).
+func _to_mau() -> void:
+	var m := ""
+	if cham > 0.0:
+		m = "cham"
+	else:
+		for loai: String in ["dot", "doc", "chay_mau"]:
+			if hieu.has(loai):
+				m = loai
+				break
+	if m == "":
+		vl.set_shader_parameter("bong", 0.0)
+		return
+	var nhap := 0.5 + 0.5 * sin(nhip * 10.0)
+	vl.set_shader_parameter("bong_mau", Color(0.35, 0.7, 1.0) if m == "cham" else MAU_HIEU[m])
+	vl.set_shader_parameter("bong", 0.45 if m == "cham" else 0.2 + 0.2 * nhap)
+
+
+## Đòn đao nặng: ép bẹp mạnh hơn rồi nảy lại (luc 0..1), hình giật lùi theo hướng chém.
+func bep(luc: float, huong_x: float) -> void:
+	if not con_song():
+		return
+	hinh.scale = co_goc * Vector3(1.0 + 0.4 * luc, 1.0 - 0.32 * luc, 1.0)
+	var tw := create_tween()
+	tw.tween_property(hinh, "scale", co_goc, 0.32).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+	var x0 := hinh.position.x
+	hinh.position.x = x0 + signf(huong_x) * 0.25 * luc
+	create_tween().tween_property(hinh, "position:x", x0, 0.16).set_ease(Tween.EASE_OUT)

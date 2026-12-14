@@ -24,9 +24,16 @@ var cao := 1.0               # độ cao tâm hình lúc bay
 var no_cuoi := false
 var co := 1.0               # phóng to hình bay
 var no_anh := ""            # "vang": chớp nổ vàng kim (chiêu K Kim giáo) thay cho chớp thường
+var ve := false             # bay hết tầm thì quay về tay người ném (rìu bay), lượt về trúng lại được
+var fps_hinh := 20.0        # tốc độ chạy khung hình (rìu xoay tít thì nhanh hơn)
+var hu := {}                # hiệu ứng gây cho con trúng (theo dữ liệu chiêu)
+var bac := 1
+var an := 0                 # gắn bao nhiêu tầng ấn hệ he_an cho con trúng
+var he_an := ""
 var tran: Node3D
 var nguoi: CharacterBody3D
 var da_trung := {}
+var dang_ve := false
 var di := 0.0
 var t := 0.0
 var hinh: Sprite3D
@@ -55,7 +62,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	t += delta
-	hinh.frame = int(t * 20.0) % so
+	hinh.frame = int(t * fps_hinh) % so
+	if dang_ve:
+		if not is_instance_valid(nguoi):
+			queue_free()
+			return
+		var vv := nguoi.position - position
+		vv.y = 0.0
+		if vv.length() < 0.9 or t > 4.0:
+			queue_free()
+			return
+		huong = vv.normalized()
 	position += huong * toc * delta
 	di += toc * delta
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
@@ -66,6 +83,10 @@ func _physics_process(delta: float) -> void:
 		da_trung[q] = true
 		if q.trung_don(sat * randf_range(0.9, 1.15), huong * day, nga or hat):
 			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			if not hu.is_empty():
+				tran.gay_hieu_ung(q, hu, bac)
+			if an > 0 and q.con_song():
+				tran.gan_an(q, he_an, an)
 			if hat:
 				q.hat_tung(8.5)
 			tran.rung(0.22 if xuyen else 0.08)
@@ -76,7 +97,12 @@ func _physics_process(delta: float) -> void:
 		if not xuyen:
 			queue_free()
 			return
-	if di >= tam_xa:
+	if di >= tam_xa and ve and not dang_ve:
+		dang_ve = true
+		da_trung.clear()
+		tran.rung(0.15)
+		return
+	if di >= tam_xa and not dang_ve:
 		if no_cuoi:
 			tran.vong_chan_tho(position)
 		if no_anh == "vang":

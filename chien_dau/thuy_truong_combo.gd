@@ -11,6 +11,7 @@ const KHI := "thuy_khi"
 const ROI := "thuy"
 const CHIEU := "thuy_lao"
 const PHEP_JJ := true
+const BAN_XA := true   # J tầm xa hết: đứng yên bắn cầu nước / cột nước / rồng nước, không có đòn cận chiến
 const MAU := Color(0.45, 0.85, 1.3)
 
 const DON := [

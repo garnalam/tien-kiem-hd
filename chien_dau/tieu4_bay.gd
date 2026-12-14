@@ -8,9 +8,19 @@ extends Node3D
 ##   "banh" K "Bánh xe lửa": rời tay còn trơn (tieu4_tran.png), bay ra một đoạn thì bùng lửa thành lưỡi cưa lửa
 ##          (tieu4_banh.png, hiệu ứng PixelLab), lăn sát đất để lại lửa cháy (tieu4_dat.png), tới đích xoáy tại chỗ,
 ##          rồi bay về; gần tới tay thì tắt lửa. Người ném giữ dáng tay vươn ra tới khi phi tiêu về (nhan_vat.gd).
+##   Kỹ năng nhánh Tiêu (ky_nang/du_lieu.gd, khóa tieu4 trong chuoi):
+##   "nay"    Liệt Hỏa Phần Kim: bay thẳng vào con gần nhất, trúng thì nảy sang con kế (so_nay con, trong tam_nay m), rồi về tay.
+##   "cua"    Liệt Hỏa Phần Tâm: vọt cao thành vòng cung, cắm xuống chỗ nhắm (dich_dat), xoáy tại chỗ như lưỡi cưa lửa
+##            gio_xoay giây (cứa liên tục), rồi về tay.
+##   "quanh"  Vạn Thiên Kiếp Hỏa: nhiều phi tiêu bay vòng quanh người, vòng nở dần từ r_dau tới r_cuoi
+##            trong gio_quay giây, rồi cùng phóng ra xa (xa) và bay về.
+##   "khien"  Hỏa Vũ Hộ Thân: phi tiêu bay vòng sát người như khiên trong gio_quay giây, cứa con nào áp sát.
+##   anh / co: đổi hình bay (vd "tieu4_banh" = phi tiêu bốc lửa) và phóng to.
 ## Hình xoay sẵn 16 góc (tools/ve_tieu4.py), xoay đúng điểm ảnh.
 
 const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
+const HOA_AN := preload("res://chien_dau/hoa_an.gd")
+const BONG_MO := preload("res://chien_dau/bong_mo.gdshader")
 const MAU := Color(1.0, 0.55, 0.25)
 const PX := 0.04375          # một pixel hình theo chiều đứng (m)
 
@@ -25,8 +35,23 @@ var nhan_xoay := 0.4         # mỗi nhát cứa lúc xoáy tại chỗ, tính t
 var nhan_ve := 0.8           # lượt về, tính theo sat
 var hat := false             # trúng thì hất tung
 var nga := false             # trúng thì quái ngã
+var hieu_ung := {}           # kỹ năng: hiệu ứng xấu gây lên con trúng trên đường bay (vd đốt), theo bậc bac
+var bac := 1
 var ban_kinh := 0.9
 var cao := 1.0               # độ cao tâm phi tiêu lúc bay
+var anh := ""                # hình bay riêng (rỗng: theo kieu)
+var co := 1.0                # phóng to hình
+var dich_dat := Vector3.INF  # "cua": chỗ cắm xuống
+var cao_nhay := 2.4          # "cua": vọt cao bao nhiêu (m)
+var so_nay := 3              # "nay": nảy qua mấy con
+var tam_nay := 6.0
+var thu := 0                 # "quanh"/"khien": phi tiêu thứ mấy trong so_cung chiếc
+var so_cung := 1
+var r_dau := 1.0
+var r_cuoi := 1.0
+var gio_quay := 1.0
+var toc_quay := 9.0          # rad/giây
+var nhan_quay := 0.35        # mỗi nhát cứa lúc bay vòng, tính theo sat
 var tran: Node3D
 var nguoi: CharacterBody3D
 
@@ -47,11 +72,29 @@ var cu := Vector3.ZERO
 var vong: Sprite3D           # K: vòng lửa quanh chỗ xoáy (PixelLab)
 var vong_co := Vector3.ONE
 var da_phut := false
+var goc_dau := 0.0
+var hoi_cat := {}            # con nào vừa bị cứa lúc bay vòng: tới lúc nào mới cứa lại
+var muc: Node3D              # "nay": con đang bay tới
+var da_nay := {}
+var dang_ve := false
+# Class Hỏa Tiêu (combo như Đao Hỏa): trúng thì gắn Hỏa ấn (an), kích nổ ấn (no_an: phần sát thương thêm mỗi tầng),
+# ép bẹp (bep), khựng cảnh (dung); lượt về kéo quái về phía người (keo, mét); rời chỗ xoáy thì hất tung (hat_cuoi)
+var an := 0
+var no_an := 0.0
+var bep := 0.0
+var dung := 0.0
+var keo := 0.0
+var hat_cuoi := 0.0
+var vet := true              # vệt sáng bám theo đường bay (lõi trắng vàng, viền cam đỏ)
+var t_vet := 0.0
 
 
 func _ready() -> void:
 	goc = Vector3(position.x, 0, position.z)
 	dich = goc + huong * xa
+	if dich_dat != Vector3.INF:
+		dich = Vector3(dich_dat.x, 0, dich_dat.z)
+	goc_dau = atan2(huong.z, huong.x)
 	position = goc
 	cu = goc
 	match kieu:
@@ -60,14 +103,23 @@ func _ready() -> void:
 			hinh_tran = _hinh("tieu4_tran")
 			hinh.visible = false
 			cao = 24 * PX            # lưỡi cưa lăn sát đất (tâm cao 24 px như ảnh duyệt)
+		"cua":
+			hinh = _hinh("tieu4_banh")
 		_:
-			hinh = _hinh("tieu4_xoay")
+			hinh = _hinh(anh if anh != "" else "tieu4_xoay")
+	hinh.scale *= co
 	den = OmniLight3D.new()
 	den.light_color = MAU
 	den.light_energy = 1.4
-	den.omni_range = 3.0 if kieu == "j" else 4.5
+	den.omni_range = 3.0 if kieu in ["j", "khien", "quanh", "nay"] else 4.5
 	add_child(den)
 	_dat_cao(cao)
+	if kieu == "nay":
+		muc = _con_ke(goc, xa, true)
+		if muc == null:
+			kieu = "j"       # không có ai để nảy: ném thẳng như thường
+	if kieu in ["quanh", "khien"]:
+		_bay_vong(0.0)
 
 
 func _hinh(ten: String) -> Sprite3D:
@@ -86,9 +138,20 @@ func _dat_cao(y: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	t += delta
+	if vet and kieu != "khien":
+		t_vet -= delta
+		if t_vet <= 0.0:
+			t_vet = 0.03
+			_de_vet()
+	if kieu in ["quanh", "khien"]:
+		_bay_vong(delta)
+		return
+	if kieu == "nay":
+		_nay(delta)
+		return
 	var t_ve := t - gio_di - gio_xoay
 	# Hình xoay: lưỡi cưa theo nhịp hiệu ứng (20 khung/giây), phi tiêu thường xoay nhanh hơn
-	var k := int(t * (20.0 if kieu == "banh" else 34.0)) % 16
+	var k := int(t * (20.0 if kieu in ["banh", "cua"] else 34.0)) % 16
 	hinh.frame = k
 	if hinh_tran:
 		hinh_tran.frame = k
@@ -97,7 +160,11 @@ func _physics_process(delta: float) -> void:
 		position = goc.lerp(dich, 1.0 - (1.0 - u) * (1.0 - u))
 		if kieu == "dat":
 			_dat_cao(lerpf(1.0, 0.85, u))
-		_trung(trung_di, sat, huong)
+		if kieu == "cua":   # vòng cung: vọt lên rồi cắm xuống, chưa cứa ai trên không
+			position = goc.lerp(dich, u)
+			_dat_cao(lerpf(1.0, 24 * PX, u) + sin(u * PI) * cao_nhay)
+		else:
+			_trung(trung_di, sat, huong)
 	elif t_ve < 0.0:
 		position = dich
 		if not da_toi:
@@ -109,8 +176,23 @@ func _physics_process(delta: float) -> void:
 			_cua()
 		if vong:
 			vong.frame = int(t * 24.0) % 16
-			_hut(delta)
+			if kieu == "banh":
+				_hut(delta)
+		if kieu == "cua" and int(t * 6.0) != int((t - delta) * 6.0):
+			_lua_dat(dich + Vector3(randf_range(-1.2, 1.2), 0, randf_range(-0.7, 0.7)))
 	else:
+		if kieu == "cua" and not da_phut:
+			da_phut = true
+			_tat_vong()
+			_dat_cao(1.0)
+			if hat_cuoi > 0.0:   # lưỡi cưa bật khỏi đất: lửa phụt, hất tung mọi con trong vòng
+				_bung(dich + Vector3(0, 0.8, 0.05), 1.3)
+				tran.rung(0.45)
+				for q: Node3D in get_tree().get_nodes_in_group("quai"):
+					var vh := q.position - dich
+					vh.y = 0.0
+					if q.con_song() and vh.length() < 2.2 and _danh(q, sat * randf_range(0.95, 1.15), (vh.normalized() if vh.length() > 0.2 else huong) * 3.0, true):
+						q.hat_tung(hat_cuoi)
 		if kieu == "banh" and not da_phut:
 			da_phut = true
 			_phut_lua()
@@ -160,8 +242,21 @@ func _toi() -> void:
 			v.y = 0.0
 			if q.con_song() and v.length() < 2.0:
 				var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
-				if q.trung_don(sat * randf_range(0.9, 1.15), h * 9.0, true):
+				if _danh(q, sat * randf_range(0.9, 1.15), h * 9.0, true):
 					nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+	elif kieu == "cua":
+		_bung(dich + Vector3(0, 0.6, 0.05), 1.2)
+		tran.song_dat(dich, 1.4)
+		tran.rung(0.35)
+		_vong_lua()
+		for q: Node3D in get_tree().get_nodes_in_group("quai"):
+			var v := q.position - dich
+			v.y = 0.0
+			if q.con_song() and v.length() < 1.8:
+				if _danh(q, sat * randf_range(0.9, 1.15), (v.normalized() if v.length() > 0.2 else huong) * 7.0, true):
+					nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+					if not hieu_ung.is_empty():
+						tran.gay_hieu_ung(q, hieu_ung, bac)
 	elif kieu == "banh":
 		for i in 4:
 			var g := TAU * i / 4.0 + 0.6
@@ -210,9 +305,52 @@ func _phut_lua() -> void:
 		v.y = 0.0
 		if q.con_song() and v.length() < 2.7:
 			var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
-			if q.trung_don(sat * randf_range(0.95, 1.15), h * 5.0, true):
+			if _danh(q, sat * randf_range(0.95, 1.15), h * 5.0, true):
 				nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
 				q.hat_tung(8.0)
+
+
+## Một nhát trúng của phi tiêu: kích nổ / gắn Hỏa ấn, ép bẹp, khựng cảnh. Trả về như trung_don.
+func _danh(q: Node3D, luong: float, h: Vector3, nga_hat: bool) -> bool:
+	if no_an > 0.0:
+		var so_an := HOA_AN.lay(q)
+		if so_an > 0:
+			luong *= 1.0 + no_an * so_an
+			tran._no_an(q.position, so_an, MAU)
+	if not q.trung_don(luong, h, nga_hat):
+		return false
+	if an > 0 and q.con_song():
+		HOA_AN.gan(q, an)
+	if bep > 0.0:
+		q.bep(bep, signf(h.x) if absf(h.x) > 0.05 else 1.0)
+	if dung > 0.0:
+		tran.dung_hinh(dung)
+	return true
+
+
+## Vệt sáng theo đường bay: bóng phi tiêu cộng sáng, trắng vàng ở gần, ngả cam đỏ rồi tắt.
+func _de_vet() -> void:
+	var b := Sprite3D.new()
+	b.texture = hinh.texture
+	b.hframes = hinh.hframes
+	b.frame = hinh.frame
+	b.pixel_size = hinh.pixel_size
+	b.scale = hinh.scale * 0.92
+	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var vl := ShaderMaterial.new()
+	vl.shader = BONG_MO
+	vl.set_shader_parameter("anh", b.texture)
+	vl.set_shader_parameter("bong_mau", Color(1.0, 0.92, 0.6))
+	vl.set_shader_parameter("mo", 0.75)
+	b.material_override = vl
+	b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	tran.add_child(b)
+	b.global_position = hinh.global_position + Vector3(0, 0, -0.04)
+	var tw := b.create_tween().set_parallel()
+	tw.tween_method(DUNG_HINH.chinh.bind(vl, "mo"), 0.75, 0.0, 0.22).set_ease(Tween.EASE_IN)
+	tw.tween_method(func(c: Color) -> void: vl.set_shader_parameter("bong_mau", c), Color(1.0, 0.92, 0.6), Color(1.0, 0.35, 0.12), 0.22)
+	tw.tween_property(b, "scale", b.scale * 0.6, 0.22)
+	tw.chain().tween_callback(b.queue_free)
 
 
 ## Trúng quái trên đường bay; mỗi lượt (đi, về) mỗi con chỉ trúng một lần.
@@ -223,8 +361,15 @@ func _trung(da: Dictionary, luong: float, h: Vector3) -> void:
 		if da.has(q) or not q.con_song() or v.length() > ban_kinh + 0.35:
 			continue
 		da[q] = true
-		if q.trung_don(luong * randf_range(0.9, 1.15), h * 6.0, nga or hat):
+		if keo > 0.0 and da == trung_ve:   # lượt về: kéo quái về phía người (dọn đường cho đòn cận chiến)
+			var vk: Vector3 = nguoi.position - q.position
+			vk.y = 0.0
+			if vk.length() > 1.4:
+				q.create_tween().tween_property(q, "position", q.position + vk.normalized() * minf(keo, vk.length() - 1.4), 0.18).set_ease(Tween.EASE_OUT)
+		if _danh(q, luong * randf_range(0.9, 1.15), h * 6.0, nga or hat):
 			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			if not hieu_ung.is_empty():
+				tran.gay_hieu_ung(q, hieu_ung, bac)
 			if hat:
 				q.hat_tung(8.5)
 			tran.rung(0.12)
@@ -233,7 +378,7 @@ func _trung(da: Dictionary, luong: float, h: Vector3) -> void:
 
 ## Xoáy tại chỗ: cứa mọi con đứng sát.
 func _cua() -> void:
-	var r := 1.6 if kieu == "banh" else 1.4
+	var r := 1.8 if kieu == "cua" else 1.6 if kieu == "banh" else 1.4
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
 		var v := q.position - position
 		v.y = 0.0
@@ -242,6 +387,8 @@ func _cua() -> void:
 		var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
 		if q.trung_don(sat * nhan_xoay * randf_range(0.9, 1.15), h * 2.5, false):
 			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.5)
+			if kieu == "cua" and not hieu_ung.is_empty():
+				tran.gay_hieu_ung(q, hieu_ung, bac)
 			tran.no(q.position + Vector3(0, 0.9, -0.2), 0.4, MAU.lightened(0.15))
 
 
@@ -268,6 +415,114 @@ func _lua_dat(cho: Vector3) -> void:
 	var tw := s.create_tween()
 	tw.tween_property(s, "frame", 15, 16.0 / 20.0).from(0)
 	tw.tween_callback(s.queue_free)
+
+
+## Vòng lửa quanh chỗ phi tiêu xoáy (hoa_tieu_k_vong, hình của chiêu K), mọc từ nhỏ ra.
+func _vong_lua() -> void:
+	vong = DUNG_HINH.tao("hoa_tieu_k_vong", 4, 4, false)
+	vong.material_override.set_shader_parameter("phat", 1.2)
+	vong.offset = Vector2(105 * 0.5 - 53.0, 56.0 - 78 * 0.5)
+	vong.position = Vector3(dich.x, 0.02, dich.z - 0.02)
+	vong.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	vong_co = vong.scale * 1.3
+	vong.scale = vong_co * Vector3(0.2, 0.2, 1.0)
+	tran.add_child(vong)
+	vong.create_tween().tween_property(vong, "scale", vong_co, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _tat_vong() -> void:
+	if vong:
+		var tw := vong.create_tween()
+		tw.tween_property(vong, "scale", vong_co * Vector3(1.2, 0.05, 1.0), 0.15)
+		tw.tween_callback(vong.queue_free)
+		vong = null
+
+
+## "quanh" / "khien": bay vòng quanh người; hết gio_quay thì "quanh" phóng ra xa rồi về như ném thường.
+func _bay_vong(delta: float) -> void:
+	var u := clampf(t / gio_quay, 0.0, 1.0)
+	var r := lerpf(r_dau, r_cuoi, u * (2.0 - u))
+	var g := goc_dau + toc_quay * t
+	var tam := Vector3(nguoi.position.x, 0, nguoi.position.z)
+	position = tam + Vector3(cos(g), 0, sin(g) * 0.75) * r
+	hinh.frame = int(t * 34.0) % 16
+	if delta <= 0.0:
+		return
+	for q: Node3D in get_tree().get_nodes_in_group("quai"):
+		var v := q.position - position
+		v.y = 0.0
+		if not q.con_song() or v.length() > ban_kinh + 0.35 or hoi_cat.get(q, 0.0) > t:
+			continue
+		hoi_cat[q] = t + 0.3
+		if q.trung_don(sat * nhan_quay * randf_range(0.9, 1.15), (q.position - tam).normalized() * 4.0, false):
+			if an > 0 and q.con_song() and HOA_AN.dem(q) < an:
+				HOA_AN.gan(q, 1)
+			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.4)
+			if not hieu_ung.is_empty():
+				tran.gay_hieu_ung(q, hieu_ung, bac)
+			tran.no(q.position + Vector3(0, 0.9, -0.2), 0.35, MAU.lightened(0.15))
+	if t >= gio_quay:
+		if kieu == "quanh" and xa > 0.0:
+			# cả bão phi tiêu cùng bung ra theo hướng đang bay, rồi về tay
+			kieu = "j"
+			huong = Vector3(cos(g), 0, sin(g)).normalized()
+			goc = Vector3(position.x, 0, position.z)
+			dich = goc + huong * xa
+			t = 0.0
+			_bung(position + Vector3(0, cao, 0.05), 0.6)
+		else:
+			_bung(position + Vector3(0, cao, 0.05), 0.5)
+			queue_free()
+
+
+## Con còn sống gần nhất trong tầm chưa bị nảy trúng; truoc_mat: ưu tiên con ở phía trước hướng ném.
+func _con_ke(tu: Vector3, tam: float, truoc_mat := false) -> Node3D:
+	var tot: Node3D = null
+	var gan := INF
+	for q: Node3D in get_tree().get_nodes_in_group("quai"):
+		if not q.con_song() or da_nay.has(q):
+			continue
+		var v := q.position - tu
+		v.y = 0.0
+		var d := v.length()
+		if d > tam:
+			continue
+		if truoc_mat and d > 0.5 and v.normalized().dot(huong) < 0.3:
+			d += 100.0
+		if d < gan:
+			gan = d
+			tot = q
+	return tot
+
+
+## "nay": lao vào con đang nhắm, trúng thì bùng lửa phá giáp rồi nảy sang con kế; hết lượt nảy thì bay về tay.
+func _nay(delta: float) -> void:
+	hinh.frame = int(t * 34.0) % 16
+	var tam := Vector3(nguoi.position.x, 0, nguoi.position.z)
+	if not dang_ve and (muc == null or not is_instance_valid(muc) or not muc.con_song()):
+		muc = _con_ke(position, tam_nay)
+		if muc == null:
+			dang_ve = true
+	var toi: Vector3 = tam if dang_ve else Vector3(muc.position.x, 0, muc.position.z)
+	var v := toi - position
+	v.y = 0.0
+	var buoc := (26.0 if dang_ve else 22.0) * delta
+	if v.length() <= maxf(buoc, 0.5):
+		if dang_ve:
+			queue_free()
+			return
+		da_nay[muc] = true
+		if _danh(muc, sat * randf_range(0.9, 1.15), v.normalized() * 6.0, nga):
+			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			if not hieu_ung.is_empty():
+				tran.gay_hieu_ung(muc, hieu_ung, bac)
+			tran.rung(0.12)
+		_bung(Vector3(muc.position.x, cao, muc.position.z + 0.1), 0.7)
+		muc = null
+		if da_nay.size() >= so_nay:
+			dang_ve = true
+		return
+	position += v.normalized() * buoc
 
 
 func _exit_tree() -> void:

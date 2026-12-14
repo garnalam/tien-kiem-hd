@@ -10,6 +10,11 @@ var tam_xa := 8.0
 var ban_kinh := 1.3
 var tran: Node3D
 var nguoi: CharacterBody3D
+var he_an := "kim"     # hệ của ấn gắn lên con trúng
+var hu := {}           # hiệu ứng xấu gây lên con trúng (chiêu kỹ năng)
+var bac := 1
+var an := 0            # Kiếm ấn gắn lên con trúng (class Kim Kiếm)
+var hat := 0.0         # lực hất tung con trúng
 var da_trung := {}
 var di := 0.0
 var bong := 0.0
@@ -18,7 +23,7 @@ var bong := 0.0
 func _ready() -> void:
 	tran.mat_phang(anh, self, huong, _co())
 	var den := OmniLight3D.new()
-	den.light_color = Color(0.4, 0.8, 1.0) if anh in ["kiem_khi", "thuy_khi"] else Color(1.0, 0.55, 0.25) if anh == "hoa_khi" else Color(1.0, 0.75, 0.35) if anh == "tho_khi" else Color(0.5, 1.0, 0.4)
+	den.light_color = Color(1.0, 0.85, 0.45) if anh == "kim_kiem_khi" else Color(0.4, 0.8, 1.0) if anh in ["kiem_khi", "thuy_khi"] else Color(1.0, 0.55, 0.25) if anh == "hoa_khi" else Color(1.0, 0.75, 0.35) if anh == "tho_khi" else Color(0.5, 1.0, 0.4)
 	den.light_energy = 2.5
 	den.omni_range = 4.0
 	add_child(den)
@@ -44,6 +49,12 @@ func _physics_process(delta: float) -> void:
 		da_trung[q] = true
 		if q.trung_don(sat * randf_range(0.9, 1.15), huong * (12.0 if muc == 2 else 7.0), muc == 2):
 			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			if not hu.is_empty():
+				tran.gay_hieu_ung(q, hu, bac)
+			if an > 0 and q.con_song():
+				tran.gan_an(q, he_an, an)
+			if hat > 0.0 and q.con_song():
+				q.hat_tung(hat)
 			tran.rung(0.2)
 	if di >= tam_xa:
 		_de_bong(0.3)

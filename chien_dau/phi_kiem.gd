@@ -20,6 +20,10 @@ var ban_kinh_xoay := 1.35
 var toc_xoay := 5.5        # rad/giây
 var toc := 17.0
 var tam_xa := 12.0
+var an := 0               # Kiếm ấn gắn lên con trúng (chiêu Ngự Kiếm của class Kim Kiếm)
+var he_an := "kim"     # hệ của ấn gắn lên con trúng
+var hu := {}
+var bac := 1
 var cuoi := false          # thanh cuối: trúng thì đánh ngã
 var t := 0.0
 var bay := false
@@ -108,6 +112,10 @@ func _physics_process(delta: float) -> void:
 		var h := Vector3(van.x, 0, van.z).normalized()
 		if q.trung_don(sat * randf_range(0.9, 1.1), h * (6.0 if cuoi else 2.5), cuoi):
 			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.4)
+			if not hu.is_empty():
+				tran.gay_hieu_ung(q, hu, bac)
+			if an > 0 and q.con_song():
+				tran.gan_an(q, he_an, an)
 		tran.no_vang(q.position + Vector3(randf_range(-0.2, 0.2), 0.9, -0.2), 0.7)
 		tran.rung(0.12 if cuoi else 0.05)
 		queue_free()

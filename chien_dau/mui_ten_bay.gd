@@ -12,7 +12,15 @@ var xuyen := false
 var hat := false          # trúng thì hất tung
 var nga := false          # trúng thì quái ngã
 var tam_xa := 10.0
+var hieu_ung := {}        # kỹ năng: hiệu ứng xấu gây khi trúng (ky_nang/du_lieu.gd)
+var bac := 1
 var ban_kinh := 0.75
+var khung := 0            # > 0: phi tiêu chạy khung, ảnh <anh>_0.png .. <anh>_<khung-1>.png (12 khung/giây)
+var vfx_no := {}          # hình nổ khi trúng (du_lieu.gd vfx_trung), chạy ở chỗ trúng
+var co_no := 1.0
+var m_bay: MeshInstance3D
+var anh_khung := []
+var t_khung := 0.0
 var tran: Node3D
 var nguoi: CharacterBody3D
 var da_trung := {}
@@ -21,7 +29,9 @@ var bong := 0.0
 
 
 func _ready() -> void:
-	tran.mat_phang(anh, self, huong, co, 0.55)
+	m_bay = tran.mat_phang(anh, self, huong, co, 0.55)
+	for i in khung:
+		anh_khung.append(load("res://chien_dau/%s_%d.png" % [anh, i]))
 	var den := OmniLight3D.new()
 	den.light_color = mau
 	den.light_energy = 2.0 if xuyen else 1.2
@@ -31,6 +41,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	position += huong * toc * delta
+	if khung > 0:
+		t_khung += delta
+		m_bay.material_override.set_shader_parameter("anh", anh_khung[int(t_khung * 12.0) % khung])
 	di += toc * delta
 	bong -= delta
 	if bong <= 0.0:
@@ -46,8 +59,12 @@ func _physics_process(delta: float) -> void:
 			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
 			if hat:
 				q.hat_tung(8.5)
+			if not hieu_ung.is_empty():
+				tran.gay_hieu_ung(q, hieu_ung, bac)
 			tran.rung(0.22 if xuyen else 0.08)
 		tran.no(position + Vector3(0, -0.3, 0), 0.7 if xuyen else 0.45, mau.lightened(0.1))
+		if not vfx_no.is_empty():
+			tran.kn_vfx(vfx_no, Vector3(q.position.x, 0.9, q.position.z + 0.2), co_no, huong.x < 0.0)
 		if not xuyen:
 			queue_free()
 			return
