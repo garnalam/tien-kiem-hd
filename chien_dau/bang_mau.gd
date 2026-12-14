@@ -85,5 +85,6 @@ func _o(p: Vector2, phim: String, ten: String, hoi: float, mo := false) -> void:
 
 func _chu(p: Vector2, chu: String, co: int, mau: Color, rong: float) -> void:
 	var f := get_theme_default_font()
-	draw_string_outline(f, p, chu, HORIZONTAL_ALIGNMENT_CENTER, rong, co, 6, Color.BLACK)
-	draw_string(f, p, chu, HORIZONTAL_ALIGNMENT_CENTER, rong, co, mau)
+	var c: int = preload("res://ui/phong_chu/chu.gd").co(co)
+	draw_string_outline(f, p, chu, HORIZONTAL_ALIGNMENT_CENTER, rong, c, 6, Color.BLACK)
+	draw_string(f, p, chu, HORIZONTAL_ALIGNMENT_CENTER, rong, c, mau)

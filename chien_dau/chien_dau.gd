@@ -10,7 +10,7 @@ extends Node3D
 
 const QUAI := preload("res://chien_dau/quai.gd")
 const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
-const BANG := preload("res://chien_dau/bang_mau.gd")
+const BANG := preload("res://ui/hud/hud.gd")   # HUD mới (14/12); bảng cũ chien_dau/bang_mau.gd
 const THA := [["ma", Vector3(-9, 0, -1.5)], ["khi", Vector3(9, 0, -1)], ["khi", Vector3(11, 0, 0.5)], ["coc", Vector3(7, 0, 7)], ["ma", Vector3(-13, 0, 3)]]
 
 const GIO_ROI := 0.36  # từ lúc gọi tới lúc kiếm lớn chạm đất
@@ -25,6 +25,9 @@ var moi_truong: Environment
 var man: ColorRect
 static var hat_khi: QuadMesh
 var luc_rung := 0.0
+var bang: Control
+var quai_dang_danh: Node3D   # con vừa trúng đòn, HUD hiện thanh máu của nó
+var gio_danh := 0.0
 var t_rung := 0.0
 
 
@@ -46,7 +49,7 @@ func _ready() -> void:
 	if moi_truong:
 		mau_canh = moi_truong.adjustment_saturation
 	fov_goc = may_quay.fov
-	var bang := BANG.new()
+	bang = BANG.new()
 	bang.nguoi = nguoi
 	lop.add_child(bang)
 	await get_tree().physics_frame
@@ -82,6 +85,8 @@ func _cho_trong(p: Vector3) -> Vector3:
 
 
 func quai_chet(q: Node3D) -> void:
+	if bang and bang.has_method("ha_quai"):
+		bang.ha_quai(q)
 	var loai: String = q.loai
 	var cho: Vector3 = q.nha
 	no(q.position + Vector3(0, 1, -0.2), 1.3)
@@ -91,7 +96,14 @@ func quai_chet(q: Node3D) -> void:
 	_tha(loai, cho)
 
 
+## Quái vừa trúng đòn: HUD hiện tên và máu nó vài giây.
+func danh_trung(q: Node3D) -> void:
+	quai_dang_danh = q
+	gio_danh = 4.0
+
+
 func _process(delta: float) -> void:
+	gio_danh = maxf(gio_danh - delta, 0.0)
 	# Rung tắt dần theo sóng, không giật ngẫu nhiên từng khung
 	t_rung += delta
 	luc_rung *= exp(-9.0 * delta)
@@ -134,9 +146,11 @@ func hien_so(cho: Vector3, chu: String, mau: Color, co: float) -> void:
 	var l := Label3D.new()
 	l.text = chu
 	l.modulate = mau
-	l.font_size = 64
-	l.outline_size = 18
-	l.pixel_size = 0.0085 * co
+	l.font = preload("res://ui/phong_chu/ark_pixel_12.ttf")   # phông chung của game
+	l.font_size = 48
+	l.outline_size = 12
+	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	l.pixel_size = 0.01133 * co
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l.no_depth_test = true
 	l.render_priority = 10

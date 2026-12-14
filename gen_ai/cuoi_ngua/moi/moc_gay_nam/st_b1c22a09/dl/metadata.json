@@ -1,0 +1,94 @@
+{
+  "group_id": "0da8bbad-c8e8-4957-955c-e0856e798c60",
+  "states": [
+    {
+      "character": {
+        "id": "ee3e8406-85b3-4d30-994a-21c5a94577a1",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a gnarled wooden staff wrapped in vines",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:53:41.119365+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "3003b90f-1465-45c5-a33e-45a8692d9b54",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a gnarled wooden staff wrapped in vines",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:55:11.196260+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "b1c22a09-76dd-4a10-877b-3c2891e4e498",
+        "name": "Cuoi ngua khong vu khi",
+        "prompt": "chibi xianxia hero with a bare back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:56:30.042099+00:00"
+      },
+      "folder": "Cuoi_ngua_khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua_khong_vu_khi/rotations/south.png",
+          "south-east": "Cuoi_ngua_khong_vu_khi/rotations/south-east.png",
+          "east": "Cuoi_ngua_khong_vu_khi/rotations/east.png",
+          "north-east": "Cuoi_ngua_khong_vu_khi/rotations/north-east.png",
+          "north": "Cuoi_ngua_khong_vu_khi/rotations/north.png",
+          "north-west": "Cuoi_ngua_khong_vu_khi/rotations/north-west.png",
+          "west": "Cuoi_ngua_khong_vu_khi/rotations/west.png",
+          "south-west": "Cuoi_ngua_khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T18:57:40.600224"
+}

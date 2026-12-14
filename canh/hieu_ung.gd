@@ -11,7 +11,9 @@ var mo_gan := 0.0
 func _ready() -> void:
 	var lop := CanvasLayer.new()
 	add_child(lop)
-	chu.position = Vector2(12, 8)
+	chu.position = Vector2(12, 150)
+	chu.visible = false        # HUD mới chiếm góc trên trái; F4 bật lại bảng này
+	chu.add_theme_font_size_override("font_size", 12)
 	chu.add_theme_constant_override("outline_size", 6)
 	chu.add_theme_color_override("font_outline_color", Color.BLACK)
 	lop.add_child(chu)

@@ -1,0 +1,440 @@
+extends Control
+## HUD khi chơi (14/12/2026), theo bản phác gen_ai/dau_vao/ui/hud_1.png, khung do PixelLab vẽ (ui/hud, ui/bo_khung).
+## Trên trái: ảnh mặt, tên, cảnh giới, máu, nội lực, kiếm khí.   Trên giữa: máu yêu thú đang đánh.
+## Trên phải: bản đồ nhỏ (máy quay nhìn thẳng xuống), tên bản đồ, nhiệm vụ.
+## Dưới: tin hệ thống + kinh nghiệm (trái), khay chiêu J K U I O L | 1 2 N (giữa), 4 nút trình đơn (phải).
+## Mọi thứ đều động: thanh trượt mượt + vệt trắng tụt chậm, vệt sáng quét, ô hồi chiêu đếm ngược rồi loé,
+## máu thấp thì khung mặt đập đỏ, tin mới trượt vào, nhiệm vụ tăng thì nháy vàng, dấu trên bản đồ nhỏ phập phồng.
+
+var nguoi: CharacterBody3D
+var tui: Control                    # cửa sổ Nhân vật + Túi đồ (phím B)
+var hoi: Control                    # hộp thoại NPC (phím E khi đứng gần)
+var the_gioi: Control                # bản đồ thế giới (phím M)
+
+const D := "res://ui/hud/"
+const K := "res://ui/bo_khung/"
+const TEN_BAN_DO := {
+	"quang_truong": "Quảng Trường", "cho_dong": "Chợ Đông", "pho_tay": "Phố Tây", "hau_uyen": "Hậu Uyển",
+	"dich_tram": "Dịch Trạm", "ngu_hanh_dien": "Ngũ Hành Điện", "thien_co_cac": "Thiên Cơ Các", "trung_chau": "Trung Châu",
+}
+const KINH_THANH := ["quang_truong", "cho_dong", "pho_tay", "hau_uyen", "dich_tram", "ngu_hanh_dien", "thien_co_cac"]
+const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "coc": "Thiềm Yêu"}
+const QUAI_CAN := 10
+
+const VANG := Color(1.0, 0.86, 0.5)
+const KEM := Color(0.98, 0.93, 0.82)
+const VIEN := Color(0.12, 0.04, 0.03)
+
+var tx := {}
+var hop := {}
+var gio := 0.0
+var mau_tre := 100.0
+var mau_hien := 100.0
+var khi_hien := 0.0
+var quai_tre := 1.0
+var quai_hien := 1.0
+var hien_quai := 0.0       # 0..1 thanh máu yêu thú hiện/ẩn
+var ten_quai := ""
+var loe := {}              # phím -> giây loé khi hồi xong
+var hoi_cu := {}
+var nhay_nv := [0.0, 0.0]  # nhiệm vụ vừa tăng
+var ban_do: TextureRect
+var cam_nho: Camera3D
+var mat: TextureRect
+var tren: Control
+var ten_canh := ""
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	texture_filter = TEXTURE_FILTER_NEAREST
+	for n in ["o_mat", "bien_ten", "thanh_quai", "ban_do_nho", "bang_nhiem_vu", "bang_tin", "khay_chieu",
+			"bt_j_chem", "bt_k_kiem", "bt_l_luot", "bt_n_ngua", "bt_thuoc_do", "bt_thuoc_xanh"]:
+		tx[n] = load(D + n + ".png")
+	for n in ["thanh_mau", "thanh_noi_luc", "thanh_kiem_khi", "thanh_kinh_nghiem", "o_chieu"]:
+		tx[n] = load(K + n + ".png")
+	hop.khay = _hop(tx.khay_chieu, 24, 24, 16, 16)
+	hop.quai = _hop(tx.thanh_quai, 46, 20, 0, 0)
+	hop.nv = _hop(tx.bang_nhiem_vu, 22, 22, 20, 20, false)
+	hop.tin = _hop(tx.bang_tin, 10, 10, 10, 10, false)
+	hop.kn = _hop(tx.thanh_kinh_nghiem, 14, 14, 0, 0)
+	ten_canh = get_tree().current_scene.scene_file_path.get_file().get_basename() if get_tree().current_scene else ""
+	_tao_ban_do_nho()
+	mat = TextureRect.new()
+	mat.texture = load("res://chien_dau/mat.png")
+	mat.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mat.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	mat.position = Vector2(10 + 13, 8 + 16)
+	mat.size = Vector2(74, 75)
+	mat.material = _vong()
+	mat.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(mat)
+	tren = Control.new()
+	tren.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	tren.mouse_filter = MOUSE_FILTER_IGNORE
+	tren.draw.connect(_ve_tren)
+	add_child(tren)
+	_tao_nut()
+	# Nhiệm vụ + tin vào bản đồ
+	var moi: bool = not ChuyenCanh.da_den.has(ten_canh)
+	ChuyenCanh.da_den[ten_canh] = true
+	if moi and ten_canh in KINH_THANH and ChuyenCanh.da_den.size() > 1:
+		nhay_nv[0] = 1.2
+	_tin("[Hệ thống] Đã vào %s." % TEN_BAN_DO.get(ten_canh, "Kinh Thành"), Color(1.0, 0.85, 0.45))
+	mau_tre = nguoi.mau
+	mau_hien = nguoi.mau
+	khi_hien = nguoi.kiem_khi
+	hoi = preload("res://ui/hoi_thoai/hoi_thoai.gd").new()
+	hoi.nguoi = nguoi
+	hoi.hud = self
+	get_parent().add_child.call_deferred(hoi)        # nằm cạnh HUD (HUD mờ đi khi nói chuyện)
+	the_gioi = preload("res://ui/ban_do/ban_do.gd").new()
+	the_gioi.hud = self
+	tui = preload("res://ui/tui_do/tui_do.gd").new()
+	tui.nguoi = nguoi
+	add_child(tui)
+	add_child(the_gioi)                  # sau túi đồ: nằm trên cùng, nhận phím trước
+
+func _hop(t: Texture2D, l: int, r: int, tr: int, d: int, giua := true) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = t
+	s.texture_margin_left = l
+	s.texture_margin_right = r
+	s.texture_margin_top = tr
+	s.texture_margin_bottom = d
+	s.draw_center = giua
+	return s
+
+
+func _vong() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load(D + "tron.gdshader")
+	return m
+
+
+func _tao_ban_do_nho() -> void:
+	var sv := SubViewport.new()
+	sv.size = Vector2i(112, 112)
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sv.positional_shadow_atlas_size = 0
+	add_child(sv)
+	cam_nho = Camera3D.new()
+	cam_nho.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam_nho.size = 36.0
+	cam_nho.far = 200.0
+	cam_nho.rotation_degrees = Vector3(-90, 0, 0)
+	cam_nho.attributes = CameraAttributesPractical.new()   # không làm mờ xa như máy quay chính
+	var we := get_tree().current_scene.find_children("*", "WorldEnvironment", true, false) if get_tree().current_scene else []
+	if not we.is_empty() and we[0].environment:
+		var e: Environment = we[0].environment.duplicate()
+		e.fog_enabled = false
+		e.volumetric_fog_enabled = false
+		e.ssao_enabled = false
+		e.glow_enabled = false
+		cam_nho.environment = e
+	sv.add_child(cam_nho)
+	cam_nho.current = true
+	ban_do = TextureRect.new()
+	ban_do.texture = sv.get_texture()
+	ban_do.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ban_do.position = Vector2(_o_ban_do().x + 12, _o_ban_do().y + 32)
+	ban_do.size = Vector2(111, 111)
+	ban_do.material = _vong()
+	ban_do.mouse_filter = MOUSE_FILTER_IGNORE
+	ban_do.texture_filter = TEXTURE_FILTER_LINEAR
+	add_child(ban_do)
+
+
+func _o_ban_do() -> Vector2:
+	return Vector2(size.x - 135 - 10, 6)
+
+
+func _tao_nut() -> void:
+	var ten := [["nut_tui", "Túi đồ"], ["nut_nguoi", "Nhân vật"], ["nut_ban_do", "Bản đồ thế giới"], ["nut_cai_dat", "Cài đặt"]]
+	for i in ten.size():
+		var b := TextureButton.new()
+		b.texture_normal = load(D + ten[i][0] + ".png")
+		b.focus_mode = Control.FOCUS_NONE
+		b.anchor_left = 1.0
+		b.anchor_right = 1.0
+		b.anchor_top = 1.0
+		b.anchor_bottom = 1.0
+		b.offset_left = -10 - (4 - i) * 47
+		b.offset_top = -52
+		b.offset_right = b.offset_left + 41
+		b.offset_bottom = b.offset_top + 41
+		b.pivot_offset = Vector2(20.5, 20.5)
+		b.tooltip_text = ten[i][1]
+		b.mouse_entered.connect(func(): create_tween().tween_property(b, "scale", Vector2.ONE * 1.18, 0.12).set_trans(Tween.TRANS_BACK))
+		b.mouse_exited.connect(func(): create_tween().tween_property(b, "scale", Vector2.ONE, 0.12))
+		if i < 2:
+			b.pressed.connect(func(): tui.mo_ra())       # túi đồ / nhân vật: cùng một cửa sổ
+		elif i == 2:
+			b.pressed.connect(func(): the_gioi.mo_ra())
+		else:
+			b.pressed.connect(func(): ChuyenCanh.bao(ten[i][1] + ": đang làm"))
+		add_child(b)
+
+
+func _tin(chu: String, mau := KEM) -> void:
+	ChuyenCanh.tin.append({chu = chu, mau = mau, t = Time.get_ticks_msec() / 1000.0})
+	if ChuyenCanh.tin.size() > 20:
+		ChuyenCanh.tin.pop_front()
+
+
+## chien_dau.gd gọi khi một yêu thú gục.
+func ha_quai(q: Node3D) -> void:
+	ChuyenCanh.so_quai += 1
+	if ChuyenCanh.so_quai <= QUAI_CAN:
+		nhay_nv[1] = 1.2
+	_tin("[Hệ thống] Hạ %s." % TEN_QUAI.get(q.loai, "yêu thú"), Color(0.75, 0.9, 1.0))
+	if ChuyenCanh.so_quai == QUAI_CAN:
+		_tin("[Nhiệm vụ] Hoàn thành: Trừ yêu thú!", VANG)
+
+
+func _process(delta: float) -> void:
+	gio += delta
+	mau_hien = move_toward(mau_hien, nguoi.mau, maxf(absf(nguoi.mau - mau_hien) * 10.0, 30.0) * delta)
+	mau_tre = maxf(move_toward(mau_tre, nguoi.mau, 40.0 * delta), nguoi.mau)
+	khi_hien = lerpf(khi_hien, nguoi.kiem_khi, 1.0 - exp(-12.0 * delta))
+	nhay_nv[0] = maxf(nhay_nv[0] - delta, 0.0)
+	nhay_nv[1] = maxf(nhay_nv[1] - delta, 0.0)
+	# yêu thú đang đánh
+	var tran = nguoi.get("tran")
+	var q: Node3D = tran.quai_dang_danh if tran and is_instance_valid(tran.quai_dang_danh) else null
+	var co_quai: bool = q != null and tran.gio_danh > 0.0
+	if co_quai:
+		ten_quai = TEN_QUAI.get(q.loai, "Yêu thú")
+		var ti: float = clampf(q.mau / q.so.mau, 0.0, 1.0)
+		if hien_quai < 0.05:
+			quai_hien = ti
+			quai_tre = ti
+		quai_hien = move_toward(quai_hien, ti, 3.0 * delta)
+		quai_tre = maxf(move_toward(quai_tre, ti, 0.5 * delta), quai_hien)
+	hien_quai = move_toward(hien_quai, 1.0 if co_quai else 0.0, 4.0 * delta)
+	# ô hồi xong thì loé
+	for k in ["K", "L"]:
+		var h := _hoi(k)
+		if hoi_cu.get(k, 0.0) > 0.0 and h <= 0.0:
+			loe[k] = 0.35
+		hoi_cu[k] = h
+	for k in loe.keys():
+		loe[k] = maxf(loe[k] - delta, 0.0)
+	# máy quay bản đồ nhỏ đi theo người; khung bản đồ bám góc phải kể cả khi cửa sổ đổi cỡ
+	ban_do.position = _o_ban_do() + Vector2(12, 32)
+	cam_nho.global_position = nguoi.global_position + Vector3(0, 60, 0)
+	queue_redraw()
+	tren.queue_redraw()
+
+
+func _hoi(k: String) -> float:
+	match k:
+		"K":
+			return nguoi.hoi_chieu / nguoi.cho_chieu
+		"L":
+			return nguoi.hoi_luot / nguoi.cho_luot
+	return 0.0
+
+
+# ---------------------------------------------------------------- vẽ
+
+func _draw() -> void:
+	_ve_tren_trai()
+	_ve_quai()
+	_ve_tren_phai()
+	_ve_duoi_trai()
+	_ve_khay()
+	if nguoi.mau <= 0.0:
+		_chu(Vector2(0, size.y * 0.42), "BẠI TRẬN", 56, Color(0.95, 0.25, 0.25), size.x)
+
+
+func _ve_tren_trai() -> void:
+	draw_texture(tx.bien_ten, Vector2(100, 12))
+	draw_texture(tx.o_mat, Vector2(10, 8))
+	_chu(Vector2(100 + 14, 35), "Thiếu Hiệp", 17, KEM, 150)
+	_chu(Vector2(124, 56), "Luyện Khí tầng 1", 14, VANG, 200, HORIZONTAL_ALIGNMENT_LEFT)
+	# máu: vệt trắng tụt chậm theo sau, máu thấp thì đỏ đập
+	var tm: float = nguoi.mau_toi_da
+	_thanh(tx.thanh_mau, Vector2(110, 64), Rect2(17, 4, 238, 10), mau_hien / tm, mau_tre / tm, 0.0)
+	_chu(Vector2(110, 79), "%d / %d" % [ceili(nguoi.mau), tm], 13, Color.WHITE, 272)
+	_thanh(tx.thanh_noi_luc, Vector2(110, 84), Rect2(17, 5, 238, 9), 1.0, 1.0, 1.7)
+	_chu(Vector2(110, 99), "100 / 100", 13, Color.WHITE, 272)
+	# kiếm khí 4 ô: ô đầy sáng nhịp, ô dở mờ
+	var p := Vector2(110, 103)
+	draw_texture(tx.thanh_kiem_khi, p)
+	var o: int = roundi(nguoi.kiem_khi_toi_da / nguoi.kiem_khi_chieu)
+	var bien := [[15, 74], [77, 134], [137, 194], [197, 254]]
+	for i in mini(o, 4):
+		var t: float = clampf(khi_hien / nguoi.kiem_khi_chieu - i, 0.0, 1.0)
+		var r := Rect2(p.x + bien[i][0], p.y + 3, bien[i][1] - bien[i][0], 13)
+		var trong := Rect2(r.position.x + r.size.x * t, r.position.y, r.size.x * (1.0 - t), r.size.y)
+		draw_rect(trong, Color(0.16, 0.08, 0.06, 0.92))
+		if t >= 1.0:
+			draw_rect(r, Color(1, 0.95, 0.7, 0.12 + 0.12 * sin(gio * 5.0 + i)))
+		elif t > 0.0:
+			draw_rect(Rect2(r.position, Vector2(r.size.x * t, r.size.y)), Color(0.1, 0.05, 0.03, 0.35))
+	if nguoi.mau < nguoi.mau_toi_da * 0.3 and nguoi.mau > 0.0:
+		var a := 0.35 + 0.3 * sin(gio * 8.0)
+		draw_circle(Vector2(59.5, 61), 41, Color(1, 0.1, 0.1, a * 0.5), false, 4.0)
+
+
+## Thanh có sẵn màu đầy trong ảnh: phủ phần trống, phần vừa mất hiện vệt trắng, vệt sáng quét qua.
+func _thanh(t: Texture2D, p: Vector2, ruot: Rect2, ti: float, tre: float, lech: float) -> void:
+	draw_texture(t, p)
+	var r := Rect2(p + ruot.position, ruot.size)
+	var x := r.size.x * clampf(ti, 0.0, 1.0)
+	var xt := r.size.x * clampf(tre, 0.0, 1.0)
+	draw_rect(Rect2(r.position.x + x, r.position.y, r.size.x - x, r.size.y), Color(0.12, 0.06, 0.05, 0.95))
+	if xt > x:
+		draw_rect(Rect2(r.position.x + x, r.position.y, xt - x, r.size.y), Color(1, 0.95, 0.85, 0.85))
+	var s := fmod(gio * 0.35 + lech, 1.6) - 0.3
+	if s > 0.0 and s < 1.0 and s * r.size.x < x:
+		draw_rect(Rect2(r.position.x + s * r.size.x, r.position.y, 6, r.size.y), Color(1, 1, 1, 0.3))
+
+
+func _ve_quai() -> void:
+	if hien_quai <= 0.0:
+		return
+	var a := hien_quai
+	var w := 420.0
+	var p := Vector2((size.x - w) * 0.5, 22 - (1.0 - a) * 12.0)
+	draw_style_box(hop.quai, Rect2(p, Vector2(w, 53)))
+	var r := Rect2(p.x + 45, p.y + 23, w - 224 + 205 - 45 + 1, 9)
+	var x := r.size.x * quai_hien
+	var xt := r.size.x * quai_tre
+	draw_rect(Rect2(r.position.x + x, r.position.y, r.size.x - x, r.size.y), Color(0.12, 0.06, 0.05, 0.95 * a))
+	if xt > x:
+		draw_rect(Rect2(r.position.x + x, r.position.y, xt - x, r.size.y), Color(1, 0.9, 0.6, 0.85 * a))
+	_chu(Vector2(p.x, p.y + 4), ten_quai, 17, Color(KEM, a), w)
+
+
+func _ve_tren_phai() -> void:
+	var o := _o_ban_do()
+	draw_texture(tx.ban_do_nho, o)
+	_chu(Vector2(o.x + 10, o.y + 19), TEN_BAN_DO.get(ten_canh, "Kinh Thành"), 14, KEM, 115)
+	# nhiệm vụ
+	var r := Rect2(size.x - 245 - 8, 166, 245, 112)
+	draw_rect(r.grow(-6), Color(0.1, 0.05, 0.04, 0.7))
+	draw_style_box(hop.nv, r)
+	var den := 0
+	for k in KINH_THANH:
+		if ChuyenCanh.da_den.has(k):
+			den += 1
+	var nv := [["Chính: Khám phá Kinh Thành", "Đã đến %d/%d khu" % [den, KINH_THANH.size()], den >= KINH_THANH.size()],
+			["Phụ: Trừ yêu thú", "Hạ yêu thú (%d/%d)" % [mini(ChuyenCanh.so_quai, QUAI_CAN), QUAI_CAN], ChuyenCanh.so_quai >= QUAI_CAN]]
+	for i in 2:
+		var y := r.position.y + 30 + i * 44
+		var bob := sin(gio * 3.0 + i) * 1.5
+		var mau_dau := Color(1.0, 0.8, 0.25) if i == 0 else Color(0.5, 0.8, 1.0)
+		draw_circle(Vector2(r.position.x + 22, y - 6 + bob), 8, mau_dau)
+		_chu(Vector2(r.position.x + 14, y - 1 + bob), "!", 14, VIEN, 16)
+		var n: float = nhay_nv[i]
+		var c_ten: Color = Color(0.6, 1.0, 0.6) if nv[i][2] else mau_dau.lerp(Color.WHITE, n)
+		_chu(Vector2(r.position.x + 36, y), nv[i][0], 14, c_ten, 200, HORIZONTAL_ALIGNMENT_LEFT)
+		_chu(Vector2(r.position.x + 36, y + 18), nv[i][1], 13, KEM.lerp(VANG, n), 200, HORIZONTAL_ALIGNMENT_LEFT)
+
+
+func _ve_duoi_trai() -> void:
+	var r := Rect2(8, size.y - 128, 345, 88)
+	draw_rect(r.grow(-4), Color(0.06, 0.04, 0.04, 0.55))
+	draw_style_box(hop.tin, r)
+	var bay := Time.get_ticks_msec() / 1000.0
+	var ds: Array = ChuyenCanh.tin.slice(maxi(0, ChuyenCanh.tin.size() - 3))
+	for i in ds.size():
+		var m: Dictionary = ds[i]
+		var tuoi: float = bay - m.t
+		var vao := clampf(tuoi / 0.35, 0.0, 1.0)
+		var a := (1.0 if tuoi < 12.0 else 0.55) * vao
+		var c: Color = m.mau
+		_chu(Vector2(r.position.x + 12 - (1.0 - vao) * 20.0, r.position.y + 26 + i * 22), m.chu, 14, Color(c, a), 320, HORIZONTAL_ALIGNMENT_LEFT)
+	# kinh nghiệm
+	_chu(Vector2(10, size.y - 13), "Lv. 1", 15, VANG, 50, HORIZONTAL_ALIGNMENT_LEFT)
+	var kr := Rect2(56, size.y - 28, 297, 13)
+	draw_style_box(hop.kn, kr)
+	var ti := 0.0
+	var ruot := Rect2(kr.position.x + 14, kr.position.y + 4, kr.size.x - 28, 5)
+	draw_rect(Rect2(ruot.position.x + 1, ruot.position.y, ruot.size.x - 1, ruot.size.y), Color(0.12, 0.06, 0.05, 0.95))
+	if ti > 0.0:
+		draw_rect(Rect2(ruot.position, Vector2(ruot.size.x * ti, ruot.size.y)), Color(0.4, 0.85, 0.35))
+
+
+func _ve_khay() -> void:
+	var w := 568.0
+	var p := Vector2((size.x - w) * 0.5, size.y - 84)
+	draw_style_box(hop.khay, Rect2(p, Vector2(w, 80)))
+	var o := [["J", tx.bt_j_chem], ["K", tx.bt_k_kiem], ["U", null], ["I", null], ["O", null], ["L", tx.bt_l_luot],
+			["1", tx.bt_thuoc_do], ["2", tx.bt_thuoc_xanh], ["N", tx.bt_n_ngua]]
+	var x := p.x + 18
+	for i in o.size():
+		if i == 6:
+			x += 12
+		_o(Vector2(x, p.y + 13), o[i][0], o[i][1])
+		x += 58
+
+
+func _o(p: Vector2, phim: String, bt) -> void:
+	draw_texture(tx.o_chieu, p)
+	var ruot := Rect2(p + Vector2(6.5, 6.5), Vector2(40, 40))
+	var khoa := bt == null
+	var mo := false
+	var nhan := ""
+	if bt:
+		draw_texture(bt, ruot.position, Color(1, 1, 1, 0.45) if phim in ["1", "2"] else Color.WHITE)
+	else:
+		draw_rect(ruot, Color(0.05, 0.03, 0.03, 0.6))
+	match phim:
+		"J":
+			if nguoi.phan_cong > 0.0:
+				nhan = "Phản!"
+				var con: float = nguoi.phan_cong / nguoi.gio_phan_cong
+				draw_rect(ruot.grow(3), Color(1.0, 0.85, 0.3, 0.4 + 0.4 * absf(sin(gio * 12.0))), false, 3.0)
+				draw_rect(Rect2(ruot.position.x, ruot.end.y - 3, 40.0 * con, 3), Color(1.0, 0.85, 0.3))
+			elif nguoi.trang_thai == nguoi.GONG:
+				nhan = ["Gồng", "Thả!", "Thả!!"][nguoi.muc]
+				draw_rect(ruot, Color(0.4, 0.8, 1.0, 0.2 + 0.2 * sin(gio * 10.0)))
+			elif nguoi.trang_thai == nguoi.LUOT:
+				nhan = "Đâm!"
+		"K":
+			if nguoi.sap_hat():
+				nhan = "Hất!"
+			mo = nguoi.kiem_khi < nguoi.kiem_khi_chieu
+			if mo:
+				draw_rect(ruot, Color(0, 0, 0, 0.45))
+		"N":
+			if nguoi.get("cuoi"):
+				draw_rect(ruot.grow(2), Color(1.0, 0.85, 0.4, 0.5 + 0.3 * sin(gio * 4.0)), false, 2.0)
+	var h := _hoi(phim)
+	if h > 0.0:
+		var c := 40.0 * clampf(h, 0.0, 1.0)
+		draw_rect(Rect2(ruot.position.x, ruot.end.y - c, 40, c), Color(0, 0, 0, 0.6))
+		var giay: float = h * (nguoi.cho_chieu if phim == "K" else nguoi.cho_luot)
+		_chu(ruot.position + Vector2(0, 27), "%.1f" % giay, 15, Color.WHITE, 40)
+	if loe.get(phim, 0.0) > 0.0:
+		var a: float = loe[phim] / 0.35
+		draw_rect(ruot.grow(4.0 * (1.0 - a)), Color(1, 0.95, 0.7, a), false, 2.0)
+		draw_rect(ruot, Color(1, 1, 1, 0.35 * a))
+	if khoa:
+		_chu(ruot.position + Vector2(0, 26), "—", 16, Color(0.6, 0.55, 0.5), 40)
+	# phím ở góc trên trái
+	draw_rect(Rect2(p + Vector2(2, 2), Vector2(15, 16)), Color(0.08, 0.04, 0.03, 0.9))
+	_chu(p + Vector2(2, 15), phim, 13, Color(0.6, 0.55, 0.5) if khoa or mo else VANG, 15)
+	if nhan != "":
+		_chu(p + Vector2(-6, 66), nhan, 13, Color(1.0, 0.92, 0.6), 66)
+
+
+func _ve_tren() -> void:
+	# dấu người chơi ở giữa bản đồ nhỏ: tam giác vàng phập phồng
+	var o := _o_ban_do() + Vector2(67, 87)
+	var s := 1.0 + 0.15 * sin(gio * 4.0)
+	tren.draw_circle(o, 9 * s, Color(1, 0.85, 0.4, 0.25))
+	var pts := PackedVector2Array([o + Vector2(0, -7) * s, o + Vector2(5, 5) * s, o + Vector2(0, 2) * s, o + Vector2(-5, 5) * s])
+	tren.draw_colored_polygon(pts, Color(1, 0.88, 0.4))
+	tren.draw_polyline(pts + PackedVector2Array([pts[0]]), VIEN, 1.0)
+
+
+func _chu(p: Vector2, chu: String, co: int, mau: Color, rong: float, can := HORIZONTAL_ALIGNMENT_CENTER) -> void:
+	var f := get_theme_default_font()
+	var c: int = preload("res://ui/phong_chu/chu.gd").co(co)
+	draw_string_outline(f, p, chu, can, rong, c, 6, Color(VIEN, mau.a))
+	draw_string(f, p, chu, can, rong, c, mau)

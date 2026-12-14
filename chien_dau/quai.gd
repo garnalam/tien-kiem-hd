@@ -288,6 +288,8 @@ func trung_don(luong: float, luc: Vector3, to := false) -> bool:
 	# Đã giơ tay chớp đỏ thì đòn nhẹ không ngắt được, phải né hoặc đánh nặng
 	var li := _dang_chop() and not to and mau > luong
 	mau -= luong
+	if tran.has_method("danh_trung"):
+		tran.danh_trung(self)
 	if not li:
 		day = luc
 	_nhin(-luc.x)

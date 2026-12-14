@@ -1,0 +1,210 @@
+{
+  "group_id": "680ded1c-291a-4544-9caf-f86e2334cbfb",
+  "states": [
+    {
+      "character": {
+        "id": "76a494ec-941d-4179-889d-edb3c39dcda8",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero hoa_tieu4",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:48:05.473666+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "6d46a677-eeb7-48f0-981e-9af8ae680350",
+        "name": "Tieu C",
+        "prompt": "chibi xianxia hero hoa_tieu4, with a medium-sized throwing star carried flat on her back, about as wide as her shoulders: four sleek curved blades shaped like flaming phoenix feathers in gold and crimson, with a red jade disc at the center",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:48:30.533488+00:00"
+      },
+      "folder": "Tieu_C",
+      "frames": {
+        "rotations": {
+          "south": "Tieu_C/rotations/south.png",
+          "south-east": "Tieu_C/rotations/south-east.png",
+          "east": "Tieu_C/rotations/east.png",
+          "north-east": "Tieu_C/rotations/north-east.png",
+          "north": "Tieu_C/rotations/north.png",
+          "north-west": "Tieu_C/rotations/north-west.png",
+          "west": "Tieu_C/rotations/west.png",
+          "south-west": "Tieu_C/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "bd514d19-e67e-4a52-a26e-aa9225be6267",
+        "name": "Tieu A",
+        "prompt": "chibi xianxia hero hoa_tieu4, with a medium elegant throwing star carried flat on her back, about as wide as her shoulders: four slender curved golden crescent-moon blades arranged like a pinwheel, a round red ruby at the center and a short red silk tassel",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:48:30.546707+00:00"
+      },
+      "folder": "Tieu_A",
+      "frames": {
+        "rotations": {
+          "south": "Tieu_A/rotations/south.png",
+          "south-east": "Tieu_A/rotations/south-east.png",
+          "east": "Tieu_A/rotations/east.png",
+          "north-east": "Tieu_A/rotations/north-east.png",
+          "north": "Tieu_A/rotations/north.png",
+          "north-west": "Tieu_A/rotations/north-west.png",
+          "west": "Tieu_A/rotations/west.png",
+          "south-west": "Tieu_A/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "a7869e85-f53c-4929-bf05-4adb2b0e6f7d",
+        "name": "Tieu B",
+        "prompt": "chibi xianxia hero hoa_tieu4, carrying on her back a medium lotus-shaped throwing star about shoulder-width, with four petal-shaped blades of polished rose-gold edged in thin glowing flame-orange and a small gold ring at its center",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:48:30.562730+00:00"
+      },
+      "folder": "Tieu_B",
+      "frames": {
+        "rotations": {
+          "south": "Tieu_B/rotations/south.png",
+          "south-east": "Tieu_B/rotations/south-east.png",
+          "east": "Tieu_B/rotations/east.png",
+          "north-east": "Tieu_B/rotations/north-east.png",
+          "north": "Tieu_B/rotations/north.png",
+          "north-west": "Tieu_B/rotations/north-west.png",
+          "west": "Tieu_B/rotations/west.png",
+          "south-west": "Tieu_B/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "764dcf31-417a-4cc7-843a-6bd6685f2797",
+        "name": "Tieu A3",
+        "prompt": "chibi xianxia hero hoa_tieu4, medium golden throwing star on her back with four broad curved crescent blades, red ruby center and short red silk tassel",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:51:35.435344+00:00"
+      },
+      "folder": "Tieu_A3",
+      "frames": {
+        "rotations": {
+          "south": "Tieu_A3/rotations/south.png",
+          "south-east": "Tieu_A3/rotations/south-east.png",
+          "east": "Tieu_A3/rotations/east.png",
+          "north-east": "Tieu_A3/rotations/north-east.png",
+          "north": "Tieu_A3/rotations/north.png",
+          "north-west": "Tieu_A3/rotations/north-west.png",
+          "west": "Tieu_A3/rotations/west.png",
+          "south-west": "Tieu_A3/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "41ad5563-e275-438f-9647-3b99227f7363",
+        "name": "Tieu A2",
+        "prompt": "chibi xianxia hero hoa_tieu4, with a medium elegant throwing star carried flat on her back, about as wide as her shoulders: four wide heavy curved golden crescent-moon blades arranged like a pinwheel, each a thick half-moon with a darker gold inner bevel line, a round red ruby at the center and a short red silk tassel",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:51:35.449124+00:00"
+      },
+      "folder": "Tieu_A2",
+      "frames": {
+        "rotations": {
+          "south": "Tieu_A2/rotations/south.png",
+          "south-east": "Tieu_A2/rotations/south-east.png",
+          "east": "Tieu_A2/rotations/east.png",
+          "north-east": "Tieu_A2/rotations/north-east.png",
+          "north": "Tieu_A2/rotations/north.png",
+          "north-west": "Tieu_A2/rotations/north-west.png",
+          "west": "Tieu_A2/rotations/west.png",
+          "south-west": "Tieu_A2/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "f65c0e6c-ea4d-407c-b0af-4146a9dd8b63",
+        "name": "Tieu A4",
+        "prompt": "chibi xianxia hero hoa_tieu4, with an ornate golden throwing star carried flat on her back: four broad crescent blades of thick polished gold with red-hot glowing edges, a large red ruby in a gold ring at the center, and a short red silk tassel",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:51:35.464789+00:00"
+      },
+      "folder": "Tieu_A4",
+      "frames": {
+        "rotations": {
+          "south": "Tieu_A4/rotations/south.png",
+          "south-east": "Tieu_A4/rotations/south-east.png",
+          "east": "Tieu_A4/rotations/east.png",
+          "north-east": "Tieu_A4/rotations/north-east.png",
+          "north": "Tieu_A4/rotations/north.png",
+          "north-west": "Tieu_A4/rotations/north-west.png",
+          "west": "Tieu_A4/rotations/west.png",
+          "south-west": "Tieu_A4/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T14:53:55.614512"
+}

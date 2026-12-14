@@ -1,0 +1,94 @@
+{
+  "group_id": "ccbb4c42-beea-46f0-8441-d229eaefb233",
+  "states": [
+    {
+      "character": {
+        "id": "4e88d061-b2af-412e-90ed-81a175da323b",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero tho_riu",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:21:27.299674+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "4c78bca3-a0dd-4e7e-b2ef-dbedb772c87a",
+        "name": "Vu khi moi",
+        "prompt": "chibi xianxia hero tho_riu, carrying one enormous heavy single-bladed mountain-splitter battle axe on his back: a massive wide crescent blade of dark bronze and rough grey stone, bigger than his head, on a very thick dark iron-banded wooden haft with a heavy bronze pommel, the haft lying across his back over the cloak",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:21:40.433354+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "d9759852-6066-40b0-883b-36dd2e956e3e",
+        "name": "Vu khi moi",
+        "prompt": "chibi xianxia hero tho_riu, carrying a colossal executioner battle axe on his back: one huge half-moon blade of carved grey stone bound with thick bronze bands, wider than his shoulders, with a massive dark wooden haft wrapped in iron rings and a big bronze pommel, lying diagonally across his back over the cloak",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:23:49.713628+00:00"
+      },
+      "folder": "Vu_khi_moi_2",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi_2/rotations/south.png",
+          "south-east": "Vu_khi_moi_2/rotations/south-east.png",
+          "east": "Vu_khi_moi_2/rotations/east.png",
+          "north-east": "Vu_khi_moi_2/rotations/north-east.png",
+          "north": "Vu_khi_moi_2/rotations/north.png",
+          "north-west": "Vu_khi_moi_2/rotations/north-west.png",
+          "west": "Vu_khi_moi_2/rotations/west.png",
+          "south-west": "Vu_khi_moi_2/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T14:24:58.767514"
+}

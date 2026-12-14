@@ -115,7 +115,7 @@ BO={
  # Don gen tu hinh xoay dat trong o 128 (dau/), bo cac khung AI ve tia/vet chem (xem gen_ai/ket_qua/thuy/GHI_CHU.md)
  'thuy_truong':dict(
     dl='gen_ai/ket_qua/thuy/nam_truong_v2/dl_kvk', trang_thai='Idle', vfx='gen_ai/ket_qua/thuy/vfx',
-    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','chay16_v3','trung_don2']),
+    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','chay16_v3','trung_don2'],tu_lam=True),
     di=[['dung8']*3,['di16']*3,['chay16','chay16','chay16_v3']],   # chay ngang: ban v3 (ban pixminimax ve quan xanh ngoc)
     goc={'west':('J1_truong_ngang',12),'south':('J1_truong_xuong',12),'north':('J1_truong_len_v3',12)},
     sach=('trung_don2','J1_truong_ngang','J1_truong_xuong','J2_xoay_ngang','J2_xoay_xuong','J3_cam_ngang','J3_cam_xuong','J3_cam_len',
@@ -147,7 +147,7 @@ BO={
  # J2/J3/K gen tu khung cuoi J1 (quat da mo) de quat giong nhau moi don
  'thuy_quat':dict(
     dl='gen_ai/ket_qua/thuy/nu_quat_v3/dl_kvk', trang_thai='Idle', vfx='gen_ai/ket_qua/thuy/vfx',
-    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','trung_don2']),
+    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','trung_don2'],tu_lam=True),
     di=[['dung8']*3,['di16']*3,['chay16']*3],
     goc={'west':('J1_quat_ngang',12),'south':('J1_quat_xuong',12),'north':('J1_quat_len',12)},
     sach=('trung_don2','J1_quat_ngang','J1_quat_xuong','J1_quat_len','J2_quat_xoay_ngang2','J2_quat_xoay_xuong2','J2_quat_xoay_len2',
@@ -399,7 +399,7 @@ BO={
  # Nu dan tranh (PixelLab 257d2529-4f54-45d5-b67d-285ebd7984b7; khong vu khi fa3a146b-a0cc-4458-ae0f-3eee7a5ab9a8)
  'tho_dan_nu':dict(
     dl='gen_ai/ket_qua/tho/nu_dan2/dl', trang_thai='Idle', vfx='gen_ai/ket_qua/tho/vfx_dan',
-    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','chay_mau','trung_don2']), sach=('trung_don2',),
+    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','chay_mau','trung_don2'],tu_lam=True), sach=('trung_don2',),
     di=[['dung8']*3,['di16']*3,['chay_mau','chay16','chay16']],   # chay len: ban mau "running"
     goc={'west':('J1_dan_ngang',12),'south':('J1_dan_xuong',12),'north':('J1_dan_len',12)},
     tach_sau=True,
@@ -423,7 +423,7 @@ BO={
  # Nam thu sinh dan tranh (PixelLab edf9760b-d7a0-45c3-a52b-f0cb01be2a55; khong vu khi 22cacd6c-9df9-4385-bfba-b6562f2a1a98)
  'tho_dan_nam':dict(
     dl='gen_ai/ket_qua/tho/nam_dan3/dl', trang_thai='Idle', vfx='gen_ai/ket_qua/tho/vfx_dan',
-    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','di_mau','chay_mau','trung_don2']), sach=('trung_don2',),
+    ghep=dict(khong='Khong_vu_khi',anim=['dung8','di16','chay16','di_mau','chay_mau','trung_don2'],tu_lam=True), sach=('trung_don2',),
     di=[['dung8']*3,['di_mau','di16','di16'],['chay_mau','chay16','chay16']],   # di / chay len: ban mau
     goc={'west':('J1_dan_ngang',12),'south':('J1_dan_xuong',12),'north':('J1_dan_len',12)},
     tach_sau=True,

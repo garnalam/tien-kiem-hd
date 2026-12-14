@@ -1,0 +1,199 @@
+{
+  "ui_assets": [
+    {
+      "id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8",
+      "name": "bo_khung_1",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "template",
+      "file": "bo_khung_1/bo_khung_1.png",
+      "size": {
+        "width": 600,
+        "height": 448
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "fe9995ae-00c0-4afd-9b54-9aeb00de0500",
+      "name": "khung_lon",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/khung_lon.png",
+      "size": {
+        "width": 382,
+        "height": 210
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "41e73d36-31a3-4e9c-bfff-d45ceb6f2174",
+      "name": "khung_nho",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/khung_nho.png",
+      "size": {
+        "width": 205,
+        "height": 130
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "108dc578-5cb5-48ba-96ab-d9818ec83cc7",
+      "name": "chu_thich",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/chu_thich.png",
+      "size": {
+        "width": 215,
+        "height": 80
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "94026070-87ed-43f1-b46b-405ed46e3ca9",
+      "name": "nut",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/nut/nut.png",
+      "size": {
+        "width": 183,
+        "height": 42
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "c9421728-7f0e-4e15-b467-60e58a31cecd",
+      "name": "hover",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "state",
+      "file": "bo_khung_1/elements/nut/hover.png",
+      "size": {
+        "width": 178,
+        "height": 37
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8",
+      "parent_id": "94026070-87ed-43f1-b46b-405ed46e3ca9"
+    },
+    {
+      "id": "b4413fa3-e789-48b7-90b0-150c1b1ba7d1",
+      "name": "pressed",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "state",
+      "file": "bo_khung_1/elements/nut/pressed.png",
+      "size": {
+        "width": 178,
+        "height": 37
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8",
+      "parent_id": "94026070-87ed-43f1-b46b-405ed46e3ca9"
+    },
+    {
+      "id": "8303bba6-6e6a-47f3-9f8c-edfcf55c02a1",
+      "name": "disabled",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "state",
+      "file": "bo_khung_1/elements/nut/disabled.png",
+      "size": {
+        "width": 178,
+        "height": 37
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8",
+      "parent_id": "94026070-87ed-43f1-b46b-405ed46e3ca9"
+    },
+    {
+      "id": "81a4ab9d-2945-4afe-b86d-a9c49fd55faf",
+      "name": "o_tron",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/o_tron.png",
+      "size": {
+        "width": 58,
+        "height": 58
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "e0ca1492-6aa1-4fea-ac25-8664270ca469",
+      "name": "o_chieu",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/o_chieu.png",
+      "size": {
+        "width": 60,
+        "height": 60
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "d6b8765d-b538-4db8-8a07-af14a99b573d",
+      "name": "thanh_mau",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/thanh_mau.png",
+      "size": {
+        "width": 276,
+        "height": 24
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "119e3883-113a-49bd-ba29-325e8e428e02",
+      "name": "thanh_noi_luc",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/thanh_noi_luc.png",
+      "size": {
+        "width": 276,
+        "height": 23
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "0f28e093-4f5d-4b7f-b351-8514f31424c5",
+      "name": "thanh_kiem_khi",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/thanh_kiem_khi.png",
+      "size": {
+        "width": 276,
+        "height": 23
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "b34e5d8f-37ca-4142-bb4b-bdaa8877a1ec",
+      "name": "thanh_kinh_nghiem",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/thanh_kinh_nghiem.png",
+      "size": {
+        "width": 276,
+        "height": 16
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "11c17311-1128-40a3-8a6e-a5bf3108652e",
+      "name": "bang_cuon",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/bang_cuon.png",
+      "size": {
+        "width": 262,
+        "height": 66
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    },
+    {
+      "id": "901b729b-b534-437d-b144-41fc1dcdf4cf",
+      "name": "gach_ngang",
+      "prompt": "Chinese xianxia fantasy RPG UI kit, pixel art. Frames of red lacquered wood with bronze-gold trim and gold cloud-scroll corner ornaments, the large and small windows topped by a small curved pagoda roof with gold finials and red tassels; aged parchment paper inside the frames with faint cloud patterns. Flat red button with gold fret corners; round dark slot with gold ring; square skill key slot with gold rim and dark inside; bars set in gold fretwork end caps; a scroll banner with wooden rollers; a thin gold divider with a knot in the middle. Crisp pixels, clean outlines, no text.",
+      "kind": "element",
+      "file": "bo_khung_1/elements/gach_ngang.png",
+      "size": {
+        "width": 256,
+        "height": 24
+      },
+      "group_id": "4f3d2357-8fbd-4935-87fc-98b84e4978e8"
+    }
+  ]
+}

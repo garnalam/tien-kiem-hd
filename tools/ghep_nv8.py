@@ -35,6 +35,13 @@ def lat_sau(dl):
     open(f'{dl}/.da_lat', 'w').write('north da lat')
 
 
+# Chinh rieng tung nhan vat (14/12, user soat anh): HIEN = ten dang dung (doi_vu_khi_game / lam dat)
+#  bo_duoi: nhin truoc, bo manh vu khi tach roi nam duoi nguc (mui kiem / dau dan lo canh chan -> trong nhu dut khuc)
+#  lap_lo : vu khi dac (dan) bi thung lo cho mau giong ao phia sau -> lap kin
+TUY = {'kim_kiem_nam': {'bo_duoi'}, 'tho_dan_nu': {'bo_duoi'}, 'tho_dan_nam': {'lap_lo'}, 'hoa_dai_dao': {'giu_can'}}
+HIEN = [None]
+
+
 def tach(co, khong, huong, nho=8):
     """Nhu vu_khi_lung.tach_vu_khi nhung bo nhieu o vien than (mau vien 2 trang thai lech nhau chut it -> cham lam tam quanh chan):
     sat vien than chi lay diem khac han (>80), xa vien lay diem khac >30."""
@@ -46,7 +53,16 @@ def tach(co, khong, huong, nho=8):
     if n:
         s = ndimage.sum(m, l, range(1, n + 1)); m = np.isin(l, [i + 1 for i, v in enumerate(s) if v >= nho])
     giu = m | (ndimage.binary_dilation(m, np.ones((3, 3))) & (d > 8))
+    tuy = TUY.get(HIEN[0], set())
+    if 'lap_lo' in tuy:
+        giu = ndimage.binary_fill_holes(giu)
     giu &= co[..., 3] > 0
+    if 'bo_duoi' in tuy and huong.startswith('south'):
+        ys = np.nonzero(than)[0]; nguc = ys.min() + int((ys.max() - ys.min()) * 0.45)
+        l, n = ndimage.label(giu, np.ones((3, 3)))
+        for i in range(1, n + 1):
+            c = l == i
+            if np.nonzero(c)[0].min() >= nguc: giu &= ~c
     hong = None
     if huong == 'south':
         ys = np.nonzero(than)[0]; hong = ys.min() + int((ys.max() - ys.min()) * 0.62)
@@ -86,6 +102,7 @@ def sach(d, nho=15):
 
 
 def lam(ten, game=False):
+    HIEN[0] = ten
     dl = f'{G}/gen_ai/ve_lai/{ten}/dl'
     if ten in LAT: lat_sau(dl)
     co, kh = f'{dl}/{co_st(dl)}/rotations', f'{dl}/Khong_vu_khi'

@@ -30,6 +30,9 @@ TU_THE = {'phi0': 'horse standing still, rider sitting upright holding the reins
           'dung': 'horse standing still, rider sitting upright holding the reins'}
 
 
+VU_KHI = ['']        # mo ta vu khi deo lung (cuoi_ngua_lai.py dat): them vao loi dan cho vu khi dung yen
+
+
 def mcp(ten, doi):
     for lan in range(6):
         r = subprocess.run(['curl', '-s', '-m', '120', '-X', 'POST', 'https://api.pixellab.ai/mcp', '-H', f'Authorization: Bearer {TOK}',
@@ -91,8 +94,10 @@ def ve(ten, kieu, h, dau):
         return ra
     os.makedirs(RA + ten, exist_ok=True)
     u = tai_len(dau)
-    doi = dict(first_frame_url=u, description=LOI[kieu][h], frame_count=8, direction=h, view='low top-down',
-               subject_description='a chibi xianxia hero riding a brown saddled horse' + (', seen from behind' if h == 'north' else ''),
+    vk = VU_KHI[0]
+    mo = LOI[kieu][h] + (f'; the {vk} is strapped rigidly to the rider\'s back and moves only with the rider\'s body: it never swings, tilts, rotates or disappears' if vk else '')
+    doi = dict(first_frame_url=u, description=mo, frame_count=8, direction=h, view='low top-down',
+               subject_description='a chibi xianxia hero riding a brown saddled horse' + (f', a {vk} strapped on the back' if vk else '') + (', seen from behind' if h == 'north' else ''),
                initial_pose=TU_THE[kieu])
     if kieu != 'phi0':
         doi['last_frame_url'] = u

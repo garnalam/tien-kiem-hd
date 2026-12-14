@@ -1,0 +1,152 @@
+{
+  "group_id": "8911750a-dd74-4404-8040-88c6af03b4b5",
+  "states": [
+    {
+      "character": {
+        "id": "d413bf3f-e774-44ce-b266-a6198454ad8a",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero hoa_dai_dao",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T13:15:48.512698+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "9f94d833-afed-4c7a-a362-04048c24c812",
+        "name": "Vu khi moi",
+        "prompt": "chibi xianxia hero with a heavy guandao: long dark red shaft, very large broad curved steel blade engraved with a golden dragon, red tassel at the base of the blade, carried diagonally on his back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T13:16:23.545441+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "a548bcbf-abd7-4683-b0b4-e727a9e9fb59",
+        "name": "Dao B",
+        "prompt": "chibi xianxia hero with a huge heavy guandao (Chinese crescent-blade polearm) slung across his back, much bigger than before, its wide curved steel blade as big as his head and chest together, engraved with a coiling dragon and bursting from the open jaws of a golden dragon head at the top of a thick dark red shaft, with a red tassel",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:58:00.184430+00:00"
+      },
+      "folder": "Dao_B",
+      "frames": {
+        "rotations": {
+          "south": "Dao_B/rotations/south.png",
+          "south-east": "Dao_B/rotations/south-east.png",
+          "east": "Dao_B/rotations/east.png",
+          "north-east": "Dao_B/rotations/north-east.png",
+          "north": "Dao_B/rotations/north.png",
+          "north-west": "Dao_B/rotations/north-west.png",
+          "west": "Dao_B/rotations/west.png",
+          "south-west": "Dao_B/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "418e8b30-c563-4860-978b-5247dde80832",
+        "name": "Dao C",
+        "prompt": "chibi xianxia hero, one huge guandao (Chinese crescent-blade polearm) carried diagonally on his back, blackened-steel crescent blade as big as his head and chest together, glowing red-hot cutting edge, inlaid golden dragon, hooked spike on the back of the blade, thick black-and-red shaft with gold pommel",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:58:00.194780+00:00"
+      },
+      "folder": "Dao_C",
+      "frames": {
+        "rotations": {
+          "south": "Dao_C/rotations/south.png",
+          "south-east": "Dao_C/rotations/south-east.png",
+          "east": "Dao_C/rotations/east.png",
+          "north-east": "Dao_C/rotations/north-east.png",
+          "north": "Dao_C/rotations/north.png",
+          "north-west": "Dao_C/rotations/north-west.png",
+          "west": "Dao_C/rotations/west.png",
+          "south-west": "Dao_C/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "07023e7b-7562-4e17-9a92-b56405db7119",
+        "name": "Dao A",
+        "prompt": "chibi xianxia hero, one huge guandao carried diagonally across his back, a massive broad curved steel blade as big as his head and chest together, with a golden dragon engraved along it and a notched spine, a big red horsehair tassel under the blade, and a thick dark red lacquered shaft with gold rings",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T14:58:00.217477+00:00"
+      },
+      "folder": "Dao_A",
+      "frames": {
+        "rotations": {
+          "south": "Dao_A/rotations/south.png",
+          "south-east": "Dao_A/rotations/south-east.png",
+          "east": "Dao_A/rotations/east.png",
+          "north-east": "Dao_A/rotations/north-east.png",
+          "north": "Dao_A/rotations/north.png",
+          "north-west": "Dao_A/rotations/north-west.png",
+          "west": "Dao_A/rotations/west.png",
+          "south-west": "Dao_A/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T15:01:37.312860"
+}

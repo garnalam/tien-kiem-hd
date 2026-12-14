@@ -42,6 +42,7 @@ var huong := "xuong"
 var phai := false
 var nhin := ""          # hướng của việc đang làm ở điểm dừng
 var liec := 0.0         # còn bao lâu thì liếc đi chỗ khác / quay lại việc
+var dang_noi := false   # đang nói chuyện với nhân vật chính: đứng yên, quay mặt về phía họ
 
 
 func _ready() -> void:
@@ -143,7 +144,30 @@ func _dat_huong_dung() -> void:
 	phai = huong_dung == "phai"
 
 
+## Hộp thoại gọi: dừng việc đang làm, quay về phía người nói chuyện.
+func bat_dau_noi(p: Vector3) -> void:
+	dang_noi = true
+	var d := p - global_position
+	if absf(d.x) > absf(d.z):
+		huong = "trai"
+		phai = d.x > 0.0
+	else:
+		huong = "len" if d.z < 0.0 else "xuong"
+		phai = false
+
+
+func het_noi() -> void:
+	dang_noi = false
+	liec = randf_range(1.0, 2.5)    # nói xong một lúc mới quay lại việc
+
+
 func _process(delta: float) -> void:
+	if dang_noi:
+		khung = fmod(khung + delta * 6.0, 8.0)
+		hinh.frame = HANG[huong] * hinh.hframes + int(khung)
+		hinh.flip_h = phai
+		vl.set_shader_parameter("lat", -1.0 if phai else 1.0)
+		return
 	if duong.size() > 1 and nghi <= 0.0:
 		var den := duong[vi] - position
 		den.y = 0.0
