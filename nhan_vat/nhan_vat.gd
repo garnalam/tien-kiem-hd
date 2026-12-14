@@ -63,6 +63,11 @@ const CO_NGUOI := {
 	"kim_kiem_nam": 1.03, "moc_gay_nam": 0.9, "thuy_truong_nu": 0.96, "thuy_quat_nam": 1.04,
 	"hoa_tieu4_nam": 0.85, "tho_riu_nu": 1.08,
 }
+## Hình đi bộ vẽ lại 8 người Kim/Mộc (14/12/2026) đã đúng cỡ chung nên phóng 1.0; hình đánh của họ vẫn bản cũ, giữ CO_NGUOI.
+const CO_DI := {
+	"kim_giao": 1.0, "kim_kiem": 1.0, "moc_cung": 1.0, "moc_gay": 1.0,
+	"kim_giao_nu": 1.0, "kim_kiem_nam": 1.0, "moc_cung_nu": 1.0, "moc_gay_nam": 1.0,
+}
 var co_nguoi := 1.0
 const O := 72  # mỗi khung hình 72x72 pixel
 const KIEU := ["dung", "di", "chay"]
@@ -208,9 +213,11 @@ func _nap_hinh(ten_bo: String) -> void:
 	vl.set_shader_parameter("khoi", load(BO_HINH[ten_bo][1]))
 	# Phóng to / thu nhỏ quanh chân (chân đứng ở mặt đất nên chỉ cần nhân độ cao tâm hình)
 	co_nguoi = CO_NGUOI.get(ten_bo, 1.0)
-	for sp: SpriteBase3D in [hinh, hinh_danh, vet]:
+	var co_di: float = CO_DI.get(ten_bo, co_nguoi)
+	for sp: SpriteBase3D in [hinh_danh, vet]:
 		sp.scale = Vector3(0.88, 1.05, 1.0) * co_nguoi
-	hinh.position.y = 1.41 * co_nguoi
+	hinh.scale = Vector3(0.88, 1.05, 1.0) * co_di
+	hinh.position.y = 1.41 * co_di
 	hinh_danh.position.y = 1.716 * co_nguoi
 	vet.position.y = 1.716 * co_nguoi
 	# Bộ đòn đánh của nhân vật này
@@ -1152,7 +1159,7 @@ func nhin() -> Vector3:
 
 
 func _doc_phim() -> Vector2:
-	if trang_thai == CHET:
+	if trang_thai == CHET or has_meta("dang_noi"):     # đang nói chuyện với NPC: đứng yên
 		return Vector2.ZERO
 	var d := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	d.x += float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))

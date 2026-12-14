@@ -1,0 +1,94 @@
+{
+  "group_id": "059e4b02-64a3-4c72-bfb4-a87e18777a09",
+  "states": [
+    {
+      "character": {
+        "id": "c272a44c-e317-4015-af03-b04b5c476d1d",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a huge single-bladed bronze and stone axe",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:14:05.954900+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "d2d3b37c-23fc-44af-b2f8-b9dc70463add",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a huge single-bladed bronze and stone axe",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:15:36.358479+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "29b9d850-3f7b-4514-961b-1e8b53621b3a",
+        "name": "Cuoi ngua khong vu khi",
+        "prompt": "chibi xianxia hero with a bare back and empty hands",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:29:20.519331+00:00"
+      },
+      "folder": "Cuoi_ngua_khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua_khong_vu_khi/rotations/south.png",
+          "south-east": "Cuoi_ngua_khong_vu_khi/rotations/south-east.png",
+          "east": "Cuoi_ngua_khong_vu_khi/rotations/east.png",
+          "north-east": "Cuoi_ngua_khong_vu_khi/rotations/north-east.png",
+          "north": "Cuoi_ngua_khong_vu_khi/rotations/north.png",
+          "north-west": "Cuoi_ngua_khong_vu_khi/rotations/north-west.png",
+          "west": "Cuoi_ngua_khong_vu_khi/rotations/west.png",
+          "south-west": "Cuoi_ngua_khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T17:30:29.813064"
+}

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TienKiemHD"
-run/main_scene="res://canh/trung_chau/quang_truong/quang_truong.tscn"
+run/main_scene="res://ui/tieu_de/tieu_de.tscn"
 run/max_fps=60
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -26,6 +26,11 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://ui/phong_chu/giao_dien.tres"
+theme/custom_font="res://ui/phong_chu/ark_pixel_12.ttf"
 
 [physics]
 

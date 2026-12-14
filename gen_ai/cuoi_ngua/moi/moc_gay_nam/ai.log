@@ -1,0 +1,20 @@
+moc_gay_nam dung east xong
+moc_gay_nam dung south xong
+moc_gay_nam dung north xong
+moc_gay_nam phi0 east xong
+moc_gay_nam phi0 south xong
+moc_gay_nam phi0 north xong
+moc_gay_nam phi east xong
+moc_gay_nam phi south xong
+moc_gay_nam phi north xong
+moc_gay_nam dung south nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+moc_gay_nam phi0 south nhun: [(0, 0), (0, -3), (0, -6), (0, -6), (0, -3), (0, 0), (0, -3), (0, -6), (0, -6)]
+moc_gay_nam phi south nhun: [(0, -3), (0, -5), (0, -7), (0, -9), (0, -8), (0, -6), (0, -3), (0, -2), (0, -3)]
+moc_gay_nam dung east nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+moc_gay_nam phi0 east nhun: [(0, 0), (-1, -1), (0, -4), (2, -5), (6, -4), (7, -1), (7, 1), (4, 0), (2, -2)]
+moc_gay_nam phi east nhun: [(6, -4), (6, -2), (6, -3), (6, -5), (6, -6), (6, -8), (6, -8), (6, -6), (6, -4)]
+moc_gay_nam dung north nhun: [(0, 0), (0, 0), (0, 0), (0, -1), (0, -1), (0, -2), (0, -2), (0, -1), (0, 0)]
+moc_gay_nam phi0 north nhun: [(0, 0), (0, -1), (0, -5), (0, -10), (0, -13), (0, -12), (0, -9), (0, -4), (0, 0)]
+moc_gay_nam phi north nhun: [(0, -13), (0, -14), (0, -15), (0, -16), (0, -16), (0, -15), (0, -14), (0, -12), (0, -13)]
+moc_gay_nam ai xong
+moc_gay_nam game xong

@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Jersey+10&family=Tiny5&family=Philosopher:wght@700&family=Alegreya+SC:wght@700&family=Noto+Serif+Display:wght@700&display=swap">
+<style>
+body{margin:0;background:#3b2a45;color:#f8eed2;width:780px}
+.g{display:block}
+.o{position:relative;height:200px;border:2px solid #6b5640;padding:10px 14px 0 64px;background:linear-gradient(#7c6aa0,#c79aa8)}
+.so{position:absolute;left:10px;top:8px;font:bold 44px sans-serif;color:#ffe27a;text-shadow:0 0 6px #000}
+.cuon{display:inline-block;width:270px;height:56px;border-style:solid;border-width:14px 30px;border-image:url(bang_cuon.png) 14 30 fill stretch;image-rendering:pixelated;box-sizing:border-box;text-align:center;line-height:28px;font-size:25px;color:#52240f}
+.nut{display:inline-block;width:190px;height:52px;border-style:solid;border-width:10px 14px;border-image:url(nut_hover.png) 10 14 fill stretch;image-rendering:pixelated;box-sizing:border-box;line-height:32px;font-size:24px;padding-left:44px;color:#fbeed2;position:relative;margin-left:16px;vertical-align:top}
+.nut img{position:absolute;left:-22px;top:-17px;image-rendering:pixelated}
+.vien{text-shadow:-2px -2px 0 #1f0a06,2px -2px 0 #1f0a06,-2px 2px 0 #1f0a06,2px 2px 0 #1f0a06,0 2px 0 #1f0a06,0 -2px 0 #1f0a06,2px 0 0 #1f0a06,-2px 0 0 #1f0a06}
+.giay{margin-top:12px;background:#ecdcb8;border:3px solid #8a2b1e;color:#52240f;padding:8px 12px;width:520px;font-size:17px;line-height:1.35}
+.giay b{font-size:22px}
+</style></head><body><div class=g>
+<script>
+const F=[['Pixelify Sans',700,'Pixelify Sans (pixel)'],['Jersey 10',400,'Jersey 10 (pixel)'],['Tiny5',400,'Tiny5 (pixel nhỏ)'],['Alegreya SC',700,'Alegreya SC (cổ)'],['Philosopher',700,'Philosopher'],['Noto Serif Display',700,'Noto Serif Display (cổ)']];
+F.forEach((f,i)=>{const st=`font-family:'${f[0]}';font-weight:${f[1]}`;document.write(`<div class=o style="${st}"><div class=so>${i+1}</div>
+<span class=cuon style="${st}">Chọn Nhân Vật</span><span class="nut vien" style="${st}"><img src=an_moc.png>Mộc</span>
+<div class=giay style="${st}"><b>Kiếm Khách</b> — Vũ khí: Phi Kiếm<br>Điều khiển phi kiếm từ xa, kiếm trận xoay quanh thân, sấm sét giáng xuống kẻ địch. Công · Thủ · Tốc · Tầm</div></div>`)});
+</script></div></body></html>

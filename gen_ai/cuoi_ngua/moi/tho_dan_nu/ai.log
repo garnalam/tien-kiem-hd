@@ -1,0 +1,20 @@
+tho_dan_nu dung north xong
+tho_dan_nu dung east xong
+tho_dan_nu dung south xong
+tho_dan_nu phi0 east xong
+tho_dan_nu phi0 north xong
+tho_dan_nu phi0 south xong
+tho_dan_nu phi east xong
+tho_dan_nu phi north xong
+tho_dan_nu phi south xong
+tho_dan_nu dung south nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+tho_dan_nu phi0 south nhun: [(0, 0), (0, -3), (0, -3), (0, -1), (0, 2), (0, 3), (0, 0), (0, -3), (0, -3)]
+tho_dan_nu phi south nhun: [(0, 2), (0, 1), (0, -2), (0, -3), (0, -3), (0, -2), (0, 0), (0, 1), (0, 2)]
+tho_dan_nu dung east nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+tho_dan_nu phi0 east nhun: [(0, 0), (0, 0), (-1, 0), (-1, -2), (4, -4), (7, -4), (9, -2), (10, 1), (8, 1)]
+tho_dan_nu phi east nhun: [(4, -4), (4, -5), (4, -7), (5, -8), (7, -6), (7, -4), (6, -2), (5, -2), (4, -4)]
+tho_dan_nu dung north nhun: [(0, 0), (0, 0), (0, 0), (0, -1), (0, -1), (0, -1), (0, -1), (0, -1), (0, 0)]
+tho_dan_nu phi0 north nhun: [(0, 0), (0, -8), (0, -12), (0, -14), (0, -12), (0, -6), (0, -2), (0, 0), (0, -8)]
+tho_dan_nu phi north nhun: [(0, -12), (0, -10), (0, -8), (0, -11), (0, -14), (0, -15), (0, -16), (0, -14), (0, -12)]
+tho_dan_nu ai xong
+tho_dan_nu game xong

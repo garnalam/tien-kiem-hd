@@ -18,6 +18,7 @@ def lat_thu_muc(src, dst):
 
 
 def doi(ten, rot_moi, lat=False):
+    ghep_nv8.HIEN[0] = ten
     dl = nv.BO[ten]['dl']; kh = f'{dl}/Khong_vu_khi'
     moi = f'{dl}/Vu_khi_moi/rotations'
     if os.path.abspath(rot_moi) != os.path.abspath(moi):

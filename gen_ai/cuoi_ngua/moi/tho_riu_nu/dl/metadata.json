@@ -1,0 +1,65 @@
+{
+  "group_id": "bdfafa2f-b7cc-4c4f-a8f0-5cb913ebe5da",
+  "states": [
+    {
+      "character": {
+        "id": "b9655e9c-5815-47f9-915d-229f7816ba02",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a golden double-bladed axe",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:18:12.347500+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "945421ee-6440-44e0-892e-f7c5806c35db",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a golden double-bladed axe",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:19:43.246279+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T17:20:52.240517"
+}

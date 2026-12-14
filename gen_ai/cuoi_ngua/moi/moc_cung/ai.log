@@ -1,0 +1,20 @@
+moc_cung dung south xong
+moc_cung dung north xong
+moc_cung dung east xong
+moc_cung phi0 south xong
+moc_cung phi0 north xong
+moc_cung phi0 east xong
+moc_cung phi south xong
+moc_cung phi east xong
+moc_cung phi north xong
+moc_cung dung south nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+moc_cung phi0 south nhun: [(0, 0), (0, -2), (0, -4), (0, 0), (0, 3), (0, 3), (0, -1), (0, -4), (0, 0)]
+moc_cung phi south nhun: [(0, 3), (0, 2), (0, 0), (0, -2), (0, -3), (0, -3), (0, -1), (0, 1), (0, 3)]
+moc_cung dung east nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+moc_cung phi0 east nhun: [(0, 0), (0, 0), (3, 0), (3, -3), (5, -2), (6, 1), (5, 3), (4, 1), (4, -2)]
+moc_cung phi east nhun: [(5, -2), (6, -1), (7, 0), (6, -2), (6, -4), (6, -6), (5, -7), (5, -5), (5, -2)]
+moc_cung dung north nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, -1), (0, -1), (0, -1), (0, 0), (0, 0)]
+moc_cung phi0 north nhun: [(0, 0), (0, -3), (0, -11), (0, -16), (0, -12), (0, -6), (0, 0), (0, -3), (0, -11)]
+moc_cung phi north nhun: [(0, -12), (0, -15), (0, -15), (0, -12), (0, -13), (0, -15), (0, -16), (0, -14), (0, -12)]
+moc_cung ai xong
+moc_cung game xong

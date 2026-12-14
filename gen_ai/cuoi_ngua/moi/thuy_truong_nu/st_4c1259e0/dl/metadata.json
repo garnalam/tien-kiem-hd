@@ -1,0 +1,94 @@
+{
+  "group_id": "375be075-3a03-4198-a4b4-6ca9080a5b2e",
+  "states": [
+    {
+      "character": {
+        "id": "6da1313a-23b2-494c-80b5-d07974fd401d",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a crescent-moon staff with a crystal water drop",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:49:57.333370+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "4c1259e0-ea8e-4b5f-b488-4693ee72dedd",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a crescent-moon staff with a crystal water drop",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:51:06.218162+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "20e93ee3-d595-40a7-9af1-d128f6785149",
+        "name": "Cuoi ngua khong vu khi",
+        "prompt": "chibi xianxia hero",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:52:25.547488+00:00"
+      },
+      "folder": "Cuoi_ngua_khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua_khong_vu_khi/rotations/south.png",
+          "south-east": "Cuoi_ngua_khong_vu_khi/rotations/south-east.png",
+          "east": "Cuoi_ngua_khong_vu_khi/rotations/east.png",
+          "north-east": "Cuoi_ngua_khong_vu_khi/rotations/north-east.png",
+          "north": "Cuoi_ngua_khong_vu_khi/rotations/north.png",
+          "north-west": "Cuoi_ngua_khong_vu_khi/rotations/north-west.png",
+          "west": "Cuoi_ngua_khong_vu_khi/rotations/west.png",
+          "south-west": "Cuoi_ngua_khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T17:54:07.674510"
+}

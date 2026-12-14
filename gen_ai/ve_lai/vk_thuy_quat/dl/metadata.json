@@ -1,0 +1,65 @@
+{
+  "group_id": "e6351538-88e4-4a9c-bf70-4cb67328c759",
+  "states": [
+    {
+      "character": {
+        "id": "2b78d238-3f35-4316-91b9-81a3c53cd75e",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero thuy_quat",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T13:15:50.925861+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "880d2ba4-7604-4363-ab24-c8ffb5dafeb7",
+        "name": "Vu khi moi",
+        "prompt": "chibi xianxia hero, large round pale silk fan painted with blue ocean waves, short dark wooden handle, small blue tassel, carried on her back",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T13:16:15.174858+00:00"
+      },
+      "folder": "Vu_khi_moi",
+      "frames": {
+        "rotations": {
+          "south": "Vu_khi_moi/rotations/south.png",
+          "south-east": "Vu_khi_moi/rotations/south-east.png",
+          "east": "Vu_khi_moi/rotations/east.png",
+          "north-east": "Vu_khi_moi/rotations/north-east.png",
+          "north": "Vu_khi_moi/rotations/north.png",
+          "north-west": "Vu_khi_moi/rotations/north-west.png",
+          "west": "Vu_khi_moi/rotations/west.png",
+          "south-west": "Vu_khi_moi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-13T13:17:12.410948"
+}

@@ -1,0 +1,20 @@
+thuy_truong dung north xong
+thuy_truong dung south xong
+thuy_truong dung east xong
+thuy_truong phi0 south xong
+thuy_truong phi0 north xong
+thuy_truong phi0 east xong
+thuy_truong phi south xong
+thuy_truong phi north xong
+thuy_truong phi east xong
+thuy_truong dung south nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+thuy_truong phi0 south nhun: [(0, 0), (0, -3), (0, -5), (0, -3), (0, 0), (0, 1), (0, -2), (0, -5), (0, -3)]
+thuy_truong phi south nhun: [(0, 0), (0, -1), (0, -3), (0, -4), (0, -5), (0, -5), (0, -3), (0, -2), (0, 0)]
+thuy_truong dung east nhun: [(0, 0), (0, 0), (0, -1), (0, -1), (0, -1), (0, -1), (0, 0), (0, 0), (0, 0)]
+thuy_truong phi0 east nhun: [(0, 0), (0, 0), (-2, 0), (0, -3), (3, -5), (6, -5), (8, -2), (8, 2), (6, 2)]
+thuy_truong phi east nhun: [(3, -5), (3, -6), (3, -8), (3, -9), (3, -9), (3, -8), (3, -6), (3, -4), (3, -4)]
+thuy_truong dung north nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+thuy_truong phi0 north nhun: [(0, 0), (0, -2), (0, -5), (0, -9), (0, -10), (0, -9), (0, -5), (0, -2), (0, 0)]
+thuy_truong phi north nhun: [(0, -10), (0, -12), (0, -13), (0, -15), (0, -15), (0, -15), (0, -14), (0, -12), (0, -11)]
+thuy_truong ai xong
+thuy_truong game xong

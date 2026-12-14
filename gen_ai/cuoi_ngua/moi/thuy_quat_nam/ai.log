@@ -1,0 +1,20 @@
+thuy_quat_nam dung south xong
+thuy_quat_nam dung north xong
+thuy_quat_nam dung east xong
+thuy_quat_nam phi0 south xong
+thuy_quat_nam phi0 north xong
+thuy_quat_nam phi0 east xong
+thuy_quat_nam phi north xong
+thuy_quat_nam phi south xong
+thuy_quat_nam phi east xong
+thuy_quat_nam dung south nhun: [(0, 0), (0, 0), (0, 1), (0, 1), (0, 2), (0, 2), (0, 1), (0, 1), (0, 0)]
+thuy_quat_nam phi0 south nhun: [(0, 0), (0, -2), (0, -4), (0, -4), (0, -1), (0, 2), (0, 2), (0, -1), (0, -4)]
+thuy_quat_nam phi south nhun: [(0, -1), (0, -1), (0, -2), (0, -3), (0, -5), (0, -5), (0, -3), (0, -2), (0, -1)]
+thuy_quat_nam dung east nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+thuy_quat_nam phi0 east nhun: [(0, 0), (0, 0), (0, 3), (0, 0), (2, -2), (4, -3), (7, -1), (9, 2), (8, 4)]
+thuy_quat_nam phi east nhun: [(2, -2), (2, -4), (3, -5), (4, -4), (5, -3), (5, -1), (4, 0), (3, 0), (2, -2)]
+thuy_quat_nam dung north nhun: [(0, 0), (0, 0), (0, 0), (0, -1), (0, -1), (0, -2), (0, -2), (0, -1), (0, 0)]
+thuy_quat_nam phi0 north nhun: [(0, 0), (0, -2), (0, -4), (0, -7), (0, -10), (0, -11), (0, -9), (0, -7), (0, -4)]
+thuy_quat_nam phi north nhun: [(0, -10), (0, -11), (0, -12), (0, -14), (0, -13), (0, -12), (0, -10), (0, -9), (0, -10)]
+thuy_quat_nam ai xong
+thuy_quat_nam game xong

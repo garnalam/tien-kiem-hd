@@ -4,8 +4,32 @@
     {
       "name": "kho-tai-nguyen",
       "runtimeExecutable": "C:/Users/itadori-tran/anaconda3/python.exe",
-      "runtimeArgs": ["-I", "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "C:/Users/itadori-tran/Documents/tien-kiem-hd/kho"],
+      "runtimeArgs": [
+        "-I",
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/itadori-tran/Documents/tien-kiem-hd/kho"
+      ],
       "port": 8765
+    },
+    {
+      "name": "phong-chu",
+      "runtimeExecutable": "C:/Users/itadori-tran/anaconda3/python.exe",
+      "runtimeArgs": [
+        "-I",
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/Users/itadori-tran/Documents/tien-kiem-hd/gen_ai/ui/phong_chu"
+      ],
+      "port": 8766
     }
   ]
 }

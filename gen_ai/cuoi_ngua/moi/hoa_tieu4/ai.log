@@ -1,0 +1,20 @@
+hoa_tieu4 dung east xong
+hoa_tieu4 dung south xong
+hoa_tieu4 dung north xong
+hoa_tieu4 phi0 south xong
+hoa_tieu4 phi0 north xong
+hoa_tieu4 phi0 east xong
+hoa_tieu4 phi south xong
+hoa_tieu4 phi north xong
+hoa_tieu4 phi east xong
+hoa_tieu4 dung south nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+hoa_tieu4 phi0 south nhun: [(0, 0), (0, -3), (0, -6), (0, -8), (0, -8), (0, -7), (0, -4), (0, -1), (0, 0)]
+hoa_tieu4 phi south nhun: [(0, -8), (0, -6), (0, -6), (0, -9), (0, -12), (0, -14), (0, -12), (0, -10), (0, -8)]
+hoa_tieu4 dung east nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+hoa_tieu4 phi0 east nhun: [(0, 0), (-1, 0), (-3, -1), (-1, -3), (2, -5), (4, -5), (7, -2), (8, 0), (6, 1)]
+hoa_tieu4 phi east nhun: [(2, -5), (3, -6), (6, -6), (7, -6), (7, -4), (6, -3), (4, -2), (2, -3), (2, -5)]
+hoa_tieu4 dung north nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+hoa_tieu4 phi0 north nhun: [(0, 0), (0, -2), (0, -6), (0, -9), (0, -12), (0, -10), (0, -7), (0, -3), (0, 0)]
+hoa_tieu4 phi north nhun: [(0, -12), (0, -13), (0, -15), (0, -17), (0, -18), (0, -18), (0, -17), (0, -14), (0, -12)]
+hoa_tieu4 ai xong
+hoa_tieu4 game xong

@@ -28,9 +28,9 @@ func _ready() -> void:
 	nut.anchor_right = 1.0
 	nut.offset_left = -176.0
 	nut.offset_right = -12.0
-	nut.offset_top = 10.0
-	nut.offset_bottom = 46.0
-	nut.add_theme_font_size_override("font_size", 18)
+	nut.offset_top = 286.0       # dưới bảng nhiệm vụ của HUD
+	nut.offset_bottom = 314.0
+	nut.add_theme_font_size_override("font_size", 12)
 	nut.pressed.connect(doi_goc)
 	lop.add_child(nut)
 	_ghi_nut()

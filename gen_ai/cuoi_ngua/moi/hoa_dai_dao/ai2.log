@@ -1,0 +1,10 @@
+hoa_dai_dao phi0 north xong
+hoa_dai_dao phi0 east xong
+hoa_dai_dao phi north xong
+hoa_dai_dao phi east xong
+hoa_dai_dao dung south phan tren so voi anh tinh: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+hoa_dai_dao phi south phan tren so voi anh tinh: 1.23 1.21 1.11 1.07 1.09 1.15 1.22 1.25
+hoa_dai_dao dung east phan tren so voi anh tinh: 1.00 1.00 1.01 1.01 1.01 0.99 1.00 1.00
+hoa_dai_dao phi east phan tren so voi anh tinh: 1.09 1.04 1.08 1.11 1.21 1.29 1.22 1.11
+hoa_dai_dao dung north phan tren so voi anh tinh: 1.01 1.01 1.02 1.02 1.04 1.02 1.01 1.00
+hoa_dai_dao phi north phan tren so voi anh tinh: 1.32 1.29 1.22 1.13 1.06 1.04 1.16 1.25

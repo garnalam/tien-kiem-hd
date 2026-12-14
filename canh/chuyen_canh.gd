@@ -10,6 +10,10 @@ var dang := false
 var gio_chu := 0.0
 var bo_hinh := ""         # nhân vật đang chọn (F2), giữ qua các bản đồ
 var cuoi := false         # đang cưỡi ngựa
+# HUD (ui/hud/hud.gd) giữ qua các bản đồ
+var da_den := {}          # bản đồ đã tới (đường dẫn .tscn) cho nhiệm vụ khám phá
+var so_quai := 0          # yêu thú đã hạ
+var tin: Array = []       # dòng tin hệ thống [chữ, màu]
 
 
 func _ready() -> void:
@@ -25,7 +29,7 @@ func _ready() -> void:
 	chu.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	chu.position = Vector2(-300, 120)
 	chu.size = Vector2(600, 40)
-	chu.add_theme_font_size_override("font_size", 26)
+	chu.add_theme_font_size_override("font_size", 24)
 	chu.add_theme_color_override("font_outline_color", Color.BLACK)
 	chu.add_theme_constant_override("outline_size", 6)
 	chu.visible = false

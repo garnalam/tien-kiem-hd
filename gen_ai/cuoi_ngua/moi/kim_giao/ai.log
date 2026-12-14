@@ -1,0 +1,20 @@
+kim_giao dung south xong
+kim_giao dung east xong
+kim_giao dung north xong
+kim_giao phi0 east xong
+kim_giao phi0 north xong
+kim_giao phi0 south xong
+kim_giao phi north xong
+kim_giao phi south xong
+kim_giao phi east xong
+kim_giao dung south nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+kim_giao phi0 south nhun: [(0, 0), (0, -3), (0, 1), (0, 6), (0, 2), (0, -2), (0, 0), (0, 6), (0, 2)]
+kim_giao phi south nhun: [(0, 2), (0, 0), (0, -3), (0, -5), (0, -5), (0, -4), (0, -1), (0, 1), (0, 2)]
+kim_giao dung east nhun: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+kim_giao phi0 east nhun: [(0, 0), (-1, 0), (1, -5), (2, -9), (5, -8), (6, -4), (6, -1), (4, -2), (4, -9)]
+kim_giao phi east nhun: [(5, -8), (5, -7), (5, -5), (5, -5), (5, -6), (5, -8), (5, -9), (5, -10), (5, -8)]
+kim_giao dung north nhun: [(0, 0), (0, 0), (0, 1), (0, 1), (0, 2), (0, 1), (0, 1), (0, 1), (0, 0)]
+kim_giao phi0 north nhun: [(0, 0), (0, 0), (0, -3), (0, -9), (0, -12), (0, -14), (0, -11), (0, -6), (0, -1)]
+kim_giao phi north nhun: [(0, -12), (0, -12), (0, -13), (0, -15), (0, -17), (0, -18), (0, -17), (0, -15), (0, -13)]
+kim_giao ai xong
+kim_giao game xong

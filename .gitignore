@@ -12,3 +12,6 @@ __pycache__/
 *.pyc
 # 5 game J2ME dich nguoc (ma nguon + file goc): khong dua len. Nhac / ban do / hinh da gom san trong kho/
 games-project/
+
+# Anh chup tung khung khi quay kiem tra UI (tools/_chup_*.gd tao lai duoc); chi giu GIF/PNG ket qua
+gen_ai/**/chup/
