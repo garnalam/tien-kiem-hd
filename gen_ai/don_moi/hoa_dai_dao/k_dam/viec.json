@@ -1,0 +1,101 @@
+{
+ "lan": 13,
+ "anim": {
+  "1": {
+   "ten": "k_dam_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "k_dam_2",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "k_dam_3",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "k_dam_4",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "5": {
+   "ten": "k_dam_5",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "6": {
+   "ten": "k_dam_6",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "7": {
+   "ten": "k_dam_7",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "8": {
+   "ten": "k_dam_8",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "9": {
+   "ten": "k_dam_9",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "10": {
+   "ten": "k_dam_10",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "11": {
+   "ten": "k_dam_11",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "12": {
+   "ten": "k_dam_12",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "13": {
+   "ten": "k_dam_13",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

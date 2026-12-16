@@ -1,0 +1,3 @@
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"error: frame 1: 'upload:e0d6556d-69be-4773-8278-c14105229ed5' is not an upload id — POST the image to /v2/uploads and pass back the `ref` it returns"}],"isError":true}}
+

@@ -1,0 +1,52 @@
+{
+ "lan": 6,
+ "anim": {
+  "1": {
+   "ten": "k_cam_dao_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "k_cam_dao_2",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "k_cam_dao_3",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "k_cam_dao_4",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "5": {
+   "ten": "k_cam_dao_5",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "6": {
+   "ten": "k_cam_dao_6",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

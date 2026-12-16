@@ -1,0 +1,157 @@
+{
+ "lan": 21,
+ "anim": {
+  "1": {
+   "ten": "j_dam_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "j_dam_2",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "j_dam_3",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "j_dam_4",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "5": {
+   "ten": "j_dam_5",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "6": {
+   "ten": "j_dam_6",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "7": {
+   "ten": "j_dam_7",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "8": {
+   "ten": "j_dam_8",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "9": {
+   "ten": "j_dam_9",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "10": {
+   "ten": "j_dam_10",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "11": {
+   "ten": "j_dam_11",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "12": {
+   "ten": "j_dam_12",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "13": {
+   "ten": "j_dam_13",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "14": {
+   "ten": "j_dam_14",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "15": {
+   "ten": "j_dam_15",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "16": {
+   "ten": "j_dam_16",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "17": {
+   "ten": "j_dam_17",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "18": {
+   "ten": "j_dam_18",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "19": {
+   "ten": "j_dam_19",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "20": {
+   "ten": "j_dam_20",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "21": {
+   "ten": "j_dam_21",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

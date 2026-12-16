@@ -15,3 +15,6 @@ games-project/
 
 # Anh chup tung khung khi quay kiem tra UI (tools/_chup_*.gd tao lai duoc); chi giu GIF/PNG ket qua
 gen_ai/**/chup/
+
+# Ban exe dong goi de choi thu (tao lai bang tools/dong_goi.sh)
+ban_choi/

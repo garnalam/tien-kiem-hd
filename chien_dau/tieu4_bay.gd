@@ -15,6 +15,8 @@ const MAU := Color(1.0, 0.55, 0.25)
 const PX := 0.04375          # một pixel hình theo chiều đứng (m)
 
 var kieu := "j"
+var bo := "tieu4"           # bộ hình phi tiêu: tieu4 (nữ, vàng) / tieu4_nam (sắt đen viền đỏ)
+var ti_le := 1.0             # cỡ theo người ném
 var huong := Vector3.LEFT    # hướng bay trên mặt đất
 var xa := 7.0                # bay ra bao xa (m)
 var gio_di := 0.45
@@ -56,12 +58,12 @@ func _ready() -> void:
 	cu = goc
 	match kieu:
 		"banh":
-			hinh = _hinh("tieu4_banh")
-			hinh_tran = _hinh("tieu4_tran")
+			hinh = _hinh(bo + "_banh")
+			hinh_tran = _hinh(bo + "_tran")
 			hinh.visible = false
-			cao = 24 * PX            # lưỡi cưa lăn sát đất (tâm cao 24 px như ảnh duyệt)
+			cao = 24 * PX * ti_le    # lưỡi cưa lăn sát đất (tâm cao 24 px như ảnh duyệt)
 		_:
-			hinh = _hinh("tieu4_xoay")
+			hinh = _hinh(bo + "_xoay")
 	den = OmniLight3D.new()
 	den.light_color = MAU
 	den.light_energy = 1.4
@@ -73,6 +75,7 @@ func _ready() -> void:
 func _hinh(ten: String) -> Sprite3D:
 	var s := DUNG_HINH.tao(ten, 16, 1, false)
 	s.material_override.set_shader_parameter("phat", 1.1)
+	s.scale *= ti_le
 	add_child(s)
 	return s
 

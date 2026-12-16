@@ -1,0 +1,19 @@
+{
+ "lan": 1,
+ "anim": {
+  "1": {
+   "ten": "nem_tpl_1",
+   "huong": [
+    "east",
+    "south",
+    "north"
+   ],
+   "n": 7
+  }
+ },
+ "chon": {
+  "east": 1,
+  "south": 1,
+  "north": 1
+ }
+}

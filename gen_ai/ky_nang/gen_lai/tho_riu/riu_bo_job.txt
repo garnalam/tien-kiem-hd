@@ -1,0 +1,12 @@
+character: c272a44c-e317-4015-af03-b04b5c476d1d
+animation: v3 custom (heavy two-handed overhead axe smash: grips the huge axe with both hands and raises it high above the head, crouches low and gathers power with the axe held up, then leaps forward and slams the axe straight down into the ground in front with full force, the blade bites into the ground, then pulls the axe back up and returns to a ready stance)
+directions: east, south, north (3 jobs)
+job_ids: east=60d22ba3-4920-4664-a03b-564444b8bbfc, south=375d5cc5-151e-400e-a61b-8e9fb32fa6b6, north=26ea4b5e-228f-4167-b23d-e38dfb6a3993
+group: 9a4051a8-d8b8-4d74-8ba5-b4fed6375441
+frames: 17 (1 reference + 16 animated)
+canvas: east 112x112, south 124x124, north 128x128 (frames are stored at this size: the character plus room to move)
+cost: 12 generations (4/dir x 3)
+eta: ~2-4 min/direction
+
+hint: get_character(character_id="c272a44c-e317-4015-af03-b04b5c476d1d")
+add more directions to this group: animate_character(character_id="c272a44c-e317-4015-af03-b04b5c476d1d", action_description="heavy two-handed overhead axe smash: grips the huge axe with both hands and raises it high above the head, crouches low and gathers power with the axe held up, then leaps forward and slams the axe straight down into the ground in front with full force, the blade bites into the ground, then pulls the axe back up and returns to a ready stance", frame_count=16, animation_group_id="9a4051a8-d8b8-4d74-8ba5-b4fed6375441", directions=[...])

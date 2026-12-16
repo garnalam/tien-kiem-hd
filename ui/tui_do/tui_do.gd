@@ -19,8 +19,8 @@ const PHAM := {"thuong": [Color(0.9, 0.9, 0.88), "Thường"], "tot": [Color(0.4
 const THE := [["tat_ca", "Tất cả"], ["trang_bi", "Trang bị"], ["dan_duoc", "Đan dược"], ["nguyen_lieu", "Vật liệu"], ["nhiem_vu", "Nhiệm vụ"]]
 # túi đồ ban đầu: [biểu tượng, tên, số, loại, phẩm, 3 dòng]
 const TUI := [
-	["thuoc_do", "Hồi Huyết Đan", 10, "dan_duoc", "thuong", ["Hồi 50 sinh lực", "Dùng nhanh: phím 1", "Chờ 10 giây giữa hai lần"]],
-	["thuoc_xanh", "Hồi Linh Đan", 10, "dan_duoc", "thuong", ["Hồi 30 nội lực", "Dùng nhanh: phím 2", "Chờ 10 giây giữa hai lần"]],
+	["thuoc_do", "Hồi Huyết Đan", 10, "dan_duoc", "thuong", ["Hồi 50 sinh lực", "Dùng nhanh: phím U", "Chờ 10 giây giữa hai lần"]],
+	["thuoc_xanh", "Hồi Linh Đan", 10, "dan_duoc", "thuong", ["Hồi 30 nội lực", "Dùng nhanh: phím I", "Chờ 10 giây giữa hai lần"]],
 	["thuoc_tim", "Tử Linh Dịch", 3, "dan_duoc", "hiem", ["Tấn công +20% trong 60 giây", "Luyện từ Tử Tinh", "Không dùng chung với rượu"]],
 	["giay_vang", "Bùa Truyền Tống", 2, "dan_duoc", "tot", ["Về ngay Quảng trường", "Kinh Thành", "Không dùng khi đang đánh"]],
 	["la_thuoc", "Bách Thảo", 20, "nguyen_lieu", "thuong", ["Thảo dược thường gặp", "Dùng luyện Hồi Huyết Đan", "Mọc ven đường Kinh Thành"]],
@@ -355,7 +355,7 @@ func _ve_trai() -> void:
 	var mau_max: float = nguoi.mau_toi_da if nguoi else 100.0
 	var cs := _chi_so()
 	var dong_cs := [["tim", "Sinh lực", "%d / %d" % [mau, mau_max]], ["khien", "Phòng thủ", str(cs[1])],
-		["giot_nuoc", "Nội lực", "100 / 100"], ["bao_kich", "Bạo kích", "%d%%" % cs[2]],
+		["giot_nuoc", "Nội lực", "%d / %d" % [nguoi.noi_luc, nguoi.noi_luc_toi_da] if nguoi else "100 / 100"], ["bao_kich", "Bạo kích", "%d%%" % cs[2]],
 		["kiem_cheo", "Tấn công", str(cs[0])], ["canh", "Tốc độ", str(cs[3])]]
 	for i in 6:
 		var o := k.position + Vector2(14 + (i % 2) * 134, 16 + (i / 2) * 50)

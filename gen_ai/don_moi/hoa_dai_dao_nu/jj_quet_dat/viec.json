@@ -1,0 +1,122 @@
+{
+ "lan": 16,
+ "anim": {
+  "1": {
+   "ten": "jj_quet_dat_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "jj_quet_dat_2",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "jj_quet_dat_3",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "jj_quet_dat_4",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "5": {
+   "ten": "jj_quet_dat_5",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "6": {
+   "ten": "jj_quet_dat_6",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "7": {
+   "ten": "jj_quet_dat_7",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "8": {
+   "ten": "jj_quet_dat_8",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "9": {
+   "ten": "jj_quet_dat_9",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "10": {
+   "ten": "jj_quet_dat_10",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "11": {
+   "ten": "jj_quet_dat_11",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "12": {
+   "ten": "jj_quet_dat_12",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "13": {
+   "ten": "jj_quet_dat_13",
+   "huong": [
+    "north"
+   ],
+   "n": 9
+  },
+  "14": {
+   "ten": "jj_quet_dat_14",
+   "huong": [
+    "north"
+   ],
+   "n": 9
+  },
+  "15": {
+   "ten": "jj_quet_dat_15",
+   "huong": [
+    "north"
+   ],
+   "n": 9
+  },
+  "16": {
+   "ten": "jj_quet_dat_16",
+   "huong": [
+    "north"
+   ],
+   "n": 9
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

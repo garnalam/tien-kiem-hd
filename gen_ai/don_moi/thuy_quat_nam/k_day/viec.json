@@ -1,0 +1,94 @@
+{
+ "lan": 12,
+ "anim": {
+  "1": {
+   "ten": "k_day_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "k_day_2",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "k_day_3",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "k_day_4",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "5": {
+   "ten": "k_day_5",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "6": {
+   "ten": "k_day_6",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "7": {
+   "ten": "k_day_7",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "8": {
+   "ten": "k_day_8",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "9": {
+   "ten": "k_day_9",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "10": {
+   "ten": "k_day_10",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "11": {
+   "ten": "k_day_11",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "12": {
+   "ten": "k_day_12",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

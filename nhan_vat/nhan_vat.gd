@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## Nhân vật chính: mũi tên/WASD đi, Shift chạy, J chém, K chiêu, L lướt né, N lên / xuống ngựa.
+## Nhân vật chính: mũi tên/WASD đi, Shift chạy, J chém, K chiêu, L lướt né, 1-5 chiêu của phái (tốn nội lực), N lên / xuống ngựa.
 ## Giữ J gồng rồi thả ra kiếm khí; J-J-K hất tung quái; đang lướt bấm J thì đâm xuyên.
 
 @export var toc_do_di := 3.5
@@ -18,6 +18,8 @@ extends CharacterBody3D
 @export var kiem_khi_chieu := 25.0
 @export var kiem_khi_chem := 4.0      # mỗi con trúng đòn 1, 2 (đòn 3 gấp đôi)
 @export var kiem_khi_ne := 20.0       # né hoàn hảo
+@export var noi_luc_toi_da := 100.0
+@export var noi_luc_hoi := 5.0        # nội lực tự hồi mỗi giây
 @export var cho_chieu := 1.2
 @export var cho_luot := 0.8
 @export var sat_kiem_khi := 24.0      # kiếm khí bay khi gồng vừa, gồng đầy gấp đôi
@@ -57,17 +59,12 @@ var bo_hinh := "kim_giao"
 ## Tỉ lệ riêng từng nhân vật cho mọi người đứng cao, to đầu như nhau (11/12/2026).
 ## Kim, Mộc, Thủy làm trước nên vẽ nhỏ hơn Hỏa, Thổ khoảng 15%. Ai không có tên ở đây giữ 1.0.
 const CO_NGUOI := {
-	"kim_giao": 1.2, "kim_kiem": 1.15, "moc_cung": 1.22, "moc_gay": 1.18,
 	"thuy_truong": 1.15, "thuy_quat": 1.17, "hoa_tieu4": 1.05, "tho_dan_nam": 0.95,
-	# 9 nhân vật mới: so chiều cao bằng tools/xep_hang_nv.py
-	"kim_kiem_nam": 1.03, "moc_gay_nam": 0.9, "thuy_truong_nu": 0.96, "thuy_quat_nam": 1.04,
-	"hoa_tieu4_nam": 0.85, "tho_riu_nu": 1.08,
+	"thuy_truong_nu": 0.96, "thuy_quat_nam": 1.04, "hoa_tieu4_nam": 0.85, "tho_riu_nu": 1.08,
 }
-## Hình đi bộ vẽ lại 8 người Kim/Mộc (14/12/2026) đã đúng cỡ chung nên phóng 1.0; hình đánh của họ vẫn bản cũ, giữ CO_NGUOI.
-const CO_DI := {
-	"kim_giao": 1.0, "kim_kiem": 1.0, "moc_cung": 1.0, "moc_gay": 1.0,
-	"kim_giao_nu": 1.0, "kim_kiem_nam": 1.0, "moc_cung_nu": 1.0, "moc_gay_nam": 1.0,
-}
+## 8 người Kim/Mộc vẽ lại (14/12/2026): cả hình đi lẫn hình đánh đã đúng cỡ chung, phóng 1.0 (trước đây hình đánh còn giữ hệ số
+## của bộ cũ nên cứ đánh là to lên 15-22%). CO_DI: chỉ khai khi hình đi cần hệ số khác hình đánh.
+const CO_DI := {}
 var co_nguoi := 1.0
 const O := 72  # mỗi khung hình 72x72 pixel
 const KIEU := ["dung", "di", "chay"]
@@ -83,7 +80,9 @@ const TOC_DAM := 26.0
 const VANG := Color(1.0, 0.8, 0.3)
 const CHO_NOI := 0.35  # nghỉ lâu hơn thế này thì combo về đòn 1
 
-enum { THUONG, CHEM, CHIEU, LUOT, DAU, CHET, GONG, DAM }
+const KN := preload("res://chien_dau/ky_nang.gd")
+
+enum { THUONG, CHEM, CHIEU, LUOT, DAU, CHET, GONG, DAM, KY_NANG }
 
 var huong := "xuong"
 var trang_thai := THUONG
@@ -117,12 +116,17 @@ var nhay := 0.0           # còn nhấp nháy bao lâu
 var mau := 100.0
 var kiem_khi := 0.0
 var hoi_chieu := 0.0
+var noi_luc := 100.0
+var hoi_kn := {}            # bộ hình -> giây hồi còn lại của 5 chiêu (đổi nhân vật không làm mới chiêu)
+var chieu_nay: Node3D       # chiêu 1-5 đang ra (chien_dau/chieu_<nv>.gd)
+var ten_dang := "combo"     # tấm hình đòn đang gắn trên hinh_danh
 var hoi_luot := 0.0
 var cho_dau := Vector3.ZERO
 var cb: Dictionary          # giờ từng khung các đòn của nhân vật đang chơi (chien_dau/<tên>.gd)
 var ten_combo := "combo"
 var chi_ngang := false      # đòn đánh chỉ vẽ góc ngang: đánh luôn quay ngang
-var phep_jj := false        # thủy trượng: JJ là thi phép, bắn ba cầu nước hình quạt, đứng yên
+var truong := ""            # pháp sư trượng nước (Thủy trượng làm lại): đánh xa bằng phép nước
+var giu_k := 0.0            # K Thủy trượng: còn giữ dáng chĩa trượng bao lâu sau khi thả phép
 var ban_xa := false         # cung thủ: J bắn tên, không lao tới chém
 var anh_khi := "kiem_khi"   # hình luồng khí khi gồng xong thả J
 var loai_roi := "kiem"      # chiêu K: kiem, ten (mưa tên), moc (cọc mộc), thuy (giọt nước), hoa (cầu lửa), tieu (mưa phi tiêu)
@@ -130,6 +134,8 @@ var kieu_dan := {}          # hình bay riêng cho đòn bắn xa (vd phi tiêu 
 var chieu_rieng := ""         # chiêu K riêng của phái (thuy_long, hoa_long, banh_lua); rỗng = thả vật từ trời (tha_kiem)
 var tieu4 := false          # nữ phi tiêu 4 cánh: J ném phi tiêu bay như boomerang (chien_dau/tieu4_bay.gd)
 var phi_tieu: Node3D        # phi tiêu của chiêu K đang bay, giữ dáng chờ nó về
+var hoa_cho: Node3D         # đàn nữ: búp hoa đang nở ở tay, chờ nhịp vung
+var dan_troi: Node3D        # đàn trời của chiêu K phái đàn tranh, chờ nhịp vung tay cuối
 var nhip_ao := 0.0          # chiêu K bách điểm: đếm giờ tới bóng giáo ảo kế tiếp
 var so_ao := 0
 var dan_tranh := ""         # phái đàn tranh: "nu" (sóng âm nặng, JJJ gai đất) / "nam" (sóng âm nhanh, JJJ xả liên hồi)
@@ -157,6 +163,7 @@ func _ready() -> void:
 	cho_dau = position
 	mau = mau_toi_da
 	kiem_khi = kiem_khi_dau
+	noi_luc = noi_luc_toi_da
 	# Ô 150x150, chân ở (75, 112): cao 1.716 thì chân trùng với hình đi.
 	hinh_danh = DUNG_HINH.tao("combo", 1, 1, true)
 	hinh_danh.position.y = 1.716 * co_nguoi
@@ -218,14 +225,13 @@ func _nap_hinh(ten_bo: String) -> void:
 		sp.scale = Vector3(0.88, 1.05, 1.0) * co_nguoi
 	hinh.scale = Vector3(0.88, 1.05, 1.0) * co_di
 	hinh.position.y = 1.41 * co_di
-	hinh_danh.position.y = 1.716 * co_nguoi
 	vet.position.y = 1.716 * co_nguoi
 	# Bộ đòn đánh của nhân vật này
 	ten_combo = BO_HINH[ten_bo][2]
 	cb = load("res://chien_dau/%s.gd" % ten_combo).get_script_constant_map()
 	chi_ngang = cb.get("CHI_NGANG", false)
 	ban_xa = cb.get("BAN_XA", false)
-	phep_jj = cb.get("PHEP_JJ", false)
+	truong = cb.get("TRUONG", "")
 	anh_khi = cb.get("KHI", "kiem_khi")
 	loai_roi = cb.get("ROI", "kiem")
 	kieu_dan = {"anh": "tieu_bay", "anh_to": "tieu_khi", "mau": Color(1.0, 0.55, 0.25)} if cb.get("TIEU", false) else {}
@@ -233,12 +239,8 @@ func _nap_hinh(ten_bo: String) -> void:
 	tieu4 = cb.get("TIEU4", false)
 	dan_tranh = cb.get("DAN", "")
 	mau_khi = cb.get("MAU", Color(0.25, 0.75, 1.3))
-	var anh_danh: Texture2D = load("res://chien_dau/%s.png" % ten_combo)
-	hinh_danh.texture = anh_danh
-	hinh_danh.hframes = cb.COT
-	hinh_danh.vframes = cb.HANG
-	vl_danh.set_shader_parameter("anh", anh_danh)
-	vl_danh.set_shader_parameter("khoi", load("res://chien_dau/%s_khoi.png" % ten_combo))
+	_gan_tam(ten_combo, cb.COT, cb.HANG)
+	_nap_ky_nang()
 	# Lớp hiệu ứng đòn: nhân vật có ảnh riêng <combo>_vet.png thì dùng, không thì dùng vệt chém chung.
 	var p_vet := "res://chien_dau/%s_vet.png" % ten_combo
 	var anh_vet: Texture2D = load(p_vet if ResourceLoader.exists(p_vet) else "res://chien_dau/combo_vet.png")
@@ -251,6 +253,35 @@ func _nap_hinh(ten_bo: String) -> void:
 	if bo.has_animation(dang):
 		hinh.play(dang)
 		hinh.frame = khung_cu
+
+
+## Gắn tấm hình đòn lên người. cao_chan: ô của tấm chiêu 1-5 có chân cao hơn giữa ô bao nhiêu điểm ảnh (bỏ trống = tấm đòn thường).
+func _gan_tam(ten: String, cot: int, hang: int, cao_chan := INF) -> void:
+	ten_dang = ten
+	var anh: Texture2D = load("res://chien_dau/%s.png" % ten)
+	hinh_danh.frame = 0
+	hinh_danh.texture = anh
+	hinh_danh.hframes = cot
+	hinh_danh.vframes = hang
+	vl_danh.set_shader_parameter("anh", anh)
+	vl_danh.set_shader_parameter("khoi", load("res://chien_dau/%s_khoi.png" % ten))
+	# Ô đòn đánh to hơn 150 (O_LECH điểm ảnh) thì nâng tâm hình lên cho chân vẫn chạm đất
+	hinh_danh.position.y = (1.716 + cb.get("O_LECH", 0) * 0.04375 if cao_chan == INF else 0.0975 + cao_chan * 0.04375) * co_nguoi
+
+
+var _giu_anh := []          # giữ sẵn tấm chiêu 1-5 trong bộ nhớ, bấm lần đầu khỏi khựng
+
+func _nap_ky_nang() -> void:
+	_giu_anh.clear()
+	if not KN.BO.has(bo_hinh):
+		return
+	if not hoi_kn.has(bo_hinh):
+		hoi_kn[bo_hinh] = [0.0, 0.0, 0.0, 0.0, 0.0]
+	for i in 5:
+		for duoi in ["", "_khoi"]:
+			_giu_anh.append(load("res://chien_dau/%s_kn%d%s.png" % [bo_hinh, i + 1, duoi]))
+	for ten: String in KN.BO[bo_hinh].ra.TAM:
+		_giu_anh.append(load("res://chien_dau/%s.png" % ten))
 
 
 ## Nạp bộ hình cưỡi ngựa của nhân vật đang chọn (không có thì không cưỡi được).
@@ -327,12 +358,18 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_J: cho_bam = "chem"
 		KEY_K: cho_bam = "chieu"
 		KEY_L: cho_bam = "luot"
+		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
+			if not KN.BO.has(bo_hinh) or has_meta("dang_noi"):
+				return
+			cho_bam = "kn%d" % (e.physical_keycode - KEY_1)
 		_: return
 	gio_bam = 0.35
 
 
 func _physics_process(delta: float) -> void:
-	gio_bam -= delta
+	# Nhớ phím đã bấm: lúc chờ quạt về tay, và lúc J / JJ đang vung chưa tới đoạn nối được (đòn dài mà bấm sớm thì đừng để lỡ)
+	if not (trang_thai == CHEM and (khung < _don_nay().trung + 2 if don < 2 else don == 2 and cb.has("QUAT_BAY") and khung >= _don_nay().trung)):
+		gio_bam -= delta
 	if dung > 0.0:
 		dung -= delta
 		return
@@ -346,6 +383,10 @@ func _physics_process(delta: float) -> void:
 	nhay = maxf(nhay - delta, 0.0)
 	hoi_chieu = maxf(hoi_chieu - delta, 0.0)
 	hoi_luot = maxf(hoi_luot - delta, 0.0)
+	noi_luc = minf(noi_luc + noi_luc_hoi * delta, noi_luc_toi_da)
+	for ds: Array in hoi_kn.values():
+		for i in 5:
+			ds[i] = maxf(ds[i] - delta, 0.0)
 	phan_cong = maxf(phan_cong - delta, 0.0)
 	day = day.move_toward(Vector3.ZERO, 40.0 * delta)
 
@@ -359,6 +400,7 @@ func _physics_process(delta: float) -> void:
 		LUOT: _luot(delta)
 		GONG: _gong(d)
 		DAM: _dam(delta)
+		KY_NANG: _ky_nang(d)
 		DAU: _dau()
 		CHET: _chet()
 	velocity = van + day
@@ -384,7 +426,7 @@ func _nhan_lenh(d: Vector2) -> void:
 		xuong_ngua()       # đang cưỡi mà bấm đánh / lướt: nhảy xuống rồi làm luôn
 	# Lướt cắt ngang được đòn chém; các lệnh khác phải đợi đòn gần xong.
 	if cho_bam == "luot":
-		if hoi_luot > 0.0 or trang_thai == LUOT:
+		if hoi_luot > 0.0 or trang_thai == LUOT or (trang_thai == KY_NANG and not chieu_nay.roi):
 			return
 		cho_bam = ""
 		if d != Vector2.ZERO:
@@ -400,6 +442,8 @@ func _nhan_lenh(d: Vector2) -> void:
 			if q.sap_trung():
 				_ne_hoan_hao(q)
 				break
+		return
+	if trang_thai == KY_NANG and not chieu_nay.roi:
 		return
 	if cho_bam == "chem" and phan_cong > 0.0 and trang_thai != CHIEU and (trang_thai != LUOT or dong_ho > 0.08):
 		if _phan_cong():
@@ -419,15 +463,18 @@ func _nhan_lenh(d: Vector2) -> void:
 			_doi(CHEM)
 			_dat_khung(0)
 		return
-	if trang_thai != THUONG and not (trang_thai == CHEM and khung >= _don_nay().gio.size() - 3) \
+	# Đòn sau cắt được đòn trước khi còn 3 khung cuối, hoặc đã qua khung trúng 2 khung (đòn có đoạn trớn dài, vd Hỏa tiêu nữ)
+	# (JJJ phi quạt: phải đợi quạt bay về tay)
+	if trang_thai not in [THUONG, KY_NANG] and not (trang_thai == CHEM and khung >= (int(cb.QUAT_BAY) if don == 2 and cb.has("QUAT_BAY") else mini(_don_nay().gio.size() - 3, _don_nay().trung + 2))) \
 			and not (trang_thai == DAM and t_dam > 0.26):
 		return
 	if cho_bam == "chem":
 		cho_bam = ""
 		_ngam(d, 9.5 if ban_xa else 4.5)
+		var lien: bool = trang_thai == CHEM and khung < _don_nay().gio.size() - 5
 		don = don + 1 if don < 2 and (trang_thai in [CHEM, DAM] or gio_noi > 0.0) else 0
 		_doi(CHEM)
-		_dat_khung(0)
+		_dat_khung(0 if don == 0 or not cb.has("VAO_NHANH") else cb[&"VAO_NHANH" if lien else &"VAO_MUON"][don][THE[huong]])
 	elif cho_bam == "chieu":
 		if hoi_chieu > 0.0:
 			return
@@ -443,8 +490,59 @@ func _nhan_lenh(d: Vector2) -> void:
 		t_chieu = 0.0
 		nhip_ao = 0.0
 		so_ao = 0
+		dan_troi = null
 		if chieu_rieng == "":
 			tran.vong_phep(position, 3.4, 0.75, tran.mau_vong(loai_roi))
+	elif cho_bam.begins_with("kn"):
+		var so := int(cho_bam.right(1))
+		cho_bam = ""
+		_ra_ky_nang(so, d)
+
+
+## Phím 1-5: đủ nội lực và đã hồi thì ra chiêu của phái.
+func _ra_ky_nang(so: int, d: Vector2) -> void:
+	if not KN.BO.has(bo_hinh) or hoi_kn[bo_hinh][so] > 0.0:
+		return
+	var bo: Dictionary = KN.BO[bo_hinh]
+	var c: Dictionary = bo.chieu[so]
+	if noi_luc < c.noi_luc:
+		tran.hien_so(position, "Thiếu nội lực", Color(0.5, 0.75, 1.0), 0.8)
+		return
+	_ngam(d, 9.0)
+	noi_luc -= c.noi_luc
+	hoi_kn[bo_hinh][so] = c.hoi
+	_doi(KY_NANG)
+	don = 0
+	gio_noi = 0.0
+	var k: Dictionary = bo.khung.CHIEU[so]
+	_gan_tam("%s_kn%d" % [bo_hinh, so + 1], k.cot, k.mot * 3, k.chan - k.cao * 0.5)
+	chieu_nay = bo.ra.new()
+	chieu_nay.tran = tran
+	chieu_nay.nguoi = self
+	chieu_nay.so = so
+	chieu_nay.mat = huong
+	chieu_nay.huong = ngam
+	chieu_nay.dich = dich
+	chieu_nay.sat = sat_thuong
+	tran.add_child(chieu_nay)
+	_khung_kn()
+
+
+func _khung_kn() -> void:
+	var k: Dictionary = KN.BO[bo_hinh].khung.CHIEU[chieu_nay.so]
+	hinh_danh.frame = THE[huong] * int(k.mot) * int(k.cot) + chieu_nay.khung
+	hinh_danh.flip_h = hinh.flip_h
+	vl_danh.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
+
+
+## Đang ra chiêu 1-5: khung hình và quãng lướt do nút chiêu quyết; đòn đã chạm xong thì bấm đi là đi luôn.
+func _ky_nang(d: Vector2) -> void:
+	if not is_instance_valid(chieu_nay) or chieu_nay.xong or (chieu_nay.roi and d != Vector2.ZERO):
+		_de_bong(0.18, 0.25, VANG)
+		_doi(THUONG)
+		return
+	van = chieu_nay.van
+	_khung_kn()
 
 
 ## Nhắm con quái hợp ý nhất: đang bấm hướng nào thì tìm phía đó, không bấm thì con gần nhất.
@@ -706,10 +804,12 @@ func _chem(delta: float) -> void:
 	else:
 		# Lao tới lúc vung đao rồi hãm dần; đòn 3 lao suốt lúc nhảy.
 		var lao := 0.0
-		if ban_xa or (phep_jj and don == 1):
+		if ban_xa:
 			lao = 0.0   # cung thủ / pháp sư đứng yên mà bắn
+		elif don == 2 and cb.has("QUAT_BAY"):
+			lao = 0.0   # đứng chồm tại chỗ phi quạt
 		elif don == 2:
-			lao = 6.5 if khung >= 2 and khung <= dn.trung and not la_phan else 0.0
+			lao = 6.5 if khung >= 2 and khung <= dn.trung - int(cb.has("NUT")) and not la_phan else 0.0
 		elif la_tha == 0 and khung >= dn.trung - 3 and khung <= dn.trung + 1:
 			lao = 9.0 if _con_dich() else 7.5
 		# Tới sát quái thì dừng, không lao xuyên qua
@@ -731,6 +831,8 @@ func _chem(delta: float) -> void:
 			_doi(THUONG)
 			return
 		_dat_khung(khung + 1)
+		if dan_tranh == "nu" and khung == dn.trung - 2 and la_tha == 0:
+			_no_hoa()
 		if khung == dn.trung:
 			_chem_trung()
 			return
@@ -780,12 +882,13 @@ func _chem_trung() -> void:
 	var hat := don == 3
 	if la_tha > 0:
 		tran.ban_kiem_khi(position + n * 0.8, n, la_tha, sat_kiem_khi * la_tha, anh_khi)
-	if phep_jj and don == 1 and not la_phan and la_tha == 0:
-		_phep_cau_nuoc(n)
-		return
 	if ban_xa:
 		if la_tha == 0:
-			if dan_tranh != "":
+			if truong == "nu":
+				_phep_trang(n, bo, hat)
+			elif truong != "":
+				_phep_truong(n, bo, hat)
+			elif dan_tranh != "":
 				_dan_song_am(n, bo, hat)
 			elif tieu4:
 				_nem_tieu4(n, bo, hat)
@@ -793,9 +896,22 @@ func _chem_trung() -> void:
 				_ban_cung(n, bo, hat)
 		return
 	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 1.0)
+	if bo and cb.has("SEN"):
+		_goi_sen(n, sat)
+		return
+	if bo and cb.has("QUAT_BAY"):
+		_phi_quat(n, sat)
+		return
+	if bo and cb.has("NUT"):
+		_bo_nut_dat(n, sat)
+		return
+	if bo and cb.has("PHUONG"):
+		_tha_phuong(n, sat)
+		return
 	if bo:
 		tran.song_dat(position + n * 1.5)
 		tran.rung(0.22)
+	var vong: float = cb.get("QUET_VONG", 0.0) if don == 1 and not la_phan else 0.0     # đòn quét tròn quanh người
 	var trung := 0
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
 		var v := q.position - position
@@ -805,9 +921,12 @@ func _chem_trung() -> void:
 		if bo:
 			if (v - n * 1.5).length() > 2.3:
 				continue
+		elif vong > 0.0:
+			if xa > vong:
+				continue
 		elif xa > tam_chem or (xa > 1.0 and v.normalized().dot(n) < 0.2):
 			continue
-		if q.trung_don(sat * randf_range(0.85, 1.2), (n + v.normalized()).normalized() * (17.0 if la_phan else 14.0 if bo else 2.0 if hat else 7.0), bo or hat):
+		if q.trung_don(sat * randf_range(0.85, 1.2), (v.normalized() if vong > 0.0 and xa > 0.1 else (n + v.normalized()).normalized()) * (17.0 if la_phan else 14.0 if bo else 2.0 if hat else 7.0), bo or hat):
 			trung += 1
 			if hat:
 				q.hat_tung(8.5)
@@ -821,14 +940,143 @@ func _chem_trung() -> void:
 		dung = 0.12 if la_phan else 0.07 if bo or hat else 0.035  # chỉ người và quái khựng, cảnh vẫn trôi
 
 
-## Thủy trượng JJ: trượng chĩa tới, ba cầu nước bay ra hình quạt.
-func _phep_cau_nuoc(n: Vector3) -> void:
-	var sat := sat_thuong * 0.7
-	for g: float in [-0.22, 0.0, 0.22]:
-		tran.ban_song_am(position + n * 0.7, n.rotated(Vector3.UP, g), sat, {"anh": "thuy_truong_jj_cau", "cot": 4, "hang": 2,
-			"so": 8, "toc": 17.0, "tam_xa": 8.0, "ban_kinh": 0.75, "cao": 1.1, "day": 6.0, "mau": Color(0.45, 0.85, 1.3)})
-	tran.rung(0.08)
+## JJJ Thủy quạt nữ: áp quạt xuống đất thì sen nước nở dưới chân con quái đang nhắm (phản công cũng vậy, nở tức thì).
+func _goi_sen(n: Vector3, sat: float) -> void:
+	var gan := 3.2 if huong == "xuong" else 2.4     # nhìn xuống thì sen nở gần người xem hơn, phải xa người một chút cho khỏi che
+	var xa := gan + 0.4
+	var h := n
+	if _con_dich():
+		var v := dich.position - position
+		v.y = 0.0
+		xa = v.length()
+		if xa > 0.1:
+			h = v / xa
+	if la_phan:
+		tran.het_cham()
+		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
+	dung = 0.04
+	tran.sen_nuoc(position + h * clampf(xa, gan, 4.6), sat, la_phan)
+
+
+## JJJ Hỏa đại đao nam: lưỡi đao cắm xuống đất, đất nứt hình sao và lửa phụt lên ngay chỗ mũi đao.
+## Nhìn xuống / nhìn lên thì lưỡi đao cắm lệch sang phải người, nên tâm lửa cũng lệch theo một chút.
+func _bo_nut_dat(n: Vector3, sat: float) -> void:
+	van = Vector3.ZERO      # đao đã cắm đất thì đứng yên, không trượt khỏi vết nứt
+	var cho := position + n * 2.2
+	if huong == "xuong":
+		cho = position + n * 0.9 + Vector3(1.5, 0, 0)
+	elif huong == "len":
+		cho = position + n * 1.5 + Vector3(1.0, 0, 0)
+	if la_phan:
+		tran.het_cham()
+		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
+	var trung: int = tran.nut_dat(cho, position + n * 2.0, position.z, sat, la_phan)
+	if trung > 0:
+		them_kiem_khi(kiem_khi_chem * 2.0 * mini(trung, 3))
+		dung = 0.12 if la_phan else 0.07
+
+
+## JJJ Hỏa đại đao nữ: bật lên không vung đao, phượng hoàng lửa bay ra từ lưỡi đao về phía con quái đang nhắm.
+func _tha_phuong(n: Vector3, sat: float) -> void:
+	var h := n
+	if _con_dich():
+		var v := dich.position - position
+		v.y = 0.0
+		if v.length() > 0.1:
+			h = v.normalized()
+	if la_phan:
+		tran.het_cham()
+		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
+	dung = 0.04
+	tran.phuong_hoang(position, h, huong, sat, la_phan)
+
+
+## JJJ Thủy quạt nam: phi quạt tới con quái đang nhắm, quạt xoay ở đó rồi bay về tay (chien_dau/quat_bay.gd).
+func _phi_quat(n: Vector3, sat: float) -> void:
+	var xa := 4.2
+	var h := n
+	if _con_dich():
+		var v := dich.position - position
+		v.y = 0.0
+		xa = v.length()
+		if xa > 0.1:
+			h = v / xa
+	if la_phan:
+		tran.het_cham()
+		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
 	dung = 0.03
+	tran.phi_quat(position + h * clampf(xa, 2.6, 5.2), h, huong, sat)
+
+
+## Thủy trượng đánh xa: J một cầu nước, JJ vung trượng hất ba cầu hình quạt, JJJ nện trượng thì nước nổ tung dưới chân quái,
+## J-J-K cầu nước hất tung, phản công cầu lớn xuyên cả hàng. Cầu bay ra từ miệng rồng (nhìn xuống/lên thì đầu trượng lệch sang phải).
+func _phep_truong(n: Vector3, bo: bool, hat: bool) -> void:
+	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 0.7 if don == 1 else 1.0)
+	dung = 0.03
+	if bo and not la_phan:
+		var cho := position + n * 5.2
+		if _con_dich():
+			var v := dich.position - position
+			v.y = 0.0
+			cho = position + v.normalized() * clampf(v.length(), 2.2, 9.0) if v.length() > 0.1 else cho
+		tran.nen_truong(position + n * (1.1 if huong == "trai" else 0.0), cho, sat)
+		return
+	var xa := 8.0
+	if _con_dich():
+		xa = clampf(Vector2(dich.position.x - position.x, dich.position.z - position.z).length(), 1.0, 8.0)
+	var goc := position + n * (1.3 if huong == "trai" else 0.7)
+	if huong != "trai":
+		goc.x += 1.1 * clampf((xa - 1.5) / 3.0, 0.0, 1.0)
+	var toi := (position + n * maxf(xa, 2.5) - goc)
+	toi.y = 0.0
+	var h := toi.normalized()
+	var kieu := {"anh": "thuy_truong_jj_cau", "cot": 4, "hang": 2, "so": 8, "toc": 19.0, "tam_xa": 8.5, "ban_kinh": 0.8, "cao": 1.15,
+		"day": 6.0, "mau": Color(0.45, 0.85, 1.3), "hat": hat}
+	if la_phan:
+		tran.rung(0.3)
+		tran.het_cham()
+		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
+		tran.ban_song_am(goc, h, sat, kieu.merged({"co": 1.6, "ban_kinh": 1.3, "xuyen": true, "nga": true, "day": 12.0}, true))
+	elif don == 1:
+		for g: float in [-0.22, 0.0, 0.22]:
+			tran.ban_song_am(goc, h.rotated(Vector3.UP, g), sat, kieu)
+		tran.rung(0.08)
+	else:
+		tran.ban_song_am(goc, h, sat, kieu)
+
+
+## Thủy trượng nữ (múa trượng trăng): J một lưỡi nước hình trăng khuyết, JJ ba lưỡi nối nhau toả hình quạt,
+## JJJ cắm trượng gọi sóng lớn cuộn tới đổ ập (chien_dau/song_nu.gd), phản công lưỡi trăng to xuyên thấu.
+func _phep_trang(n: Vector3, bo: bool, hat: bool) -> void:
+	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 0.7 if don == 1 else 1.0)
+	dung = 0.03
+	var xa := 8.0
+	if _con_dich():
+		xa = clampf(Vector2(dich.position.x - position.x, dich.position.z - position.z).length(), 1.0, 8.0)
+	if bo and not la_phan:
+		tran.song_nu(position, n, xa if _con_dich() else 5.5, sat)
+		return
+	var goc := position + n * (1.3 if huong == "trai" else 0.7)
+	var toi := position + n * maxf(xa, 2.5) - goc
+	toi.y = 0.0
+	var h := toi.normalized()
+	var kieu := {"anh": "thuy_truong_nu_trang", "cot": 4, "hang": 2, "so": 8, "toc": 19.0, "tam_xa": 8.5, "ban_kinh": 0.8, "cao": 1.3,
+		"day": 6.0, "mau": Color(0.45, 0.85, 1.3), "hat": hat}
+	if la_phan:
+		tran.rung(0.3)
+		tran.het_cham()
+		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
+		tran.ban_song_am(goc, h, sat, kieu.merged({"co": 1.6, "ban_kinh": 1.3, "xuyen": true, "nga": true, "day": 12.0}, true))
+	elif don == 1 and not hat:
+		tran.rung(0.08)
+		for i in 3:
+			if i > 0:
+				await get_tree().create_timer(0.08, false, true).timeout
+				if trang_thai in [DAU, CHET]:
+					return
+			tran.ban_song_am(goc, h.rotated(Vector3.UP, -0.22 + 0.22 * i), sat, kieu)
+	else:
+		tran.ban_song_am(goc, h, sat, kieu)
 
 
 ## Cung thủ / phi tiêu: đòn 1 một mũi, đòn 2 song tiễn, đòn 3 và phản công mũi tụ lực xuyên thấu, hất thì hất tung.
@@ -849,11 +1097,16 @@ func _ban_cung(n: Vector3, bo: bool, hat: bool) -> void:
 	dung = 0.03
 
 
+## Hình phi tiêu bay đúng phi tiêu trên tay người ném.
+func _bo_tieu() -> String:
+	return "tieu4_nam" if bo_hinh == "hoa_tieu4_nam" else "tieu4"
+
+
 ## Phi tiêu 4 cánh: đòn 1 ném ngang tay, đòn 2 ném mạnh bay xa hơn, đòn 3 phóng xuống đất xoáy giữa vòng lửa,
 ## hất thì hất tung, phản công bay xa và đánh ngã. Phi tiêu luôn bay về tay.
 func _nem_tieu4(n: Vector3, bo: bool, hat: bool) -> void:
 	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 1.3 if don == 1 else 1.0)
-	var k := {"sat": sat, "hat": hat, "nga": la_phan}
+	var k := {"sat": sat, "hat": hat, "nga": la_phan, "bo": _bo_tieu(), "ti_le": co_nguoi}
 	if bo and not la_phan:
 		var xa := 3.2
 		if _con_dich():
@@ -873,48 +1126,41 @@ func _nem_tieu4(n: Vector3, bo: bool, hat: bool) -> void:
 	dung = 0.03
 
 
-## Phái đàn tranh: sóng âm bay từ đàn ra (chien_dau/song_am_bay.gd).
-## Nữ: J một luồng sóng lớn, JJ sóng mạnh hơn, JJJ chơi dồn xả liên tiếp năm luồng so le,
-##     phản công là bức sóng lớn xuyên thấu.
-## Nam: J / JJ sóng mảnh bay nhanh và xa, JJJ đập đàn cho hàng gai đất chạy xa bằng tầm bắn thường,
-##     phản công ba luồng xuyên thấu.
+## Phái đàn tranh: sóng âm (chien_dau/song_dan.gd). Nam: J lưỡi sóng mảnh, JJ lưỡi sóng lớn, JJJ lốc âm.
+## Nữ: J hoa âm nhỏ, JJ hoa lớn, JJJ bướm vàng (búp nở ở tay trước nhịp vung, xem _no_hoa). JJJ, hất tung và phản công xuyên cả hàng quái.
+func _loai_song() -> String:
+	var bac := mini(don, 2)
+	return (["hoa", "hoa_lon", "buom"] if dan_tranh == "nu" else ["nho", "lon", "loc"])[bac]
+
+
+func _huong_dich(n: Vector3) -> Vector3:
+	if _con_dich():
+		var v := dich.position - position
+		v.y = 0.0
+		if v.length() > 0.1:
+			return v.normalized()
+	return n
+
+
+## Đàn nữ: hai khung trước nhịp vung tay, búp hoa nở ở tay.
+func _no_hoa() -> void:
+	hoa_cho = tran.song_dan(_loai_song(), position, _huong_dich(ngam), huong, 0.0, false, false, true)
+
+
 func _dan_song_am(n: Vector3, bo: bool, hat: bool) -> void:
 	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 1.2 if don == 1 else 1.0)
-	var goc := position + n * 0.6
 	if la_phan:
 		tran.rung(0.3)
 		tran.het_cham()
 		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
-	var kieu := {"anh": "tho_dan_song_nam", "toc": 22.0, "tam_xa": 10.0, "ban_kinh": 0.7}
-	if dan_tranh == "nu":
-		kieu = {"anh": "tho_dan_song_nu", "toc": 15.0, "tam_xa": 8.5, "ban_kinh": 0.95, "day": 8.0 if don == 1 else 6.0}
-	if bo and not la_phan:
-		if dan_tranh == "nu":
-			_xa_song_am(n, sat * 0.6, 5, false, kieu)
-		else:
-			tran.gai_dat_tho(position + n * 0.9, n, sat, kieu.tam_xa)
-	elif la_phan:
-		if dan_tranh == "nu":
-			tran.ban_song_am(goc, n, sat, {"anh": "tho_dan_k_song", "toc": 15.0, "tam_xa": 9.0, "ban_kinh": 1.3,
-				"cao": 34 * 0.04375, "xuyen": true, "nga": true, "day": 13.0, "no_cuoi": true})
-		else:
-			_xa_song_am(n, sat * 0.8, 3, true, kieu)
-	else:
-		tran.ban_song_am(goc, n, sat, kieu.merged({"hat": hat}))
 	dung = 0.03
-
-
-## Đàn tranh: xả liên tiếp nhiều luồng sóng âm (hình theo kieu), lệch trái phải so le.
-func _xa_song_am(n: Vector3, sat: float, so: int, xuyen: bool, kieu: Dictionary) -> void:
-	var ngang := n.cross(Vector3.UP).normalized()
-	for i in so:
-		if i > 0:
-			await get_tree().create_timer(0.09, false, true).timeout
-			# Bị đánh trúng / gục giữa chừng thì thôi xả tiếp
-			if trang_thai in [DAU, CHET]:
-				return
-		var lech := 0.0 if i == 0 else (0.3 if i % 2 == 1 else -0.3)
-		tran.ban_song_am(position + n * 0.6 + ngang * lech, n, sat, kieu.merged({"xuyen": xuyen, "nga": xuyen}))
+	if bo or hat:
+		tran.rung(0.4 if la_phan else 0.25)
+	if is_instance_valid(hoa_cho) and hoa_cho.cho_no:
+		hoa_cho.phong(_huong_dich(n), sat, hat, la_phan)
+	else:
+		tran.song_dan(_loai_song(), position, _huong_dich(n), huong, sat, hat, la_phan)
+	hoa_cho = null
 
 
 func _chieu(delta: float) -> void:
@@ -935,22 +1181,20 @@ func _chieu(delta: float) -> void:
 		# Cột lửa chạy dọc đất đúng lúc đao chém xuống
 		if not da_trung and t_chieu >= t:
 			da_trung = true
-			tran.hoa_long(position, ngam, sat_thuong_chieu)
-	elif chieu_rieng == "son_ha":
-		# Đàn vừa đập xuống thì bức sóng âm lớn bay ra
-		if not da_trung and t_chieu >= t:
-			da_trung = true
-			tran.song_lon_tho(position, ngam, sat_thuong_chieu)
+			tran.hoa_long(position, ngam, sat_thuong_chieu, cb.get("LUA_XA", 0.9))
 	elif chieu_rieng == "thien_am":
-		# Tay vừa chỉ lên trời thì trận đồ hiện ở chỗ địch, cột sóng âm giáng xuống đúng lúc tay chỉ tới
-		if not da_trung and t_chieu >= t:
-			da_trung = true
+		# Bắt đầu gảy là đàn trời hiện trên đầu địch, mỗi tiếng gảy một sợi dây giáng; tay vung nhịp cuối thì cả chùm cùng giáng
+		if dan_troi == null:
 			var cho := position + ngam * 6.0
 			if _con_dich():
 				var v := dich.position - position
 				v.y = 0.0
-				cho = position + v.normalized() * clampf(v.length(), 2.0, 9.0) if v.length() > 0.1 else cho
-			tran.thien_am_pha(cho, sat_thuong_chieu)
+				cho = position + v.normalized() * clampf(v.length(), 2.6, 9.0) if v.length() > 0.1 else cho
+			dan_troi = tran.thien_am_pha(cho, dich if _con_dich() else null, huong, t)
+		if not da_trung and t_chieu >= t:
+			da_trung = true
+			if is_instance_valid(dan_troi):
+				dan_troi.giang()
 	elif chieu_rieng == "bach_diem":
 		# Bách Điểm Thương: lúc đâm liên hoàn, bóng giáo vàng đâm tới tấp phía trước (mỗi nhịp trúng nhẹ cả vùng);
 		# nhát cuối phóng cây giáo vàng khổng lồ bay xuyên cả hàng quái.
@@ -985,10 +1229,10 @@ func _chieu(delta: float) -> void:
 			da_trung = true
 			tran.moc_linh_tran(position, sat_thuong_chieu)
 	elif chieu_rieng == "thuy_lao":
-		# Thủy Lao: tay vừa nắm lại thì bong bóng nước nhốt các quái phía trước, nhấc lên lơ lửng rồi nổ tung
+		# Thủy Lao: chĩa trượng thì ngục nước xoáy nhốt các quái phía trước, nhấc lên rồi đập xuống đất nổ tung
 		if not da_trung and t_chieu >= t:
 			da_trung = true
-			tran.thuy_lao(position, ngam, sat_thuong_chieu)
+			giu_k = t + 1.3 if tran.thuy_lao(position, ngam, sat_thuong_chieu) > 0 else 0.0
 	elif chieu_rieng == "bang_phong":
 		# Băng Phong Toàn: quạt phẩy mạnh, cơn lốc nước băng bay ra
 		if not da_trung and t_chieu >= t:
@@ -1008,7 +1252,7 @@ func _chieu(delta: float) -> void:
 				var v := dich.position - position
 				v.y = 0.0
 				xa = clampf(v.length(), 2.5, 6.0)
-			phi_tieu = tran.nem_tieu4(position + ngam * 0.6, ngam, {"kieu": "banh", "xa": xa, "gio_di": 0.5,
+			phi_tieu = tran.nem_tieu4(position + ngam * 0.6, ngam, {"kieu": "banh", "bo": _bo_tieu(), "ti_le": co_nguoi, "xa": xa, "gio_di": 0.5,
 				"gio_xoay": 0.8, "gio_ve": 0.5, "sat": sat_thuong_chieu * 0.6, "nhan_xoay": 0.3, "nhan_ve": 0.6,
 				"ban_kinh": 1.3, "nga": true})
 		# Giữ dáng tay vươn ra cho tới khi phi tiêu bay về tay
@@ -1024,6 +1268,8 @@ func _chieu(delta: float) -> void:
 			_doi(THUONG)
 			return
 		khung += 1
+		if cb.has("K_LAP") and da_trung and t_chieu < giu_k and khung > cb.K_LAP[THE[huong]][1]:
+			khung = cb.K_LAP[THE[huong]][0]
 	_khung_danh(hang, khung)
 	_khung_vet(hang, khung)
 
@@ -1046,13 +1292,14 @@ func _luot(delta: float) -> void:
 
 
 ## Để lại bóng xanh của dáng hiện tại rồi tan thành bụi pixel.
-func _de_bong(giay: float, tan_dau: float, mau_bong := Color(0.35, 0.7, 1.0)) -> void:
-	var b := DUNG_HINH.tao(ten_combo, cb.COT, cb.HANG, false)
+func _de_bong(giay: float, tan_dau: float, mau_bong := Color(0.35, 0.7, 1.0), lui := 1.0) -> void:
+	var b := DUNG_HINH.tao(ten_dang, hinh_danh.hframes, hinh_danh.vframes, false)
 	b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	b.frame = hinh_danh.frame
 	b.flip_h = hinh_danh.flip_h
 	b.material_override.set_shader_parameter("bong", 1.0)
 	b.material_override.set_shader_parameter("bong_mau", mau_bong)
+	b.material_override.set_shader_parameter("lui", lui)      # lướt lên phía bắc: bóng để lại ở gần máy quay hơn, đẩy ra sau cho khỏi che người
 	tran.add_child(b)
 	b.scale = hinh_danh.scale
 	b.position = position + Vector3(0, hinh_danh.position.y, -0.06)
@@ -1067,20 +1314,23 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 	if trang_thai == LUOT and not da_ne and ai != null:
 		_ne_hoan_hao(ai)
 		return false
-	if bat_tu > 0.0 or trang_thai == CHET:
+	if bat_tu > 0.0 or trang_thai == CHET or (trang_thai == KY_NANG and is_instance_valid(chieu_nay) and chieu_nay.mien):
 		return false
 	mau = maxf(mau - luong, 0.0)
 	if cuoi:
 		xuong_ngua()
-	day = luc
+	var giu_chieu := trang_thai == KY_NANG and mau > 0.0      # đang ra chiêu 1-5: mất máu nhưng không bị ngắt
+	if not giu_chieu:
+		day = luc
 	bat_tu = 0.8
 	nhay = 0.8
 	tran.hien_so(position, str(roundi(luong)), Color(1.0, 0.35, 0.3), 1.0)
 	tran.rung(0.2)
-	if absf(luc.x) > 0.1:
-		huong = "trai"
-		hinh.flip_h = luc.x < 0.0  # quay mặt về phía quái
-	_doi(CHET if mau <= 0.0 else DAU)
+	if not giu_chieu:
+		if absf(luc.x) > 0.1:
+			huong = "trai"
+			hinh.flip_h = luc.x < 0.0  # quay mặt về phía quái
+		_doi(CHET if mau <= 0.0 else DAU)
 	vl_danh.set_shader_parameter("trang", 1.0)
 	create_tween().tween_method(DUNG_HINH.chinh.bind(vl_danh, "trang"), 1.0, 0.0, 0.15)
 	return true
@@ -1101,6 +1351,7 @@ func _chet() -> void:
 		reset_physics_interpolation()
 		mau = mau_toi_da
 		kiem_khi = kiem_khi_dau
+		noi_luc = noi_luc_toi_da
 		bat_tu = 2.0
 		nhay = 2.0
 		huong = "xuong"
@@ -1113,6 +1364,8 @@ func _doi(tt: int) -> void:
 	if trang_thai == CHIEU and tt != CHIEU and not da_trung and so_ao == 0:
 		them_kiem_khi(kiem_khi_chieu)
 		hoi_chieu = 0.0
+	if trang_thai == KY_NANG and tt != KY_NANG:
+		_gan_tam(ten_combo, cb.COT, cb.HANG)
 	trang_thai = tt
 	dong_ho = 0.0
 	da_trung = false

@@ -2,7 +2,7 @@ extends Control
 ## HUD khi chơi (14/12/2026), theo bản phác gen_ai/dau_vao/ui/hud_1.png, khung do PixelLab vẽ (ui/hud, ui/bo_khung).
 ## Trên trái: ảnh mặt, tên, cảnh giới, máu, nội lực, kiếm khí.   Trên giữa: máu yêu thú đang đánh.
 ## Trên phải: bản đồ nhỏ (máy quay nhìn thẳng xuống), tên bản đồ, nhiệm vụ.
-## Dưới: tin hệ thống + kinh nghiệm (trái), khay chiêu J K U I O L | 1 2 N (giữa), 4 nút trình đơn (phải).
+## Dưới: tin hệ thống + kinh nghiệm (trái), khay chiêu J K | 1 2 3 4 5 | L N U I (giữa), 4 nút trình đơn (phải).
 ## Mọi thứ đều động: thanh trượt mượt + vệt trắng tụt chậm, vệt sáng quét, ô hồi chiêu đếm ngược rồi loé,
 ## máu thấp thì khung mặt đập đỏ, tin mới trượt vào, nhiệm vụ tăng thì nháy vàng, dấu trên bản đồ nhỏ phập phồng.
 
@@ -13,6 +13,7 @@ var the_gioi: Control                # bản đồ thế giới (phím M)
 
 const D := "res://ui/hud/"
 const K := "res://ui/bo_khung/"
+const KN := preload("res://chien_dau/ky_nang.gd")
 const TEN_BAN_DO := {
 	"quang_truong": "Quảng Trường", "cho_dong": "Chợ Đông", "pho_tay": "Phố Tây", "hau_uyen": "Hậu Uyển",
 	"dich_tram": "Dịch Trạm", "ngu_hanh_dien": "Ngũ Hành Điện", "thien_co_cac": "Thiên Cơ Các", "trung_chau": "Trung Châu",
@@ -31,6 +32,7 @@ var gio := 0.0
 var mau_tre := 100.0
 var mau_hien := 100.0
 var khi_hien := 0.0
+var luc_hien := 100.0      # nội lực
 var quai_tre := 1.0
 var quai_hien := 1.0
 var hien_quai := 0.0       # 0..1 thanh máu yêu thú hiện/ẩn
@@ -197,6 +199,7 @@ func _process(delta: float) -> void:
 	gio += delta
 	mau_hien = move_toward(mau_hien, nguoi.mau, maxf(absf(nguoi.mau - mau_hien) * 10.0, 30.0) * delta)
 	mau_tre = maxf(move_toward(mau_tre, nguoi.mau, 40.0 * delta), nguoi.mau)
+	luc_hien = lerpf(luc_hien, nguoi.noi_luc, 1.0 - exp(-12.0 * delta))
 	khi_hien = lerpf(khi_hien, nguoi.kiem_khi, 1.0 - exp(-12.0 * delta))
 	nhay_nv[0] = maxf(nhay_nv[0] - delta, 0.0)
 	nhay_nv[1] = maxf(nhay_nv[1] - delta, 0.0)
@@ -214,7 +217,7 @@ func _process(delta: float) -> void:
 		quai_tre = maxf(move_toward(quai_tre, ti, 0.5 * delta), quai_hien)
 	hien_quai = move_toward(hien_quai, 1.0 if co_quai else 0.0, 4.0 * delta)
 	# ô hồi xong thì loé
-	for k in ["K", "L"]:
+	for k in ["K", "L", "1", "2", "3", "4", "5"]:
 		var h := _hoi(k)
 		if hoi_cu.get(k, 0.0) > 0.0 and h <= 0.0:
 			loe[k] = 0.35
@@ -234,7 +237,25 @@ func _hoi(k: String) -> float:
 			return nguoi.hoi_chieu / nguoi.cho_chieu
 		"L":
 			return nguoi.hoi_luot / nguoi.cho_luot
+		"1", "2", "3", "4", "5":
+			var c := _chieu(k)
+			return nguoi.hoi_kn[nguoi.bo_hinh][int(k) - 1] / c.hoi if not c.is_empty() else 0.0
 	return 0.0
+
+
+## Chiêu ở ô 1-5 của nhân vật đang chơi (chien_dau/ky_nang.gd); rỗng = nhân vật chưa có bộ chiêu.
+func _chieu(phim: String) -> Dictionary:
+	var ds: Array = KN.chieu(nguoi.bo_hinh)
+	return ds[int(phim) - 1] if phim in ["1", "2", "3", "4", "5"] and not ds.is_empty() else {}
+
+
+func _anh_chieu(phim: String) -> Texture2D:
+	var c := _chieu(phim)
+	if c.is_empty():
+		return null
+	if not tx.has(c.anh):
+		tx[c.anh] = load(D + c.anh + ".png")
+	return tx[c.anh]
 
 
 # ---------------------------------------------------------------- vẽ
@@ -258,8 +279,8 @@ func _ve_tren_trai() -> void:
 	var tm: float = nguoi.mau_toi_da
 	_thanh(tx.thanh_mau, Vector2(110, 64), Rect2(17, 4, 238, 10), mau_hien / tm, mau_tre / tm, 0.0)
 	_chu(Vector2(110, 79), "%d / %d" % [ceili(nguoi.mau), tm], 13, Color.WHITE, 272)
-	_thanh(tx.thanh_noi_luc, Vector2(110, 84), Rect2(17, 5, 238, 9), 1.0, 1.0, 1.7)
-	_chu(Vector2(110, 99), "100 / 100", 13, Color.WHITE, 272)
+	_thanh(tx.thanh_noi_luc, Vector2(110, 84), Rect2(17, 5, 238, 9), luc_hien / nguoi.noi_luc_toi_da, luc_hien / nguoi.noi_luc_toi_da, 1.7)
+	_chu(Vector2(110, 99), "%d / %d" % [floori(nguoi.noi_luc), nguoi.noi_luc_toi_da], 13, Color.WHITE, 272)
 	# kiếm khí 4 ô: ô đầy sáng nhịp, ô dở mờ
 	var p := Vector2(110, 103)
 	draw_texture(tx.thanh_kiem_khi, p)
@@ -360,14 +381,14 @@ func _ve_duoi_trai() -> void:
 
 
 func _ve_khay() -> void:
-	var w := 568.0
-	var p := Vector2((size.x - w) * 0.5, size.y - 84)
+	var w := 698.0
+	var p := Vector2(maxf((size.x - w) * 0.5, 361.0), size.y - 84)       # chừa bảng tin bên trái
 	draw_style_box(hop.khay, Rect2(p, Vector2(w, 80)))
-	var o := [["J", tx.bt_j_chem], ["K", tx.bt_k_kiem], ["U", null], ["I", null], ["O", null], ["L", tx.bt_l_luot],
-			["1", tx.bt_thuoc_do], ["2", tx.bt_thuoc_xanh], ["N", tx.bt_n_ngua]]
+	var o := [["J", tx.bt_j_chem], ["K", tx.bt_k_kiem], ["1", _anh_chieu("1")], ["2", _anh_chieu("2")], ["3", _anh_chieu("3")],
+			["4", _anh_chieu("4")], ["5", _anh_chieu("5")], ["L", tx.bt_l_luot], ["N", tx.bt_n_ngua], ["U", tx.bt_thuoc_do], ["I", tx.bt_thuoc_xanh]]
 	var x := p.x + 18
 	for i in o.size():
-		if i == 6:
+		if i == 2 or i == 7:
 			x += 12
 		_o(Vector2(x, p.y + 13), o[i][0], o[i][1])
 		x += 58
@@ -380,7 +401,7 @@ func _o(p: Vector2, phim: String, bt) -> void:
 	var mo := false
 	var nhan := ""
 	if bt:
-		draw_texture(bt, ruot.position, Color(1, 1, 1, 0.45) if phim in ["1", "2"] else Color.WHITE)
+		draw_texture(bt, ruot.position, Color(1, 1, 1, 0.45) if phim in ["U", "I"] else Color.WHITE)
 	else:
 		draw_rect(ruot, Color(0.05, 0.03, 0.03, 0.6))
 	match phim:
@@ -401,6 +422,13 @@ func _o(p: Vector2, phim: String, bt) -> void:
 			mo = nguoi.kiem_khi < nguoi.kiem_khi_chieu
 			if mo:
 				draw_rect(ruot, Color(0, 0, 0, 0.45))
+		"1", "2", "3", "4", "5":
+			if bt:
+				mo = nguoi.noi_luc < _chieu(phim).noi_luc        # thiếu nội lực: ô tối, ánh xanh
+				if mo:
+					draw_rect(ruot, Color(0.02, 0.05, 0.2, 0.6))
+				if nguoi.trang_thai == nguoi.KY_NANG and is_instance_valid(nguoi.chieu_nay) and nguoi.chieu_nay.so == int(phim) - 1:
+					draw_rect(ruot.grow(2), Color(1.0, 0.85, 0.4, 0.6 + 0.4 * sin(gio * 12.0)), false, 2.0)
 		"N":
 			if nguoi.get("cuoi"):
 				draw_rect(ruot.grow(2), Color(1.0, 0.85, 0.4, 0.5 + 0.3 * sin(gio * 4.0)), false, 2.0)
@@ -408,8 +436,8 @@ func _o(p: Vector2, phim: String, bt) -> void:
 	if h > 0.0:
 		var c := 40.0 * clampf(h, 0.0, 1.0)
 		draw_rect(Rect2(ruot.position.x, ruot.end.y - c, 40, c), Color(0, 0, 0, 0.6))
-		var giay: float = h * (nguoi.cho_chieu if phim == "K" else nguoi.cho_luot)
-		_chu(ruot.position + Vector2(0, 27), "%.1f" % giay, 15, Color.WHITE, 40)
+		var giay: float = h * (nguoi.cho_chieu if phim == "K" else nguoi.cho_luot if phim == "L" else _chieu(phim).hoi)
+		_chu(ruot.position + Vector2(0, 27), "%.1f" % giay if giay < 9.95 else str(ceili(giay)), 15, Color.WHITE, 40)
 	if loe.get(phim, 0.0) > 0.0:
 		var a: float = loe[phim] / 0.35
 		draw_rect(ruot.grow(4.0 * (1.0 - a)), Color(1, 0.95, 0.7, a), false, 2.0)

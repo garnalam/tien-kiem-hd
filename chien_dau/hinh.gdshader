@@ -12,6 +12,9 @@ uniform float tan = 0.0;   // 1 = biến mất
 uniform float phat = 0.0;  // 1 = tự phát sáng
 uniform vec3 bong_mau : source_color = vec3(0.35, 0.7, 1.0);
 uniform float bong = 0.0;  // 1 = thành bóng mờ một màu
+uniform vec4 cat = vec4(0.0);   // mặt cắt: chỉ hiện chỗ dot(vị trí, xyz) >= w (sóng chui dần ra từ vũ khí); xyz = 0: không cắt
+uniform vec4 cat2 = vec4(0.0);
+uniform float lui = 1.0;        // >1: đẩy độ sâu ra xa máy quay, hình trên màn giữ nguyên
 
 // Lấy mẫu pixel nét nhưng viền pixel mịn đúng 1 điểm màn hình, nên di chuyển không bị rung.
 vec2 pixel_min(vec2 uv, vec2 co) {
@@ -27,6 +30,10 @@ void fragment() {
 	if (fract(sin(dot(o, vec2(12.9898, 78.233))) * 43758.5453) < tan) {
 		discard;
 	}
+	vec3 cho = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if ((dot(cat.xyz, cat.xyz) > 0.0 && dot(cho, cat.xyz) < cat.w) || (dot(cat2.xyz, cat2.xyz) > 0.0 && dot(cho, cat2.xyz) < cat2.w)) {
+		discard;
+	}
 	vec2 xy = texture(khoi, UV).xy * 2.0 - 1.0;
 	vec3 n = vec3(xy.x * lat, xy.y, sqrt(max(0.0, 1.0 - dot(xy, xy))));
 	ALPHA = c.a;
@@ -39,7 +46,7 @@ void fragment() {
 	EMISSION = mix(EMISSION, mo, bong);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 
-	vec3 v = VERTEX;
+	vec3 v = VERTEX * lui;
 	float y = (INV_VIEW_MATRIX * vec4(v, 1.0)).y;
 	float cao = CAMERA_POSITION_WORLD.y;
 	if (y < 0.06) {

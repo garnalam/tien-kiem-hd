@@ -1,0 +1,36 @@
+{
+  "group_id": "83045a4a-f85e-4615-8c0c-3ca605a80cb3",
+  "states": [
+    {
+      "character": {
+        "id": "9ee44de1-0324-4562-a943-4afc8bb48fe3",
+        "name": "Cam quat tron",
+        "prompt": "chibi xianxia hero holding a large round silk fan painted with waves in her right hand, pale cream silk with blue ocean waves, thin dark wooden rim, short dark wooden handle, small teal tassel hanging from the handle",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-15T08:53:30.237766+00:00"
+      },
+      "folder": "Cam_quat_tron",
+      "frames": {
+        "rotations": {
+          "south": "Cam_quat_tron/rotations/south.png",
+          "south-east": "Cam_quat_tron/rotations/south-east.png",
+          "east": "Cam_quat_tron/rotations/east.png",
+          "north-east": "Cam_quat_tron/rotations/north-east.png",
+          "north": "Cam_quat_tron/rotations/north.png",
+          "north-west": "Cam_quat_tron/rotations/north-west.png",
+          "west": "Cam_quat_tron/rotations/west.png",
+          "south-west": "Cam_quat_tron/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-15T08:54:43.920714"
+}

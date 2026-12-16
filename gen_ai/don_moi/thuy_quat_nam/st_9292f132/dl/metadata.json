@@ -1,0 +1,123 @@
+{
+  "group_id": "d70c8123-aef6-41b9-a7a8-7dc82f9d289e",
+  "states": [
+    {
+      "character": {
+        "id": "e3e6d963-4d41-4d16-8148-774bde4cd01a",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a iron war fan",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:58:37.168796+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "08ec1417-632c-4f7e-ae24-cd935fdc1f4e",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a iron war fan",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:59:56.420596+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "92c47313-c0b2-49fd-bb92-226bd1b4a6b1",
+        "name": "Cuoi ngua khong vu khi",
+        "prompt": "chibi xianxia hero with a bare back and nothing carried",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:01:37.415999+00:00"
+      },
+      "folder": "Cuoi_ngua_khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua_khong_vu_khi/rotations/south.png",
+          "south-east": "Cuoi_ngua_khong_vu_khi/rotations/south-east.png",
+          "east": "Cuoi_ngua_khong_vu_khi/rotations/east.png",
+          "north-east": "Cuoi_ngua_khong_vu_khi/rotations/north-east.png",
+          "north": "Cuoi_ngua_khong_vu_khi/rotations/north.png",
+          "north-west": "Cuoi_ngua_khong_vu_khi/rotations/north-west.png",
+          "west": "Cuoi_ngua_khong_vu_khi/rotations/west.png",
+          "south-west": "Cuoi_ngua_khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "9292f132-75c9-46d3-b8d1-859187e16ea6",
+        "name": "Cam quat",
+        "prompt": "chibi xianxia hero holding an open iron war fan in his right hand, the fan spread wide with dark iron ribs and a blue wave pattern; left hand open and empty",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-14T16:47:36.695624+00:00"
+      },
+      "folder": "Cam_quat",
+      "frames": {
+        "rotations": {
+          "south": "Cam_quat/rotations/south.png",
+          "south-east": "Cam_quat/rotations/south-east.png",
+          "east": "Cam_quat/rotations/east.png",
+          "north-east": "Cam_quat/rotations/north-east.png",
+          "north": "Cam_quat/rotations/north.png",
+          "north-west": "Cam_quat/rotations/north-west.png",
+          "west": "Cam_quat/rotations/west.png",
+          "south-west": "Cam_quat/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-14T16:48:58.032098"
+}

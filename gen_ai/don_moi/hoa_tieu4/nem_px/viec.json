@@ -1,0 +1,40 @@
+{
+ "lan": 4,
+ "anim": {
+  "1": {
+   "ten": "nem_px_1",
+   "huong": [
+    "east",
+    "south",
+    "north"
+   ],
+   "n": 13
+  },
+  "2": {
+   "ten": "nem_px_2",
+   "huong": [
+    "south"
+   ],
+   "n": 13
+  },
+  "3": {
+   "ten": "nem_px_3",
+   "huong": [
+    "south"
+   ],
+   "n": 13
+  },
+  "4": {
+   "ten": "nem_px_4",
+   "huong": [
+    "south"
+   ],
+   "n": 13
+  }
+ },
+ "chon": {
+  "east": 1,
+  "south": 3,
+  "north": 1
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "lan": 4,
+ "anim": {
+  "1": {
+   "ten": "k_bay_1",
+   "huong": [
+    "east"
+   ],
+   "n": 29
+  },
+  "2": {
+   "ten": "k_bay_2",
+   "huong": [
+    "south"
+   ],
+   "n": 29
+  },
+  "3": {
+   "ten": "k_bay_3",
+   "huong": [
+    "north"
+   ],
+   "n": 29
+  },
+  "4": {
+   "ten": "k_bay_4",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 1,
+  "south": 2,
+  "north": 4
+ }
+}
