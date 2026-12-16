@@ -1,0 +1,94 @@
+{
+ "lan": 12,
+ "anim": {
+  "1": {
+   "ten": "jj_dung_dan_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "jj_dung_dan_2",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "jj_dung_dan_3",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "jj_dung_dan_4",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "5": {
+   "ten": "jj_dung_dan_5",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "6": {
+   "ten": "jj_dung_dan_6",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "7": {
+   "ten": "jj_dung_dan_7",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "8": {
+   "ten": "jj_dung_dan_8",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "9": {
+   "ten": "jj_dung_dan_9",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "10": {
+   "ten": "jj_dung_dan_10",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "11": {
+   "ten": "jj_dung_dan_11",
+   "huong": [
+    "north"
+   ],
+   "n": 21
+  },
+  "12": {
+   "ten": "jj_dung_dan_12",
+   "huong": [
+    "north"
+   ],
+   "n": 21
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

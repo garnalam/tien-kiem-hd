@@ -395,7 +395,7 @@ BO={
  ),
  # Nuoc Tho (thay song dao 10/12): phai dan tranh, ca hai danh xa bang song am (xem gen_ai/ket_qua/tho/GHI_CHU.md).
  # Khung AI ve vet/bui da loc san thanh cac hoat canh *_s (gen_ai/ket_qua/tho/xoa_vet.py). Dan song am, gai dat, chieu K
- # la hieu ung bay trong game (chien_dau/song_am_bay.gd, chien_dau.gd: gai_dat_tho, song_lon_tho, thien_am_pha).
+ # la hieu ung bay trong game (chien_dau/song_am_bay.gd, chien_dau.gd: song_lon_tho, thien_am_pha).
  # Nu dan tranh (PixelLab 257d2529-4f54-45d5-b67d-285ebd7984b7; khong vu khi fa3a146b-a0cc-4458-ae0f-3eee7a5ab9a8)
  'tho_dan_nu':dict(
     dl='gen_ai/ket_qua/tho/nu_dan2/dl', trang_thai='Idle', vfx='gen_ai/ket_qua/tho/vfx_dan',

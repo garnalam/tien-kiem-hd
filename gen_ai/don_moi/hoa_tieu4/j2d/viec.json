@@ -1,0 +1,19 @@
+{
+ "lan": 1,
+ "anim": {
+  "1": {
+   "ten": "j2d_1",
+   "huong": [
+    "east",
+    "south",
+    "north"
+   ],
+   "n": 13
+  }
+ },
+ "chon": {
+  "east": 1,
+  "south": 1,
+  "north": 1
+ }
+}

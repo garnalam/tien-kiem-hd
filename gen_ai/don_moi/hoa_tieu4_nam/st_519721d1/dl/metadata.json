@@ -1,0 +1,123 @@
+{
+  "group_id": "60f18e78-468c-47d2-8a73-34f60ef49c70",
+  "states": [
+    {
+      "character": {
+        "id": "ce93f507-bf17-4394-ad5a-67eb6e663470",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a four-bladed black iron throwing star with red edges",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:24:40.006614+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "e0d5fbae-5183-4dea-a567-468d76cab793",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a four-bladed black iron throwing star with red edges",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:25:37.710671+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "b8bb2198-ffd2-486c-bf68-d07b1aaea19c",
+        "name": "Cuoi ngua khong vu khi",
+        "prompt": "chibi xianxia hero with a bare back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T17:35:29.329933+00:00"
+      },
+      "folder": "Cuoi_ngua_khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua_khong_vu_khi/rotations/south.png",
+          "south-east": "Cuoi_ngua_khong_vu_khi/rotations/south-east.png",
+          "east": "Cuoi_ngua_khong_vu_khi/rotations/east.png",
+          "north-east": "Cuoi_ngua_khong_vu_khi/rotations/north-east.png",
+          "north": "Cuoi_ngua_khong_vu_khi/rotations/north.png",
+          "north-west": "Cuoi_ngua_khong_vu_khi/rotations/north-west.png",
+          "west": "Cuoi_ngua_khong_vu_khi/rotations/west.png",
+          "south-west": "Cuoi_ngua_khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "519721d1-10b5-49cc-bc94-8b3191a98e4e",
+        "name": "Cam tieu to",
+        "prompt": "chibi xianxia hero holding a large four-bladed black iron throwing star with red edges, flat and fully visible in his right hand at his side",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-14T20:18:33.767505+00:00"
+      },
+      "folder": "Cam_tieu_to",
+      "frames": {
+        "rotations": {
+          "south": "Cam_tieu_to/rotations/south.png",
+          "south-east": "Cam_tieu_to/rotations/south-east.png",
+          "east": "Cam_tieu_to/rotations/east.png",
+          "north-east": "Cam_tieu_to/rotations/north-east.png",
+          "north": "Cam_tieu_to/rotations/north.png",
+          "north-west": "Cam_tieu_to/rotations/north-west.png",
+          "west": "Cam_tieu_to/rotations/west.png",
+          "south-west": "Cam_tieu_to/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-14T20:20:02.417186"
+}

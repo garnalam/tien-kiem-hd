@@ -1,0 +1,15 @@
+{
+ "lan": 1,
+ "anim": {
+  "1": {
+   "ten": "noi12_east_1",
+   "huong": [
+    "east"
+   ],
+   "n": 9
+  }
+ },
+ "chon": {
+  "east": 1
+ }
+}

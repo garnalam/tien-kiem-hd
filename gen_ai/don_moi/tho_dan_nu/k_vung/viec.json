@@ -1,0 +1,37 @@
+{
+ "lan": 4,
+ "anim": {
+  "1": {
+   "ten": "k_vung_1",
+   "huong": [
+    "east"
+   ],
+   "n": 17
+  },
+  "2": {
+   "ten": "k_vung_2",
+   "huong": [
+    "east"
+   ],
+   "n": 17
+  },
+  "3": {
+   "ten": "k_vung_3",
+   "huong": [
+    "south"
+   ],
+   "n": 17
+  },
+  "4": {
+   "ten": "k_vung_4",
+   "huong": [
+    "south"
+   ],
+   "n": 17
+  }
+ },
+ "chon": {
+  "east": 2,
+  "south": 4
+ }
+}

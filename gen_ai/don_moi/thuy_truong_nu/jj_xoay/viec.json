@@ -1,0 +1,38 @@
+{
+ "lan": 4,
+ "anim": {
+  "1": {
+   "ten": "jj_xoay_1",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "2": {
+   "ten": "jj_xoay_2",
+   "huong": [
+    "south"
+   ],
+   "n": 25
+  },
+  "3": {
+   "ten": "jj_xoay_3",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "4": {
+   "ten": "jj_xoay_4",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 1,
+  "south": 2,
+  "north": 4
+ }
+}

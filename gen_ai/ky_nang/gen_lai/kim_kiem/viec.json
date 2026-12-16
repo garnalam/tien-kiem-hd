@@ -1,0 +1,112 @@
+{
+ "nhat_thiem": {
+  "lan": 2,
+  "chon": {
+   "east": 1,
+   "south": 2,
+   "north": 2
+  },
+  "anim": {
+   "1": {
+    "ten": "kn_nhat_thiem_1",
+    "huong": [
+     "east",
+     "south",
+     "north"
+    ]
+   },
+   "2": {
+    "ten": "kn_nhat_thiem_2",
+    "huong": [
+     "south",
+     "north"
+    ]
+   }
+  }
+ },
+ "mai_hoa": {
+  "lan": 2,
+  "chon": {
+   "east": 1,
+   "south": 2,
+   "north": 2
+  },
+  "anim": {
+   "1": {
+    "ten": "kn_mai_hoa_1",
+    "huong": [
+     "east",
+     "south",
+     "north"
+    ]
+   },
+   "2": {
+    "ten": "kn_mai_hoa_2",
+    "huong": [
+     "south",
+     "north"
+    ]
+   }
+  }
+ },
+ "kiem_khi": {
+  "lan": 1,
+  "chon": {
+   "east": 1,
+   "south": 1,
+   "north": 1
+  },
+  "anim": {
+   "1": {
+    "ten": "kn_kiem_khi_1",
+    "huong": [
+     "east",
+     "south",
+     "north"
+    ]
+   }
+  }
+ },
+ "ngu_kiem": {
+  "lan": 2,
+  "chon": {
+   "east": 1,
+   "south": 2,
+   "north": 1
+  },
+  "anim": {
+   "1": {
+    "ten": "kn_ngu_kiem_1",
+    "huong": [
+     "east",
+     "south",
+     "north"
+    ]
+   },
+   "2": {
+    "ten": "kn_ngu_kiem_2",
+    "huong": [
+     "south"
+    ]
+   }
+  }
+ },
+ "van_kiem": {
+  "lan": 1,
+  "chon": {
+   "east": 1,
+   "south": 1,
+   "north": 1
+  },
+  "anim": {
+   "1": {
+    "ten": "kn_van_kiem_1",
+    "huong": [
+     "east",
+     "south",
+     "north"
+    ]
+   }
+  }
+ }
+}

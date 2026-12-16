@@ -1,0 +1,87 @@
+{
+ "lan": 11,
+ "anim": {
+  "1": {
+   "ten": "j_mua_1",
+   "huong": [
+    "east"
+   ],
+   "n": 21
+  },
+  "2": {
+   "ten": "j_mua_2",
+   "huong": [
+    "south"
+   ],
+   "n": 21
+  },
+  "3": {
+   "ten": "j_mua_3",
+   "huong": [
+    "north"
+   ],
+   "n": 21
+  },
+  "4": {
+   "ten": "j_mua_4",
+   "huong": [
+    "east"
+   ],
+   "n": 21
+  },
+  "5": {
+   "ten": "j_mua_5",
+   "huong": [
+    "south"
+   ],
+   "n": 21
+  },
+  "6": {
+   "ten": "j_mua_6",
+   "huong": [
+    "north"
+   ],
+   "n": 21
+  },
+  "7": {
+   "ten": "j_mua_7",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "8": {
+   "ten": "j_mua_8",
+   "huong": [
+    "north"
+   ],
+   "n": 25
+  },
+  "9": {
+   "ten": "j_mua_9",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "10": {
+   "ten": "j_mua_10",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  },
+  "11": {
+   "ten": "j_mua_11",
+   "huong": [
+    "east"
+   ],
+   "n": 25
+  }
+ },
+ "chon": {
+  "east": 20,
+  "south": 20,
+  "north": 20
+ }
+}

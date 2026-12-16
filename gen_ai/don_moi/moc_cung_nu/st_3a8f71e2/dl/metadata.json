@@ -1,0 +1,181 @@
+{
+  "group_id": "ada1bf56-2599-428b-8b84-698402b79fd8",
+  "states": [
+    {
+      "character": {
+        "id": "c75c8cf0-5665-4ab5-91e4-4e6619f42b8f",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero carrying a wooden bow wrapped in vines with leaves and flowers",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:41:56.090009+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "fff73964-d517-4315-bf8e-f2e474e3b331",
+        "name": "Cuoi ngua",
+        "prompt": "chibi xianxia hero carrying a wooden bow wrapped in vines with leaves and flowers",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:43:37.706688+00:00"
+      },
+      "folder": "Cuoi_ngua",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua/rotations/south.png",
+          "south-east": "Cuoi_ngua/rotations/south-east.png",
+          "east": "Cuoi_ngua/rotations/east.png",
+          "north-east": "Cuoi_ngua/rotations/north-east.png",
+          "north": "Cuoi_ngua/rotations/north.png",
+          "north-west": "Cuoi_ngua/rotations/north-west.png",
+          "west": "Cuoi_ngua/rotations/west.png",
+          "south-west": "Cuoi_ngua/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "0503596c-3346-4998-9893-20a4b7281e7c",
+        "name": "Cuoi ngua khong vu khi",
+        "prompt": "chibi xianxia hero with a bare back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-13T18:45:30.013781+00:00"
+      },
+      "folder": "Cuoi_ngua_khong_vu_khi",
+      "frames": {
+        "rotations": {
+          "south": "Cuoi_ngua_khong_vu_khi/rotations/south.png",
+          "south-east": "Cuoi_ngua_khong_vu_khi/rotations/south-east.png",
+          "east": "Cuoi_ngua_khong_vu_khi/rotations/east.png",
+          "north-east": "Cuoi_ngua_khong_vu_khi/rotations/north-east.png",
+          "north": "Cuoi_ngua_khong_vu_khi/rotations/north.png",
+          "north-west": "Cuoi_ngua_khong_vu_khi/rotations/north-west.png",
+          "west": "Cuoi_ngua_khong_vu_khi/rotations/west.png",
+          "south-west": "Cuoi_ngua_khong_vu_khi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "96c4714b-df67-4c8e-b0fd-19fce07bb530",
+        "name": "Quy goi giuong cung",
+        "prompt": "chibi xianxia hero carrying a wooden bow wrapped in vines with leaves and flowers, with a quiver of green-fletched arrows on the back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-14T15:28:09.467174+00:00"
+      },
+      "folder": "Quy_goi_giuong_cung",
+      "frames": {
+        "rotations": {
+          "south": "Quy_goi_giuong_cung/rotations/south.png",
+          "south-east": "Quy_goi_giuong_cung/rotations/south-east.png",
+          "east": "Quy_goi_giuong_cung/rotations/east.png",
+          "north-east": "Quy_goi_giuong_cung/rotations/north-east.png",
+          "north": "Quy_goi_giuong_cung/rotations/north.png",
+          "north-west": "Quy_goi_giuong_cung/rotations/north-west.png",
+          "west": "Quy_goi_giuong_cung/rotations/west.png",
+          "south-west": "Quy_goi_giuong_cung/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "4e345734-e0ba-40d6-8782-1e779a17e23c",
+        "name": "Ngua cung len troi",
+        "prompt": "chibi xianxia hero carrying a wooden bow wrapped in vines with leaves and flowers, one arrow nocked on the string and a quiver of green-fletched arrows on the back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-14T15:28:09.486327+00:00"
+      },
+      "folder": "Ngua_cung_len_troi",
+      "frames": {
+        "rotations": {
+          "south": "Ngua_cung_len_troi/rotations/south.png",
+          "south-east": "Ngua_cung_len_troi/rotations/south-east.png",
+          "east": "Ngua_cung_len_troi/rotations/east.png",
+          "north-east": "Ngua_cung_len_troi/rotations/north-east.png",
+          "north": "Ngua_cung_len_troi/rotations/north.png",
+          "north-west": "Ngua_cung_len_troi/rotations/north-west.png",
+          "west": "Ngua_cung_len_troi/rotations/west.png",
+          "south-west": "Ngua_cung_len_troi/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "3a8f71e2-0687-4927-bd7f-ae1abc6104aa",
+        "name": "Giuong cung",
+        "prompt": "chibi xianxia hero carrying a wooden bow wrapped in vines with leaves and flowers, a green-fletched arrow nocked on the string, and a quiver of green-fletched arrows on her back",
+        "size": {
+          "width": 112,
+          "height": 112
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-14T15:28:09.532177+00:00"
+      },
+      "folder": "Giuong_cung",
+      "frames": {
+        "rotations": {
+          "south": "Giuong_cung/rotations/south.png",
+          "south-east": "Giuong_cung/rotations/south-east.png",
+          "east": "Giuong_cung/rotations/east.png",
+          "north-east": "Giuong_cung/rotations/north-east.png",
+          "north": "Giuong_cung/rotations/north.png",
+          "north-west": "Giuong_cung/rotations/north-west.png",
+          "west": "Giuong_cung/rotations/west.png",
+          "south-west": "Giuong_cung/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-14T15:29:40.806078"
+}

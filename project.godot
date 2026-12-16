@@ -41,4 +41,5 @@ common/physics_interpolation=true
 [rendering]
 
 rendering_device/driver.windows="vulkan"
+rendering_device/fallback_to_d3d12=false
 lights_and_shadows/directional_shadow/size=2048

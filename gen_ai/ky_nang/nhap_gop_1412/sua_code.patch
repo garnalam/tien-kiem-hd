@@ -1,0 +1,2555 @@
+diff --git a/chien_dau/bang_mau.gd b/chien_dau/bang_mau.gd
+index 3497ef0a..f627d066 100644
+--- a/chien_dau/bang_mau.gd
++++ b/chien_dau/bang_mau.gd
+@@ -1,9 +1,10 @@
+ extends Control
+-## Mặt nhân vật, thanh máu, kiếm khí và ô phím J K L.
++## Mặt nhân vật, thanh máu, kiếm khí, MP, cấp, ô phím J K L và thanh kỹ năng 1..5.
+ 
+ var nguoi: CharacterBody3D
+ var mau_tre := 100.0   # vệt trắng tụt chậm theo sau thanh máu
+ const MAT := preload("res://chien_dau/mat.png")
++const KN := preload("res://ky_nang/du_lieu.gd")
+ 
+ 
+ func _ready() -> void:
+@@ -23,6 +24,10 @@ func _draw() -> void:
+ 	draw_texture_rect(MAT, Rect2(g + Vector2(6, 8), MAT.get_size() * 3.0), false)
+ 	_thanh(Rect2(g + Vector2(92, 12), Vector2(260, 26)), nguoi.mau, nguoi.mau_toi_da, mau_tre, Color(0.85, 0.16, 0.2))
+ 	_kiem_khi(g + Vector2(92, 46))
++	_thanh_mp(Rect2(g + Vector2(92, 70), Vector2(260, 14)))
++	_cap(g)
++	_buff(g + Vector2(92, -10))
++	_thanh_ky_nang()
+ 	var p := Vector2(size.x - 250, size.y - 92)
+ 	if nguoi.phan_cong > 0.0:
+ 		# Được phản công: ô J sáng vàng, viền tụt dần theo thời gian còn lại
+@@ -88,3 +93,75 @@ func _chu(p: Vector2, chu: String, co: int, mau: Color, rong: float) -> void:
+ 	var c: int = preload("res://ui/phong_chu/chu.gd").co(co)
+ 	draw_string_outline(f, p, chu, HORIZONTAL_ALIGNMENT_CENTER, rong, c, 6, Color.BLACK)
+ 	draw_string(f, p, chu, HORIZONTAL_ALIGNMENT_CENTER, rong, c, mau)
++
++
++func _thanh_mp(r: Rect2) -> void:
++	_khung(r)
++	var t := r.grow(-3)
++	var d := Rect2(t.position, Vector2(t.size.x * nguoi.mp / nguoi.mp_toi_da, t.size.y))
++	draw_rect(d, Color(0.25, 0.45, 0.95))
++	draw_rect(Rect2(d.position, Vector2(d.size.x, d.size.y * 0.4)), Color(0.5, 0.7, 1.0))
++	_chu(r.position + Vector2(r.size.x + 6, 12), "MP %d" % floori(nguoi.mp), 13, Color(0.6, 0.78, 1.0), 60)
++
++
++## Cấp và vạch kinh nghiệm dưới mặt nhân vật.
++func _cap(g: Vector2) -> void:
++	var kn = nguoi.kn
++	if kn == null or not kn.co_ky_nang():
++		return
++	_chu(g + Vector2(0, -6), "Cấp %d" % kn.cap, 16, Color(1.0, 0.85, 0.45), 84)
++	var r := Rect2(g + Vector2(0, 86), Vector2(84, 5))
++	draw_rect(r, Color(0.1, 0.09, 0.14))
++	draw_rect(Rect2(r.position, Vector2(r.size.x * kn.kinh_nghiem / kn.can_len_cap(), r.size.y)), Color(1.0, 0.85, 0.4))
++
++
++func _buff(p: Vector2) -> void:
++	var x := 0.0
++	for id: String in nguoi.buff:
++		var b: Dictionary = nguoi.buff[id]
++		var chu := "%s %ds" % [KN.CHIEU[id].ten, ceili(b.con)]
++		_chu(p + Vector2(x, 0), chu, 14, b.mau.lightened(0.3), 170)
++		x += 175.0
++
++
++## Thanh 5 ô kỹ năng giữa đáy màn hình: ô đang hồi tối lại và hiện số giây, thiếu MP thì chữ xanh mờ.
++func _thanh_ky_nang() -> void:
++	var kn = nguoi.kn
++	if kn == null:
++		return
++	var o := 62.0
++	var p := Vector2(size.x * 0.5 - o * KN.SO_O * 0.5, size.y - 80)
++	if not kn.co_ky_nang():
++		_chu(Vector2(0, size.y - 30), "Nhân vật này chưa có bộ kỹ năng", 14, Color(0.7, 0.7, 0.75), size.x)
++		return
++	for i in KN.SO_O:
++		var q := p + Vector2(i * o, 0)
++		var r := Rect2(q, Vector2(56, 56))
++		var id: String = kn.thanh[i]
++		_khung(r)
++		_chu(q + Vector2(4, 16), str(i + 1), 14, Color(1.0, 0.92, 0.7), 14)
++		if id == "":
++			continue
++		var du: Dictionary = KN.CHIEU[id]
++		var bac: int = kn.bac(id)
++		var thieu: bool = nguoi.mp < KN.theo_bac(du.mp, bac)
++		var mau_he: Color = KN.MAU_HE.get(du.he, Color.WHITE)
++		draw_rect(r.grow(-4), Color(mau_he, 0.22))
++		if du.loai == "tuyet":
++			draw_rect(r.grow(-1), Color(1.0, 0.8, 0.3, 0.6), false, 2.0)
++		var f := get_theme_default_font()
++		var mau_chu := Color(0.5, 0.6, 1.0) if thieu else Color(1.0, 0.95, 0.85)
++		draw_multiline_string_outline(f, q + Vector2(2, 28), du.ten, HORIZONTAL_ALIGNMENT_CENTER, 52, 11, 2, 4, Color.BLACK)
++		draw_multiline_string(f, q + Vector2(2, 28), du.ten, HORIZONTAL_ALIGNMENT_CENTER, 52, 11, 2, mau_chu)
++		if kn.hoi.has(id):
++			var con: float = kn.hoi[id]
++			var tong: float = KN.theo_bac(du.hoi, bac)
++			var h := 50.0 * clampf(con / tong, 0.0, 1.0)
++			draw_rect(Rect2(q + Vector2(3, 53 - h), Vector2(50, h)), Color(0, 0, 0, 0.65))
++			_chu(q + Vector2(0, 38), str(ceili(con)), 20, Color.WHITE, 56)
++	var hint := "B: Bảng kỹ năng"
++	var mau_hint := Color(0.75, 0.75, 0.8)
++	if kn.diem > 0:
++		hint = "Có %d điểm kỹ năng: bấm B" % kn.diem
++		mau_hint = Color(1.0, 0.85, 0.35, 0.6 + 0.4 * absf(sin(Time.get_ticks_msec() * 0.005)))
++	_chu(Vector2(p.x, size.y - 88), hint, 14, mau_hint, o * KN.SO_O)
+diff --git a/chien_dau/chien_dau.gd b/chien_dau/chien_dau.gd
+index e2c1ba58..97f99ffc 100644
+--- a/chien_dau/chien_dau.gd
++++ b/chien_dau/chien_dau.gd
+@@ -1,5 +1,5 @@
+ extends Node3D
+-## Trận đánh: thả quái, rung máy quay, số sát thương, chiêu kiếm, thanh máu.
++## Trận đánh: thả quái, rung máy quay, số sát thương, chiêu kiếm, thanh máu, kỹ năng 1..5.
+ 
+ @export var nguoi: CharacterBody3D
+ @export var may_quay: Camera3D
+@@ -11,6 +11,8 @@ extends Node3D
+ const QUAI := preload("res://chien_dau/quai.gd")
+ const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
+ const BANG := preload("res://ui/hud/hud.gd")   # HUD mới (14/12); bảng cũ chien_dau/bang_mau.gd
++const BANG_KN := preload("res://ky_nang/bang_ky_nang.gd")
++const KN := preload("res://ky_nang/du_lieu.gd")
+ const THA := [["ma", Vector3(-9, 0, -1.5)], ["khi", Vector3(9, 0, -1)], ["khi", Vector3(11, 0, 0.5)], ["coc", Vector3(7, 0, 7)], ["ma", Vector3(-13, 0, 3)]]
+ 
+ const GIO_ROI := 0.36  # từ lúc gọi tới lúc kiếm lớn chạm đất
+@@ -18,6 +20,7 @@ const GIO_ROI := 0.36  # từ lúc gọi tới lúc kiếm lớn chạm đất
+ const GIO_CHAM := 0.85  # né hoàn hảo làm quái chậm bao lâu
+ 
+ var cham := 0.0
++var cham_kn := 0.0    # khoảng lặng của chiêu: quái chậm lại nhưng màn không tối, không nhạt màu
+ var do_cham := 0.0     # 0..1, để màu và máy quay vào ra êm
+ var mau_canh := 1.1    # độ tươi màu gốc của cảnh
+ var fov_goc := 22.0
+@@ -29,6 +32,8 @@ var bang: Control
+ var quai_dang_danh: Node3D   # con vừa trúng đòn, HUD hiện thanh máu của nó
+ var gio_danh := 0.0
+ var t_rung := 0.0
++var luc_rh := 0.0                # rung theo hướng chém (máy quay giật theo lưỡi đao rồi bật về)
++var huong_rh := Vector2.ZERO
+ 
+ 
+ func _ready() -> void:
+@@ -45,13 +50,14 @@ func _ready() -> void:
+ 	for n in get_parent().get_children():
+ 		if n is WorldEnvironment:
+ 			moi_truong = n.environment
+-	# Cảnh không có WorldEnvironment thì bỏ qua phần nhạt màu lúc chậm, không crash
+-	if moi_truong:
+-		mau_canh = moi_truong.adjustment_saturation
++	mau_canh = moi_truong.adjustment_saturation
+ 	fov_goc = may_quay.fov
+ 	bang = BANG.new()
+ 	bang.nguoi = nguoi
+ 	lop.add_child(bang)
++	var bang_kn := BANG_KN.new()
++	bang_kn.nguoi = nguoi
++	lop.add_child(bang_kn)
+ 	await get_tree().physics_frame
+ 	await get_tree().physics_frame
+ 	if co_quai:
+@@ -89,9 +95,10 @@ func quai_chet(q: Node3D) -> void:
+ 		bang.ha_quai(q)
+ 	var loai: String = q.loai
+ 	var cho: Vector3 = q.nha
++	nguoi.them_kinh_nghiem(KN.KINH_NGHIEM.get(loai, 20))
+ 	no(q.position + Vector3(0, 1, -0.2), 1.3)
+ 	rung(0.2)
+-	await get_tree().create_timer(hoi_sinh, false, true).timeout
++	await get_tree().create_timer(hoi_sinh).timeout
+ 	await get_tree().physics_frame
+ 	_tha(loai, cho)
+ 
+@@ -108,8 +115,10 @@ func _process(delta: float) -> void:
+ 	t_rung += delta
+ 	luc_rung *= exp(-9.0 * delta)
+ 	_ve_cham(delta)
+-	may_quay.h_offset = sin(t_rung * 61.0) * luc_rung * 0.6
+-	may_quay.v_offset = sin(t_rung * 53.0 + 1.0) * luc_rung
++	luc_rh *= exp(-11.0 * delta)
++	var giat := luc_rh * cos(minf(t_rung - t_rh, 1.0) * 38.0)
++	may_quay.h_offset = sin(t_rung * 61.0) * luc_rung * 0.6 + huong_rh.x * giat
++	may_quay.v_offset = sin(t_rung * 53.0 + 1.0) * luc_rung + huong_rh.y * giat
+ 
+ 
+ func lam_cham() -> void:
+@@ -122,17 +131,17 @@ func het_cham() -> void:
+ 
+ ## Quái đang sống nhanh bằng mấy phần bình thường.
+ func nhip_quai() -> float:
+-	return 0.15 if cham > 0.0 else 1.0
++	return 0.15 if cham > 0.0 or cham_kn > 0.0 else 1.0
+ 
+ 
+ func _ve_cham(delta: float) -> void:
+ 	cham = maxf(cham - delta, 0.0)
++	cham_kn = maxf(cham_kn - delta, 0.0)
+ 	var muc := 1.0 if cham > 0.0 else 0.0
+ 	if do_cham == muc:
+ 		return
+ 	do_cham = move_toward(do_cham, muc, delta * (12.0 if muc > 0.0 else 5.0))
+-	if moi_truong:
+-		moi_truong.adjustment_saturation = lerpf(mau_canh, 0.55, do_cham)
++	moi_truong.adjustment_saturation = lerpf(mau_canh, 0.55, do_cham)
+ 	may_quay.fov = lerpf(fov_goc, fov_goc * 0.93, smoothstep(0.0, 1.0, do_cham))
+ 	man.visible = do_cham > 0.0
+ 	man.material.set_shader_parameter("luc", do_cham)
+@@ -142,6 +151,88 @@ func rung(luc: float) -> void:
+ 	luc_rung = maxf(luc_rung, luc)
+ 
+ 
++var t_rh := 0.0
++
++
++## Rung theo hướng nhát chém: máy quay bị giật theo chiều lưỡi đao rồi bật về (huong: x phải, y lên).
++func rung_huong(luc: float, huong: Vector2) -> void:
++	if luc < luc_rh:
++		return
++	luc_rh = luc
++	huong_rh = huong.normalized()
++	t_rh = t_rung
++
++
++## Vệt đao lửa đậm theo đường lưỡi đao (chien_dau/vet_dao_lua.png, 6 khung): cung trước mặt người chém.
++## k: xoay (độ, nghiêng cung), dep (ép dẹt theo chiều đứng: chém ngang), co (cỡ), nguoc (quét từ dưới lên), vong (đủ vòng).
++func vet_dao(ai: Node3D, k: Dictionary, noi: Variant = null) -> void:
++	var trai: bool = ai.ngam.x < -0.05 or (absf(ai.ngam.x) <= 0.05 and ai.hinh.flip_h)
++	var anh: String = k.get("anh", "vet_dao_lua")   # "vet_dao_muc": nét mực thủy mặc, lửa chỉ ở mép
++	var goc: Vector3 = noi if noi != null else ai.position
++	if k.get("thep", false):
++		# vệt thép đặc hình lưỡi đao: nhát vung đọc rõ như chính cây đao quét qua (trước vệt mực)
++		var th := DUNG_HINH.tao("vet_dao_thep", 4, 1, false)
++		th.material_override.set_shader_parameter("phat", 1.0)
++		th.flip_h = trai
++		th.flip_v = k.get("nguoc", false)
++		var ct: float = k.get("co_thep", k.get("co", 0.85) * 0.62)   # vừa đúng tầm lưỡi đao
++		th.scale = Vector3(0.88 * ct, 1.05 * ct * k.get("dep", 1.0), 1.0)
++		th.rotation.z = deg_to_rad(k.get("xoay", 0.0)) * (-1.0 if trai else 1.0)
++		th.position = goc + Vector3(0, 0.95 + k.get("cao_thep", 0.3), 0.16)
++		th.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++		add_child(th)
++		var tt := th.create_tween()
++		tt.tween_property(th, "frame", 3, 0.12).from(0)
++		tt.tween_callback(th.queue_free)
++	var nua: Array = [false, true] if k.get("vong", false) else [false]
++	for sau: bool in nua:
++		var s := DUNG_HINH.tao(anh, 6, 1, false)
++		s.material_override.set_shader_parameter("phat", 1.0 if anh == "vet_dao_muc" else 1.25)
++		var lat: bool = trai != sau
++		s.flip_h = lat
++		s.flip_v = k.get("nguoc", false)
++		var co: float = k.get("co", 0.85)
++		s.scale = Vector3(0.88 * co, 1.05 * co * k.get("dep", 1.0), 1.0)
++		s.rotation.z = deg_to_rad(k.get("xoay", 0.0)) * (-1.0 if lat else 1.0)
++		s.position = goc + Vector3(0, 0.95 + k.get("cao", 0.0), 0.12 if not sau else -0.12)
++		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++		add_child(s)
++		var tw := s.create_tween()
++		tw.tween_property(s, "frame", 5, k.get("giay", 0.2)).from(0)
++		tw.tween_callback(s.queue_free)
++	# Lốc lửa: thêm mấy tầng vòng lửa chồng lên nhau, to dần lên trên như cột lốc xoáy, kèm than hồng tung quanh chân
++	var tang: int = k.get("loc", 0)
++	for i in tang:
++		for sau: bool in [false, true]:
++			var r := DUNG_HINH.tao("vet_dao_lua", 6, 1, false)
++			r.material_override.set_shader_parameter("phat", 1.2)
++			r.flip_h = (i % 2 == 0) != sau
++			r.flip_v = i % 2 == 1
++			var cr: float = k.get("co", 1.0) * (0.75 + 0.22 * i)
++			r.scale = Vector3(0.88 * cr, 1.05 * cr * 0.32, 1.0)
++			r.position = ai.position + Vector3(0, 0.55 + 0.55 * i, -0.12 if sau else 0.12)
++			r.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++			add_child(r)
++			var tr := r.create_tween()
++			tr.tween_interval(0.03 * i)
++			tr.tween_property(r, "frame", 5, 0.18).from(0)
++			tr.tween_callback(r.queue_free)
++	for i in k.get("than", 0):
++		var g := randf() * TAU
++		var e := DUNG_HINH.tao("tieu4_dat", 16, 1, false)
++		e.material_override.set_shader_parameter("phat", 1.15)
++		e.scale *= randf_range(0.35, 0.6)
++		e.frame = randi() % 16
++		var p0: Vector3 = ai.position + Vector3(cos(g) * 1.1, 0.3, sin(g) * 0.7)
++		e.position = p0
++		e.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++		add_child(e)
++		var te := e.create_tween().set_parallel()
++		te.tween_property(e, "position", p0 + Vector3(cos(g + 1.2) * 0.9, randf_range(0.8, 1.6), sin(g + 1.2) * 0.6), 0.35)
++		te.tween_method(DUNG_HINH.chinh.bind(e.material_override, "tan"), 0.0, 1.0, 0.35)
++		te.chain().tween_callback(e.queue_free)
++
++
+ func hien_so(cho: Vector3, chu: String, mau: Color, co: float) -> void:
+ 	var l := Label3D.new()
+ 	l.text = chu
+@@ -166,10 +257,10 @@ func hien_so(cho: Vector3, chu: String, mau: Color, co: float) -> void:
+ 
+ 
+ ## Chớp nổ chỗ trúng đòn.
+-func no(cho: Vector3, co: float, mau := Color(0.6, 0.88, 1.0)) -> void:
++func no(cho: Vector3, co: float, mau := Color(0.6, 0.88, 1.0), nhuom := 0.7) -> void:
+ 	var s := DUNG_HINH.tao("no", 8, 1, false)
+ 	s.material_override.set_shader_parameter("phat", 1.1)
+-	s.material_override.set_shader_parameter("bong", 0.7)  # ngả xanh trắng cho hợp kiếm khí
++	s.material_override.set_shader_parameter("bong", nhuom)  # ngả xanh trắng cho hợp kiếm khí (chiêu lửa nhuộm hẳn màu lửa)
+ 	s.material_override.set_shader_parameter("bong_mau", mau)
+ 	s.scale *= co
+ 	# Tâm chớp nằm cao hơn chân ô 24 px, tức thấp hơn giữa ô 4 px
+@@ -216,7 +307,7 @@ func mat_phang(ten: String, cha: Node3D, huong: Vector3, co: Vector2, ngua := 0.
+ 	return m
+ 
+ 
+-func ban_kiem_khi(cho: Vector3, huong: Vector3, muc: int, sat: float, anh := "kiem_khi") -> void:
++func ban_kiem_khi(cho: Vector3, huong: Vector3, muc: int, sat: float, anh := "kiem_khi") -> Node3D:
+ 	var k := preload("res://chien_dau/kiem_khi_bay.gd").new()
+ 	k.anh = anh
+ 	k.tran = self
+@@ -230,6 +321,7 @@ func ban_kiem_khi(cho: Vector3, huong: Vector3, muc: int, sat: float, anh := "ki
+ 	add_child(k)
+ 	k.reset_physics_interpolation()
+ 	rung(0.15 * muc)
++	return k
+ 
+ 
+ ## Mũi tên lục mộc của cung thủ (hay phi tiêu lửa). kieu: xuyen, hat, nga, to (mũi tên tụ lực),
+@@ -245,6 +337,8 @@ func ban_ten(cho: Vector3, huong: Vector3, sat: float, kieu := {}) -> void:
+ 	k.xuyen = kieu.get("xuyen", false)
+ 	k.hat = kieu.get("hat", false)
+ 	k.nga = kieu.get("nga", false)
++	k.hieu_ung = kieu.get("hieu_ung", {})
++	k.bac = kieu.get("bac", 1)
+ 	if kieu.get("to", false):
+ 		k.anh = kieu.get("anh_to", "ten_khi")
+ 		k.co = Vector2(3.6, 1.5)
+@@ -252,6 +346,11 @@ func ban_ten(cho: Vector3, huong: Vector3, sat: float, kieu := {}) -> void:
+ 		k.tam_xa = 13.0
+ 		k.ban_kinh = 1.2
+ 		k.day = 13.0
++	k.tam_xa = kieu.get("tam_xa", k.tam_xa)
++	k.co = kieu.get("co", k.co)
++	k.khung = kieu.get("khung", 0)
++	k.vfx_no = kieu.get("vfx_no", {})
++	k.co_no = kieu.get("co_no", 1.0)
+ 	k.position = cho + Vector3(0, 1.0, 0)
+ 	add_child(k)
+ 	k.reset_physics_interpolation()
+@@ -298,6 +397,7 @@ func mau_den(loai: String) -> Color:
+ 	if loai in ["ten", "moc"]: return Color(0.5, 1.0, 0.4)
+ 	if loai in ["hoa", "tieu"]: return Color(1.0, 0.55, 0.25)
+ 	if loai == "tho": return Color(1.0, 0.75, 0.35)
++	if loai == "kim_kiem": return Color(1.0, 0.85, 0.45)
+ 	return Color(0.4, 0.75, 1.0)
+ 
+ 
+@@ -305,6 +405,7 @@ func mau_no(loai: String) -> Color:
+ 	if loai in ["ten", "moc"]: return Color(0.6, 1.0, 0.5)
+ 	if loai in ["hoa", "tieu"]: return Color(1.0, 0.72, 0.42)
+ 	if loai == "tho": return Color(0.95, 0.78, 0.45)
++	if loai == "kim_kiem": return Color(1.0, 0.92, 0.6)
+ 	return Color(0.6, 0.88, 1.0)
+ 
+ 
+@@ -345,7 +446,8 @@ func vong_phep(cho: Vector3, rong: float, giay: float, mau := Color.WHITE) -> vo
+ ## Chiêu: vật lớn từ trời cắm xuống, vật nhỏ quanh nó.
+ ## loai: "kiem" kiếm xanh lam, "ten" mưa tên lục mộc, "moc" cọc mộc và mộc linh kiếm, "thuy" giọt nước lớn,
+ ## "hoa" cầu lửa, "tieu" mưa phi tiêu lửa, "tho" cọc đá.
+-func tha_kiem(cho: Vector3, sat_thuong: float, loai := "kiem") -> void:
++## Kỹ năng truyền thêm hieu_ung, bac (hiệu ứng xấu gây lên con trúng) và ban_kinh vùng nổ.
++func tha_kiem(cho: Vector3, sat_thuong: float, loai := "kiem", hieu_ung := {}, bac := 1, ban_kinh := 2.7, vong := true) -> void:
+ 	cho.y = 0.0
+ 	var mau := mau_no(loai)
+ 	var mua := loai in ["ten", "tieu"]   # mưa nhiều mũi nhỏ
+@@ -355,8 +457,9 @@ func tha_kiem(cho: Vector3, sat_thuong: float, loai := "kiem") -> void:
+ 		var r := (1.2 + 0.7 * float(i % 2)) if mua else 1.0
+ 		_roi(loai + "_nho", cho + Vector3(cos(g) * 1.7 * r, 0, sin(g) * 1.2 * r), 1.3, 0.1 + i * (0.025 if mua else 0.05), 0.7)
+ 	_roi(loai + "_lon", cho, 1.0, GIO_ROI - 0.2, 0.55)
+-	vong_phep(cho, 5.6, 1.1, mau_vong(loai))
+-	await get_tree().create_timer(GIO_ROI, false, true).timeout
++	if vong:   # chiêu vũ khí (mưa phi tiêu của Phần Tâm) thì không vẽ vòng bát quái
++		vong_phep(cho, 5.6, 1.1, mau_vong(loai))
++	await get_tree().create_timer(GIO_ROI, true, true).timeout
+ 	rung(0.45)
+ 	song_dat(cho, 1.7)
+ 	no(cho + Vector3(0, 0.7, -0.3), 1.6, mau)
+@@ -372,9 +475,10 @@ func tha_kiem(cho: Vector3, sat_thuong: float, loai := "kiem") -> void:
+ 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
+ 		var v := q.position - cho
+ 		v.y = 0.0
+-		if v.length() < 2.7:
++		if v.length() < ban_kinh:
+ 			var huong: Vector3 = v.normalized() if v.length() > 0.2 else nguoi.nhin()
+-			q.trung_don(sat_thuong * randf_range(0.9, 1.15), huong * 11.0, true)
++			if q.trung_don(sat_thuong * randf_range(0.9, 1.15), huong * 11.0, true) and not hieu_ung.is_empty():
++				gay_hieu_ung(q, hieu_ung, bac)
+ 
+ 
+ func _roi(ten: String, cho: Vector3, co: float, cham: float, o_lai: float) -> void:
+@@ -699,8 +803,65 @@ func phong_giao_vang(cho: Vector3, huong: Vector3, sat: float) -> void:
+ 		"mau": Color(1.0, 0.82, 0.35), "co": 1.1, "no_anh": "vang"})
+ 
+ 
++## Kim giáo "Phi Long Hồi Thương": cây giáo vàng bay thẳng xuyên hàng (xa mét), mũi giáo đi tới đâu quái trúng tới đó,
++## gắn Kiếm ấn; rồi giáo giật về tay: mọi con vừa trúng bị kéo xềnh xệch về trước mặt người và hất lên (nối được đòn truy kích).
++func giao_keo(ai: CharacterBody3D, huong: Vector3, sat: float, hu: Dictionary, bac: int, xa := 10.0) -> void:
++	var h := Vector3(huong.x, 0, huong.z).normalized()
++	var ngang := Vector3(-h.z, 0, h.x)
++	var goc := ai.position
++	goc.y = 0.0
++	rung(0.35)
++	no_vang(goc + h * 0.9 + Vector3(0, 1.0, 0), 0.9)
++	var toc := 24.0
++	# hình giáo bay đi (không tự trúng: ban_kinh âm), trúng tính ở dưới theo quãng mũi giáo đã bay
++	ban_song_am(goc + h * 1.0, h, 0.0, {"anh": "kim_giao_k_giao", "cot": 4, "hang": 3, "so": 12, "toc": toc,
++		"tam_xa": xa, "ban_kinh": -9.0, "cao": 1.0, "mau": Color(1.0, 0.82, 0.35), "co": 1.0})
++	var trung: Array = []
++	for q: Node3D in get_tree().get_nodes_in_group("quai"):
++		var v := q.position - goc
++		v.y = 0.0
++		var doc := v.dot(h)
++		if q.con_song() and doc > 0.0 and doc < xa + 0.5 and absf(v.dot(ngang)) < 1.1:
++			trung.append([q, doc])
++	for cap: Array in trung:
++		_giao_keo_trung(cap[0], cap[1] / toc, h, sat, hu, bac)
++	await get_tree().create_timer(xa / toc + 0.12, false, true).timeout
++	if not is_instance_valid(ai):
++		return
++	# giật giáo về: hình giáo bay ngược từ cuối tầm về tay
++	var cuoi := goc + h * xa
++	ban_song_am(cuoi, -h, 0.0, {"anh": "kim_giao_k_giao", "cot": 4, "hang": 3, "so": 12, "toc": toc * 1.4,
++		"tam_xa": xa - 1.0, "ban_kinh": -9.0, "cao": 1.0, "mau": Color(1.0, 0.82, 0.35), "co": 0.9})
++	rung(0.3)
++	var den := ai.position + h * 1.8
++	den.y = 0.0
++	for cap: Array in trung:
++		var q: Node3D = cap[0]
++		if not is_instance_valid(q) or not q.con_song():
++			continue
++		var tw := q.create_tween()
++		tw.tween_property(q, "position", Vector3(den.x, q.position.y, den.z) + ngang * randf_range(-0.5, 0.5), 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
++		tw.tween_callback(func() -> void:
++			if q.con_song():
++				no_vang(q.position + Vector3(0, 0.8, -0.2), 0.7)
++				if q.trung_don(sat * 0.6 * randf_range(0.9, 1.1), h * 0.5):
++					q.hat_tung(7.0))
++
++
++func _giao_keo_trung(q: Node3D, cho_lau: float, h: Vector3, sat: float, hu: Dictionary, bac: int) -> void:
++	await get_tree().create_timer(cho_lau, false, true).timeout
++	if not is_instance_valid(q) or not q.con_song():
++		return
++	no_vang(q.position + Vector3(0, 0.8, -0.2), 0.8)
++	if q.trung_don(sat * randf_range(0.9, 1.15), h * 1.0):
++		gay_hieu_ung(q, hu, bac)
++		gan_an(q, "kim", 1)
++		nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
++		rung(0.12)
++
++
+ ## Chiêu K Kim kiếm: một thanh phi kiếm của trận (xem phi_kiem.gd). cho_phong = giây tới lúc lao đi.
+-func phi_kiem(ai: CharacterBody3D, so_thu: int, tong: int, cho_phong: float, sat: float, huong: Vector3) -> void:
++func phi_kiem(ai: CharacterBody3D, so_thu: int, tong: int, cho_phong: float, sat: float, huong: Vector3) -> Node3D:
+ 	var k := preload("res://chien_dau/phi_kiem.gd").new()
+ 	k.tran = self
+ 	k.nguoi = ai
+@@ -716,6 +877,7 @@ func phi_kiem(ai: CharacterBody3D, so_thu: int, tong: int, cho_phong: float, sat
+ 	k.reset_physics_interpolation()
+ 	if so_thu == 0:
+ 		rung(0.15)
++	return k
+ 
+ 
+ ## Chiêu K Mộc cung "Phá Lâm Tiễn": vòng sáng xanh báo chỗ rơi, mũi tên xanh khổng lồ cắm thẳng từ trời xuống,
+@@ -806,13 +968,13 @@ func moc_linh_tran(cho: Vector3, sat: float) -> void:
+ 		for i: int in vong[0]:
+ 			var g: float = TAU * (i + 0.5 * (vong[0] % 2)) / vong[0] + randf_range(-0.12, 0.12)
+ 			var p: Vector3 = cho + Vector3(cos(g), 0, sin(g)) * vong[1] * randf_range(0.92, 1.08)
+-			get_tree().create_timer(vong[2] + randf_range(0.0, 0.05), false, true).timeout.connect(_re_cay.bind(p, randf() < 0.5))
++			get_tree().create_timer(vong[2] + randf_range(0.0, 0.05)).timeout.connect(_re_cay.bind(p, randf() < 0.5))
+ 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
+ 		var v := q.position - cho
+ 		v.y = 0.0
+ 		if not q.con_song() or v.length() > 3.9:
+ 			continue
+-		get_tree().create_timer(0.06 + v.length() * 0.045, false, true).timeout.connect(_moc_linh_trung.bind(q, v, sat))
++		get_tree().create_timer(0.06 + v.length() * 0.045).timeout.connect(_moc_linh_trung.bind(q, v, sat))
+ 
+ 
+ func _re_cay(p: Vector3, lat: bool) -> void:
+@@ -851,7 +1013,7 @@ func thuy_lao(cho: Vector3, huong: Vector3, sat: float) -> void:
+ 		b.nguoi = nguoi
+ 		b.q = ds[i]
+ 		b.sat = sat
+-		get_tree().create_timer(i * 0.07, false, true).timeout.connect(_tha_bong.bind(b))
++		get_tree().create_timer(i * 0.07).timeout.connect(_tha_bong.bind(b))
+ 
+ 
+ func _tha_bong(b: Node3D) -> void:
+@@ -928,3 +1090,813 @@ func _coc_trung(q: Node3D, sat: float, h: Vector3) -> void:
+ 	if q.trung_don(sat * randf_range(0.95, 1.15), h * 4.0, true):
+ 		nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+ 		q.hat_tung(9.0)
++
++
++
++# ---------------- Kỹ năng 1..5: ra đòn theo dữ liệu (ky_nang/du_lieu.gd) ----------------
++
++## Nhân vật gọi đúng khung ra đòn. Mỗi "kieu" là một cách ra đòn dùng chung, chiêu mới chỉ cần chọn kieu và số liệu.
++func thi_trien(ai: CharacterBody3D, id: String, bac: int) -> void:
++	var du: Dictionary = KN.CHIEU[id]
++	var sat: float = ai.sat_thuong * KN.theo_bac(du.get("sat", 0.0), bac)
++	var hu: Dictionary = du.get("hieu_ung", {})
++	var mau: Color = du.get("mau", Color.WHITE)
++	var so: int = KN.theo_bac(du.get("so", 1), bac)
++	var bk: float = du.get("ban_kinh", 2.7)
++	var h: Vector3 = ai.ngam
++	if du.get("cham", false):
++		lam_cham()
++	match du.kieu:
++		"diem":
++			_kn_diem(ai, du, sat, hu, bac, so, bk, mau)
++		"phong":
++			ban_ten(ai.position + h * 0.6, h, sat, {"anh": du.hinh, "anh_to": du.hinh, "to": true, "xuyen": true,
++				"nga": true, "mau": mau, "hieu_ung": hu, "bac": bac, "tam_xa": du.get("tam_xa", 12.0),
++				"co": du.get("co_bay", Vector2(3.6, 1.5)), "khung": du.get("khung_bay", 0),
++				"vfx_no": du.get("vfx_trung", {})})
++			rung(0.3)
++			den_chop(ai.position + h * 1.2 + Vector3(0, 1.2, 0.4), mau, 4.0, 0.25)
++		"quat":
++			for i in so:
++				var g := 0.0 if so == 1 else lerpf(-0.5, 0.5, float(i) / (so - 1))
++				ban_ten(ai.position + h * 0.6, h.rotated(Vector3.UP, g), sat, {"anh": du.hinh, "mau": mau,
++					"hieu_ung": hu, "bac": bac, "tam_xa": du.get("tam_xa", 10.0), "co": du.get("co_bay", Vector2(2.0, 0.67)),
++					"khung": du.get("khung_bay", 0), "vfx_no": du.get("vfx_trung", {}), "co_no": 0.6})
++			rung(0.18)
++			den_chop(ai.position + h * 1.2 + Vector3(0, 1.2, 0.4), mau, 3.0, 0.2)
++		"mua":
++			if du.has("vfx"):
++				_kn_vung(ai._dich_chieu(), du, sat, hu, bac, bk, mau)
++			else:
++				tha_kiem(ai._dich_chieu(), sat, du.hinh, hu, bac, bk)
++		"mua_lon":
++			_kn_mua_lon(ai, du, sat, hu, bac, so, bk)
++		"quanh":
++			_kn_quanh(ai.position, du, sat, hu, bac, bk, mau)
++		"buff":
++			ai.nhan_buff(id, bac)
++			vong_phep(ai.position, 3.6, 1.0, mau)
++			if du.has("vfx"):
++				# hình bật buff đứng sau lưng người
++				kn_vfx(du.vfx, ai.position - Vector3(0, 0, 0.25))
++			else:
++				no(ai.position + Vector3(0, 1.0, 0.2), 1.4, mau)
++			_kn_va(du, ai.position)
++
++
++## Gây hiệu ứng xấu theo dữ liệu (có ti_le thì tung xúc xắc, có kem thì gây thêm hiệu ứng kèm).
++func gay_hieu_ung(q: Node3D, hu: Dictionary, bac: int) -> void:
++	if hu.is_empty() or not q.con_song():
++		return
++	if randf() < KN.theo_bac(hu.get("ti_le", 1.0), bac):
++		q.gay_hieu_ung(hu.loai, KN.theo_bac(hu.giay, bac), KN.theo_bac(hu.get("luc", 0.0), bac))
++	if hu.has("kem"):
++		gay_hieu_ung(q, hu.kem, bac)
++
++
++func _kn_trung(q: Node3D, sat: float, huong: Vector3, hu: Dictionary, bac: int) -> void:
++	if not is_instance_valid(q) or not q.con_song():
++		return
++	if q.trung_don(sat * randf_range(0.9, 1.15), huong * 9.0, true):
++		gay_hieu_ung(q, hu, bac)
++
++
++## Các con còn sống gần cho nhất trong tầm, con đang nhắm xếp đầu.
++func _gan_nhat(cho: Vector3, tam: float, so: int, uu_tien: Node3D) -> Array:
++	var ds := []
++	for q: Node3D in get_tree().get_nodes_in_group("quai"):
++		var v := q.position - cho
++		v.y = 0.0
++		if q.con_song() and v.length() <= tam:
++			ds.append(q)
++	ds.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.position.distance_to(cho) < b.position.distance_to(cho))
++	if uu_tien != null and uu_tien in ds:
++		ds.erase(uu_tien)
++		ds.push_front(uu_tien)
++	return ds.slice(0, so)
++
++
++## Hình hiệu ứng riêng của chiêu (du.vfx, vẽ bằng PixelLab vfx_workbench) chạy một lần ở p.
++## vfx: anh (chien_dau/<anh>.png), cot, hang, so, w, h, neo (điểm ảnh đặt đúng vào p), fps, co (phóng to),
++##      dat (true = đứng trên mặt đất, false = lơ lửng ở p), trung (giây tới lúc đòn chạm, để trễ sát thương).
++func kn_vfx(vfx: Dictionary, p: Vector3, co := 1.0, lat := false) -> Sprite3D:
++	var s: Sprite3D
++	if vfx.get("dat", true):
++		s = hieu_ung_dat(vfx.anh, vfx.cot, vfx.hang, vfx.so, vfx.w, vfx.h, vfx.neo, p, vfx.get("fps", 16.0), lat,
++			vfx.get("phat", 1.2))
++	else:
++		s = hinh_dong(vfx.anh, vfx.cot, vfx.hang, vfx.so, vfx.w, vfx.h, vfx.neo, p, vfx.get("fps", 16.0), lat, 1.0,
++			vfx.get("phat", 1.2))
++	s.scale *= co * vfx.get("co", 1.0)
++	return s
++
++
++## Hình nổ ở một điểm: chiêu có vfx riêng thì dùng nó, không thì theo tên hinh trong dữ liệu.
++## lat: hình vẽ hướng phải, lật khi đòn đánh sang trái (vfx tự có cỡ riêng, bỏ qua co).
++func _kn_hinh(du: Dictionary, p: Vector3, mau: Color, co := 1.0, lat := false) -> void:
++	if du.has("vfx"):
++		kn_vfx(du.vfx, p, 1.0, lat)
++		return
++	var ten: String = du.get("hinh", "")
++	if ten == "cot_lua":
++		var s := hieu_ung_dat("hoa_dai_dao_k_cot", 4, 4, 16, 72, 112, Vector2(36, 100), p, 20.0, randf() < 0.5, 1.25)
++		s.scale *= co
++	else:
++		no(p + Vector3(0, 0.8, 0), 1.2 * co, mau)
++
++
++## Đánh thẳng vào từng con (1 con hay nhiều con); không có con nào trong tầm thì nổ trước mặt.
++func _kn_diem(ai: CharacterBody3D, du: Dictionary, sat: float, hu: Dictionary, bac: int, so: int, bk: float, mau: Color) -> void:
++	var ds := _gan_nhat(ai.position, du.get("tam", 6.0), so, ai.dich if ai._con_dich() else null)
++	rung(0.3)
++	if ds.is_empty():
++		var p: Vector3 = ai.position + ai.ngam * 2.5
++		_kn_hinh(du, p, mau, 1.2, ai.ngam.x < 0.0)
++		for q: Node3D in get_tree().get_nodes_in_group("quai"):
++			var v := q.position - p
++			v.y = 0.0
++			if v.length() < bk:
++				_kn_trung(q, sat, ai.ngam, hu, bac)
++		return
++	for i in ds.size():
++		var q: Node3D = ds[i]
++		var p := Vector3(q.position.x, 0, q.position.z)
++		var v := q.position - ai.position
++		v.y = 0.0
++		_kn_hinh(du, p, mau, 1.3, v.x < 0.0)
++		var tre: float = du.vfx.get("trung", 0.05) if du.has("vfx") else 0.05
++		get_tree().create_timer(tre + i * 0.08, false, true).timeout.connect(
++			_kn_trung.bind(q, sat, v.normalized() if v.length() > 0.1 else ai.ngam, hu, bac))
++		if i == 0:
++			get_tree().create_timer(tre, false, true).timeout.connect(_kn_va.bind(du, p))
++
++
++## Tuyệt kỹ quanh người: ba vòng hình nổ lan ra, con nào trong vùng trúng đúng lúc vòng lan tới.
++func _kn_quanh(cho: Vector3, du: Dictionary, sat: float, hu: Dictionary, bac: int, bk: float, mau: Color) -> void:
++	cho.y = 0.0
++	rung(0.5)
++	vong_phep(cho, bk * 2.4, 1.4, mau)
++	var den := OmniLight3D.new()
++	den.light_color = mau
++	den.light_energy = 7.0
++	den.omni_range = bk * 2.0
++	den.position = cho + Vector3(0, 2.0, 0.8)
++	add_child(den)
++	var tw := den.create_tween()
++	tw.tween_property(den, "light_energy", 0.0, 1.0)
++	tw.tween_callback(den.queue_free)
++	if du.has("vfx"):
++		kn_vfx(du.vfx, cho)
++		get_tree().create_timer(du.vfx.get("trung", 0.0), false, true).timeout.connect(_kn_va.bind(du, cho))
++	for vong in (0 if du.has("vfx") and du.vfx.get("mot", false) else 3):
++		var r := bk * (vong + 1) / 3.0
++		var so := 6 + vong * 4
++		for i in so:
++			var g := TAU * i / so + vong * 0.4
++			get_tree().create_timer(vong * 0.14, false, true).timeout.connect(
++				_kn_hinh.bind(du, cho + Vector3(cos(g) * r, 0, sin(g) * r * 0.8), mau, 1.0))
++	for q: Node3D in get_tree().get_nodes_in_group("quai"):
++		var v := q.position - cho
++		v.y = 0.0
++		if q.con_song() and v.length() <= bk:
++			get_tree().create_timer(du.get("vfx", {}).get("trung", 0.0) + 0.05 + v.length() / bk * 0.3, false, true).timeout.connect(
++				_kn_trung.bind(q, sat, v.normalized() if v.length() > 0.1 else Vector3.BACK, hu, bac))
++
++
++## Tuyệt kỹ mưa lớn: lần lượt thả vật từ trời, một nửa nhắm vào quái, còn lại rơi ngẫu nhiên quanh người.
++func _kn_mua_lon(ai: CharacterBody3D, du: Dictionary, sat: float, hu: Dictionary, bac: int, so: int, bk: float) -> void:
++	var cho: Vector3 = ai.position
++	var dich_ds := _gan_nhat(cho, bk, so, null)
++	rung(0.3)
++	for i in so:
++		if i > 0:
++			await get_tree().create_timer(0.16, false, true).timeout
++		var p: Vector3
++		if i % 2 == 0 and not dich_ds.is_empty():
++			var q: Node3D = dich_ds[(i / 2) % dich_ds.size()]
++			p = q.position if is_instance_valid(q) else cho
++		else:
++			var g := randf() * TAU
++			p = cho + Vector3(cos(g), 0, sin(g)) * randf_range(1.5, bk)
++		if du.has("vfx"):
++			_kn_vung(p, du, sat, hu, bac, 2.2, du.get("mau", Color.WHITE), false)
++		else:
++			tha_kiem(p, sat, du.hinh, hu, bac, 2.2)
++
++
++## Đòn rơi xuống một vùng có hình riêng (du.vfx): vòng phép, hình chạy, tới lúc vfx.trung thì nổ và trúng
++## mọi con trong bán kính bk. vong: có vẽ vòng bát quái báo trước không.
++func _kn_vung(cho: Vector3, du: Dictionary, sat: float, hu: Dictionary, bac: int, bk: float, mau: Color, vong := true) -> void:
++	cho.y = 0.0
++	if vong:
++		vong_phep(cho, bk * 2.0, 1.1, mau)
++	kn_vfx(du.vfx, cho, 1.0, randf() < 0.5 and du.vfx.get("lat_ngau_nhien", false))
++	await get_tree().create_timer(du.vfx.get("trung", 0.4), false, true).timeout
++	_kn_va(du, cho, vong)
++	var den := OmniLight3D.new()
++	den.light_color = mau
++	den.light_energy = 5.0
++	den.omni_range = bk * 2.2
++	den.position = cho + Vector3(0, 1.5, 0.8)
++	add_child(den)
++	var tw := den.create_tween()
++	tw.tween_property(den, "light_energy", 0.0, 0.5)
++	tw.tween_callback(den.queue_free)
++	for q: Node3D in get_tree().get_nodes_in_group("quai"):
++		var v := q.position - cho
++		v.y = 0.0
++		if q.con_song() and v.length() < bk:
++			_kn_trung(q, sat, v.normalized() if v.length() > 0.2 else nguoi.nhin(), hu, bac)
++
++
++# ---------------- Cảm giác đòn của kỹ năng: rung, chớp màn hình, dừng hình, đèn bùng ----------------
++
++var _man_chop: ColorRect
++
++
++## Lúc đòn kỹ năng chạm: rung máy quay (du.rung), chớp màn hình màu chiêu (du.chop = độ đậm 0..1),
++## dừng hình ngắn (du.dung = giây), đèn bùng ở chỗ nổ. manh = false: chỉ rung nhẹ (vd. mỗi quả thiên thạch sau quả đầu).
++func _kn_va(du: Dictionary, p: Vector3, manh := true) -> void:
++	var mau: Color = du.get("mau", Color.WHITE)
++	rung(du.get("rung", 0.3) * (1.0 if manh else 0.6))
++	den_chop(p + Vector3(0, 1.2, 0.6), mau, 7.0 if manh else 4.0, 0.45)
++	if manh and du.get("chop", 0.0) > 0.0:
++		chop_man(mau, du.chop)
++	if manh and du.get("dung", 0.0) > 0.0:
++		dung_hinh(du.dung)
++
++
++## Đèn sáng bùng lên rồi tắt dần.
++func den_chop(p: Vector3, mau: Color, luc: float, giay: float) -> void:
++	var den := OmniLight3D.new()
++	den.light_color = mau
++	den.light_energy = luc
++	den.omni_range = 6.0
++	den.position = p
++	add_child(den)
++	var tw := den.create_tween()
++	tw.tween_property(den, "light_energy", 0.0, giay)
++	tw.tween_callback(den.queue_free)
++
++
++## Màn hình chớp một lớp màu rồi tan (cộng sáng, không che hình).
++func chop_man(mau: Color, luc: float) -> void:
++	if _man_chop == null:
++		var lop := CanvasLayer.new()
++		lop.layer = 5
++		add_child(lop)
++		_man_chop = ColorRect.new()
++		_man_chop.set_anchors_preset(Control.PRESET_FULL_RECT)
++		_man_chop.mouse_filter = Control.MOUSE_FILTER_IGNORE
++		var vl := CanvasItemMaterial.new()
++		vl.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
++		_man_chop.material = vl
++		lop.add_child(_man_chop)
++	_man_chop.color = Color(mau, clampf(luc, 0.0, 1.0))
++	var tw := _man_chop.create_tween()
++	tw.tween_property(_man_chop, "color:a", 0.0, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
++
++
++## Dừng hình (hit-stop): cả game gần như đứng lại trong chừng ấy giây thật.
++func dung_hinh(giay: float) -> void:
++	if Engine.time_scale < 1.0:
++		return
++	Engine.time_scale = 0.05
++	await get_tree().create_timer(giay, true, false, true).timeout
++	Engine.time_scale = 1.0
++
++
++## Một nhát của chiêu vũ khí (du_lieu.gd "chuoi", người múa ở nhan_vat.gd _kn_chuoi). Trả về số con trúng.
++## b: sat (phần sát thương chiêu), vung ("quat" quạt trước mặt, "tron" quanh người, "dat" vùng tròn trước mặt
++##    cách 1.5 m kèm sóng đất), tam (bán kính), day (lực đẩy), nga (đánh ngã), khi (1/2: đao khí lửa bay ra,
++##    khi_sat phần sát thương), sang (đèn), rung, chop (chớp màn hình 0..1), dung (giây dừng hình cả cảnh khi trúng).
++const HOA_AN := preload("res://chien_dau/hoa_an.gd")
++const AN_HE := preload("res://chien_dau/an_he.gd")   # ấn của Kim, Mộc, Thủy, Thổ
++
++
++func kn_buoc(ai: CharacterBody3D, id: String, bac: int, b: Dictionary) -> int:
++	var du: Dictionary = KN.CHIEU[id]
++	var n: Vector3 = ai.ngam
++	var sat: float = ai.sat_thuong * KN.theo_bac(du.get("sat", 1.0), bac) * b.get("sat", 1.0)
++	var hu: Dictionary = du.get("hieu_ung", {})
++	var mau: Color = du.get("mau", Color.WHITE)
++	var he: String = du.get("he", "hoa")   # hệ của chiêu: Hỏa dùng Hỏa ấn + cột lửa, hệ khác dùng ấn và cột của hệ đó (_no_an_he, cot_he)
++	var lua: bool = he == "hoa"
++	var vung: String = b.get("vung", "quat")
++	var tam: float = b.get("tam", 2.6)
++	var giua: Vector3 = ai.position + (n * 1.5 if vung == "dat" else Vector3.ZERO)
++	# "xa": đánh từ xa, vùng tròn bán kính tam quanh con đang nhắm (người đứng yên); hướng bắn quay về phía nó
++	if vung == "xa" or b.get("nham", false):
++		var dc: Vector3 = ai._dich_chieu()
++		var vd: Vector3 = dc - ai.position
++		vd.y = 0.0
++		if vd.length() > 0.5:
++			n = vd.normalized()
++		if vung == "xa":
++			giua = dc
++	giua.y = 0.0
++	var trung := 0
++	# Lốc xoáy cuốn quái quanh người vào gần (hut = mét mỗi nhát)
++	if b.has("hut"):
++		for q: Node3D in get_tree().get_nodes_in_group("quai"):
++			var vh: Vector3 = ai.position - q.position
++			vh.y = 0.0
++			if q.con_song() and vh.length() < tam + 2.0 and vh.length() > 1.0:
++				q.position += vh.normalized() * minf(b.hut, vh.length() - 1.0)
++	var no_lon := false
++	for q: Node3D in get_tree().get_nodes_in_group("quai"):
++		if not q.con_song() or vung == "khong":   # khong: bước này không chém trúng ai (chỉ ném tiêu / bật buff)
++			continue
++		var v: Vector3 = q.position - ai.position
++		v.y = 0.0
++		var xa := v.length()
++		if vung == "dat" or vung == "xa":
++			var w: Vector3 = q.position - giua
++			w.y = 0.0
++			if w.length() > tam:
++				continue
++		elif vung == "thang":
++			# đường thẳng dài trước mặt (giáo đâm xuyên, rìu bổ nứt đất): dài tam, rộng mỗi bên "rong"
++			var doc: float = v.dot(n)
++			if doc < -0.5 or doc > tam or absf(v.dot(Vector3(-n.z, 0, n.x))) > b.get("rong", 1.1):
++				continue
++		elif vung == "duong":
++			# dọc đường vừa lướt xuyên qua (từ ai.kn_goc tới chỗ đứng)
++			if _cach_doan(q.position, ai.kn_goc, ai.position) > tam:
++				continue
++		elif xa > tam or (vung == "quat" and xa > 1.0 and v.normalized().dot(n) < 0.2):
++			continue
++		var h: Vector3 = (n + v.normalized()).normalized() if xa > 0.1 else n
++		var luong: float = sat * randf_range(0.9, 1.15)
++		if q.cao > 0.1:
++			luong *= b.get("khong_trung", 1.0)   # đòn truy kích quái đang bị hất trên không
++		# Kích nổ Hỏa ấn: mỗi tầng thêm no_an phần sát thương, nổ lửa tại chỗ
++		var so_an: int = lay_an(q, he) if b.has("no_an") else 0
++		if so_an > 0:
++			luong *= 1.0 + b.no_an * so_an
++			if lua:
++				_no_an(q.position, so_an, mau)
++			else:
++				_no_an_he(q, he, so_an, bac)
++			no_lon = no_lon or so_an >= 2
++		if q.trung_don(luong, h * b.get("day", 8.0), b.get("nga", false)):
++			gay_hieu_ung(q, hu, bac)
++			if b.has("an") and q.con_song():
++				gan_an(q, he, b.an)
++			if b.has("hat"):
++				q.hat_tung(b.hat)   # chém hất tung lên trời
++			# tia lửa bắn ra chỗ lưỡi đao chạm
++			no(Vector3(q.position.x, 0.75, q.position.z + 0.2), b.get("tia", 0.45), mau, 1.0)
++			if b.has("muc_quai"):   # nét mực chém ngang người con trúng (chém xong mới hiện vết)
++				vet_dao(ai, b.muc_quai, q.position)
++			if b.has("bep"):   # đòn đao nặng: quái bị ép bẹp, giật lùi theo hướng chém
++				q.bep(b.bep, n.x if absf(n.x) > 0.05 else 1.0)
++			trung += 1
++	# Lửa của đòn: cột lửa vút lên trước mặt (cot), vòng cột lửa quanh chỗ bổ (cot_vong), đường lửa cháy (vet_lua)
++	# (class Kim Kiếm: thay cột lửa bằng kiếm khí vàng từ trời cắm xuống)
++	if b.get("cot", 0) > 0:
++		for i in int(b.cot):
++			var pc: Vector3 = ai.position + n * (1.0 + i * 0.85)
++			if not lua:
++				get_tree().create_timer(i * 0.05, false, true).timeout.connect(func() -> void: cot_he(pc, he, 0.9))
++				continue
++			get_tree().create_timer(i * 0.05, false, true).timeout.connect(
++				func() -> void: hieu_ung_dat("hoa_dai_dao_k_cot", 4, 4, 16, 72, 112, Vector2(36, 100), pc, 22.0, randf() < 0.5, 1.25))
++	if b.get("cot_vong", 0) > 0:
++		var so_cot: int = b.cot_vong
++		for i in so_cot:
++			var g := TAU * i / so_cot + 0.3
++			var pv: Vector3 = giua + Vector3(cos(g) * tam * 0.75, 0, sin(g) * tam * 0.55)
++			if not lua:
++				get_tree().create_timer(b.get("tre_cot", 0.04) + (i % 2) * 0.06, false, true).timeout.connect(func() -> void: cot_he(pv, he, 0.85))
++				continue
++			get_tree().create_timer(b.get("tre_cot", 0.04) + (i % 2) * 0.06, false, true).timeout.connect(
++				func() -> void: hieu_ung_dat("hoa_dai_dao_k_cot", 4, 4, 16, 72, 112, Vector2(36, 100), pv, 20.0, i % 2 == 0, 1.25))
++	if b.get("vet_lua", 0.0) > 0.0:
++		dai_lua(ai.kn_goc, ai.position, sat * b.vet_lua, b.get("gio_lua", 3.0), hu, bac)
++	if no_lon:
++		rung(0.5)
++	# Đòn kết chuỗi đỉnh của class Đao Hỏa
++	if b.get("ket", false) and ai.lien_du():
++		ai.chuoi_lien.clear()
++		_ket_lien_hoan(ai, mau, he, b.get("ket_ten", ""), giua if vung == "xa" else ai.position)
++	if b.get("khi", 0) > 0:
++		var kk := ban_kiem_khi(ai.position + n * 0.8, n, b.khi, sat * b.get("khi_sat", 0.5), b.get("anh_khi", "hoa_khi"))
++		kk.hu = hu
++		kk.bac = bac
++		kk.an = b.get("an_khi", 0)
++		kk.he_an = he
++		kk.hat = b.get("hat_khi", 0.0)
++		kk.tam_xa = b.get("khi_xa", kk.tam_xa)
++		for i in b.get("khi_them", 0):   # thêm lưỡi kiếm khí xoè hai bên
++			var lech: float = (0.22 if i % 2 == 0 else -0.22) * (1 + i / 2)
++			var k2 := ban_kiem_khi(ai.position + n * 0.8, n.rotated(Vector3.UP, lech), 1, sat * b.get("khi_sat", 0.5) * 0.6, b.get("anh_khi", "hoa_khi"))
++			k2.hu = hu
++			k2.bac = bac
++			k2.an = b.get("an_khi", 0)
++			k2.he_an = he
++			k2.tam_xa = b.get("khi_xa", k2.tam_xa)
++	# Ngự kiếm: kiếm khí vàng bay vòng quanh người rồi tự tìm quái lao tới, trúng thì gắn Kiếm ấn
++	if KN.theo_bac(b.get("phi", 0), bac) > 0:
++		var so_phi: int = KN.theo_bac(b.phi, bac)
++		for i in so_phi:
++			var pk := phi_kiem(ai, i, so_phi, b.get("cho_phi", 0.35) + i * 0.06, sat * b.get("phi_sat", 0.35), n)
++			pk.an = b.get("an", 0)
++			pk.he_an = he
++			pk.hu = hu
++			pk.bac = bac
++	# Kiếm trận: kiếm khí vàng từ trời cắm xuống thành vòng quanh người
++	if b.get("tran_kiem", 0) > 0:
++		var so_tk: int = b.tran_kiem
++		for vg in 2:
++			for i in so_tk:
++				var g := TAU * i / so_tk + vg * 0.35
++				var r := tam * (0.55 + 0.4 * vg)
++				var pt: Vector3 = giua + Vector3(cos(g) * r, 0, sin(g) * r * 0.7)
++				pt.y = 0.0
++				get_tree().create_timer(0.03 * i + 0.1 * vg, false, true).timeout.connect(func() -> void: cot_he(pt, he, 1.0))
++	if b.get("buff", false):
++		ai.nhan_buff(id, bac)
++	# Hộ thân: màn nước bọc quanh người một lúc, đẩy lùi và làm chậm con nào áp sát (chien_dau/thuy_ho_than.gd)
++	if b.has("ho_than"):
++		var ht := preload("res://chien_dau/thuy_ho_than.gd").new()
++		ht.tran = self
++		ht.nguoi = ai
++		ht.giay = KN.theo_bac(b.ho_than.get("giay", 5.0), bac)
++		ht.r = b.ho_than.get("r", 2.8)
++		ht.sat = sat * b.ho_than.get("sat", 0.15)
++		var cu := ai.get_node_or_null("ThuyHoThan")
++		if cu:
++			cu.queue_free()
++			cu.name = "ThuyHoThanCu"
++		ht.name = "ThuyHoThan"
++		ai.add_child(ht)
++	# Phi tiêu ném ra từ tay: so mũi, xoe hình quạt rong (radian; >= 6 là tỏa đủ vòng quanh người)
++	if b.has("tieu"):
++		var tieu: Dictionary = b.tieu
++		var so: int = tieu.get("so", 0)
++		if so <= 0:
++			so = KN.theo_bac(du.get("so", 1), bac)   # theo số mũi của chiêu ở bậc này
++		var rong: float = tieu.get("rong", 0.0)
++		var anh_tieu: String = tieu.get("anh", "tieu_bay")   # phi tiêu lửa vẽ theo nét game (như đòn J phái phi tiêu)
++		var lech: float = tieu.get("lech", 0.0)
++		for i in so:
++			var g: float = lech + (0.0 if so == 1 else (TAU * i / so if rong >= 6.0 else lerpf(-rong * 0.5, rong * 0.5, float(i) / (so - 1))))
++			ban_ten(ai.position + n * 0.5, n.rotated(Vector3.UP, g), sat, {"anh": anh_tieu, "mau": mau,
++				"hieu_ung": hu, "bac": bac, "tam_xa": tieu.get("tam_xa", 10.0), "co": tieu.get("co", Vector2(2.0, 0.67)),
++				"khung": tieu.get("khung", 0), "vfx_no": tieu.get("vfx_no", {}), "co_no": tieu.get("co_no", 0.5),
++				"xuyen": tieu.get("xuyen", false), "nga": b.get("nga", false)})
++	# Phi tiêu bốn cánh của chính nhân vật: ném ra xoay tít rồi bay về tay (nhân vật khác thì phóng phi tiêu lửa lớn)
++	if b.has("tieu4") and (ai.tieu4 or not b.tieu4.get("rieng", false)):   # rieng: chỉ phái phi tiêu bốn cánh
++		var t4: Dictionary = b.tieu4
++		var so4: int = KN.theo_bac(t4.get("so", 1), bac)
++		for i in so4:
++			var k4 := {"sat": sat, "hieu_ung": hu, "bac": bac, "nga": b.get("nga", false), "thu": i, "so_cung": so4}
++			for kk: String in t4:
++				if kk != "so":
++					k4[kk] = KN.theo_bac(t4[kk], bac)
++			if t4.get("nham", false):   # bay tới đúng chỗ con đang nhắm (Phần Tâm cắm đất)
++				k4.dich_dat = ai._dich_chieu()
++			k4.erase("nham")
++			k4.erase("rieng")
++			nem_tieu4(ai.position + n * 0.6, n.rotated(Vector3.UP, TAU * i / so4), k4)
++	# Mưa phi tiêu trút xuống chỗ con đang nhắm
++	if b.has("mua"):
++		tha_kiem(ai._dich_chieu(), sat, "tieu", hu, bac, b.mua, false)
++	# Đòn riêng có sẵn của từng phái (giáo vàng, mưa tên, rồng nước, cọc đá, sóng âm ...): b.goi = [{ham, sat, tre, ...}]
++	for g: Dictionary in b.get("goi", []):
++		_goi_ham(ai, g, sat, hu, bac, n)
++	if b.has("cung"):
++		vet_dao(ai, b.cung)
++	if b.get("bui", false):
++		bui_gio(ai.kn_goc, ai.position)
++	if vung == "dat" and b.get("cot_vong", 0) == 0:   # có vòng cột lửa thì thôi sóng đất trắng, cho đúng chất lửa
++		song_dat(giua, b.get("co_song", 1.2))
++	rung(b.get("rung", 0.2))
++	den_chop(ai.position + n * 1.0 + Vector3(0, 1.2, 0.5), mau, b.get("sang", 4.0), 0.3)
++	if trung > 0 and b.has("cung"):
++		var cg: Dictionary = b.cung
++		var hr := Vector2(signf(n.x) if absf(n.x) > 0.05 else 1.0, 0.0) if cg.get("dep", 1.0) < 0.7 else Vector2(0.0, 1.0 if cg.get("nguoc", false) else -1.0)
++		rung_huong(b.get("rung", 0.3) * 0.5, hr)
++	if trung > 0 or vung == "khong":
++		if trung > 0:
++			ai.them_kiem_khi(ai.kiem_khi_chem * mini(trung, 3))
++		if b.get("chop", 0.0) > 0.0:
++			chop_man(mau, b.chop)
++		if b.get("dung", 0.0) > 0.0:
++			dung_hinh(b.dung)
++	return trung
++
++# ---------------- Class Đao Hỏa: Hỏa ấn, đường lửa, liên hoàn ----------------
++
++## Khoảng cách từ điểm p tới đoạn a-b trên mặt đất.
++func _cach_doan(p: Vector3, a: Vector3, b: Vector3) -> float:
++	p.y = 0.0
++	a.y = 0.0
++	b.y = 0.0
++	var ab := b - a
++	var u := 0.0 if ab.length_squared() < 0.0001 else clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
++	return p.distance_to(a + ab * u)
++
++
++## Hỏa ấn nổ trên một con: cột lửa bùng lên to theo số tầng.
++func _no_an(cho: Vector3, so_an: int, mau: Color) -> void:
++	cho.y = 0.0
++	var s := hieu_ung_dat("hoa_dai_dao_k_cot", 4, 4, 16, 72, 112, Vector2(36, 100), cho, 22.0, randf() < 0.5, 1.3)
++	s.scale *= 0.8 + 0.25 * so_an
++	no(cho + Vector3(0, 0.9, 0.2), 0.6 + 0.3 * so_an, mau, 1.0)
++	den_chop(cho + Vector3(0, 1.2, 0.6), mau, 3.0 + so_an * 2.0, 0.35)
++	hien_so(cho + Vector3(0, 2.6, 0), "Hỏa ấn ×%d" % so_an, Color(1.0, 0.55, 0.2), 0.9 + 0.1 * so_an)
++
++
++## Đường lửa cháy trên đất từ a tới b trong giay giây: quái đứng trong đó mất máu mỗi 0.5 giây và bị đốt.
++func dai_lua(a: Vector3, b: Vector3, sat_nhip: float, giay: float, hu := {}, bac := 1) -> void:
++	a.y = 0.0
++	b.y = 0.0
++	var dai := a.distance_to(b)
++	var so := maxi(int(dai / 0.5), 1)
++	var ds: Array[Sprite3D] = []
++	for i in so + 1:
++		var p := a.lerp(b, float(i) / so) + Vector3(randf_range(-0.12, 0.12), 0, randf_range(-0.08, 0.08))
++		var s := DUNG_HINH.tao("tieu4_dat", 16, 1, false)
++		s.material_override.set_shader_parameter("phat", 1.15)
++		s.position = Vector3(p.x, 15 * 0.04375, p.z)
++		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++		s.frame = (i * 5) % 16
++		add_child(s)
++		ds.append(s)
++	var t := 0.0
++	var nhip := 0.0
++	while t < giay:
++		await get_tree().process_frame
++		var dt := get_process_delta_time()
++		t += dt
++		nhip -= dt
++		for i in ds.size():
++			ds[i].frame = int(t * 20.0 + i * 5) % 16
++			if t > giay - 0.5:
++				ds[i].scale = Vector3(0.88, 1.05, 1.0) * maxf((giay - t) / 0.5, 0.05)
++		if nhip <= 0.0:
++			nhip = 0.5
++			for q: Node3D in get_tree().get_nodes_in_group("quai"):
++				if q.con_song() and _cach_doan(q.position, a, b) < 0.8:
++					if q.trung_don(sat_nhip * randf_range(0.9, 1.1), Vector3.ZERO, false):
++						gay_hieu_ung(q, hu, bac)
++	for s in ds:
++		s.queue_free()
++
++
++## Chữ "Liên hoàn ×n" bật lên trên đầu người, càng cao càng đỏ và to.
++func hien_lien_hoan(ai: Node3D, so: int) -> void:
++	var mau := Color(1.0, 0.85, 0.35).lerp(Color(1.0, 0.3, 0.15), clampf((so - 2) / 4.0, 0.0, 1.0))
++	hien_so(ai.position + Vector3(0, 3.4, 0), "Liên hoàn ×%d" % so, mau, 1.1 + 0.12 * mini(so, 6))
++	rung(0.08 + 0.03 * so)
++
++
++## Gắn / lấy ấn của hệ he trên quái q (Hỏa: hoa_an.gd, hệ khác: an_he.gd).
++func gan_an(q: Node3D, he: String, n: int) -> void:
++	if he == "hoa":
++		HOA_AN.gan(q, n)
++	else:
++		AN_HE.gan(q, he, n)
++
++
++func lay_an(q: Node3D, he: String) -> int:
++	return HOA_AN.lay(q) if he == "hoa" else AN_HE.lay(q, he)
++
++
++const TEN_AN := {"kim": "Kiếm ấn", "moc": "Mộc ấn", "thuy": "Thủy ấn", "tho": "Thổ ấn"}
++const MAU_AN := {"kim": Color(1.0, 0.88, 0.4), "moc": Color(0.55, 1.0, 0.4), "thuy": Color(0.5, 0.85, 1.0), "tho": Color(1.0, 0.78, 0.4)}
++
++
++## Ấn các hệ nổ trên một con, mỗi tầng mạnh thêm:
++##   Kim: nhát chém vàng bắt chéo, chảy máu nặng.  Mộc: rễ cây trồi lên trói chân, trúng độc, người hút máu.
++##   Thủy: cột nước phụt lên, đóng băng.           Thổ: cọc đá đâm lên hất tung, choáng.
++func _no_an_he(q: Node3D, he: String, so_an: int, bac: int) -> void:
++	var cho: Vector3 = q.position
++	cho.y = 0.0
++	var mau_an: Color = MAU_AN.get(he, Color.WHITE)
++	hien_so(cho + Vector3(0, 2.6, 0), "%s ×%d" % [TEN_AN.get(he, "Ấn"), so_an], mau_an, 0.9 + 0.1 * so_an)
++	den_chop(cho + Vector3(0, 1.2, 0.6), mau_an, 3.0 + so_an * 2.0, 0.35)
++	if he == "kim":
++		_no_kiem_an(q, so_an, bac)
++		return
++	if not q.con_song():
++		return
++	match he:
++		"moc":
++			_re_cay(cho, randf() < 0.5)
++			day_leo(q, 1.2 + 0.5 * so_an)
++			q.troi_chan(1.0 + 0.5 * so_an)
++			q.gay_hieu_ung("doc", 4.0, (3 + bac) * so_an)
++			if nguoi:
++				nguoi.hoi_mau((2.0 + bac) * so_an)
++			no(cho + Vector3(0, 0.8, 0.2), 0.5 + 0.2 * so_an, mau_no("moc"))
++		"thuy":
++			cot_he(cho, "thuy", 0.8 + 0.15 * so_an)
++			q.gay_hieu_ung("dong_bang", 0.8 + 0.5 * so_an, 0.0)
++			no(cho + Vector3(0, 0.8, 0.2), 0.5 + 0.2 * so_an, mau_no("thuy"))
++		"tho":
++			_coc_da(cho, 0.8 + 0.15 * so_an, randf() < 0.5)
++			q.gay_hieu_ung("choang", 0.8 + 0.4 * so_an, 0.0)
++			q.hat_tung(6.0 + 2.0 * so_an)
++			no(cho + Vector3(0, 0.8, 0.2), 0.5 + 0.2 * so_an, mau_no("tho"))
++
++
++## Cột của hệ trồi lên ở p (thay cột lửa): Kim kiếm vàng từ trời cắm xuống, Mộc rễ cây, Thủy cột nước, Thổ cọc đá.
++func cot_he(p: Vector3, he: String, co := 1.0) -> void:
++	p.y = 0.0
++	match he:
++		"kim":
++			kiem_cam(p, co)
++		"moc":
++			var s := hieu_ung_dat("moc_gay_k_re", 4, 5, 18, 103, 65, Vector2(51, 47), p, 18.0, randf() < 0.5, 1.15)
++			s.scale *= 0.75 * co
++			rung(0.05)
++		"thuy":
++			var s := DUNG_HINH.tao("thuy_cot", 30, 1, false)
++			s.material_override.set_shader_parameter("phat", 0.75)
++			s.scale *= 0.62 * co
++			s.position = p + Vector3(0, 67.5 * 0.04375 * 0.62 * co, 0.05)
++			s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++			add_child(s)
++			var tw := s.create_tween()
++			tw.tween_property(s, "frame", 29, 30.0 / 26.0).from(0)
++			tw.tween_callback(s.queue_free)
++			rung(0.05)
++		"tho":
++			_coc_da(p, 0.85 * co, randf() < 0.5)
++		_:
++			hieu_ung_dat("hoa_dai_dao_k_cot", 4, 4, 16, 72, 112, Vector2(36, 100), p, 20.0, randf() < 0.5, 1.25)
++
++
++## Kiếm ấn nổ (Kim): các nhát chém vàng bắt chéo cứa qua người nó, nổ vàng, mỗi tầng thêm một nhát, chảy máu nặng.
++func _no_kiem_an(q: Node3D, so_an: int, bac: int) -> void:
++	var cho: Vector3 = q.position
++	cho.y = 0.0
++	for i in so_an:
++		var xoay: float = [35.0, -35.0, 80.0][i % 3]
++		get_tree().create_timer(i * 0.05, false, true).timeout.connect(func() -> void: _nhat_vang(cho, xoay, 0.7 + 0.12 * so_an))
++	no_vang(cho + Vector3(0, 0.9, 0.2), 0.55 + 0.2 * so_an)
++	if q.con_song():
++		q.gay_hieu_ung("chay_mau", 4.0, (3 + bac) * so_an)
++
++
++## Một nhát chém vàng sáng (vệt thép lưỡi kiếm + vệt mực vàng) cứa ngang qua chỗ cho.
++func _nhat_vang(cho: Vector3, xoay: float, co: float) -> void:
++	for anh: String in ["vet_dao_thep", "vet_kiem_muc"]:
++		var so := 4 if anh == "vet_dao_thep" else 6
++		var s := DUNG_HINH.tao(anh, so, 1, false)
++		s.material_override.set_shader_parameter("phat", 1.4)
++		s.flip_h = randf() < 0.5
++		s.scale = Vector3(0.88 * co, 1.05 * co * 0.45, 1.0)
++		s.rotation.z = deg_to_rad(xoay)
++		s.position = cho + Vector3(0, 0.95, 0.3)
++		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++		add_child(s)
++		var tw := s.create_tween()
++		tw.tween_property(s, "frame", so - 1, 0.16).from(0)
++		tw.tween_callback(s.queue_free)
++
++
++## Kiếm khí vàng từ trời cắm phập xuống đất ở cho (thay cột lửa cho class Kim Kiếm): rơi, nổ vàng, rung nhẹ.
++func kiem_cam(cho: Vector3, co := 1.0) -> void:
++	cho.y = 0.0
++	var s := DUNG_HINH.tao("kim_kiem_lon", 1, 1, false)
++	s.material_override.set_shader_parameter("phat", 1.3)
++	s.scale *= 0.55 * co
++	var y := s.texture.get_height() * 0.5 * 0.0416667 * 1.05 * 0.55 * co - 0.35
++	s.position = cho + Vector3(0, y + 7.0, 0.05)
++	s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++	add_child(s)
++	var co_goc := s.scale
++	s.scale.y *= 1.6
++	var tw := s.create_tween()
++	tw.tween_property(s, "position:y", y, 0.11).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
++	tw.tween_callback(func() -> void:
++		no_vang(cho + Vector3(0, 0.3, 0.1), 0.45 * co)
++		rung(0.06))
++	tw.tween_property(s, "scale", co_goc, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
++	tw.tween_interval(0.35)
++	tw.tween_method(DUNG_HINH.chinh.bind(s.material_override, "tan"), 0.0, 1.0, 0.3)
++	tw.tween_callback(s.queue_free)
++
++
++## Kết chuỗi đỉnh: màn hình chớp lửa, cả cảnh khựng lại, vòng cột lửa lớn quanh người và chữ kết.
++## (Kim Kiếm: hai vòng kiếm khí vàng cắm xuống quanh người, chữ "THIÊN KIẾM LIÊN HOÀN!")
++func _ket_lien_hoan(ai: Node3D, mau: Color, he := "hoa", ten_ket := "", cho_ket := Vector3.INF) -> void:
++	chop_man(mau, 0.55)
++	dung_hinh(0.14)
++	rung(1.0)
++	var cho: Vector3 = ai.position if cho_ket == Vector3.INF else cho_ket   # chiêu đánh xa: nổ quanh chỗ địch
++	cho.y = 0.0
++	if he != "hoa":
++		for vong in 2:
++			var r := 2.2 + vong * 1.6
++			var so := 8 + vong * 4
++			for i in so:
++				var g := TAU * i / so + vong * 0.3
++				var p := cho + Vector3(cos(g) * r, 0, sin(g) * r * 0.7)
++				get_tree().create_timer(0.08 + vong * 0.12 + i * 0.015, false, true).timeout.connect(func() -> void: cot_he(p, he, 1.1))
++		var mau_ket: Color = MAU_AN.get(he, mau)
++		den_chop(cho + Vector3(0, 2.0, 0.8), mau_ket, 10.0, 0.8)
++		hien_so(cho + Vector3(0, 4.2, 0), ten_ket if ten_ket != "" else "LIÊN HOÀN!", mau_ket, 1.9)
++		return
++	for vong in 2:
++		var r := 2.2 + vong * 1.6
++		var so := 8 + vong * 4
++		for i in so:
++			var g := TAU * i / so + vong * 0.3
++			var p := cho + Vector3(cos(g) * r, 0, sin(g) * r * 0.7)
++			get_tree().create_timer(0.08 + vong * 0.12, false, true).timeout.connect(
++				func() -> void: hieu_ung_dat("hoa_dai_dao_k_cot", 4, 4, 16, 72, 112, Vector2(36, 100), p, 20.0, i % 2 == 0, 1.3))
++	den_chop(cho + Vector3(0, 2.0, 0.8), mau, 10.0, 0.8)
++	hien_so(cho + Vector3(0, 4.2, 0), "VẠN HỎA LIÊN HOÀN!" if ai.tieu4 else "HỎA LONG LIÊN HOÀN!", Color(1.0, 0.45, 0.15), 1.9)
++
++
++# ---------------- Trình bày kiếm hiệp: khoảng lặng, bụi gió ----------------
++
++var _man_lang: ColorRect
++
++
++## Khoảng lặng trước nhát quyết định: cảnh tối lại, quái chậm hẳn, giay giây sau mới bừng lại.
++func khoang_lang(giay: float) -> void:
++	# Chỉ giữ nhịp chậm lại; không còn tối màn (chủ dự án bỏ phần chớp tối).
++	cham_kn = maxf(cham_kn, giay + 0.1)
++
++
++## Bụi gió cuốn lên dọc đường lướt (a tới b) và quanh chân.
++func bui_gio(a: Vector3, b: Vector3) -> void:
++	a.y = 0.0
++	b.y = 0.0
++	var so := maxi(int(a.distance_to(b) / 0.6), 2)
++	for i in so + 1:
++		var p := a.lerp(b, float(i) / so) + Vector3(randf_range(-0.2, 0.2), 0.15, randf_range(-0.1, 0.1))
++		get_tree().create_timer(i * 0.02, false, true).timeout.connect(
++			func() -> void: no(p, randf_range(0.35, 0.55), Color(0.78, 0.72, 0.62), 1.0))
++
++## Gọi một đòn có sẵn của phái từ bước chiêu (khóa "goi" trong chuoi). g: ham (tên đòn), sat (phần sát thương của bước),
++## tre (giây chờ), so (số lần), lech (độ lệch hướng, radian), và các tham số riêng của từng đòn.
++func _goi_ham(ai: CharacterBody3D, g: Dictionary, sat: float, hu: Dictionary, bac: int, n: Vector3) -> void:
++	var tre: float = g.get("tre", 0.0)
++	if tre > 0.0:
++		await get_tree().create_timer(tre, false, true).timeout
++	if not is_instance_valid(ai):
++		return
++	var s2: float = sat * g.get("sat", 0.5)
++	var dich: Vector3 = ai._dich_chieu()
++	# nhắm về phía địch (sau cú lướt xuyên, người đã ở bên kia hàng quái, mặt quay đi)
++	var vd := dich - ai.position
++	vd.y = 0.0
++	var h0: Vector3 = vd.normalized() if vd.length() > 0.8 else n
++	var h: Vector3 = h0.rotated(Vector3.UP, g.get("lech", 0.0))
++	var so: int = g.get("so", 1)
++	for i in so:
++		if i > 0:
++			await get_tree().create_timer(g.get("cach", 0.07), false, true).timeout
++			if not is_instance_valid(ai):
++				return
++		var hi: Vector3 = h if so == 1 else h.rotated(Vector3.UP, lerpf(-g.get("rong", 0.0) * 0.5, g.get("rong", 0.0) * 0.5, float(i) / (so - 1)))
++		match String(g.ham):
++			"giao_ao":   # bóng giáo vàng đâm tới phía trước
++				bong_giao_ao(ai.position, hi)
++				dam_vung(ai.position, hi, 3.2, 0.9, s2)
++			"giao_vang":   # cây giáo vàng khổng lồ bay xuyên hàng quái
++				phong_giao_vang(ai.position, hi, s2)
++			"dam_vung":
++				dam_vung(ai.position, hi, g.get("dai", 4.0), g.get("rong_dam", 1.0), s2)
++			"pha_lam":   # mũi tên xanh khổng lồ từ trời cắm xuống chỗ địch
++				pha_lam_tien(dich, s2)
++			"moc_linh":   # cột sáng xanh và hai vòng rễ cây quanh chỗ đứng
++				moc_linh_tran(ai.position if g.get("tai_cho", true) else dich, s2)
++			"thuy_lao":   # bong bóng nước nhốt quái
++				thuy_lao(ai.position, hi, s2)
++			"bang_phong":   # lốc nước băng lướt tới
++				bang_phong_toan(ai.position, hi, s2)
++			"thuy_long":   # rồng nước bay từ đầu trượng
++				var mat := "trai" if absf(hi.x) >= absf(hi.z) else ("xuong" if hi.z > 0.0 else "len")
++				tha_thuy_long(ai.position + hi * 0.6, hi, mat, hi.x > 0.0, s2)
++			"cot_nuoc":
++				cot_nuoc(dich, s2)
++			"khai_son":   # đất nứt, cọc đá trồi lên chạy xa
++				khai_son_phu(ai.position, hi, s2)
++			"giao_keo":   # phóng giáo xuyên hàng rồi giật về, kéo cả hàng quái tới trước mặt, hất lên
++				giao_keo(ai, hi, s2, hu, bac, g.get("xa", 10.0))
++			"phi_phu":   # ném rìu xoay tít bay ra rồi quay về tay, lượt đi lượt về đều chém (nam: rìu khai sơn một lưỡi, nữ: rìu hai lưỡi)
++				ban_song_am(ai.position + hi * 0.8, hi, s2, {"anh": "tho_riu_mot_phi" if ai.get("bo_hinh") == "tho_riu" else "tho_riu_phi", "cot": 4, "hang": 2, "so": 8, "fps_hinh": 30.0,
++					"toc": 14.0, "tam_xa": g.get("xa", 8.0), "ban_kinh": 1.1, "cao": 1.0, "xuyen": true, "day": 6.0, "ve": true,
++					"mau": Color(0.95, 0.75, 0.4), "co": 0.75, "hu": hu, "bac": bac, "an": 1, "he_an": "tho"})
++				vong_chan_tho(ai.position + hi * 0.8)
++			"gai_dat":   # hàng gai đất chạy thẳng
++				gai_dat_tho(ai.position + hi * 0.9, hi, s2, g.get("xa", 9.0))
++			"song_am":   # sóng âm của đàn tranh
++				var kieu := {"anh": "tho_dan_song_nu" if ai.dan_tranh == "nu" else "tho_dan_song_nam", "toc": 17.0, "tam_xa": 9.5, "ban_kinh": 0.9}
++				ban_song_am(ai.position + hi * 0.6, hi, s2, kieu.merged(g.get("kieu", {}), true))
++			"song_lon":   # bức sóng âm lớn cày đất
++				song_lon_tho(ai.position, hi, s2)
++			"thien_am":   # cột sóng âm giáng xuống chỗ địch
++				thien_am_pha(dich, s2)
++			"mua":   # mưa vật rơi (ten, kiem, tho ...) xuống chỗ địch
++				tha_kiem(dich, s2, g.get("loai", "ten"), hu, bac, g.get("bk", 2.7), false)
++			"ten":   # mũi tên của cung thủ
++				ban_ten(ai.position + hi * 0.6, hi, s2, ai.kieu_dan.merged(g.get("kieu", {}), true).merged({"hieu_ung": hu, "bac": bac}, true))
+diff --git a/ky_nang/bang_ky_nang.gd b/ky_nang/bang_ky_nang.gd
+new file mode 100644
+index 00000000..8e21abef
+--- /dev/null
++++ b/ky_nang/bang_ky_nang.gd
+@@ -0,0 +1,292 @@
++extends Control
++## Bảng kỹ năng (phím B): các nhánh của nước, nâng bậc bằng điểm kỹ năng, chọn chiêu đặt lên thanh 1..5.
++## Mở bảng thì game tạm dừng.
++## Phím: mũi tên / WASD chọn chiêu, Enter / Space / J nâng bậc, 1..5 đặt chiêu đang chọn vào ô, Delete gỡ khỏi thanh,
++## B / Esc đóng. Chuột: bấm chọn chiêu, bấm đúp nâng bậc.
++
++const DL := preload("res://ky_nang/du_lieu.gd")
++const SO_TAY := preload("res://ky_nang/so_tay.gd")
++const RONG := Vector2(980, 640)   # cao đủ cho nhánh 6 chiêu (Đao Hỏa)
++const O := Vector2(270, 60)       # cỡ một ô chiêu
++const CACH := 8.0
++
++var nguoi: CharacterBody3D
++var mo := false
++var cot := 0        # nhánh đang chọn
++var dong := 0       # chiêu trong nhánh
++var bao := ""       # dòng báo ngắn ở đáy bảng
++var gio_bao := 0.0
++var o_chieu := {}   # Rect2 -> [cot, dong], để bấm chuột
++
++
++func _ready() -> void:
++	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
++	process_mode = Node.PROCESS_MODE_ALWAYS
++	mouse_filter = MOUSE_FILTER_IGNORE
++	visible = false
++
++
++func _process(delta: float) -> void:
++	gio_bao = maxf(gio_bao - delta, 0.0)
++	if mo:
++		queue_redraw()
++
++
++func _bat_tat() -> void:
++	mo = not mo
++	visible = mo
++	mouse_filter = MOUSE_FILTER_STOP if mo else MOUSE_FILTER_IGNORE
++	get_tree().paused = mo
++	if mo:
++		cot = 0
++		dong = 0
++		bao = ""
++		queue_redraw()
++
++
++func _so_tay():
++	return nguoi.kn
++
++
++func _nhanh() -> Array:
++	return DL.thu_tu_nhanh(nguoi.bo_hinh)
++
++
++func _id_chon() -> String:
++	var ds := _nhanh()
++	if ds.is_empty():
++		return ""
++	var ch: Array = DL.nhanh_cua(nguoi.bo_hinh)[ds[cot]].chieu
++	return ch[clampi(dong, 0, ch.size() - 1)]
++
++
++func _unhandled_key_input(e: InputEvent) -> void:
++	if not e.pressed or e.echo:
++		return
++	var k: int = e.physical_keycode
++	if k == KEY_V:
++		_bat_tat()
++		get_viewport().set_input_as_handled()
++		return
++	if not mo:
++		return
++	get_viewport().set_input_as_handled()
++	var ds := _nhanh()
++	match k:
++		KEY_ESCAPE:
++			_bat_tat()
++		KEY_LEFT, KEY_A:
++			_chon(cot - 1, dong)
++		KEY_RIGHT, KEY_D:
++			_chon(cot + 1, dong)
++		KEY_UP, KEY_W:
++			_chon(cot, dong - 1)
++		KEY_DOWN, KEY_S:
++			_chon(cot, dong + 1)
++		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_J:
++			_nang()
++		KEY_DELETE, KEY_BACKSPACE:
++			if not ds.is_empty():
++				_so_tay().go_o(_id_chon())
++		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
++			_dat(k - KEY_1)
++	queue_redraw()
++
++
++func _gui_input(e: InputEvent) -> void:
++	if not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
++		return
++	for r: Rect2 in o_chieu:
++		if r.has_point(e.position):
++			_chon(o_chieu[r][0], o_chieu[r][1])
++			if e.double_click:
++				_nang()
++			queue_redraw()
++			return
++
++
++func _chon(c: int, d: int) -> void:
++	var ds := _nhanh()
++	if ds.is_empty():
++		return
++	cot = clampi(c, 0, ds.size() - 1)
++	var n: int = DL.nhanh_cua(nguoi.bo_hinh)[ds[cot]].chieu.size()
++	dong = clampi(d, 0, n - 1)
++
++
++func _nang() -> void:
++	var id := _id_chon()
++	if id == "":
++		return
++	var st = _so_tay()
++	var ly: String = st.ly_do_khong_nang(id)
++	if ly != "":
++		_bao(ly)
++		return
++	st.nang(id)
++	_bao("%s lên bậc %d" % [DL.CHIEU[id].ten, st.bac(id)])
++
++
++func _dat(o: int) -> void:
++	var id := _id_chon()
++	if id == "":
++		return
++	var st = _so_tay()
++	if not SO_TAY.la_chu_dong(id):
++		_bao("Nội tại luôn có tác dụng, không cần đặt lên thanh")
++	elif st.bac(id) <= 0:
++		_bao("Chưa học chiêu này")
++	elif st.dat_o(id, o):
++		_bao("Đặt %s vào ô %d" % [DL.CHIEU[id].ten, o + 1])
++
++
++func _bao(chu: String) -> void:
++	bao = chu
++	gio_bao = 2.5
++
++
++func _draw() -> void:
++	if not mo:
++		return
++	o_chieu.clear()
++	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.55))
++	var g := (size - RONG) * 0.5
++	_khung(Rect2(g, RONG))
++	var st = _so_tay()
++	var ds := _nhanh()
++	if ds.is_empty():
++		_chu(g + Vector2(0, RONG.y * 0.5), "Nhân vật này chưa có bộ kỹ năng (F2 đổi sang nhân vật Hỏa)", 20, Color(0.85, 0.85, 0.9), RONG.x)
++		_chu(g + Vector2(0, RONG.y - 20), "V / Esc: đóng", 14, Color(0.7, 0.7, 0.75), RONG.x)
++		return
++	var he: String = DL.NHAN_VAT[nguoi.bo_hinh][0]
++	var mau_he: Color = DL.MAU_HE[he]
++	_chu(g + Vector2(24, 38), "Kỹ năng nước %s" % DL.TEN_HE[he], 24, mau_he, 400, HORIZONTAL_ALIGNMENT_LEFT)
++	_chu(g + Vector2(RONG.x - 524, 38), "Cấp %d   Kinh nghiệm %d/%d   Điểm kỹ năng: %d" % [st.cap, st.kinh_nghiem, st.can_len_cap(), st.diem],
++		16, Color(1.0, 0.85, 0.45) if st.diem > 0 else Color(0.85, 0.85, 0.9), 500, HORIZONTAL_ALIGNMENT_RIGHT)
++	var cay := DL.nhanh_cua(nguoi.bo_hinh)
++	var vk: String = DL.NHAN_VAT[nguoi.bo_hinh][1]
++	var x0 := g.x + (RONG.x - ds.size() * O.x - (ds.size() - 1) * 40.0) * 0.5
++	for c in ds.size():
++		var nh: Dictionary = cay[ds[c]]
++		var x := x0 + c * (O.x + 40.0)
++		var tieu_de: String = nh.ten + ("  (vũ khí chính)" if ds[c] == vk else "")
++		_chu(Vector2(x, g.y + 76), tieu_de, 16, Color(1.0, 0.92, 0.7), O.x)
++		for d in nh.chieu.size():
++			var id: String = nh.chieu[d]
++			var r := Rect2(Vector2(x, g.y + 88 + d * (O.y + CACH)), O)
++			o_chieu[r] = [c, d]
++			if d > 0 and ds[c] != "chung":
++				draw_line(Vector2(x + O.x * 0.5, r.position.y - CACH), Vector2(x + O.x * 0.5, r.position.y), Color(0.6, 0.5, 0.3), 2.0)
++			_o_chieu(r, id, st, c == cot and d == dong)
++	_mo_ta(Rect2(g + Vector2(24, RONG.y - 120), Vector2(RONG.x - 48 - 340, 100)), _id_chon(), st)
++	_thanh(Rect2(g + Vector2(RONG.x - 24 - 330, RONG.y - 120), Vector2(330, 100)), st)
++	var chu := bao if gio_bao > 0.0 else "Mũi tên: chọn   Enter/Space: nâng bậc   1-5: đặt lên ô   Delete: gỡ   B/Esc: đóng"
++	_chu(g + Vector2(0, RONG.y - 4), chu, 14, Color(1.0, 0.85, 0.4) if gio_bao > 0.0 else Color(0.7, 0.7, 0.75), RONG.x)
++
++
++func _o_chieu(r: Rect2, id: String, st, chon: bool) -> void:
++	var du: Dictionary = DL.CHIEU[id]
++	var bac: int = st.bac(id)
++	var mo_khoa: bool = st.mo_khoa(id)
++	var mau_he: Color = DL.MAU_HE.get(du.he, Color.WHITE)
++	draw_rect(r, Color(1.0, 0.85, 0.35) if chon else Color(0.78, 0.62, 0.32) if mo_khoa else Color(0.35, 0.32, 0.3))
++	draw_rect(r.grow(-3), Color(0.1, 0.09, 0.14) if bac > 0 else Color(0.07, 0.07, 0.09))
++	if bac > 0:
++		draw_rect(r.grow(-3), Color(mau_he, 0.18))
++	var mau_ten := Color(1.0, 0.95, 0.85) if bac > 0 else Color(0.8, 0.78, 0.75) if mo_khoa else Color(0.45, 0.45, 0.48)
++	_chu(r.position + Vector2(10, 24), du.ten, 17, mau_ten, r.size.x - 20, HORIZONTAL_ALIGNMENT_LEFT)
++	_chu(r.position + Vector2(10, 46), _ten_loai(du.loai), 12, Color(0.7, 0.7, 0.75), 120, HORIZONTAL_ALIGNMENT_LEFT)
++	# Bậc: 5 chấm
++	for i in DL.BAC_TOI_DA:
++		var c := r.position + Vector2(r.size.x - 70 + i * 12, 44)
++		draw_rect(Rect2(c, Vector2(8, 8)), mau_he if i < bac else Color(0.25, 0.25, 0.28))
++	var o: int = st.thanh.find(id)
++	if o >= 0:
++		_chu(r.position + Vector2(r.size.x - 44, 24), "[%d]" % (o + 1), 14, Color(1.0, 0.85, 0.4), 40, HORIZONTAL_ALIGNMENT_RIGHT)
++	elif not mo_khoa:
++		_chu(r.position + Vector2(r.size.x - 64, 24), "khoá", 12, Color(0.5, 0.5, 0.55), 60, HORIZONTAL_ALIGNMENT_RIGHT)
++
++
++func _ten_loai(loai: String) -> String:
++	return {"don": "Đánh 1 con", "nhieu": "Nhiều con", "buff": "Buff bản thân", "tuyet": "Tuyệt kỹ", "noi_tai": "Nội tại"}.get(loai, loai)
++
++
++## Mô tả chiêu đang chọn: số liệu bậc hiện tại và bậc kế.
++func _mo_ta(r: Rect2, id: String, st) -> void:
++	_khung(r)
++	if id == "":
++		return
++	var du: Dictionary = DL.CHIEU[id]
++	var bac: int = st.bac(id)
++	_chu(r.position + Vector2(12, 24), "%s  (bậc %d/%d)" % [du.ten, bac, DL.BAC_TOI_DA], 17, DL.MAU_HE.get(du.he, Color.WHITE), r.size.x - 24, HORIZONTAL_ALIGNMENT_LEFT)
++	var f := get_theme_default_font()
++	draw_string(f, r.position + Vector2(12, 46), du.mo_ta, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 24, 12, Color(0.85, 0.85, 0.9))
++	var y := 68.0
++	if bac > 0:
++		_chu(r.position + Vector2(12, y), "Hiện tại: " + _so_lieu(du, bac), 13, Color(0.8, 0.95, 0.8), r.size.x - 24, HORIZONTAL_ALIGNMENT_LEFT)
++		y += 20.0
++	if bac < DL.BAC_TOI_DA:
++		var ly: String = st.ly_do_khong_nang(id)
++		var them := "" if ly == "" else "   (%s)" % ly
++		_chu(r.position + Vector2(12, y), "Bậc %d: %s%s" % [bac + 1, _so_lieu(du, bac + 1), them], 13,
++			Color(1.0, 0.85, 0.5) if ly == "" else Color(0.65, 0.6, 0.55), r.size.x - 24, HORIZONTAL_ALIGNMENT_LEFT)
++
++
++func _so_lieu(du: Dictionary, bac: int) -> String:
++	var ds := []
++	if du.has("sat"):
++		ds.append("sát thương x%.1f" % DL.theo_bac(du.sat, bac))
++	if du.has("so") and du.loai != "tuyet":
++		var so: int = DL.theo_bac(du.so, bac)
++		if so > 1:
++			ds.append("%d mục tiêu" % so)
++	if du.has("hieu_ung"):
++		var hu: Dictionary = du.hieu_ung
++		ds.append("%s %ds" % [DL.TEN_HIEU_UNG.get(hu.loai, hu.loai), DL.theo_bac(hu.giay, bac)])
++		if hu.has("kem"):
++			ds.append(DL.TEN_HIEU_UNG.get(hu.kem.loai, hu.kem.loai))
++	if du.has("buff"):
++		var b: Dictionary = du.buff
++		if b.has("giam_sat"):
++			ds.append("giảm %d%% sát thương nhận" % roundi(DL.theo_bac(b.giam_sat, bac) * 100))
++		if b.has("tang_cong"):
++			ds.append("+%d%% sát thương" % roundi(DL.theo_bac(b.tang_cong, bac) * 100))
++		if b.has("hut_mau"):
++			ds.append("hút %d%% máu" % roundi(DL.theo_bac(b.hut_mau, bac) * 100))
++		ds.append("%ds" % DL.theo_bac(b.giay, bac))
++	if du.has("noi_tai"):
++		var nt: Dictionary = du.noi_tai
++		if nt.has("ti_le"):
++			ds.append("%d%% đốt khi đánh trúng" % roundi(DL.theo_bac(nt.ti_le, bac) * 100))
++		if nt.has("tang"):
++			ds.append("+%d%% sát thương lên quái đang cháy" % roundi(DL.theo_bac(nt.tang, bac) * 100))
++	if du.has("mp"):
++		ds.append("MP %d" % DL.theo_bac(du.mp, bac))
++		ds.append("hồi %.1fs" % DL.theo_bac(du.hoi, bac))
++	return ", ".join(ds)
++
++
++## Thanh 5 ô như trong trận, để xem chiêu nào đang ở đâu.
++func _thanh(r: Rect2, st) -> void:
++	_khung(r)
++	_chu(r.position + Vector2(0, 22), "Thanh kỹ năng", 15, Color(1.0, 0.92, 0.7), r.size.x)
++	for i in DL.SO_O:
++		var q := r.position + Vector2(12 + i * 62, 32)
++		_khung(Rect2(q, Vector2(56, 56)))
++		_chu(q + Vector2(4, 16), str(i + 1), 13, Color(1.0, 0.92, 0.7), 14)
++		var id: String = st.thanh[i]
++		if id != "":
++			var f := get_theme_default_font()
++			draw_multiline_string(f, q + Vector2(2, 30), DL.CHIEU[id].ten, HORIZONTAL_ALIGNMENT_CENTER, 52, 11, 2, Color(1.0, 0.95, 0.85))
++
++
++func _khung(r: Rect2) -> void:
++	draw_rect(r, Color(0.78, 0.62, 0.32))
++	draw_rect(r.grow(-3), Color(0.1, 0.09, 0.14, 0.97))
++
++
++func _chu(p: Vector2, chu: String, co: int, mau: Color, rong: float, can := HORIZONTAL_ALIGNMENT_CENTER) -> void:
++	var f := get_theme_default_font()
++	var c: int = preload("res://ui/phong_chu/chu.gd").co(co)     # phông Ark Pixel: chỉ cỡ 12/24/36
++	draw_string_outline(f, p, chu, can, rong, c, 5, Color.BLACK)
++	draw_string(f, p, chu, can, rong, c, mau)
+diff --git a/nhan_vat/nhan_vat.gd b/nhan_vat/nhan_vat.gd
+index 7bad2f5e..4e0ee738 100644
+--- a/nhan_vat/nhan_vat.gd
++++ b/nhan_vat/nhan_vat.gd
+@@ -1,5 +1,5 @@
+ extends CharacterBody3D
+-## Nhân vật chính: mũi tên/WASD đi, Shift chạy, J chém, K chiêu, L lướt né, N lên / xuống ngựa.
++## Nhân vật chính: mũi tên/WASD đi, Shift chạy, J chém, K chiêu, L lướt né, N lên / xuống ngựa, 1..5 kỹ năng, V bảng kỹ năng.
+ ## Giữ J gồng rồi thả ra kiếm khí; J-J-K hất tung quái; đang lướt bấm J thì đâm xuyên.
+ 
+ @export var toc_do_di := 3.5
+@@ -25,6 +25,9 @@ extends CharacterBody3D
+ @export var nhan_dam := 1.5           # lướt đâm
+ @export var nhan_phan_cong := 3.0     # phản công mạnh gấp mấy
+ @export var gio_phan_cong := 1.4      # né xong còn bao lâu để phản công
++@export_group("Kỹ năng")
++@export var mp_toi_da := 100.0
++@export var mp_hoi := 4.0             # MP hồi mỗi giây
+ 
+ ## Các nhân vật chơi được: [ảnh đi/đứng/chạy, bản đồ khối, tên ảnh đòn đánh trong chien_dau/].
+ ## Bấm F2 trong game để đổi qua lại. Chỉ gồm 20 nhân vật của 10 phái; các bản thử cũ (goc, bach_y, nu_024) đã bỏ khỏi danh sách.
+@@ -82,8 +85,12 @@ const GIO_GONG := [0.4, 1.0]  # gồng bao lâu thì lên mức 1, mức 2
+ const TOC_DAM := 26.0
+ const VANG := Color(1.0, 0.8, 0.3)
+ const CHO_NOI := 0.35  # nghỉ lâu hơn thế này thì combo về đòn 1
++const KN := preload("res://ky_nang/du_lieu.gd")
++const SO_TAY := preload("res://ky_nang/so_tay.gd")
++const BONG_MO := preload("res://chien_dau/bong_mo.gdshader")
++const PHIM_O := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]
+ 
+-enum { THUONG, CHEM, CHIEU, LUOT, DAU, CHET, GONG, DAM }
++enum { THUONG, CHEM, CHIEU, LUOT, DAU, CHET, GONG, DAM, KY_NANG }
+ 
+ var huong := "xuong"
+ var trang_thai := THUONG
+@@ -135,6 +142,34 @@ var so_ao := 0
+ var dan_tranh := ""         # phái đàn tranh: "nu" (sóng âm nặng, JJJ gai đất) / "nam" (sóng âm nhanh, JJJ xả liên hồi)
+ var mau_khi := Color(0.25, 0.75, 1.3)   # màu ánh lên người lúc gồng
+ var tran: Node3D          # chien_dau.gd tự gán
++# Hệ thống kỹ năng (ky_nang/): MP, thanh 5 ô, buff đang có
++var mp := 100.0
++var ho_so := {}             # tên nhân vật -> sổ tay kỹ năng (ky_nang/so_tay.gd)
++var kn: RefCounted          # sổ tay của nhân vật đang chơi
++var kn_dang := ""           # chiêu đang ra
++var kn_buoc := 0            # chiêu vũ khí (du_lieu.gd "chuoi"): đang múa bước thứ mấy
++var kn_lap := 0.0           # bước có "lap": còn bao nhiêu giây múa lặp (lốc xoáy)
++var kn_nhip := 0.0          # bước có "nhip": còn bao lâu tới nhát chém kế
++var kn_goc := Vector3.ZERO  # bước có "qua": chỗ bắt đầu lướt xuyên (để chém dọc đường đã lướt)
++var kn_diem := Vector3.ZERO # bước có "qua": chỗ lướt tới, ở sau lưng con đang nhắm
++var kn_toc_lao := 0.0
++# Liên hoàn: ra chiêu nối nhau trong GIO_LIEN giây (đánh trúng thì giữ cửa sổ) thì đếm lên, mỗi bậc thêm sát thương
++const GIO_LIEN := 2.5
++var luoi_sang: Sprite3D
++var y_danh := -1.0   # độ cao gốc của lớp đòn (nhảy bổ nâng lên rồi hạ về đây)
++var kn_lang := 0.0   # khoảng lặng: đứng yên giữ thế trước nhát quyết định
++const CHUOI_DINH := ["huyen_hoa_dao", "liet_diem_thang_long", "thien_hoa_lac", "tam_muoi_chan_hoa"]
++const CHUOI_DINH_TIEU := ["hoa_tieu", "liet_hoa_phan_tam", "truy_phong_tieu", "van_thien_kiep_hoa"]   # class Hỏa Tiêu
++const CHUOI_DINH_KIEM := ["kim_quang_nhat_thiem", "kiem_khi_tram", "ngu_kiem_phi_tien", "van_kiem_quy_tong"]   # class Kim Kiếm
++var lien_hoan := 0
++var gio_lien := 0.0
++var chuoi_lien: Array[String] = []
++var mau_no_kn := Color(0, 0, 0, 0)   # đang ra chiêu vũ khí: tia trúng đòn trên quái mang màu chiêu
++var kn_anh: Texture2D       # bước đang múa bằng dáng vẽ riêng (chien_dau/<combo>_<anh>.png), null = hàng combo
++var anh_danh_goc: Texture2D # ảnh đòn đánh thường, trả lại khi múa xong
++var buff := {}              # tên chiêu -> {con, giam_sat, tang_cong, hut_mau, mau}
++var den_buff: OmniLight3D
++var hinh_buff := {}         # tên chiêu buff -> [Sprite3D] hình aura lặp quanh người (du_lieu.gd "aura")
+ 
+ @onready var hinh: AnimatedSprite3D = $Hinh
+ ## Cưỡi ngựa (13/12): ảnh nhan_vat/<bộ>_cuoi_ngua.png, ô 160x176, 6 hàng (dung/phi x len/xuong/trai), 8 khung.
+@@ -157,12 +192,30 @@ func _ready() -> void:
+ 	cho_dau = position
+ 	mau = mau_toi_da
+ 	kiem_khi = kiem_khi_dau
++	mp = mp_toi_da
++	den_buff = OmniLight3D.new()
++	den_buff.position = Vector3(0, 1.2, 0.5)
++	den_buff.omni_range = 3.0
++	den_buff.light_energy = 0.0
++	add_child(den_buff)
+ 	# Ô 150x150, chân ở (75, 112): cao 1.716 thì chân trùng với hình đi.
+ 	hinh_danh = DUNG_HINH.tao("combo", 1, 1, true)
+ 	hinh_danh.position.y = 1.716 * co_nguoi
+ 	hinh_danh.visible = false
+ 	add_child(hinh_danh)
+ 	vl_danh = hinh_danh.material_override
++	# Ánh lưỡi đao: mặt nạ lưỡi (<tấm>_luoi.png) vẽ cộng sáng đè lên đúng lưỡi đao lúc vung, cho nhát chém rõ
++	luoi_sang = Sprite3D.new()
++	luoi_sang.pixel_size = hinh_danh.pixel_size
++	luoi_sang.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++	luoi_sang.position.z = 0.02
++	luoi_sang.visible = false
++	var vl_luoi := ShaderMaterial.new()
++	vl_luoi.shader = BONG_MO
++	vl_luoi.set_shader_parameter("bong_mau", Color(1.0, 0.78, 0.45))
++	vl_luoi.set_shader_parameter("mo", 0.85)
++	luoi_sang.material_override = vl_luoi
++	hinh_danh.add_child(luoi_sang)
+ 	vet = DUNG_HINH.tao("combo_vet", 1, 1, false)
+ 	vet.position.y = 1.716
+ 	vet.visible = false
+@@ -214,6 +267,9 @@ func _nap_hinh(ten_bo: String) -> void:
+ 	# Phóng to / thu nhỏ quanh chân (chân đứng ở mặt đất nên chỉ cần nhân độ cao tâm hình)
+ 	co_nguoi = CO_NGUOI.get(ten_bo, 1.0)
+ 	var co_di: float = CO_DI.get(ten_bo, co_nguoi)
++	if not ho_so.has(ten_bo):
++		ho_so[ten_bo] = SO_TAY.new(ten_bo)
++	kn = ho_so[ten_bo]
+ 	for sp: SpriteBase3D in [hinh_danh, vet]:
+ 		sp.scale = Vector3(0.88, 1.05, 1.0) * co_nguoi
+ 	hinh.scale = Vector3(0.88, 1.05, 1.0) * co_di
+@@ -234,6 +290,8 @@ func _nap_hinh(ten_bo: String) -> void:
+ 	dan_tranh = cb.get("DAN", "")
+ 	mau_khi = cb.get("MAU", Color(0.25, 0.75, 1.3))
+ 	var anh_danh: Texture2D = load("res://chien_dau/%s.png" % ten_combo)
++	anh_danh_goc = anh_danh
++	kn_anh = null
+ 	hinh_danh.texture = anh_danh
+ 	hinh_danh.hframes = cb.COT
+ 	hinh_danh.vframes = cb.HANG
+@@ -327,6 +385,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
+ 		KEY_J: cho_bam = "chem"
+ 		KEY_K: cho_bam = "chieu"
+ 		KEY_L: cho_bam = "luot"
++		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5: cho_bam = "o%d" % PHIM_O.find(e.physical_keycode)
+ 		_: return
+ 	gio_bam = 0.35
+ 
+@@ -347,6 +406,12 @@ func _physics_process(delta: float) -> void:
+ 	hoi_chieu = maxf(hoi_chieu - delta, 0.0)
+ 	hoi_luot = maxf(hoi_luot - delta, 0.0)
+ 	phan_cong = maxf(phan_cong - delta, 0.0)
++	if lien_hoan > 0 and trang_thai != KY_NANG:
++		gio_lien -= delta
++		if gio_lien <= 0.0:
++			lien_hoan = 0
++			chuoi_lien.clear()
++	_dem_ky_nang(delta)
+ 	day = day.move_toward(Vector3.ZERO, 40.0 * delta)
+ 
+ 	var d := _doc_phim()
+@@ -359,6 +424,7 @@ func _physics_process(delta: float) -> void:
+ 		LUOT: _luot(delta)
+ 		GONG: _gong(d)
+ 		DAM: _dam(delta)
++		KY_NANG: _ky_nang(delta)
+ 		DAU: _dau()
+ 		CHET: _chet()
+ 	velocity = van + day
+@@ -420,7 +486,7 @@ func _nhan_lenh(d: Vector2) -> void:
+ 			_dat_khung(0)
+ 		return
+ 	if trang_thai != THUONG and not (trang_thai == CHEM and khung >= _don_nay().gio.size() - 3) \
+-			and not (trang_thai == DAM and t_dam > 0.26):
++			and not (trang_thai == DAM and t_dam > 0.26) and not _kn_huy_duoc():
+ 		return
+ 	if cho_bam == "chem":
+ 		cho_bam = ""
+@@ -445,6 +511,8 @@ func _nhan_lenh(d: Vector2) -> void:
+ 		so_ao = 0
+ 		if chieu_rieng == "":
+ 			tran.vong_phep(position, 3.4, 0.75, tran.mau_vong(loai_roi))
++	elif cho_bam.begins_with("o"):
++		_dung_o(int(cho_bam.substr(1)), d)
+ 
+ 
+ ## Nhắm con quái hợp ý nhất: đang bấm hướng nào thì tìm phía đó, không bấm thì con gần nhất.
+@@ -646,9 +714,9 @@ func _thuong(d: Vector2, delta: float) -> void:
+ 		_cuoi(d, delta)
+ 		return
+ 	var chay := Input.is_physical_key_pressed(KEY_SHIFT)
+-	var van_muon := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di)
++	var muc := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di)
+ 	# Tăng tốc, phanh và đổi hướng trong khoảng 0,1 giây
+-	van = van.move_toward(van_muon, (65.0 if d != Vector2.ZERO else 45.0) * delta)
++	van = van.move_toward(muc, (65.0 if d != Vector2.ZERO else 45.0) * delta)
+ 	if d != Vector2.ZERO:
+ 		_quay(d)
+ 	var nhanh := van.length()
+@@ -701,7 +769,7 @@ func _hang_don() -> int:
+ 
+ func _chem(delta: float) -> void:
+ 	var dn := _don_nay()
+-	if la_phan and khung < dn.trung:
++	if la_phan and khung < dn.trung and not (ban_xa and phep_jj):   # thủy trượng phản công tại chỗ, không bay tới
+ 		_ap_sat(dn, delta)
+ 	else:
+ 		# Lao tới lúc vung đao rồi hãm dần; đòn 3 lao suốt lúc nhảy.
+@@ -785,7 +853,9 @@ func _chem_trung() -> void:
+ 		return
+ 	if ban_xa:
+ 		if la_tha == 0:
+-			if dan_tranh != "":
++			if phep_jj:
++				_phep_nuoc(n, bo, hat)
++			elif dan_tranh != "":
+ 				_dan_song_am(n, bo, hat)
+ 			elif tieu4:
+ 				_nem_tieu4(n, bo, hat)
+@@ -831,6 +901,32 @@ func _phep_cau_nuoc(n: Vector3) -> void:
+ 	dung = 0.03
+ 
+ 
++## Thủy trượng đánh xa (J không có đòn cận chiến): đòn 1 một cầu nước bay thẳng, đòn 2 ba cầu nước hình quạt,
++## đòn 3 cầu nước lớn xuyên hàng đánh ngã, hất thì cột nước phụt lên dưới chân địch hất tung, phản công thả rồng nước.
++func _phep_nuoc(n: Vector3, bo: bool, hat: bool) -> void:
++	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 1.0)
++	var cau := {"anh": "thuy_truong_jj_cau", "cot": 4, "hang": 2, "so": 8, "toc": 18.0, "tam_xa": 10.0, "ban_kinh": 0.75,
++		"cao": 1.1, "day": 6.0, "mau": Color(0.45, 0.85, 1.3)}
++	if la_phan:
++		tran.tha_thuy_long(position, n, huong, n.x > 0.0, sat)
++		tran.het_cham()
++		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
++	elif hat:
++		tran.cot_nuoc(_dich_chieu(), sat)
++		tran.rung(0.2)
++	elif bo:
++		tran.ban_song_am(position + n * 0.7, n, sat, cau.merged({"co": 1.7, "ban_kinh": 1.2, "xuyen": true, "nga": true,
++			"day": 12.0, "tam_xa": 11.0, "no_cuoi": true}, true))
++		tran.rung(0.2)
++	elif don == 1:
++		_phep_cau_nuoc(n)
++		return
++	else:
++		tran.ban_song_am(position + n * 0.7, n, sat, cau)
++		tran.rung(0.06)
++	dung = 0.03
++
++
+ ## Cung thủ / phi tiêu: đòn 1 một mũi, đòn 2 song tiễn, đòn 3 và phản công mũi tụ lực xuyên thấu, hất thì hất tung.
+ func _ban_cung(n: Vector3, bo: bool, hat: bool) -> void:
+ 	var goc := position + n * 0.6
+@@ -910,9 +1006,6 @@ func _xa_song_am(n: Vector3, sat: float, so: int, xuyen: bool, kieu: Dictionary)
+ 	for i in so:
+ 		if i > 0:
+ 			await get_tree().create_timer(0.09, false, true).timeout
+-			# Bị đánh trúng / gục giữa chừng thì thôi xả tiếp
+-			if trang_thai in [DAU, CHET]:
+-				return
+ 		var lech := 0.0 if i == 0 else (0.3 if i % 2 == 1 else -0.3)
+ 		tran.ban_song_am(position + n * 0.6 + ngang * lech, n, sat, kieu.merged({"xuyen": xuyen, "nga": xuyen}))
+ 
+@@ -1048,6 +1141,11 @@ func _luot(delta: float) -> void:
+ ## Để lại bóng xanh của dáng hiện tại rồi tan thành bụi pixel.
+ func _de_bong(giay: float, tan_dau: float, mau_bong := Color(0.35, 0.7, 1.0)) -> void:
+ 	var b := DUNG_HINH.tao(ten_combo, cb.COT, cb.HANG, false)
++	if kn_anh != null:
++		b.texture = kn_anh
++		b.hframes = hinh_danh.hframes
++		b.vframes = hinh_danh.vframes
++		b.material_override.set_shader_parameter("anh", kn_anh)
+ 	b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+ 	b.frame = hinh_danh.frame
+ 	b.flip_h = hinh_danh.flip_h
+@@ -1061,6 +1159,32 @@ func _de_bong(giay: float, tan_dau: float, mau_bong := Color(0.35, 0.7, 1.0)) ->
+ 	tw.tween_callback(b.queue_free)
+ 
+ 
++## Bóng người mờ khi múa chiêu vũ khí (lướt xuyên): ánh màu lửa, nhạt dần đều chứ không tan thành chấm.
++func _de_bong_mo(giay: float, mau_bong: Color, do_ro := 0.7) -> void:
++	var b := Sprite3D.new()
++	b.texture = kn_anh if kn_anh != null else hinh_danh.texture
++	b.hframes = hinh_danh.hframes
++	b.vframes = hinh_danh.vframes
++	b.frame = hinh_danh.frame
++	b.flip_h = hinh_danh.flip_h
++	b.pixel_size = hinh_danh.pixel_size
++	b.offset = hinh_danh.offset
++	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++	var vl := ShaderMaterial.new()
++	vl.shader = BONG_MO
++	vl.set_shader_parameter("anh", b.texture)
++	vl.set_shader_parameter("bong_mau", mau_bong)
++	vl.set_shader_parameter("mo", do_ro)
++	b.material_override = vl
++	b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
++	tran.add_child(b)
++	b.scale = hinh_danh.scale
++	b.position = position + Vector3(0, hinh_danh.position.y, -0.06)
++	var tw := b.create_tween()
++	tw.tween_method(DUNG_HINH.chinh.bind(vl, "mo"), do_ro, 0.0, giay).set_ease(Tween.EASE_IN)
++	tw.tween_callback(b.queue_free)
++
++
+ ## Quái gọi khi đánh trúng nhân vật.
+ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
+ 	# Đòn quật tới đúng lúc đang lướt cũng tính là né hoàn hảo
+@@ -1069,7 +1193,15 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
+ 		return false
+ 	if bat_tu > 0.0 or trang_thai == CHET:
+ 		return false
++	luong *= 1.0 - minf(_tong_buff("giam_sat"), 0.8)
+ 	mau = maxf(mau - luong, 0.0)
++	# Đang múa chiêu vũ khí: giáp cứng, vẫn mất máu nhưng không bị ngắt chiêu (class Đao Hỏa nối combo không bị cắt ngang)
++	if trang_thai == KY_NANG and KN.CHIEU[kn_dang].has("chuoi") and mau > 0.0:
++		bat_tu = 0.4
++		tran.hien_so(position, str(roundi(luong)), Color(1.0, 0.35, 0.3), 1.0)
++		vl_danh.set_shader_parameter("trang", 0.6)
++		create_tween().tween_method(DUNG_HINH.chinh.bind(vl_danh, "trang"), 0.6, 0.0, 0.12)
++		return true
+ 	if cuoi:
+ 		xuong_ngua()
+ 	day = luc
+@@ -1101,6 +1233,10 @@ func _chet() -> void:
+ 		reset_physics_interpolation()
+ 		mau = mau_toi_da
+ 		kiem_khi = kiem_khi_dau
++		mp = mp_toi_da
++		for id: String in buff.keys():
++			_bo_aura(id)
++		buff.clear()
+ 		bat_tu = 2.0
+ 		nhay = 2.0
+ 		huong = "xuong"
+@@ -1109,10 +1245,6 @@ func _chet() -> void:
+ 
+ 
+ func _doi(tt: int) -> void:
+-	# Chiêu K bị ngắt (lướt, trúng đòn) trước khi kịp ra gì thì trả lại kiếm khí và hồi chiêu
+-	if trang_thai == CHIEU and tt != CHIEU and not da_trung and so_ao == 0:
+-		them_kiem_khi(kiem_khi_chieu)
+-		hoi_chieu = 0.0
+ 	trang_thai = tt
+ 	dong_ho = 0.0
+ 	da_trung = false
+@@ -1123,6 +1255,10 @@ func _doi(tt: int) -> void:
+ 		_tan_vet_dam()
+ 	vl_vet.set_shader_parameter("bong", 0.0)
+ 	vl_danh.set_shader_parameter("nhuom", Color.BLACK)
++	if kn_anh != null and tt != KY_NANG:
++		_dat_anh_danh(null, 0)
++	if tt != KY_NANG:
++		mau_no_kn = Color(0, 0, 0, 0)
+ 	if tt != CHEM:
+ 		vet.visible = false
+ 	if tt == THUONG:
+@@ -1165,3 +1301,443 @@ func _doc_phim() -> Vector2:
+ 	d.x += float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A))
+ 	d.y += float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
+ 	return d.limit_length(1.0)
++
++
++# ---------------- Kỹ năng 1..5 (docs/he_thong_ky_nang.md, dữ liệu ở ky_nang/du_lieu.gd) ----------------
++
++func _dem_ky_nang(delta: float) -> void:
++	mp = minf(mp + mp_hoi * delta, mp_toi_da)
++	kn.dem_gio(delta)
++	var sang := 0.0
++	for id: String in buff.keys():
++		buff[id].con -= delta
++		if buff[id].con <= 0.0:
++			buff.erase(id)
++			_bo_aura(id)
++			continue
++		den_buff.light_color = buff[id].mau
++		sang = 1.6 + 0.6 * sin(Time.get_ticks_msec() * 0.008)
++	den_buff.light_energy = sang
++
++
++## Bấm phím ô thứ o (0..4): đủ MP, hết hồi thì ra chiêu. Đang hồi thì giữ phím chờ như chiêu K.
++func _dung_o(o: int, d: Vector2) -> void:
++	var id: String = kn.thanh[o] if o < kn.thanh.size() else ""
++	if id == "":
++		cho_bam = ""
++		tran.hien_so(position, "Ô %d trống (B)" % (o + 1), Color(0.8, 0.8, 0.85), 0.7)
++		return
++	if kn.hoi.has(id):
++		return
++	cho_bam = ""
++	var du: Dictionary = KN.CHIEU[id]
++	var bac: int = kn.bac(id)
++	var can: float = KN.theo_bac(du.mp, bac)
++	if mp < can:
++		tran.hien_so(position, "Thiếu MP", Color(0.45, 0.6, 1.0), 0.8)
++		return
++	if trang_thai == KY_NANG:
++		_de_bong(0.25, 0.0, KN.CHIEU[kn_dang].get("mau", VANG))   # huỷ đuôi chiêu cũ, nối ngay chiêu mới
++	_ngam(d, maxf(du.get("tam", 0.0), 7.5))
++	mp -= can
++	_dem_lien(id)
++	kn.hoi[id] = KN.theo_bac(du.hoi, bac)
++	kn_dang = id
++	_doi(KY_NANG)
++	khung = 0
++	t_chieu = 0.0
++	var mau_kn: Color = du.get("mau", Color.WHITE)
++	tran.hien_so(position + Vector3(0, 0.5, 0), du.ten, mau_kn.lightened(0.3), 0.9)
++	if du.has("chuoi"):
++		mau_no_kn = mau_kn
++		# Chiêu vũ khí: không vẽ vòng phép, lưỡi vũ khí và vệt chém ánh màu lửa
++		vl_danh.set_shader_parameter("nhuom", mau_kn * 0.22)
++		vl_vet.set_shader_parameter("bong", du.get("anh_vet", 0.35))
++		vl_vet.set_shader_parameter("bong_mau", mau_kn)
++		if du.get("cham", false):
++			tran.lam_cham()
++		_vao_buoc(0)
++		return
++	tran.vong_phep(position, 3.0, 0.6, mau_kn)
++	vl_danh.set_shader_parameter("nhuom", mau_kn * 0.5)
++
++
++## Hàng hình ra chiêu theo dáng trong dữ liệu.
++func _hang_ky_nang() -> int:
++	match KN.CHIEU[kn_dang].get("dang", "chieu"):
++		"bo": return THE[huong] * 3 + 2
++		"chem": return THE[huong] * 3
++	return 9 + THE[huong]
++
++
++func _ky_nang(delta: float) -> void:
++	if KN.CHIEU[kn_dang].has("chuoi"):
++		_kn_chuoi(delta)
++		return
++	van = van.move_toward(Vector3.ZERO, 50.0 * delta)
++	var hang := _hang_ky_nang()
++	var dn: Dictionary = cb.DON[hang]
++	var t := 0.0
++	for i: int in dn.trung:
++		t += dn.gio[i]
++	t_chieu += delta
++	if not da_trung and t_chieu >= t:
++		da_trung = true
++		vl_danh.set_shader_parameter("nhuom", Color.BLACK)
++		tran.thi_trien(self, kn_dang, kn.bac(kn_dang))
++	while dong_ho >= dn.gio[khung]:
++		dong_ho -= dn.gio[khung]
++		if khung == dn.gio.size() - 1:
++			_de_bong(0.2, 0.25, KN.CHIEU[kn_dang].get("mau", VANG))
++			_doi(THUONG)
++			return
++		khung += 1
++	_khung_danh(hang, khung)
++	_khung_vet(hang, khung)
++
++
++## Chiêu buff: số liệu theo bậc, dùng lại thì làm mới thời gian.
++func nhan_buff(id: String, bac: int) -> void:
++	var du: Dictionary = KN.CHIEU[id]
++	var b := {"con": float(KN.theo_bac(du.buff.giay, bac)), "mau": du.get("mau", Color.WHITE)}
++	for k: String in ["giam_sat", "tang_cong", "hut_mau"]:
++		b[k] = float(KN.theo_bac(du.buff.get(k, 0.0), bac))
++	buff[id] = b
++	_hien_aura(id)
++
++
++## Hình aura của buff (du.aura: sau = lớp sau lưng, truoc = lớp trước người; mỗi lớp anh, cot, hang, so, w, h,
++## neo = điểm chân trong ô, fps; co = phóng to cả aura). Lặp mãi tới khi hết buff.
++func _hien_aura(id: String) -> void:
++	var du: Dictionary = KN.CHIEU[id]
++	if not du.has("aura") or hinh_buff.has(id):
++		return
++	var ds := []
++	for lop: String in ["sau", "truoc"]:
++		if not du.aura.has(lop):
++			continue
++		var a: Dictionary = du.aura[lop]
++		var s := DUNG_HINH.tao(a.anh, a.cot, a.hang, false)
++		s.material_override.set_shader_parameter("phat", a.get("phat", 1.2))
++		s.offset = Vector2(a.w * 0.5 - a.neo.x, a.neo.y - a.h * 0.5)
++		s.scale *= float(du.aura.get("co", 1.0)) * co_nguoi
++		s.position = Vector3(0, 0.02, -0.15 if lop == "sau" else 0.15)
++		add_child(s)
++		var so: int = a.so
++		var tw := s.create_tween().set_loops()
++		tw.tween_method(func(f: float) -> void: s.frame = mini(int(f), so - 1), 0.0, float(so), so / float(a.get("fps", 12.0)))
++		ds.append(s)
++	hinh_buff[id] = ds
++
++
++func _bo_aura(id: String) -> void:
++	for s: Sprite3D in hinh_buff.get(id, []):
++		if is_instance_valid(s):
++			s.queue_free()
++	hinh_buff.erase(id)
++
++
++func _tong_buff(khoa: String) -> float:
++	var t := 0.0
++	for b: Dictionary in buff.values():
++		t += b.get(khoa, 0.0)
++	return t
++
++
++## quai.gd gọi trước khi trừ máu: buff tăng công, nội tại đánh quái đang cháy.
++func he_so_sat(q: Node3D) -> float:
++	var h := 1.0 + _tong_buff("tang_cong") + 0.08 * clampi(lien_hoan - 1, 0, 5)
++	if q.dang_bi("dot"):
++		for nt: Array in kn.noi_tai("danh_quai_chay"):
++			h += KN.theo_bac(nt[0].tang, nt[1])
++	return h
++
++
++## quai.gd gọi sau khi đánh trúng: hút máu, nội tại gây hiệu ứng khi đánh.
++func da_trung_quai(q: Node3D, luong: float) -> void:
++	if lien_hoan > 0:
++		gio_lien = GIO_LIEN
++	var hut := _tong_buff("hut_mau")
++	if hut > 0.0 and mau > 0.0:
++		mau = minf(mau + luong * hut, mau_toi_da)
++	for nt: Array in kn.noi_tai("dot_khi_danh"):
++		if randf() < KN.theo_bac(nt[0].ti_le, nt[1]):
++			q.gay_hieu_ung("dot", nt[0].giay, KN.theo_bac(nt[0].luc, nt[1]))
++
++
++func hoi_mau(luong: float) -> void:
++	if mau > 0.0:
++		mau = minf(mau + luong, mau_toi_da)
++
++
++## chien_dau.gd gọi khi giết quái.
++func them_kinh_nghiem(n: int) -> void:
++	if not kn.co_ky_nang():
++		return
++	var len_cap: int = kn.them_kinh_nghiem(n)
++	if len_cap > 0:
++		mp = mp_toi_da
++		tran.vong_phep(position, 3.6, 0.9, VANG)
++		tran.hien_so(position + Vector3(0, 0.6, 0), "Lên cấp %d! +%d điểm kỹ năng (B)" % [kn.cap, len_cap], VANG, 1.2)
++
++
++# ---------------- Chiêu vũ khí: người tự múa chuỗi đòn (du_lieu.gd "chuoi") ----------------
++# Mỗi bước là một hàng hình có sẵn trong bộ combo của nhân vật:
++#   hang: j1, j2, j3 (nhát bổ nhảy), hat (hất), dam (đâm), chieu (dáng chiêu K), luot (lướt)
++#   toc: chạy nhanh/chậm hơn bao nhiêu lần; tu, den: khung bắt đầu / kết thúc (cắt ngắn để nối đòn nhanh)
++#   giay: (luot) lướt bao lâu; lao: tốc độ lao tới con đang nhắm (tới cách toi mét thì dừng)
++#   xoay: xoay hướng chém đi bao nhiêu radian so với hướng nhắm (múa quanh người); bong: để bóng mờ suốt bước
++#   sat (có thì bước này chạm): phần sát thương chiêu; trung: khung chạm (mặc định khung chạm của hàng)
++#   anh, so, fps, tu_anh, den_anh, trung_anh: dáng vẽ riêng chien_dau/<combo>_<anh>.png (3 hàng ngang/xuống/lên, so khung);
++#         nhân vật chưa có tệp đó thì bước này múa bằng hàng combo ở trên
++#   khung_dung: người khựng bao lâu khi trúng; còn lại (vung, tam, khi, ...) xem chien_dau.gd kn_buoc
++
++
++func _hang_buoc(b: Dictionary) -> int:
++	var h: int = THE[huong]
++	match b.get("hang", "j1"):
++		"j1": return h * 3
++		"j2": return h * 3 + 1
++		"j3": return h * 3 + 2
++		"hat": return HANG_HAT + h
++		"dam": return HANG_DAM + h
++		"luot": return cb.HANG_LUOT
++	return 9 + h
++
++
++func _vao_buoc(i: int) -> void:
++	kn_buoc = i
++	dong_ho = 0.0
++	da_trung = false
++	bong_mo = 0.0
++	var b: Dictionary = KN.CHIEU[kn_dang].chuoi[i]
++	kn_lap = b.get("lap", 0.0)
++	kn_nhip = 0.0
++	kn_lang = b.get("lang", 0.0)
++	if kn_lang > 0.0:
++		tran.khoang_lang(kn_lang)
++	if y_danh < 0.0:
++		y_danh = hinh_danh.position.y
++	if b.has("nhay"):
++		# bật lên không, treo đao suốt khoảng lặng, rồi bổ xuống đúng lúc chém
++		var tw := hinh_danh.create_tween()
++		tw.tween_property(hinh_danh, "position:y", y_danh + b.nhay, 0.16).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
++		tw.tween_interval(kn_lang + 0.04)
++		tw.tween_property(hinh_danh, "position:y", y_danh, 0.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
++	elif hinh_danh.position.y != y_danh:
++		hinh_danh.position.y = y_danh
++	# Mỗi bước nhắm lại con đang nhắm (nó có thể đã bị đánh bật đi); "giu": giữ hướng cũ (vừa lướt xuyên qua nó)
++	if _con_dich() and not b.get("giu", false):
++		var v := dich.position - position
++		v.y = 0.0
++		if v.length() > 0.1:
++			ngam = v.normalized()
++	if b.has("xoay"):
++		ngam = ngam.rotated(Vector3.UP, b.xoay)
++	_quay_danh(Vector2(ngam.x, ngam.z))
++	if b.has("qua"):
++		# lướt xuyên qua con đang nhắm, dừng sau lưng nó "qua" mét
++		kn_goc = position
++		var toi: Vector3 = (Vector3(dich.position.x, 0, dich.position.z) if _con_dich() else position + ngam * 3.0) + ngam * b.qua
++		kn_diem = toi
++		kn_toc_lao = clampf(position.distance_to(toi) / b.get("giay", 0.2), 8.0, 60.0)
++	elif b.has("anh") and not b.has("lao") and not b.has("lap"):
++		van = Vector3.ZERO   # bước đứng thế sau cú lướt: dừng hẳn, không trôi tiếp
++	# Dáng vẽ riêng cho chiêu (PixelLab): có tệp cho nhân vật này thì dùng, không thì múa bằng hàng combo
++	var p_anh := "res://chien_dau/%s_%s.png" % [ten_combo, b.get("anh", "")]
++	_dat_anh_danh(load(p_anh) if b.has("anh") and ResourceLoader.exists(p_anh) else null, b.get("so", 0))
++	khung = b.get("tu_anh", 0) if kn_anh != null else b.get("tu", 0)
++	_ve_buoc(b)
++	if kn_lang <= 0.0:
++		_ra_don_vao(b)
++
++
++## Lúc bắt đầu ra đòn của bước (ngay khi vào bước, hoặc khi hết khoảng lặng): nét mực theo đường đao, bụi gió.
++func _ra_don_vao(b: Dictionary) -> void:
++	if b.has("cung_vao"):
++		tran.vet_dao(self, b.cung_vao)
++	if b.get("bui", false):
++		tran.bui_gio(position, kn_diem if b.has("qua") else position + ngam * 2.0)
++
++
++## Đổi ảnh của lớp đòn đánh: tex = tấm dáng chiêu (3 hàng: ngang, xuống, lên; so cột), null = trả ảnh combo.
++func _dat_anh_danh(tex: Texture2D, so: int) -> void:
++	if tex == kn_anh:
++		return
++	kn_anh = tex
++	var anh: Texture2D = tex if tex != null else anh_danh_goc
++	hinh_danh.texture = anh
++	hinh_danh.hframes = so if tex != null else cb.COT
++	hinh_danh.vframes = 3 if tex != null else cb.HANG
++	vl_danh.set_shader_parameter("anh", anh)
++	var p_luoi := anh.resource_path.get_basename() + "_luoi.png"
++	luoi_sang.texture = load(p_luoi) if tex != null and ResourceLoader.exists(p_luoi) else null
++	luoi_sang.hframes = hinh_danh.hframes
++	luoi_sang.vframes = hinh_danh.vframes
++	luoi_sang.offset = hinh_danh.offset
++	if luoi_sang.texture != null:
++		luoi_sang.material_override.set_shader_parameter("anh", luoi_sang.texture)
++	var p_khoi := anh.resource_path.get_basename() + "_khoi.png"
++	vl_danh.set_shader_parameter("khoi", load(p_khoi) if ResourceLoader.exists(p_khoi) else null)
++
++
++func _ve_buoc(b: Dictionary) -> void:
++	if kn_anh != null:
++		hinh_danh.frame = THE[huong] * hinh_danh.hframes + mini(khung, hinh_danh.hframes - 1)
++		hinh_danh.flip_h = hinh.flip_h
++		# lưỡi đao bừng sáng từ lúc giơ đao tới ngay sau nhát trúng
++		var tr: int = b.get("trung_anh", 99)
++		luoi_sang.visible = luoi_sang.texture != null and b.has("sat") and khung >= tr - 3 and khung <= tr + 1
++		if luoi_sang.visible:
++			luoi_sang.frame = hinh_danh.frame
++			luoi_sang.flip_h = hinh_danh.flip_h
++		vl_danh.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
++		# Vệt chém lửa vẽ theo nét của game (lớp vet của hàng combo ghi trong bước), canh cho khung chạm trùng nhau
++		vet.visible = false
++		if b.get("hang", "luot") != "luot":
++			var hang := _hang_buoc(b)
++			var dn: Dictionary = cb.DON[hang]
++			var i: int = khung - b.get("trung_anh", 8) + dn.trung
++			if i >= 0 and i < dn.vet.size() and dn.vet[i]:
++				vet.visible = true
++				vet.frame = hang * cb.COT + i
++				vet.flip_h = hinh.flip_h
++				vet.position.z = 0.04 if dn.truoc else -0.04
++		return
++	if b.get("hang", "") == "luot":
++		_khung_danh(cb.HANG_LUOT, THE[huong] * 4 + mini(khung, 3))
++		vet.visible = false
++		return
++	var hang := _hang_buoc(b)
++	_khung_danh(hang, khung)
++	_khung_vet(hang, khung)
++
++
++func _kn_chuoi(delta: float) -> void:
++	var du: Dictionary = KN.CHIEU[kn_dang]
++	var b: Dictionary = du.chuoi[kn_buoc]
++	var mau_kn: Color = du.get("mau", VANG)
++	if kn_lang > 0.0:   # khoảng lặng: giữ thế, không nhích
++		kn_lang -= delta
++		van = Vector3.ZERO
++		dong_ho = 0.0   # đồng hồ khung đứng yên trong lúc lặng
++		_ve_buoc(b)
++		if kn_lang <= 0.0:
++			tran.chop_man(Color(1, 0.95, 0.85), 0.25)   # bừng lại đúng lúc rút đao
++			_ra_don_vao(b)
++		return
++	var co_anh := kn_anh != null
++	var luot: bool = not co_anh and b.get("hang", "") == "luot"
++	var dn: Dictionary = {} if luot or co_anh else cb.DON[_hang_buoc(b)]
++	var trung: int = b.get("trung_anh", 8) if co_anh else b.get("trung", 2 if luot else dn.trung)
++	var het: int = mini(b.get("den_anh", 99), hinh_danh.hframes - 1) if co_anh else 3 if luot else mini(b.get("den", dn.gio.size() - 1), dn.gio.size() - 1)
++	var toc: float = b.get("toc", 1.0)
++	# Lao tới con đang nhắm rồi phanh gấp khi tới sát
++	var lao: float = b.get("lao", 0.0)
++	var dang_lao := lao > 0.0 and (luot or khung <= trung)
++	var da_toi := false
++	if b.has("qua"):
++		var vq := kn_diem - position
++		vq.y = 0.0
++		if vq.length() <= kn_toc_lao * delta + 0.05:
++			dang_lao = false
++			da_toi = true
++			van = Vector3.ZERO
++		lao = kn_toc_lao
++	elif dang_lao and _con_dich():
++		var v := dich.position - position
++		v.y = 0.0
++		if v.length() <= b.get("toi", 1.4) + van.length() * delta:
++			dang_lao = false
++			da_toi = true   # tới sát rồi: phanh gấp, không trượt qua quái
++		elif v.length() > 0.1:
++			ngam = v.normalized()   # quái chạy thì lao theo
++	if b.has("qua") and dang_lao:
++		van = ngam * lao   # lướt xuyên: tốc độ đều, không trôi
++	else:
++		van = van.move_toward(ngam * lao if dang_lao else Vector3.ZERO, (400.0 if dang_lao else 900.0 if da_toi else 70.0) * delta)
++	# Lốc xoáy: múa lặp trong "lap" giây, vừa xoay vừa tiến (bấm hướng để lái), cứ "nhip" giây chém trúng một lần
++	if kn_lap > 0.0:
++		kn_lap -= delta
++		var bam := _doc_phim()
++		if bam.length() > 0.2:
++			ngam = ngam.slerp(Vector3(bam.x, 0, bam.y).normalized(), minf(6.0 * delta, 1.0))
++		elif _con_dich():
++			var v2 := dich.position - position
++			v2.y = 0.0
++			if v2.length() > 1.0:
++				ngam = ngam.slerp(v2.normalized(), minf(3.0 * delta, 1.0))
++		van = ngam * b.get("di", 0.0)
++		kn_nhip -= delta
++		if kn_nhip <= 0.0 and b.has("sat"):
++			kn_nhip = b.get("nhip", 0.2)
++			tran.kn_buoc(self, kn_dang, kn.bac(kn_dang), b)
++	if dang_lao or b.get("bong", false):
++		bong_mo -= delta
++		if bong_mo <= 0.0:
++			bong_mo = 0.035
++			_de_bong_mo(0.28, mau_kn)
++	while true:
++		var gio: float = (1.0 / b.get("fps", 16.0) if co_anh else b.get("giay", 0.2) / 4.0 if luot else dn.gio[khung]) / toc
++		# Lấy đà rõ ("da": các khung trước nhát chém chậm lại, khung ngay trước giữ lâu hơn), rồi vung thật nhanh
++		if b.has("da") and kn_lap <= 0.0:
++			if khung < trung - 2:
++				gio *= b.da
++			elif khung == trung - 2:
++				gio *= b.da * 1.8
++			elif khung < trung:
++				gio *= 0.5
++		if dong_ho < gio:
++			break
++		dong_ho -= gio
++		if khung >= het and kn_lap > 0.0:
++			khung = b.get("tu_anh", 0) if co_anh else b.get("tu", 0)   # còn lốc: múa lại vòng xoay
++			continue
++		if khung >= het:
++			if kn_buoc + 1 < du.chuoi.size():
++				_vao_buoc(kn_buoc + 1)
++				return
++			_de_bong(0.2, 0.25, mau_kn)
++			gio_lien = maxf(gio_lien, 1.5)
++			_doi(THUONG)
++			return
++		khung += 1
++		if khung == trung - 1 and b.has("nhich"):
++			van += ngam * b.nhich   # bước dồn người tới theo nhát vung
++		if khung == trung and b.has("sat") and not da_trung and not b.has("lap"):
++			da_trung = true
++			if tran.kn_buoc(self, kn_dang, kn.bac(kn_dang), b) > 0:
++				dung = b.get("khung_dung", 0.06)   # người khựng lại khi lưỡi đao ăn vào thịt
++	_ve_buoc(b)
++
++## Đang ở bước cuối của chiêu vũ khí và nhát chém đã ra: bấm J hay chiêu khác thì huỷ đuôi chiêu, nối ngay.
++func _kn_huy_duoc() -> bool:
++	if trang_thai != KY_NANG or not KN.CHIEU[kn_dang].has("chuoi"):
++		return false
++	var du: Dictionary = KN.CHIEU[kn_dang]
++	return kn_buoc == du.chuoi.size() - 1 and da_trung and kn_lap <= 0.0 and du.get("huy", true)
++
++
++## Đếm liên hoàn khi ra chiêu: còn trong cửa sổ thì cộng, không thì bắt đầu lại.
++func _dem_lien(id: String) -> void:
++	if gio_lien > 0.0 and lien_hoan > 0:
++		lien_hoan += 1
++	else:
++		lien_hoan = 1
++		chuoi_lien.clear()
++	chuoi_lien.append(id)
++	gio_lien = GIO_LIEN
++	if lien_hoan >= 2:
++		tran.hien_lien_hoan(self, lien_hoan)
++
++
++## Chuỗi đỉnh của class Đao Hỏa đã ra đủ theo thứ tự (Huyền Hỏa → Thăng Long → Thiên Hỏa Lạc → Tam Muội) trong một liên hoàn.
++func lien_du() -> bool:
++	# chuỗi đỉnh của mỗi class: chiêu ô 1, 3, 4, 5 (KHOI_DAU); class chưa có thì theo Hỏa Đao / Hỏa Tiêu
++	var k: Array = KN.KHOI_DAU.get(bo_hinh, [])
++	var dinh: Array = [k[0], k[2], k[3], k[4]] if k.size() >= 5 else CHUOI_DINH_TIEU if tieu4 else CHUOI_DINH
++	var i := 0
++	for id: String in chuoi_lien:
++		if i < dinh.size() and id == dinh[i]:
++			i += 1
++	return i >= dinh.size()
+\ No newline at end of file
+diff --git a/ui/hud/hud.gd b/ui/hud/hud.gd
+index af77fe47..a1053930 100644
+--- a/ui/hud/hud.gd
++++ b/ui/hud/hud.gd
+@@ -2,7 +2,7 @@ extends Control
+ ## HUD khi chơi (14/12/2026), theo bản phác gen_ai/dau_vao/ui/hud_1.png, khung do PixelLab vẽ (ui/hud, ui/bo_khung).
+ ## Trên trái: ảnh mặt, tên, cảnh giới, máu, nội lực, kiếm khí.   Trên giữa: máu yêu thú đang đánh.
+ ## Trên phải: bản đồ nhỏ (máy quay nhìn thẳng xuống), tên bản đồ, nhiệm vụ.
+-## Dưới: tin hệ thống + kinh nghiệm (trái), khay chiêu J K U I O L | 1 2 N (giữa), 4 nút trình đơn (phải).
++## Dưới: tin hệ thống + kinh nghiệm (trái), khay chiêu J K L | 1-5 kỹ năng | 6 7 thuốc, N ngựa (giữa), 4 nút trình đơn (phải).
+ ## Mọi thứ đều động: thanh trượt mượt + vệt trắng tụt chậm, vệt sáng quét, ô hồi chiêu đếm ngược rồi loé,
+ ## máu thấp thì khung mặt đập đỏ, tin mới trượt vào, nhiệm vụ tăng thì nháy vàng, dấu trên bản đồ nhỏ phập phồng.
+ 
+@@ -11,6 +11,7 @@ var tui: Control                    # cửa sổ Nhân vật + Túi đồ (phím
+ var hoi: Control                    # hộp thoại NPC (phím E khi đứng gần)
+ var the_gioi: Control                # bản đồ thế giới (phím M)
+ 
++const KN := preload("res://ky_nang/du_lieu.gd")   # dữ liệu kỹ năng (thanh 1..5, MP, hồi chiêu)
+ const D := "res://ui/hud/"
+ const K := "res://ui/bo_khung/"
+ const TEN_BAN_DO := {
+@@ -214,7 +215,7 @@ func _process(delta: float) -> void:
+ 		quai_tre = maxf(move_toward(quai_tre, ti, 0.5 * delta), quai_hien)
+ 	hien_quai = move_toward(hien_quai, 1.0 if co_quai else 0.0, 4.0 * delta)
+ 	# ô hồi xong thì loé
+-	for k in ["K", "L"]:
++	for k in ["K", "L", "1", "2", "3", "4", "5"]:
+ 		var h := _hoi(k)
+ 		if hoi_cu.get(k, 0.0) > 0.0 and h <= 0.0:
+ 			loe[k] = 0.35
+@@ -229,6 +230,14 @@ func _process(delta: float) -> void:
+ 
+ 
+ func _hoi(k: String) -> float:
++	if k in ["1", "2", "3", "4", "5"]:            # ô kỹ năng: phần thời gian hồi còn lại
++		var kn = nguoi.get("kn")
++		if kn == null or not kn.co_ky_nang():
++			return 0.0
++		var id: String = kn.thanh[int(k) - 1]
++		if id == "" or not kn.hoi.has(id):
++			return 0.0
++		return kn.hoi[id] / maxf(KN.theo_bac(KN.CHIEU[id].hoi, kn.bac(id)), 0.01)
+ 	match k:
+ 		"K":
+ 			return nguoi.hoi_chieu / nguoi.cho_chieu
+@@ -253,13 +262,23 @@ func _ve_tren_trai() -> void:
+ 	draw_texture(tx.bien_ten, Vector2(100, 12))
+ 	draw_texture(tx.o_mat, Vector2(10, 8))
+ 	_chu(Vector2(100 + 14, 35), "Thiếu Hiệp", 17, KEM, 150)
+-	_chu(Vector2(124, 56), "Luyện Khí tầng 1", 14, VANG, 200, HORIZONTAL_ALIGNMENT_LEFT)
++	_chu(Vector2(124, 56), "Luyện Khí tầng %d" % _cap(), 14, VANG, 200, HORIZONTAL_ALIGNMENT_LEFT)
+ 	# máu: vệt trắng tụt chậm theo sau, máu thấp thì đỏ đập
+ 	var tm: float = nguoi.mau_toi_da
+ 	_thanh(tx.thanh_mau, Vector2(110, 64), Rect2(17, 4, 238, 10), mau_hien / tm, mau_tre / tm, 0.0)
+ 	_chu(Vector2(110, 79), "%d / %d" % [ceili(nguoi.mau), tm], 13, Color.WHITE, 272)
+-	_thanh(tx.thanh_noi_luc, Vector2(110, 84), Rect2(17, 5, 238, 9), 1.0, 1.0, 1.7)
+-	_chu(Vector2(110, 99), "100 / 100", 13, Color.WHITE, 272)
++	var mp_max: float = nguoi.get("mp_toi_da") if nguoi.get("mp_toi_da") else 100.0
++	var mp: float = nguoi.get("mp") if nguoi.get("mp") != null else mp_max
++	_thanh(tx.thanh_noi_luc, Vector2(110, 84), Rect2(17, 5, 238, 9), mp / mp_max, mp / mp_max, 1.7)
++	_chu(Vector2(110, 99), "%d / %d" % [floori(mp), mp_max], 13, Color.WHITE, 272)
++	# chiêu buff đang chạy: tên + giây còn lại
++	var bx := 112.0
++	var bf: Dictionary = nguoi.get("buff") if nguoi.get("buff") is Dictionary else {}
++	for id: String in bf:
++		var b: Dictionary = bf[id]
++		var chu := "%s %ds" % [KN.CHIEU[id].ten, ceili(b.con)]
++		_chu(Vector2(bx, 122), chu, 12, Color(b.mau.lightened(0.35), 0.75 + 0.25 * sin(gio * 5.0)), 220, HORIZONTAL_ALIGNMENT_LEFT)
++		bx += get_theme_default_font().get_string_size(chu, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 18.0
+ 	# kiếm khí 4 ô: ô đầy sáng nhịp, ô dở mờ
+ 	var p := Vector2(110, 103)
+ 	draw_texture(tx.thanh_kiem_khi, p)
+@@ -349,28 +368,79 @@ func _ve_duoi_trai() -> void:
+ 		var c: Color = m.mau
+ 		_chu(Vector2(r.position.x + 12 - (1.0 - vao) * 20.0, r.position.y + 26 + i * 22), m.chu, 14, Color(c, a), 320, HORIZONTAL_ALIGNMENT_LEFT)
+ 	# kinh nghiệm
+-	_chu(Vector2(10, size.y - 13), "Lv. 1", 15, VANG, 50, HORIZONTAL_ALIGNMENT_LEFT)
++	_chu(Vector2(10, size.y - 13), "Lv. %d" % _cap(), 15, VANG, 50, HORIZONTAL_ALIGNMENT_LEFT)
+ 	var kr := Rect2(56, size.y - 28, 297, 13)
+ 	draw_style_box(hop.kn, kr)
+ 	var ti := 0.0
++	var sk = nguoi.get("kn")
++	if sk != null:
++		ti = float(sk.kinh_nghiem) / maxf(sk.can_len_cap(), 1.0)
+ 	var ruot := Rect2(kr.position.x + 14, kr.position.y + 4, kr.size.x - 28, 5)
+ 	draw_rect(Rect2(ruot.position.x + 1, ruot.position.y, ruot.size.x - 1, ruot.size.y), Color(0.12, 0.06, 0.05, 0.95))
+ 	if ti > 0.0:
+ 		draw_rect(Rect2(ruot.position, Vector2(ruot.size.x * ti, ruot.size.y)), Color(0.4, 0.85, 0.35))
+ 
+ 
++func _cap() -> int:
++	var sk = nguoi.get("kn")
++	return sk.cap if sk != null else 1
++
++
+ func _ve_khay() -> void:
+-	var w := 568.0
++	var w := 696.0
+ 	var p := Vector2((size.x - w) * 0.5, size.y - 84)
+ 	draw_style_box(hop.khay, Rect2(p, Vector2(w, 80)))
+-	var o := [["J", tx.bt_j_chem], ["K", tx.bt_k_kiem], ["U", null], ["I", null], ["O", null], ["L", tx.bt_l_luot],
+-			["1", tx.bt_thuoc_do], ["2", tx.bt_thuoc_xanh], ["N", tx.bt_n_ngua]]
++	var o := [["J", tx.bt_j_chem], ["K", tx.bt_k_kiem], ["L", tx.bt_l_luot],
++			["1", "kn"], ["2", "kn"], ["3", "kn"], ["4", "kn"], ["5", "kn"],
++			["6", tx.bt_thuoc_do], ["7", tx.bt_thuoc_xanh], ["N", tx.bt_n_ngua]]
+ 	var x := p.x + 18
+ 	for i in o.size():
+-		if i == 6:
++		if i == 3 or i == 8:
+ 			x += 12
+-		_o(Vector2(x, p.y + 13), o[i][0], o[i][1])
++		if o[i][1] is String:
++			_o_kn(Vector2(x, p.y + 13), int(o[i][0]) - 1)
++		else:
++			_o(Vector2(x, p.y + 13), o[i][0], o[i][1])
+ 		x += 58
++	# còn điểm kỹ năng: nhắc mở bảng (phím V)
++	var sk = nguoi.get("kn")
++	if sk != null and sk.co_ky_nang() and sk.diem > 0:
++		_chu(Vector2(p.x, p.y - 8), "Có %d điểm kỹ năng: bấm V" % sk.diem, 12,
++				Color(1.0, 0.85, 0.35, 0.6 + 0.4 * absf(sin(gio * 4.0))), w)
++
++
++## Ô kỹ năng (phím 1..5): màu theo hệ, chữ đầu tên chiêu (chờ biểu tượng), tối dần khi hồi, xanh mờ khi thiếu MP.
++func _o_kn(p: Vector2, i: int) -> void:
++	draw_texture(tx.o_chieu, p)
++	var ruot := Rect2(p + Vector2(6.5, 6.5), Vector2(40, 40))
++	var phim := str(i + 1)
++	var sk = nguoi.get("kn")
++	var id: String = sk.thanh[i] if sk != null and sk.co_ky_nang() else ""
++	if id == "":
++		draw_rect(ruot, Color(0.05, 0.03, 0.03, 0.6))
++		_chu(ruot.position + Vector2(0, 26), "—", 16, Color(0.6, 0.55, 0.5), 40)
++	else:
++		var du: Dictionary = KN.CHIEU[id]
++		var mau_he: Color = KN.MAU_HE.get(du.he, Color.WHITE)
++		var thieu: bool = float(nguoi.mp) < KN.theo_bac(du.mp, sk.bac(id))
++		draw_rect(ruot, Color(mau_he.darkened(0.55), 0.95))
++		draw_rect(Rect2(ruot.position, Vector2(40, 16)), Color(mau_he.darkened(0.2), 0.6))
++		if du.loai == "tuyet":
++			draw_rect(ruot.grow(1), Color(1.0, 0.82, 0.35, 0.6 + 0.3 * sin(gio * 3.0)), false, 2.0)
++		var tat := ""
++		for t in String(du.ten).split(" "):
++			tat += t.left(1)
++		_chu(ruot.position + Vector2(0, 28), tat.left(3), 12, Color(0.55, 0.65, 1.0) if thieu else Color(1.0, 0.95, 0.85), 40)
++		var h := _hoi(phim)
++		if h > 0.0:
++			var c := 40.0 * clampf(h, 0.0, 1.0)
++			draw_rect(Rect2(ruot.position.x, ruot.end.y - c, 40, c), Color(0, 0, 0, 0.6))
++			_chu(ruot.position + Vector2(0, 27), str(ceili(sk.hoi[id])), 15, Color.WHITE, 40)
++		if loe.get(phim, 0.0) > 0.0:
++			var a: float = loe[phim] / 0.35
++			draw_rect(ruot.grow(4.0 * (1.0 - a)), Color(1, 0.95, 0.7, a), false, 2.0)
++	draw_rect(Rect2(p + Vector2(2, 2), Vector2(15, 16)), Color(0.08, 0.04, 0.03, 0.9))
++	_chu(p + Vector2(2, 15), phim, 13, VANG if id != "" else Color(0.6, 0.55, 0.5), 15)
+ 
+ 
+ func _o(p: Vector2, phim: String, bt) -> void:
+@@ -380,7 +450,7 @@ func _o(p: Vector2, phim: String, bt) -> void:
+ 	var mo := false
+ 	var nhan := ""
+ 	if bt:
+-		draw_texture(bt, ruot.position, Color(1, 1, 1, 0.45) if phim in ["1", "2"] else Color.WHITE)
++		draw_texture(bt, ruot.position, Color(1, 1, 1, 0.45) if phim in ["6", "7"] else Color.WHITE)
+ 	else:
+ 		draw_rect(ruot, Color(0.05, 0.03, 0.03, 0.6))
+ 	match phim:
