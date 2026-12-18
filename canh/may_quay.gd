@@ -21,6 +21,10 @@ var nut := Button.new()
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	lech = position - muc_tieu.position
+	var nho := get_node_or_null("/root/ChuyenCanh")      # sang bản đồ khác vẫn giữ góc nhìn đã chọn, vào là đúng độ xa luôn
+	if nho:
+		muc = clampi(nho.goc_nhin, 0, MUC_NHIN.size() - 1)
+		ti_le = MUC_NHIN[muc][1]
 	var lop := CanvasLayer.new()
 	add_child(lop)
 	nut.focus_mode = Control.FOCUS_NONE        # không giữ phím, phím đánh vẫn về nhân vật
@@ -38,6 +42,9 @@ func _ready() -> void:
 
 func doi_goc() -> void:
 	muc = (muc + 1) % MUC_NHIN.size()
+	var nho := get_node_or_null("/root/ChuyenCanh")
+	if nho:
+		nho.goc_nhin = muc
 	_ghi_nut()
 
 
