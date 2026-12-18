@@ -10,10 +10,12 @@ var dang := false
 var gio_chu := 0.0
 var bo_hinh := ""         # nhân vật đang chọn (F2), giữ qua các bản đồ
 var cuoi := false         # đang cưỡi ngựa
+var goc_nhin := 1         # góc nhìn máy quay đang chọn (F6: 0 gần, 1 vừa, 2 xa), giữ qua các bản đồ (canh/may_quay.gd)
 # HUD (ui/hud/hud.gd) giữ qua các bản đồ
 var da_den := {}          # bản đồ đã tới (đường dẫn .tscn) cho nhiệm vụ khám phá
 var so_quai := 0          # yêu thú đã hạ
 var tin: Array = []       # dòng tin hệ thống [chữ, màu]
+var ky_nang := {}         # cây kỹ năng đã học, theo bộ hình nhân vật (ui/cay_ky_nang/cay_ky_nang.gd)
 
 
 func _ready() -> void:

@@ -10,6 +10,7 @@ var nguoi: CharacterBody3D
 var tui: Control                    # cửa sổ Nhân vật + Túi đồ (phím B)
 var hoi: Control                    # hộp thoại NPC (phím E khi đứng gần)
 var the_gioi: Control                # bản đồ thế giới (phím M)
+var cay: Control                     # cây kỹ năng (phím T)
 
 const D := "res://ui/hud/"
 const K := "res://ui/bo_khung/"
@@ -97,6 +98,10 @@ func _ready() -> void:
 	tui.nguoi = nguoi
 	add_child(tui)
 	add_child(the_gioi)                  # sau túi đồ: nằm trên cùng, nhận phím trước
+	cay = preload("res://ui/cay_ky_nang/cay_ky_nang.gd").new()
+	cay.nguoi = nguoi
+	cay.hud = self
+	add_child(cay)
 
 func _hop(t: Texture2D, l: int, r: int, tr: int, d: int, giua := true) -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
@@ -153,7 +158,8 @@ func _o_ban_do() -> Vector2:
 
 
 func _tao_nut() -> void:
-	var ten := [["nut_tui", "Túi đồ"], ["nut_nguoi", "Nhân vật"], ["nut_ban_do", "Bản đồ thế giới"], ["nut_cai_dat", "Cài đặt"]]
+	# nut_ky_nang.png: PixelLab vẽ từ nut_nguoi (tools/ve_nut_ky_nang.py). 5 nút xếp sát (bước 43) để không chạm khay chiêu.
+	var ten := [["nut_tui", "Túi đồ (B)"], ["nut_nguoi", "Nhân vật (B)"], ["nut_ky_nang", "Kỹ năng (T)"], ["nut_ban_do", "Bản đồ thế giới (M)"], ["nut_cai_dat", "Cài đặt"]]
 	for i in ten.size():
 		var b := TextureButton.new()
 		b.texture_normal = load(D + ten[i][0] + ".png")
@@ -162,7 +168,7 @@ func _tao_nut() -> void:
 		b.anchor_right = 1.0
 		b.anchor_top = 1.0
 		b.anchor_bottom = 1.0
-		b.offset_left = -10 - (4 - i) * 47
+		b.offset_left = -6 - 41 - (ten.size() - 1 - i) * 43
 		b.offset_top = -52
 		b.offset_right = b.offset_left + 41
 		b.offset_bottom = b.offset_top + 41
@@ -173,6 +179,8 @@ func _tao_nut() -> void:
 		if i < 2:
 			b.pressed.connect(func(): tui.mo_ra())       # túi đồ / nhân vật: cùng một cửa sổ
 		elif i == 2:
+			b.pressed.connect(func(): cay.mo_ra())
+		elif i == 3:
 			b.pressed.connect(func(): the_gioi.mo_ra())
 		else:
 			b.pressed.connect(func(): ChuyenCanh.bao(ten[i][1] + ": đang làm"))
