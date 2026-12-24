@@ -22,3 +22,6 @@ ban_choi/
 # Ten "con" la ten rieng cua Windows, git khong doc duoc. Ban sao da dua len: dang/coN_sao/ va phac_c1/con_sao.png
 gen_ai/don_moi/hoa_dai_dao/dang/coN/
 gen_ai/ket_qua/moc/phac_c1/con.png
+
+# Anh dong xem thu chieu: chi de tren may, qua nang de dua len GitHub (game khong dung)
+gen_ai/**/*.gif

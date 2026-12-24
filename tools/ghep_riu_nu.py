@@ -133,7 +133,7 @@ def ghi_huong(v):
             if s[0] == 'co': cu = hk
             elif s[0] == 'di': g = Y0 if h == 'east' else nd(s); q[s[1]['j']] = (s[2] + 2 * s[1]['ax'] - X0, g - Y0, g - (s[3] + 2 * s[1]['ay']), s[1]['pu']); cu = g
             else: V.append([s, lo - 74 if s[4] == 'xa' else None if s[4] == 'dat' else lo - 12 if cu is None else cu + 3])
-        if V and V[-1][1] is not None and V[-1][0][4] == '' and cu is not None: V[-1][1] = hi + 14
+        if SK[-1][0] == 've' and V[-1][1] is not None and V[-1][0][4] == '' and cu is not None: V[-1][1] = hi + 14
         B.append(dict(ve=[(s[1], s[2] + s[1].width - X0, s[3] + s[1].height - Y0, (s[3] + s[1].height - Y0) if d is None else d - Y0, s[5], 1 if s[4] == 'dat' else 0) for s, d in V], nguoi=nguoi, rung=min(10, rung(i * DT)), toi=TOI[0])); Q.append(q)
     J = builtins.sorted({j for q in Q for j in q}); R = []
     for j in J:      # đường đi từng con; con nào chưa hiện thì đứng ở chỗ sẽ hiện

@@ -179,6 +179,17 @@ const BO := {
 			{"ten": "Lạn Kha", "noi_luc": 45.0, "hoi": 20.0, "anh": "kn_riu_nam_5"},
 		],
 	},
+	"tho_riu_nu": {
+		"khung": preload("res://chien_dau/tho_riu_nu_kn.gd"),
+		"ra": preload("res://chien_dau/chieu_riu_nu.gd"),
+		"chieu": [
+			{"ten": "Múa Rìu", "noi_luc": 15.0, "hoi": 6.0, "anh": "kn_riu_nu_1"},
+			{"ten": "Kim Ngưu Giáp", "noi_luc": 22.0, "hoi": 20.0, "anh": "kn_riu_nu_2"},
+			{"ten": "Lên Mây", "noi_luc": 22.0, "hoi": 9.0, "anh": "kn_riu_nu_3"},
+			{"ten": "Búng Rìu", "noi_luc": 24.0, "hoi": 10.0, "anh": "kn_riu_nu_4"},
+			{"ten": "Đèn Kéo Quân", "noi_luc": 45.0, "hoi": 20.0, "anh": "kn_riu_nu_5"},
+		],
+	},
 	"hoa_tieu4_nam": {
 		"khung": preload("res://chien_dau/hoa_tieu4_nam_kn.gd"),
 		"ra": preload("res://chien_dau/chieu_tieu_nam.gd"),

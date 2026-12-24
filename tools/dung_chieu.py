@@ -58,7 +58,7 @@ def ve(W, Z, s, g):
     Y, X = np.mgrid[y0:y1, x0:x1] + .5; lx = (X - cx) / PX - wx; ly = (cy + wz * PZ - Y) / PY - wy; I = np.linalg.inv(M)
     u = I[0, 0] * lx + I[0, 1] * ly - s['o'][0] + cw / 2; v = ch / 2 - (I[1, 0] * lx + I[1, 1] * ly - s['o'][1])
     if s['fl']: u = cw - u
-    ok = (u >= 0) & (u < cw) & (v >= 0) & (v < ch); C = c[np.clip(v, 0, ch - 1).astype(int), np.clip(u, 0, cw - 1).astype(int)].copy(); ok &= C[..., 3] > 127
+    ok = (u >= 0) & (u < cw) & (v >= 0) & (v < ch); C = c[np.clip(v, 0, ch - 1).astype(int), np.clip(u, 0, cw - 1).astype(int)].copy(); ok &= C[..., 3] > (3 if s.get('tr') else 127)
     zl = ((u if not s['fl'] else cw - u) + s['o'][0] - cw / 2) * s['x'][2] * s['ps'] + (ch / 2 - v + s['o'][1]) * s['y'][2] * s['ps']; k = s['cat']; yy = ly + wy + zl * R
     if any(k[:3]): ok &= (lx + s['p'][0]) * k[0] + yy * k[1] + (s['p'][2] + zl) * k[2] >= k[3] + s['rang'][0] * (np.floor(v) * 37 / 45 % 1) + s['rang'][1] * (np.floor(u) * 37 / 45 % 1)
     if s['tan'] > 0 and not s.get('tr'): ok &= np.random.default_rng(1).random((ch, cw))[np.clip(v, 0, ch - 1).astype(int), np.clip(u, 0, cw - 1).astype(int)] >= s['tan']
@@ -67,7 +67,7 @@ def ve(W, Z, s, g):
         q_ = s['nguoc']; al = np.pad(c[..., 3] > 127, 1); tr = ~al[:-2, 1:-1]; ph = ~al[1:-1, 2:]; ri, ci = np.clip(v, 0, ch - 1).astype(int), np.clip(u, 0, cw - 1).astype(int); den = np.array([34, 14, 34]) + C[..., :3] * [.3, .1, .13]; den = np.where(ph[ri, ci][..., None], [243, 162, 70], den); den = np.where(tr[ri, ci][..., None], [255, 208, 112], den); C[..., :3] = C[..., :3] * (1 - q_) + den * q_
     if s['bong'] > 0: m = C[..., :3].mean(2, keepdims=True) / 255; C[..., :3] = (VW * (.35 + .65 * m)).clip(0, 255)
     if s.get('nuoc', -1) > -.5: lm = np.clip((C[..., :3] @ [.3, .6, .1] / 255 - .08) / .75, 0, 1)[..., None] ** .6; C[..., :3] = np.where((yy < s['nuoc'])[..., None], (np.array([0, .3, .68]) + np.array([.58, .68, .32]) * lm) * 255, C[..., :3])
-    if s.get('tr'): W[y0:y1, x0:x1][ok] = (C[..., :3][ok] * (1 - s['tan']) + W[y0:y1, x0:x1][ok] * s['tan']).astype(np.uint8); return      # hòa màu thật
+    if s.get('tr'): al = C[..., 3:][ok] / 255. * (1 - s['tan']); W[y0:y1, x0:x1][ok] = (C[..., :3][ok] * al + W[y0:y1, x0:x1][ok] * (1 - al)).astype(np.uint8); return      # hòa màu thật
     W[y0:y1, x0:x1][ok] = C[..., :3][ok]; Z[y0:y1, x0:x1][ok] = d[ok]
 
 
