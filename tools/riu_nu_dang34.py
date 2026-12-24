@@ -1,15 +1,17 @@
 """Dáng cô rìu nữ chiêu 3 + 4 vẽ lại (24/12, đúng trang phục; tools/chieu_riu_nu_lai.py): tách người khỏi vệt chém / bụi / tia AI vẽ thêm.
    nguoi34('../kn34/<tên>/<hướng>_<số>', khung) -> (người, vệt chém đã nhuộm vàng đồng hoặc None)"""
-import os, sys; sys.path.insert(0, 'tools')
+import hashlib, os, sys; sys.path.insert(0, 'tools')
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage as nd
 G = 'gen_ai/don_moi/tho_riu_nu/kn34/'; K3 = np.ones((3, 3))
 # khung có vệt chém (còn lại chỉ dọn bụi, tia rời)
-VET = {'m_leoe/east_3': (6, 7, 8, 25, 26, 27), 'm_leoe/east_2': (6, 7, 8, 9, 10, 11, 23, 24), 'm_chot/east_1': (8,), 'm_leo/south_1': (9, 10, 11, 12, 13, 21, 22, 23, 24, 27, 28, 29, 30, 31), 'm_chot/south_1': (10, 11), 'm_chot/north_2': (14, 15),
-       'k_lien/east_1': (7, 8, 15, 25, 26), 'k_lien2/east_2': (11, 12, 23, 24), 'k_lien/south_1': (13, 14, 15, 16, 17, 18, 25, 26, 27, 28), 'k_lien2/south_1': (8, 9, 21)}
+VET = {'m_leoe/east_3': (6, 7, 8, 25, 26, 27), 'm_leoe/east_2': (6, 7, 8, 9, 10, 11, 23, 24), 'm_chot/east_1': (8,), 'm_leo/south_1': (9, 10, 13, 21, 22, 23, 24, 27, 28, 29, 30, 31), 'm_chot/south_1': (10, 11), 'm_chot/north_2': (14, 15),
+       'k_lien/east_1': (7, 8, 15, 25, 26), 'k_lien2/east_2': (11, 12, 23, 24), 'k_lien/south_1': (13, 14, 15, 16, 17, 18, 25, 26, 27, 28), 'k_lien2/south_1': (8, 9, 21), 'k_lienn/north_1': (5,)}
 DAT = {'m_chot/east_1': (8, 9, 10, 11), 'k_lien/east_1': (8, 9), 'k_lien2/east_2': (23, 24, 25, 26, 27), 'k_lien2/south_1': (21, 22, 23), 'k_lien/south_1': (17,)}
-BUI = {}      # vùng xóa tay: (bộ, khung) -> [đa giác]
+BUI = {('m_leo/south_1', 11): [[(70, 10), (109, 10), (109, 98), (108, 103), (104, 118), (103, 153), (101, 158), (100, 165), (108, 190), (110, 200), (70, 200)]], ('m_leo/south_1', 12): [[(85, 20), (136, 20), (135, 78), (133, 83), (131, 87), (124, 87), (122, 90), (122, 104), (120, 107), (118, 110), (85, 110)]],
+       ('k_bung/east_1', 8): [[(120, 158), (123, 158), (122, 162), (120, 163)]], ('k_bung/south_1', 7): [[(142, 148), (152, 148), (162, 162), (162, 174), (157, 174), (156, 160), (148, 155), (142, 153)]], ('k_bung/south_1', 8): [[(154, 169), (163, 169), (163, 178), (150, 178), (153, 173)]],
+       ('k_bung/north_1', 9): [[(139, 158), (152, 158), (162, 171), (156, 171), (149, 169), (139, 166)]], ('k_bung/north_1', 13): [[(159, 163), (182, 163), (182, 176), (159, 176)]]}      # vùng xóa tay: (bộ, khung) -> [đa giác]
 GIU = {}      # vùng cấm đụng: (bộ, khung) -> [đa giác]
 _n = {}
 
@@ -74,9 +76,17 @@ def _tach(b, k):
         x = vung & co & (c[..., 0] > 165) & (c[..., 2] > 100) & (c.mean(-1) > 130); x |= vung & co & nd.binary_dilation(x, K3, 2) & ~nd.binary_dilation(M, K3) & ((c.mean(-1) < 60) | (c[..., 0] - c[..., 2] < 70)); a[x] = 0; J, m = nd.label(x); th = M & ((a[..., 3] == 0) | nd.binary_dilation(x, K3) & (yy > ty + 8) & (c[..., :3].min(-1) > 150)); a[th] = W[th]
     I, m = nd.label(a[..., 3] > 0, K3); z = np.bincount(I.ravel(), minlength=m + 1); z[0] = 0; a[z[I] < z.max() * .5] = 0      # bụi, tia rời
     return Image.fromarray(a), vet
+SACH = G + 'sach/'      # kết quả tách, lưu ra đĩa (khóa theo khung, đa giác xóa tay và số phiên bản)
+BAN = 3
 def nguoi34(b, k):
-    b = b.replace('../kn34/', ''); 
-    if (b, k) not in _n: _n[(b, k)] = _tach(b, k)
+    b = b.replace('../kn34/', '')
+    if (b, k) not in _n:
+        f = f"{SACH}{b.replace('/', '_')}_{k:02d}_{hashlib.md5(repr((BAN, BUI.get((b, k)), GIU.get((b, k)), k in VET.get(b, ()), k in DAT.get(b, ()))).encode()).hexdigest()[:8]}"
+        if not os.path.exists(f + '.png'):
+            os.makedirs(SACH, exist_ok=True); a, v = _tach(b, k); t = f'{f}.{os.getpid()}'
+            if v is not None: v.save(t, 'PNG'); os.replace(t, f + '_v.png')
+            a.save(t, 'PNG'); os.replace(t, f + '.png')
+        _n[(b, k)] = (Image.open(f + '.png').convert('RGBA'), Image.open(f + '_v.png').convert('RGBA') if os.path.exists(f + '_v.png') else None)
     return _n[(b, k)]
 
 

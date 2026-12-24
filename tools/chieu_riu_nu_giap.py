@@ -17,6 +17,11 @@ H = {'dau': ((248, 224), 'The colossal head and neck of a furious golden water b
      'hoi': ((128, 160), 'Healing life energy: several slender ribbons of emerald green and golden light rising upward and curling inward around an empty center, tiny glowing motes, tapered elegant strands, high quality pixel art, crisp pixels, no character, no ground, transparent background.'),
      'vets': ((256, 64), 'A single horizontal heavy axe slash trail texture shaped like a long buffalo horn: thick bright ivory-white hot edge on top, solid polished gold with ribbed amber bands below, deep red-brown lower rim, tapering to a sharp point at the left end, thick at the right end. High quality pixel art, crisp pixels, transparent background.')}
 
+_N = ' The axe is held diagonally in both hands across her body exactly like in the first frame and barely moves. The armor and axe are rigid and always keep the same size and shape. No helmet. No attack, no slash, no dust, empty background. Seamless loop.'
+DC = {      # hình đi lại lúc đang mặc giáp (24/12): đứng thở, đi, chạy; khung đầu = khung cuối
+ 'gdung': (16, 'She stands still in a proud heavy guard and breathes slowly: chest and shoulders rise and fall slightly, cape and hair sway gently in the wind. Feet planted, never step.' + _N),
+ 'gdi': (24, 'Walk cycle in place {f}: heavy steady armored steps, legs clearly alternating, knees lifting, body bobbing slightly, cape and hair swaying. She stays in the middle of the picture.' + _N),
+ 'gchay': (24, 'Run cycle in place {f}: fast powerful armored running, body leaning forward, legs clearly alternating with long strides, both feet leave the ground, cape and hair streaming behind. She stays in the middle of the picture.' + _N)}
 GIAPS = {'east': GIAP, 'south': R + 'giap/h_south3_0.png', 'north': R + 'giap/h_north3_0.png'}
 _K = ' She always faces {f} and stays in the middle of the picture.'
 DX = {      # hướng xuống / lên: cùng bài với hướng ngang, {f} = hướng đánh
@@ -27,7 +32,7 @@ DX = {      # hướng xuống / lên: cùng bài với hướng ngang, {f} = h�
 
 
 def mua(ten, seeds, h='east'):
-    n, d = D[ten] if h == 'east' else DX[ten]; d = d.replace('{f}', b._XU.get(h, '').rstrip(',')); g = ai.tai_len(GIAPS[h]); f = ai.tai_len(b.dau(h)) if ten == 'vao' else g
+    n, d = DC[ten] if ten in DC else D[ten] if h == 'east' else DX[ten]; d = d.replace('{f}', (b._XU.get(h, '').rstrip(',') or 'to the right')); g = ai.tai_len(GIAPS[h]); f = ai.tai_len(b.dau(h)) if ten == 'vao' else g
     def mot(s): o = f'{G}kn2b/{ten}/{h}_{s}'; os.makedirs(o, exist_ok=True); job('animate_image_pixminimax', dict(description=d[:1000], frame_count=n, first_frame_url=f, last_frame_url=g, direction=h, view='low top-down', subject_description=SU if ten != 'vao' else 'a small chibi woman warrior with a long red braid holding a big heavy battle axe, who transforms into elegant golden buffalo armor without any helmet', seed=s), o + '/{:02d}.png', n + 1)
     with ThreadPoolExecutor(3) as ex: list(ex.map(mot, seeds))
 
