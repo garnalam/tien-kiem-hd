@@ -63,6 +63,10 @@ const CO_NGUOI := {
 ## 8 người Kim/Mộc vẽ lại (14/12/2026): cả hình đi lẫn hình đánh đã đúng cỡ chung, phóng 1.0 (trước đây hình đánh còn giữ hệ số
 ## của bộ cũ nên cứ đánh là to lên 15-22%). CO_DI: chỉ khai khi hình đi cần hệ số khác hình đánh.
 const CO_DI := {}
+## Bộ hình thay tạm lúc đang có hiệu lực buff: rìu nữ mặc Kim Ngưu Giáp (tools/ghep_rnu_giap.py).
+const BO_GIAP := {
+	"tho_riu_nu": ["res://nhan_vat/tho_riu_nu_giap_di_chuyen.png", "res://nhan_vat/tho_riu_nu_giap_di_chuyen_khoi.png", "tho_riu_nu_giap_combo"],
+}
 var co_nguoi := 1.0
 const O := 72  # mỗi khung hình 72x72 pixel
 const KIEU := ["dung", "di", "chay"]
@@ -116,7 +120,7 @@ var hoi_chieu := 0.0
 var noi_luc := 100.0
 var hoi_kn := {}            # bộ hình -> giây hồi còn lại của 5 chiêu (đổi nhân vật không làm mới chiêu)
 var ho_menh: Node3D         # áo Niết Bàn (chiêu 3 đao nữ) đang khoác: gục là tái sinh
-var buff: Node3D            # rìu nam đang có Thiên Địa Quy Nhất (chien_dau/chieu_riu_nam.gd): né, chí mạng
+var buff: Node3D            # rìu nam đang có Thiên Địa Quy Nhất (chien_dau/chieu_riu_nam.gd): né, chí mạng; rìu nữ đang mặc Kim Ngưu Giáp: đỡ nửa đòn, hồi máu
 var he_toc := 1.0           # đi, chạy nhanh gấp mấy
 var he_danh := 1.0          # ra đòn thường nhanh gấp mấy
 var bac := false            # đang dùng bộ hình tóc bạc (<tấm>_bac.png)
@@ -211,7 +215,16 @@ func _nap_hinh(ten_bo: String) -> void:
 			var d := "res://chien_dau/%s.png" % ten
 			if ResourceLoader.load_threaded_request(d) == OK:
 				san_kn.append(d)
-	var anh: Texture2D = load(BO_HINH[ten_bo][0])
+	_nap_tam(BO_HINH[ten_bo])
+	_nap_ky_nang()
+	don = 0
+	_nap_ngua()
+
+
+## Nạp hình đi lại và bộ đòn đánh từ một dòng của BO_HINH hoặc BO_GIAP.
+func _nap_tam(b: Array) -> void:
+	var ten_bo := bo_hinh
+	var anh: Texture2D = load(b[0])
 	# Ô vuông, 9 hàng. Ô 72 (chân ở 36,68) hoặc ô to hơn với chân cách tâm ô đúng 32 pixel (ô 112: chân ở 56,88).
 	var o: int = anh.get_height() / 9
 	# Số khung mỗi hàng theo bề ngang ảnh (8 hoặc 16); nhiều khung thì chạy nhanh hơn cho cùng nhịp bước.
@@ -232,7 +245,7 @@ func _nap_hinh(ten_bo: String) -> void:
 	hinh.sprite_frames = bo
 	var vl: ShaderMaterial = hinh.material_override
 	vl.set_shader_parameter("anh", anh)
-	vl.set_shader_parameter("khoi", load(BO_HINH[ten_bo][1]))
+	vl.set_shader_parameter("khoi", load(b[1]))
 	# Phóng to / thu nhỏ quanh chân (chân đứng ở mặt đất nên chỉ cần nhân độ cao tâm hình)
 	co_nguoi = CO_NGUOI.get(ten_bo, 1.0)
 	var co_di: float = CO_DI.get(ten_bo, co_nguoi)
@@ -242,7 +255,7 @@ func _nap_hinh(ten_bo: String) -> void:
 	hinh.position.y = 1.41 * co_di
 	vet.position.y = 1.716 * co_nguoi
 	# Bộ đòn đánh của nhân vật này
-	ten_combo = BO_HINH[ten_bo][2]
+	ten_combo = b[2]
 	cb = load("res://chien_dau/%s.gd" % ten_combo).get_script_constant_map()
 	chi_ngang = cb.get("CHI_NGANG", false)
 	ban_xa = cb.get("BAN_XA", false)
@@ -254,8 +267,8 @@ func _nap_hinh(ten_bo: String) -> void:
 	tieu4 = cb.get("TIEU4", false)
 	dan_tranh = cb.get("DAN", "")
 	mau_khi = cb.get("MAU", Color(0.25, 0.75, 1.3))
-	_gan_tam(ten_combo, cb.COT, cb.HANG)
-	_nap_ky_nang()
+	if trang_thai != KY_NANG:      # đang ra chiêu 1-5 thì xong chiêu mới gắn tấm đòn
+		_gan_tam(ten_combo, cb.COT, cb.HANG)
 	# Lớp hiệu ứng đòn: nhân vật có ảnh riêng <combo>_vet.png thì dùng, không thì dùng vệt chém chung.
 	var p_vet := "res://chien_dau/%s_vet.png" % ten_combo
 	var anh_vet: Texture2D = load(p_vet if ResourceLoader.exists(p_vet) else "res://chien_dau/combo_vet.png")
@@ -263,8 +276,7 @@ func _nap_hinh(ten_bo: String) -> void:
 	vl_vet.set_shader_parameter("anh", anh_vet)
 	vet.hframes = cb.COT
 	vet.vframes = cb.HANG_VET
-	don = 0
-	_nap_ngua()
+	vet.visible = false
 	if bo.has_animation(dang):
 		hinh.play(dang)
 		hinh.frame = khung_cu
@@ -287,6 +299,11 @@ func _gan_tam(ten: String, cot: int, hang: int, cao_chan := INF) -> void:
 ## Tấm hình của lúc này: đang tóc bạc mà tấm ấy có bản bạc thì dùng bản bạc.
 func _tam_bac(p: String) -> Texture2D:
 	return load(p + ("_bac.png" if bac and ResourceLoader.exists(p + "_bac.png") else ".png"))
+
+
+## Khoác hoặc cởi giáp (rìu nữ chiêu 2): đổi cả hình đi lại lẫn bộ đòn đánh.
+func doi_giap(bat: bool) -> void:
+	_nap_tam(BO_GIAP[bo_hinh] if bat else BO_HINH[bo_hinh])
 
 
 ## Đổi cả bộ hình sang tóc bạc hoặc trở lại (hai bộ xếp ô y hệt nhau nên chỉ cần đổi ảnh trong vật liệu).
@@ -984,13 +1001,15 @@ func _chem_trung() -> void:
 			if hat:
 				q.hat_tung(8.5)
 	if trung > 0:
+		if is_instance_valid(buff) and buff.has_method("chem_trung"):
+			buff.chem_trung(cho_chi / trung, trung, don)
 		# Chém trúng hồi nội lực, trúng nhiều con được nhiều hơn (tối đa tính 3 con)
 		hoi_noi_luc(noi_luc_chem * (2.0 if bo else 1.0) * mini(trung, 3))
 		if la_phan:
 			tran.het_cham()
 			tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
 		tran.rung(0.5 if la_phan else 0.32 if bo else 0.22 if hat else 0.1)
-		if chi > 1.0:
+		if chi > 1.0 and buff.has_method("vet_chi_mang"):
 			buff.vet_chi_mang(cho_chi / trung)
 		dung = 0.12 if la_phan or chi > 1.0 else 0.07 if bo or hat else 0.035  # chỉ người và quái khựng, cảnh vẫn trôi
 
@@ -1376,6 +1395,9 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 		return false
 	if is_instance_valid(buff) and buff.ne(ai):
 		return false
+	var vung: bool = is_instance_valid(buff) and buff.has_method("do_bot")      # Kim Ngưu Giáp: giảm sát thương, không bị đẩy lùi, không bị ngắt đòn
+	if vung:
+		luong = buff.do_bot(luong)
 	mau = maxf(mau - luong, 0.0)
 	if mau <= 0.0 and is_instance_valid(ho_menh) and ho_menh.do_chet():
 		tran.hien_so(position, str(roundi(luong)), Color(1.0, 0.35, 0.3), 1.0)
@@ -1383,7 +1405,7 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 		return true
 	if cuoi:
 		xuong_ngua()
-	var giu_chieu := trang_thai == KY_NANG and mau > 0.0      # đang ra chiêu 1-5: mất máu nhưng không bị ngắt
+	var giu_chieu := (trang_thai == KY_NANG or vung) and mau > 0.0      # đang ra chiêu 1-5: mất máu nhưng không bị ngắt
 	if not giu_chieu:
 		day = luc
 	bat_tu = 0.8
