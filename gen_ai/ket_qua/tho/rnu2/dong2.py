@@ -1,0 +1,15 @@
+# hình động cho Kim Ngưu Giáp: dau (đầu trâu gầm), hoi (dải hồi máu), huc (chớp cặp sừng). PIXELLAB_KHOA=2 python .../dong2.py <tên>
+import os, sys; sys.path[:0] = ['tools', 'gen_ai/ket_qua/tho/rnu2']
+import cuoi_ngua_ai as ai; from giap import job
+R = 'gen_ai/ket_qua/tho/rnu2/'; t = sys.argv[1]
+if t == 'huc':
+    job('create_image_pixen', dict(description='A powerful golden impact burst shaped like a pair of giant buffalo horns: two thick curved crescent horns of blazing gold light sweeping outward and up from one bright white-hot center point, sharp amber sparks between them, symmetrical, high quality pixel art, crisp pixels, no animal, no character, no ground, transparent background.', width=192, height=160, no_background=True, seed=2), R + 'huc_2_{}.png')
+A = {'trs': ('tr_south2_0', 'The noble golden water buffalo spirit, facing the viewer, lowers its head, then powerfully tosses its long horns upward, snorting two strong jets of golden steam down left and right from its nostrils, eyes blazing. Its mouth stays firmly CLOSED, no teeth. Horns stay rigid, same size and place.', 'the head of a golden Asian water buffalo seen from the front, mouth closed'),
+     'trn': ('tr_north2_0', 'The golden water buffalo spirit, seen from behind, lowers its head away from us, then powerfully tosses its long horns upward, ears flicking, neck muscles rolling, golden steam bursting left and right beyond its head. We only ever see the back of its head, never the face. Horns stay rigid, same size and place.', 'the back of the head of a golden water buffalo seen from behind'),
+     'trau': ('tr_b3_0', 'The noble golden water buffalo spirit lowers its head, then powerfully tosses its head and long horns upward and to the right, snorting two strong jets of golden steam from its nostrils, eyes blazing. Its mouth stays firmly CLOSED the whole time, no teeth visible. Horns stay rigid, same size and place.', 'the head of a golden Asian water buffalo with long crescent horns, mouth closed'),
+     'dau': ('dau_3_0', 'The buffalo spirit throws its head up and roars with terrifying force: jaws open wider, eyes blaze, flame mane whips backward, horns stay rigid. Same size and place.', 'the head of a golden water buffalo spirit'),
+     'hoi': ('hoi_3_0', 'The ribbons of healing light flow upward continuously, swirling gently around the empty center, motes rising. Seamless loop, same size and place.', 'ribbons of green and golden healing light'),
+     'huc': ('huc_2_0', 'The pair of horns of light bursts outward: horns sweep wider and thinner, then break into fine golden sparks and vanish completely. Empty at the end.', 'a golden burst of light shaped like two horns')}
+f, d, su = A[t]; O = 'd_' + t + ''.join(sys.argv[2:3]); os.makedirs(R + O, exist_ok=True); u = ai.tai_len(f'{R}{f}.png'); q = dict(description=d + ' Empty background, no dust.', frame_count=8, first_frame_url=u, direction={'trs': 'south', 'trn': 'north'}.get(t, 'east'), view='low top-down', subject_description=su, seed=int((sys.argv + ['1'])[2]))
+if t == 'hoi': q['last_frame_url'] = u
+job('animate_image_pixminimax', q, R + O + '/{:02d}.png', 9)
