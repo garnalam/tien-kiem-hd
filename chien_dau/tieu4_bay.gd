@@ -164,7 +164,7 @@ func _toi() -> void:
 			if q.con_song() and v.length() < 2.0:
 				var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
 				if q.trung_don(sat * randf_range(0.9, 1.15), h * 9.0, true):
-					nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+					nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 	elif kieu == "banh":
 		for i in 4:
 			var g := TAU * i / 4.0 + 0.6
@@ -214,7 +214,7 @@ func _phut_lua() -> void:
 		if q.con_song() and v.length() < 2.7:
 			var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
 			if q.trung_don(sat * randf_range(0.95, 1.15), h * 5.0, true):
-				nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+				nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 				q.hat_tung(8.0)
 
 
@@ -227,7 +227,7 @@ func _trung(da: Dictionary, luong: float, h: Vector3) -> void:
 			continue
 		da[q] = true
 		if q.trung_don(luong * randf_range(0.9, 1.15), h * 6.0, nga or hat):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 			if hat:
 				q.hat_tung(8.5)
 			tran.rung(0.12)
@@ -244,7 +244,7 @@ func _cua() -> void:
 			continue
 		var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
 		if q.trung_don(sat * nhan_xoay * randf_range(0.9, 1.15), h * 2.5, false):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.5)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 0.5)
 			tran.no(q.position + Vector3(0, 0.9, -0.2), 0.4, MAU.lightened(0.15))
 
 

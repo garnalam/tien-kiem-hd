@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		da_trung[q] = true
 		if q.trung_don(sat * randf_range(0.9, 1.15), huong * (12.0 if muc == 2 else 7.0), muc == 2):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 			tran.rung(0.2)
 	if di >= tam_xa:
 		_de_bong(0.3)
