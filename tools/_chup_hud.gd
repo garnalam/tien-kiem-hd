@@ -30,7 +30,7 @@ func _process(delta: float) -> bool:
 		return false
 	if _mot_lan("k", 1.5):
 		n.hoi_chieu = n.cho_chieu
-		n.kiem_khi = 60.0
+		n.noi_luc = 60.0
 	for i in 3:
 		if _mot_lan("danh%d" % i, 2.5 + i * 0.9):
 			var ds := current_scene.get_tree().get_nodes_in_group("quai")

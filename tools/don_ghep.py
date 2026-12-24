@@ -38,9 +38,10 @@ TRUNG['moc_gay_nam'] = {'j1': {'east': 6, 'south': 6, 'north': 9}, 'j2': {'east'
 TRUNG['hoa_dai_dao_nu'] = {'j1': {'east': 7, 'south': 8, 'north': 7}, 'j2': {'east': 8, 'south': 7, 'north': 7},
                            'j3': {'east': 7, 'south': 10, 'north': 10}, 'k': {'east': 8, 'south': 8, 'north': 9},
                            'hat': ('j2', {'east': 2, 'south': 2, 'north': 2}), 'dam': ('j1', {'east': (3, 10), 'south': (3, 10), 'north': (3, 10)})}
-TRUNG['tho_riu'] = {'j1': {'east': 7, 'south': 8, 'north': 6}, 'j2': {'east': 5, 'south': 7, 'north': 7},
-                    'j3': {'east': 7, 'south': 7, 'north': 7}, 'k': {'east': 10, 'south': 10, 'north': 11},
-                    'hat': ('j2', {'east': 2, 'south': 2, 'north': 2}), 'dam': ('j1', {'east': (3, 10), 'south': (3, 10), 'north': (3, 10)})}
+# rìu nam: J, JJ, JJJ làm lại 23/12 bằng tools/don_riu_nam.py (thân tay không + rìu thật xoay)
+TRUNG['tho_riu'] = {'j1': {'east': 7, 'south': 7, 'north': 7}, 'j2': {'east': 11, 'south': 11, 'north': 11},
+                    'j3': {'east': 11, 'south': 11, 'north': 11}, 'k': {'east': 10, 'south': 10, 'north': 11},
+                    'hat': ('j2', {'east': 4, 'south': 4, 'north': 4}), 'dam': ('j1', {'east': (3, 14), 'south': (3, 14), 'north': (3, 14)})}
 TRUNG['tho_dan_nam'] = {'j1': {'east': 8, 'south': 8, 'north': 8}, 'j2': {'east': 7, 'south': 7, 'north': 7},
                         'j3': {'east': 7, 'south': 7, 'north': 7}, 'k': {'east': 12, 'south': 12, 'north': 12},
                         'hat': ('j2', {'east': 2, 'south': 2, 'north': 2}), 'dam': ('j1', {'east': (3, 10), 'south': (3, 10), 'north': (3, 10)})}
@@ -167,11 +168,27 @@ for _d, _m in (('j1', 'j_phan_dan'), ('j2', 'jj_xoay_quy'), ('j3', 'jjj_phi_thie
 TRUNG['tho_dan_nu'] = {'j1': {'east': 7, 'south': 7, 'north': 7}, 'j2': {'east': 9, 'south': 8, 'north': 8},
                        'j3': {'east': 8, 'south': 7, 'north': 7}, 'k': {'east': 15, 'south': 15, 'north': 15},
                        'hat': ('j3', {'east': 2, 'south': 1, 'north': 2}), 'dam': ('j1', {'east': (2, 14), 'south': (2, 14), 'north': (2, 14)})}
+# Mộc cung nam làm lại 17/12 (tools/cung_nhin.py): mặt nhìn dọc theo mũi tên ở cả J JJ JJJ K; JJJ nhìn xuống không còn chĩa tên ngang; K ngửa đầu nhìn trời
+for _d, _m in (('j1', 'j_nhin'), ('j2', 'jj_nhin'), ('j3', 'jjj_nhin'), ('k', 'k_nhin')):
+    for _h in ('east', 'south', 'north'):
+        for _n in ('moc_cung', 'moc_cung_nu'):
+            _p = f'{G}{_n}/{_m}/sach/{_h}'
+            if os.path.isdir(_p): GHEP[(_n, _d, _h)] = [(_m, list(range(len(os.listdir(_p)))))]
+TRUNG['moc_cung'] = {'j1': {'east': 2, 'south': 2, 'north': 2}, 'j2': {'east': 2, 'south': 2, 'north': 2},
+                     'j3': {'east': 9, 'south': 7, 'north': 10}, 'k': {'east': 7, 'south': 6, 'north': 9},
+                     'hat': ('j2', {'east': 0, 'south': 0, 'north': 0}), 'dam': ('j1', {'east': (0, 9), 'south': (0, 9), 'north': (0, 9)})}
+TRUNG['moc_cung_nu'] = {**TRUNG['moc_cung'], 'j3': {'east': 9, 'south': 6, 'north': 10}, 'k': {'east': 8, 'south': 6, 'north': 5}}      # cung nữ: cùng cách làm, nhìn thẳng cầm cung ngang
+NGUC = {}      # bắn thẳng về phía người xem: chớp nằm ở mấy phần chiều cao người (mặc định 0.45, cung nam mới hạ xuống ngực cho khỏi che mặt)
+NGUC['moc_cung'] = NGUC['moc_cung_nu'] = 0.62
+CHOP['moc_cung'] = CHOP['moc_cung_nu'] = {'k': {'east': 'cheo', 'south': 'up', 'north': 'up'}}
 # nhịp khung riêng (đòn gảy đàn dài hơn nhịp chém thường)
 GIO_RIENG = {('tho_dan_nam', 'k'): [0.06, 0.05, 0.05] + [0.045] * 12 + [0.07, 0.08, 0.09, 0.1, 0.09, 0.08, 0.08, 0.08]}
 GIO_RIENG[('tho_dan_nu', 'k')] = GIO_RIENG[('tho_dan_nam', 'k')]
+from don_riu_nam_gio import GIO as _GR
+for _d in ('j1', 'j2', 'j3'): GIO_RIENG[('tho_riu', _d)] = _GR[_d]
+GIO_RIENG[('tho_riu', 'hat')], GIO_RIENG[('tho_riu', 'dam')] = _GR['j2'][4:], _GR['j1'][3:15]
 # ô riêng (cỡ ô, chân x, chân y); game dời hình theo hằng O_LECH = (chân y - cỡ/2) - 37 ghi trong combo .gd
-O_RIENG = {'thuy_truong_nu': (172, 86, 150), 'thuy_quat': (180, 90, 164), 'thuy_quat_nam': (180, 90, 150), 'hoa_dai_dao': (264, 132, 200), 'hoa_dai_dao_nu': (264, 132, 200), 'tho_dan_nam': (192, 96, 144), 'tho_dan_nu': (172, 86, 140)}
+O_RIENG = {'thuy_truong_nu': (172, 86, 150), 'thuy_quat': (180, 90, 164), 'thuy_quat_nam': (180, 90, 150), 'hoa_dai_dao': (264, 132, 200), 'hoa_dai_dao_nu': (264, 132, 200), 'tho_dan_nam': (192, 96, 144), 'tho_dan_nu': (172, 86, 140), 'tho_riu': (264, 132, 200)}
 
 
 def khung(nv, don, h):
@@ -197,13 +214,14 @@ def gio(n, tr, vung=0.045):
 VC = 240; VD = (VC - CW) // 2      # ô lớp hiệu ứng 240, cùng tâm với ô nhân vật 150
 
 
-def mui(t, huong):
+def mui(t, huong, nguc=0.45):
     """Đầu mũi tên trong ô đã đặt: điểm xa nhất theo hướng bắn (giữa ngực nếu bắn thẳng về phía người xem)."""
     a = np.array(t)[..., 3] > 127; ys, xs = np.nonzero(a)
     if huong == 'left': k = xs.argmin(); return int(xs[k]) + 3, int(ys[k])
     if huong == 'right': k = xs.argmax(); return min(int(xs[k]) - 20, VC - VD - 100), int(ys[k])     # lùi về cung: vòng sáng trôi sang phải không bị cắt mép ô
+    if huong == 'cheo': k = (xs + ys).argmin(); return int(xs[k]) + 3, int(ys[k]) + 2      # tên chĩa chéo lên trái
     if huong == 'up': k = ys.argmin(); return int(xs[k]), int(ys[k]) + 3
-    return int(round(xs.mean())), int(ys.min() + 0.45 * (ys.max() - ys.min()))
+    return int(round(xs.mean())), int(ys.min() + nguc * (ys.max() - ys.min()))
 
 
 def chop(nv, V, j, don, h, o_hang, tr, COT):
@@ -212,7 +230,7 @@ def chop(nv, V, j, don, h, o_hang, tr, COT):
     mac = {'east': 'left', 'south': 'down', 'north': 'up'}[h]
     huong = CHOP[nv].get(goc, {}).get(h, mac)
     if huong == 'right' and h == 'east': huong = 'left'
-    mx, my = mui(o_hang[max(tr - 1, 0)], huong)
+    mx, my = mui(o_hang[max(tr - 1, 0)], huong, NGUC.get(nv, 0.45))
     co = [False] * len(o_hang)
     for t in range(len(o_hang)):
         s_ = 6 + t - tr
@@ -220,6 +238,7 @@ def chop(nv, V, j, don, h, o_hang, tr, COT):
         f = Image.open(f'{G}{nv}/chop/cu_{s_:02d}.png').convert('RGBA')
         L = Image.new('RGBA', (2 * VC, 2 * VC)); L.paste(f, (VC - 91, VC - 130), f)     # tâm chớp ở giữa
         if huong == 'right': L = ImageOps.mirror(L)
+        elif huong == 'cheo': L = L.rotate(-40, Image.NEAREST)
         elif huong == 'up': L = L.rotate(-90, Image.NEAREST)
         elif huong == 'down': L = L.rotate(90, Image.NEAREST)
         x, y = mx + VD - VC, my + VD - VC
@@ -230,7 +249,7 @@ def chop(nv, V, j, don, h, o_hang, tr, COT):
 
 # Dời thêm (ngang, dọc) để khung đầu của đòn đứng trùng chỗ lúc đứng yên: điểm chân tự dò hay bị vũ khí chúc xuống đất kéo lệch
 # (Kim kiếm nữ nhảy 22 điểm ảnh và bị nhấc khỏi đất). Đo bằng tools/soat_chan.py + xem phóng to.
-LECH = {'kim_giao': {'east': (5, 0)}, 'kim_kiem': {'south': (-22, 7)}, 'kim_kiem_nam': {'north': (-8, 0)},
+LECH = {'kim_giao': {'east': (5, 0)}, 'moc_cung': {'east': (-3, 0)}, 'kim_kiem': {'south': (-22, 7)}, 'kim_kiem_nam': {'north': (-8, 0)},
         'moc_cung_nu': {'east': (6, 0), 'south': (8, 0), 'north': (6, 0)},
         'hoa_dai_dao': {'east': (10, 1), 'north': (-9, -1)}, 'hoa_dai_dao_nu': {'east': (10, 0)},
         'hoa_tieu4': {'east': (-7, 4), 'south': (-5, 3), 'north': (5, 1)},
@@ -258,8 +277,9 @@ def lam(nv):
     cu = Image.open(f'chien_dau/{nv}_combo.png').convert('RGBA')
     C = Image.new('RGBA', (COT * CW, 20 * CW))
     if NGA.get(nv):     # hàng 18: trúng đòn, trúng đòn, quỵ, nằm (gen hướng ngang, lật sang trái)
-        g0 = ImageOps.mirror(khung(nv, 'j1', 'east')[0]); cx, cy = chan(g0)
-        lx, ly = LECH.get(nv, {}).get('east', (0, 0))
+        goc_cu = nv in ('moc_cung', 'moc_cung_nu')      # khung trúng đòn/ngã vẽ cùng cỡ với j1 cũ, không phải j_nhin: lấy mốc chân của j1 cũ
+        g0 = ImageOps.mirror((khung_tho if goc_cu else khung)(nv, 'k' if nv == 'tho_riu' else 'j1', 'east')[0]); cx, cy = chan(g0)
+        lx, ly = (0, 0) if nv == 'moc_cung' else LECH.get(nv, {}).get('east', (0, 0))
         for i, (don, k) in enumerate(NGA[nv]):
             im = Image.open(f'{G}{nv}/{don}/lan{lan(nv, don)}/east/{k:02d}.png').convert('RGBA')
             x = np.array(im).astype(int); xanh = (x[..., 3] > 0) & (x[..., 2] > x[..., 0] + 40) & (x[..., 1] > x[..., 0] + 20)
@@ -288,7 +308,7 @@ def lam(nv):
             o = D.crop((i * 4 * od, hang_di * od, (i * 4 + 1) * od, (hang_di + 1) * od))
             t = Image.new('RGBA', (CW, CW)); t.paste(o, (CX - od // 2, CY - od // 2 - 32), o)
             C.alpha_composite(t, ((hh * 4 + i) * CW, 19 * CW))
-    cat = 0; DON = []; V = Image.new('RGBA', (COT * VC, 18 * VC)) if nv in CHOP else None
+    cat = 0; DON = []; V = Image.new('RGBA', (COT * VC, 18 * VC)) if nv in CHOP or os.path.isdir(f'{G}{nv}/j1/vet') else None
     for j, (don, h, fs, tr) in enumerate(hang):
         lat = h == 'east'
         nguon = {'hat': T['hat'][0], 'dam': T['dam'][0]}.get(don, don)     # mốc chân = khung đầu của chính đòn đó (mỗi lần gen có khung ảnh cỡ khác)
@@ -306,6 +326,11 @@ def lam(nv):
             C.alpha_composite(t, (i * CW, j * CW))
         n = len(fs); assert tr < n - 3, (don, h, tr, n)
         co = chop(nv, V, j, don, h, o_hang, tr, COT) if nv in CHOP else [False] * n
+        if V is not None and os.path.isdir(f'{G}{nv}/{nguon}/vet/{h}'):      # vệt đã vẽ sẵn ô 240, chân (120,157)
+            a_ = {'hat': T['hat'][1][h], 'dam': T['dam'][1][h][0] if don == 'dam' else 0}.get(don, 0)
+            for i in range(n):
+                q_ = f'{G}{nv}/{nguon}/vet/{h}/{a_ + i:02d}.png'; v_ = Image.open(q_).convert('RGBA') if os.path.exists(q_) else None
+                if v_ is not None and v_.getbbox(): co[i] = True; V.alpha_composite(ImageOps.mirror(v_) if lat else v_, (i * VC, j * VC))
         DON.append('\t{gio = %s, vet = %s, truoc = true, trung = %d, gong = [0, 1], vao_gong = %d, vao_phan = 0},'
                    % (GIO_RIENG.get((nv, don)) or gio(n, tr), str(co).lower(), tr, min(1, tr - 1)))
     print(nv, 'pixel bị cắt', cat, 'COT', COT)

@@ -175,7 +175,7 @@ func _quet() -> void:
 			continue
 		da_trung[q] = true
 		if q.trung_don(sat * randf_range(0.9, 1.15), huong * 9.0, true):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 			tran.rung(0.25)
 		tran.no(q.position + Vector3(0, 0.9, 0), 0.9, MAU)
 

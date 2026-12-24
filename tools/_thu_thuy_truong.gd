@@ -28,7 +28,7 @@ func _physics_process(_d: float) -> bool:
 	if t > 8 and is_instance_valid(q):
 		q.mau = 5000.0
 		if t in [15, 120, 400, 560]: q.position = nv.position + V[h]
-	nv.kiem_khi = 999.0; nv.mau = 100.0; nv.bat_tu = 1.0
+	nv.noi_luc_toi_da = 999.0; nv.noi_luc = 999.0; nv.mau = 100.0; nv.bat_tu = 1.0
 	for b in [20, 34, 52, 130, 175, 560, 574]:
 		if t == b: phim(KEY_J, true)
 		if t == b + 1: phim(KEY_J, false)

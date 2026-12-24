@@ -10,14 +10,12 @@ extends CharacterBody3D
 @export var gioi_han_max := Vector2(17, 12)
 @export_group("Đánh nhau")
 @export var mau_toi_da := 100.0
-@export var kiem_khi_toi_da := 100.0
-@export var kiem_khi_dau := 25.0      # có sẵn lúc vào trận
 @export var sat_thuong := 12.0
 @export var tam_chem := 2.8
 @export var sat_thuong_chieu := 40.0
-@export var kiem_khi_chieu := 25.0
-@export var kiem_khi_chem := 4.0      # mỗi con trúng đòn 1, 2 (đòn 3 gấp đôi)
-@export var kiem_khi_ne := 20.0       # né hoàn hảo
+@export var noi_luc_k := 25.0         # nội lực tốn mỗi lần tung chiêu K
+@export var noi_luc_chem := 2.0       # nội lực hồi mỗi con trúng đòn 1, 2 (đòn 3 gấp đôi)
+@export var noi_luc_ne := 10.0        # nội lực hồi khi né hoàn hảo
 @export var noi_luc_toi_da := 100.0
 @export var noi_luc_hoi := 5.0        # nội lực tự hồi mỗi giây
 @export var cho_chieu := 1.2
@@ -114,11 +112,16 @@ var day := Vector3.ZERO   # bị đẩy lùi
 var bat_tu := 0.0
 var nhay := 0.0           # còn nhấp nháy bao lâu
 var mau := 100.0
-var kiem_khi := 0.0
 var hoi_chieu := 0.0
 var noi_luc := 100.0
 var hoi_kn := {}            # bộ hình -> giây hồi còn lại của 5 chiêu (đổi nhân vật không làm mới chiêu)
+var ho_menh: Node3D         # áo Niết Bàn (chiêu 3 đao nữ) đang khoác: gục là tái sinh
+var buff: Node3D            # rìu nam đang có Thiên Địa Quy Nhất (chien_dau/chieu_riu_nam.gd): né, chí mạng
+var he_toc := 1.0           # đi, chạy nhanh gấp mấy
+var he_danh := 1.0          # ra đòn thường nhanh gấp mấy
+var bac := false            # đang dùng bộ hình tóc bạc (<tấm>_bac.png)
 var chieu_nay: Node3D       # chiêu 1-5 đang ra (chien_dau/chieu_<nv>.gd)
+var cao_kn := 0.0           # độ cao hình của chiêu 1-5 lúc đứng đất
 var ten_dang := "combo"     # tấm hình đòn đang gắn trên hinh_danh
 var hoi_luot := 0.0
 var cho_dau := Vector3.ZERO
@@ -162,7 +165,6 @@ func _ready() -> void:
 	add_to_group("nhan_vat")
 	cho_dau = position
 	mau = mau_toi_da
-	kiem_khi = kiem_khi_dau
 	noi_luc = noi_luc_toi_da
 	# Ô 150x150, chân ở (75, 112): cao 1.716 thì chân trùng với hình đi.
 	hinh_danh = DUNG_HINH.tao("combo", 1, 1, true)
@@ -194,8 +196,21 @@ func _ready() -> void:
 
 
 ## Cắt ảnh thành 9 animation: dung_len, dung_xuong, dung_trai, di_len, ...
+var san_kn: Array = []      # hình của 5 chiêu 1-5, nạp sẵn ở luồng phụ để lần ra chiêu đầu không khựng
+
+
 func _nap_hinh(ten_bo: String) -> void:
 	bo_hinh = ten_bo
+	bac = false
+	for d in san_kn:      # nhận hình của bộ trước rồi thả ra
+		ResourceLoader.load_threaded_get(d)
+	san_kn.clear()
+	if KN.BO.has(ten_bo) and DisplayServer.get_name() != "headless":
+		var tam = KN.BO[ten_bo].ra.TAM      # bộ thường: bảng tên tấm -> (cột, hàng); côn nam / côn nữ: mảng tên tấm
+		for ten in (tam.keys() if tam is Dictionary else tam) + range(1, 6).map(func(i: int) -> String: return "%s_kn%d" % [ten_bo, i]):
+			var d := "res://chien_dau/%s.png" % ten
+			if ResourceLoader.load_threaded_request(d) == OK:
+				san_kn.append(d)
 	var anh: Texture2D = load(BO_HINH[ten_bo][0])
 	# Ô vuông, 9 hàng. Ô 72 (chân ở 36,68) hoặc ô to hơn với chân cách tâm ô đúng 32 pixel (ô 112: chân ở 56,88).
 	var o: int = anh.get_height() / 9
@@ -263,10 +278,22 @@ func _gan_tam(ten: String, cot: int, hang: int, cao_chan := INF) -> void:
 	hinh_danh.texture = anh
 	hinh_danh.hframes = cot
 	hinh_danh.vframes = hang
-	vl_danh.set_shader_parameter("anh", anh)
+	vl_danh.set_shader_parameter("anh", _tam_bac("res://chien_dau/" + ten))
 	vl_danh.set_shader_parameter("khoi", load("res://chien_dau/%s_khoi.png" % ten))
 	# Ô đòn đánh to hơn 150 (O_LECH điểm ảnh) thì nâng tâm hình lên cho chân vẫn chạm đất
 	hinh_danh.position.y = (1.716 + cb.get("O_LECH", 0) * 0.04375 if cao_chan == INF else 0.0975 + cao_chan * 0.04375) * co_nguoi
+
+
+## Tấm hình của lúc này: đang tóc bạc mà tấm ấy có bản bạc thì dùng bản bạc.
+func _tam_bac(p: String) -> Texture2D:
+	return load(p + ("_bac.png" if bac and ResourceLoader.exists(p + "_bac.png") else ".png"))
+
+
+## Đổi cả bộ hình sang tóc bạc hoặc trở lại (hai bộ xếp ô y hệt nhau nên chỉ cần đổi ảnh trong vật liệu).
+func doi_bac(bat: bool) -> void:
+	bac = bat
+	hinh.material_override.set_shader_parameter("anh", _tam_bac(String(BO_HINH[bo_hinh][0]).trim_suffix(".png")))
+	vl_danh.set_shader_parameter("anh", _tam_bac("res://chien_dau/" + ten_dang))
 
 
 var _giu_anh := []          # giữ sẵn tấm chiêu 1-5 trong bộ nhớ, bấm lần đầu khỏi khựng
@@ -414,7 +441,7 @@ func _physics_process(delta: float) -> void:
 	hinh.visible = not cuoi and (nhay <= 0.0 or trang_thai != THUONG or int(nhay * 16.0) % 2 == 0)
 	if cuoi:
 		hinh_ngua.material_override.set_shader_parameter("lat", -1.0 if hinh_ngua.flip_h else 1.0)
-	hinh_danh.visible = trang_thai != THUONG
+	hinh_danh.visible = trang_thai != THUONG and not (trang_thai == KY_NANG and is_instance_valid(chieu_nay) and chieu_nay.an)
 	hinh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if trang_thai == THUONG \
 		else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
@@ -479,11 +506,11 @@ func _nhan_lenh(d: Vector2) -> void:
 		if hoi_chieu > 0.0:
 			return
 		cho_bam = ""
-		if kiem_khi < kiem_khi_chieu:
-			tran.hien_so(position, "Thiếu kiếm khí", Color(0.5, 0.85, 1.0), 0.8)
+		if noi_luc < noi_luc_k:
+			tran.hien_so(position, "Thiếu nội lực", Color(0.5, 0.75, 1.0), 0.8)
 			return
 		_ngam(d, 11.0 if ban_xa else 7.5)
-		kiem_khi -= kiem_khi_chieu
+		noi_luc -= noi_luc_k
 		hoi_chieu = cho_chieu
 		_doi(CHIEU)
 		khung = 0
@@ -514,8 +541,7 @@ func _ra_ky_nang(so: int, d: Vector2) -> void:
 	_doi(KY_NANG)
 	don = 0
 	gio_noi = 0.0
-	var k: Dictionary = bo.khung.CHIEU[so]
-	_gan_tam("%s_kn%d" % [bo_hinh, so + 1], k.cot, k.mot * 3, k.chan - k.cao * 0.5)
+	_gan_tam_kn(so)
 	chieu_nay = bo.ra.new()
 	chieu_nay.tran = tran
 	chieu_nay.nguoi = self
@@ -528,9 +554,31 @@ func _ra_ky_nang(so: int, d: Vector2) -> void:
 	_khung_kn()
 
 
+func _gan_tam_kn(so: int) -> void:
+	var k: Dictionary = KN.BO[bo_hinh].khung.CHIEU[so]
+	_gan_tam("%s_kn%d" % [bo_hinh, so + 1], k.cot, k.mot * 3, k.chan - k.cao * 0.5)
+	cao_kn = hinh_danh.position.y
+
+
+## Vào lại một chiêu đã ra từ trước (Niết Bàn: gục xuống rồi tái sinh).
+func vao_lai_chieu(c: Node3D) -> void:
+	if cuoi:
+		xuong_ngua()
+	van = Vector3.ZERO
+	day = Vector3.ZERO
+	_doi(KY_NANG)
+	don = 0
+	gio_noi = 0.0
+	cho_bam = ""
+	_gan_tam_kn(c.so)
+	chieu_nay = c
+	_khung_kn()
+
+
 func _khung_kn() -> void:
 	var k: Dictionary = KN.BO[bo_hinh].khung.CHIEU[chieu_nay.so]
 	hinh_danh.frame = THE[huong] * int(k.mot) * int(k.cot) + chieu_nay.khung
+	hinh_danh.position.y = cao_kn + chieu_nay.cao
 	hinh_danh.flip_h = hinh.flip_h
 	vl_danh.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 
@@ -538,7 +586,7 @@ func _khung_kn() -> void:
 ## Đang ra chiêu 1-5: khung hình và quãng lướt do nút chiêu quyết; đòn đã chạm xong thì bấm đi là đi luôn.
 func _ky_nang(d: Vector2) -> void:
 	if not is_instance_valid(chieu_nay) or chieu_nay.xong or (chieu_nay.roi and d != Vector2.ZERO):
-		_de_bong(0.18, 0.25, VANG)
+		_de_bong(0.18, 0.25, chieu_nay.mau_sang if is_instance_valid(chieu_nay) else VANG)
 		_doi(THUONG)
 		return
 	van = chieu_nay.van
@@ -579,7 +627,7 @@ func _ne_hoan_hao(q: Node3D) -> void:
 	phan_cong = gio_phan_cong
 	bat_tu = maxf(bat_tu, tran.GIO_CHAM)
 	hoi_luot = minf(hoi_luot, 0.35)
-	kiem_khi = minf(kiem_khi + kiem_khi_ne, kiem_khi_toi_da)
+	hoi_noi_luc(noi_luc_ne)
 	dung = 0.06
 	tran.lam_cham()
 	tran.vong_phep(position, 2.8, 0.6)
@@ -614,8 +662,8 @@ func sap_hat() -> bool:
 	return don == 1 and la_tha == 0 and (trang_thai == CHEM or (trang_thai == THUONG and gio_noi > 0.0))
 
 
-func them_kiem_khi(luong: float) -> void:
-	kiem_khi = minf(kiem_khi + luong, kiem_khi_toi_da)
+func hoi_noi_luc(luong: float) -> void:
+	noi_luc = minf(noi_luc + luong, noi_luc_toi_da)
 
 
 ## Chém xong mà vẫn giữ J thì chuyển sang gồng.
@@ -704,7 +752,7 @@ func _dam(delta: float) -> void:
 				continue
 			da_dam[q] = true
 			if q.trung_don(sat_thuong * nhan_dam * randf_range(0.9, 1.15), ngam * 3.0, false):
-				them_kiem_khi(kiem_khi_chem)
+				hoi_noi_luc(noi_luc_chem)
 				tran.rung(0.15)
 				dung = 0.03
 	if is_instance_valid(vet_dam):
@@ -744,7 +792,7 @@ func _thuong(d: Vector2, delta: float) -> void:
 		_cuoi(d, delta)
 		return
 	var chay := Input.is_physical_key_pressed(KEY_SHIFT)
-	var van_muon := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di)
+	var van_muon := Vector3(d.x, 0, d.y) * (toc_do_chay if chay else toc_do_di) * he_toc
 	# Tăng tốc, phanh và đổi hướng trong khoảng 0,1 giây
 	van = van.move_toward(van_muon, (65.0 if d != Vector2.ZERO else 45.0) * delta)
 	if d != Vector2.ZERO:
@@ -798,6 +846,7 @@ func _hang_don() -> int:
 
 
 func _chem(delta: float) -> void:
+	dong_ho += delta * (he_danh - 1.0)
 	var dn := _don_nay()
 	if la_phan and khung < dn.trung:
 		_ap_sat(dn, delta)
@@ -896,6 +945,8 @@ func _chem_trung() -> void:
 				_ban_cung(n, bo, hat)
 		return
 	var sat := sat_thuong * (nhan_phan_cong if la_phan else 2.0 if bo else nhan_hat if hat else 1.0)
+	var chi: float = buff.chi_mang(don) if is_instance_valid(buff) else 1.0
+	sat *= chi
 	if bo and cb.has("SEN"):
 		_goi_sen(n, sat)
 		return
@@ -913,6 +964,7 @@ func _chem_trung() -> void:
 		tran.rung(0.22)
 	var vong: float = cb.get("QUET_VONG", 0.0) if don == 1 and not la_phan else 0.0     # đòn quét tròn quanh người
 	var trung := 0
+	var cho_chi := Vector3.ZERO
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
 		var v := q.position - position
 		v.y = 0.0
@@ -928,16 +980,19 @@ func _chem_trung() -> void:
 			continue
 		if q.trung_don(sat * randf_range(0.85, 1.2), (v.normalized() if vong > 0.0 and xa > 0.1 else (n + v.normalized()).normalized()) * (17.0 if la_phan else 14.0 if bo else 2.0 if hat else 7.0), bo or hat):
 			trung += 1
+			cho_chi += q.position
 			if hat:
 				q.hat_tung(8.5)
 	if trung > 0:
-		# Chém trúng mới có kiếm khí, trúng nhiều con được nhiều hơn (tối đa tính 3 con)
-		them_kiem_khi(kiem_khi_chem * (2.0 if bo else 1.0) * mini(trung, 3))
+		# Chém trúng hồi nội lực, trúng nhiều con được nhiều hơn (tối đa tính 3 con)
+		hoi_noi_luc(noi_luc_chem * (2.0 if bo else 1.0) * mini(trung, 3))
 		if la_phan:
 			tran.het_cham()
 			tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
 		tran.rung(0.5 if la_phan else 0.32 if bo else 0.22 if hat else 0.1)
-		dung = 0.12 if la_phan else 0.07 if bo or hat else 0.035  # chỉ người và quái khựng, cảnh vẫn trôi
+		if chi > 1.0:
+			buff.vet_chi_mang(cho_chi / trung)
+		dung = 0.12 if la_phan or chi > 1.0 else 0.07 if bo or hat else 0.035  # chỉ người và quái khựng, cảnh vẫn trôi
 
 
 ## JJJ Thủy quạt nữ: áp quạt xuống đất thì sen nước nở dưới chân con quái đang nhắm (phản công cũng vậy, nở tức thì).
@@ -972,7 +1027,7 @@ func _bo_nut_dat(n: Vector3, sat: float) -> void:
 		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
 	var trung: int = tran.nut_dat(cho, position + n * 2.0, position.z, sat, la_phan)
 	if trung > 0:
-		them_kiem_khi(kiem_khi_chem * 2.0 * mini(trung, 3))
+		hoi_noi_luc(noi_luc_chem * 2.0 * mini(trung, 3))
 		dung = 0.12 if la_phan else 0.07
 
 
@@ -1314,9 +1369,18 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 	if trang_thai == LUOT and not da_ne and ai != null:
 		_ne_hoan_hao(ai)
 		return false
-	if bat_tu > 0.0 or trang_thai == CHET or (trang_thai == KY_NANG and is_instance_valid(chieu_nay) and chieu_nay.mien):
+	if trang_thai == KY_NANG and is_instance_valid(chieu_nay) and chieu_nay.mien:
+		chieu_nay.do_don(ai)
+		return false
+	if bat_tu > 0.0 or trang_thai == CHET:
+		return false
+	if is_instance_valid(buff) and buff.ne(ai):
 		return false
 	mau = maxf(mau - luong, 0.0)
+	if mau <= 0.0 and is_instance_valid(ho_menh) and ho_menh.do_chet():
+		tran.hien_so(position, str(roundi(luong)), Color(1.0, 0.35, 0.3), 1.0)
+		tran.rung(0.3)
+		return true
 	if cuoi:
 		xuong_ngua()
 	var giu_chieu := trang_thai == KY_NANG and mau > 0.0      # đang ra chiêu 1-5: mất máu nhưng không bị ngắt
@@ -1350,7 +1414,6 @@ func _chet() -> void:
 		position = cho_dau
 		reset_physics_interpolation()
 		mau = mau_toi_da
-		kiem_khi = kiem_khi_dau
 		noi_luc = noi_luc_toi_da
 		bat_tu = 2.0
 		nhay = 2.0
@@ -1360,10 +1423,12 @@ func _chet() -> void:
 
 
 func _doi(tt: int) -> void:
-	# Chiêu K bị ngắt (lướt, trúng đòn) trước khi kịp ra gì thì trả lại kiếm khí và hồi chiêu
+	# Chiêu K bị ngắt (lướt, trúng đòn) trước khi kịp ra gì thì trả lại nội lực và hồi chiêu
 	if trang_thai == CHIEU and tt != CHIEU and not da_trung and so_ao == 0:
-		them_kiem_khi(kiem_khi_chieu)
+		hoi_noi_luc(noi_luc_k)
 		hoi_chieu = 0.0
+	if trang_thai == KY_NANG:
+		vl_danh.set_shader_parameter("nguoc", 0.0)
 	if trang_thai == KY_NANG and tt != KY_NANG:
 		_gan_tam(ten_combo, cb.COT, cb.HANG)
 	trang_thai = tt

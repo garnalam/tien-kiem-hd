@@ -445,7 +445,7 @@ func cot_nuoc(cho: Vector3, sat_thuong: float, _da_trung := {}) -> void:
 		if v.length() < 2.6 and q.con_song():
 			var huong: Vector3 = v.normalized() if v.length() > 0.2 else nguoi.nhin()
 			if q.trung_don(sat_thuong * randf_range(0.9, 1.15), huong * 11.0, true):
-				nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+				nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 
 
 ## Phi tiêu 4 cánh bay như boomerang (chien_dau/tieu4_bay.gd). kieu: các biến của nó (kieu, xa, gio_di, gio_xoay,
@@ -519,7 +519,7 @@ func _dot_lua(q: Node3D, cho_lau: float, sat_thuong: float, h: Vector3) -> void:
 		return
 	no(q.position + Vector3(0, 0.8, -0.2), 1.0, mau_no("hoa"))
 	if q.trung_don(sat_thuong * randf_range(0.9, 1.15), h * 10.0, true):
-		nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+		nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 		q.hat_tung(7.0)
 
 
@@ -648,7 +648,7 @@ func dam_vung(cho: Vector3, huong: Vector3, dai: float, rong: float, sat: float)
 			continue
 		no_vang(q.position + Vector3(randf_range(-0.3, 0.3), randf_range(0.5, 1.1), -0.2), 0.45)
 		if q.trung_don(sat * randf_range(0.9, 1.1), h * 1.5):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.25)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 0.25)
 
 
 ## Nhát cuối Bách Điểm Thương: cây giáo vàng khổng lồ bay thẳng, xuyên cả hàng quái, đánh ngã, hết tầm nổ vàng.
@@ -736,7 +736,7 @@ func _pha_lam_no(cho: Vector3, sat: float) -> void:
 		if not q.con_song() or v.length() > 2.6:
 			continue
 		if q.trung_don(sat * randf_range(0.95, 1.1), v.normalized() * 1.5 if v.length() > 0.1 else Vector3.ZERO, true):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 		if q.con_song():
 			q.troi_chan(2.2)
 			day_leo(q, 2.2)
@@ -795,7 +795,7 @@ func _moc_linh_trung(q: Node3D, v: Vector3, sat: float) -> void:
 	if not is_instance_valid(q) or not q.con_song():
 		return
 	if q.trung_don(sat * randf_range(0.95, 1.1), v.normalized() * 2.0 if v.length() > 0.1 else Vector3.ZERO, true):
-		nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+		nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 	q.hat_tung(10.0)
 
 
@@ -831,7 +831,7 @@ func nen_truong(chan: Vector3, cho: Vector3, sat: float) -> void:
 		if q.trung_don(sat * randf_range(0.9, 1.15), v.normalized() * 8.0 if v.length() > 0.2 else Vector3.ZERO, true):
 			trung += 1
 	if trung > 0:
-		nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 2.0 * mini(trung, 3))
+		nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 2.0 * mini(trung, 3))
 
 
 ## JJJ Thủy quạt nữ: nụ sen nước nhú lên, bung thành đoá lớn hất ngã cả vùng rồi đổ xuống thành gợn nước
@@ -863,7 +863,7 @@ func sen_nuoc(cho: Vector3, sat: float, gap := false) -> void:
 		if q.trung_don(sat * randf_range(0.9, 1.15), v.normalized() * 8.0 if v.length() > 0.2 else Vector3.ZERO, true):
 			trung += 1
 	if trung > 0:
-		nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 2.0 * mini(trung, 3))
+		nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 2.0 * mini(trung, 3))
 
 
 ## JJJ Hỏa đại đao nam: đất nứt hình sao, cột lửa phụt lên rồi xoè ra cháy dọc vết nứt
@@ -1039,5 +1039,5 @@ func _coc_trung(q: Node3D, sat: float, h: Vector3) -> void:
 		return
 	no(q.position + Vector3(0, 0.8, -0.2), 0.9, mau_no("tho"))
 	if q.trung_don(sat * randf_range(0.95, 1.15), h * 4.0, true):
-		nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+		nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 		q.hat_tung(9.0)

@@ -5,7 +5,8 @@ const NV := ["kim_giao", "kim_giao_nu", "kim_kiem", "kim_kiem_nam", "moc_cung", 
 	"tho_dan_nam", "tho_dan_nu", "tho_riu", "tho_riu_nu"]
 const HUONG := ["trai", "xuong", "len"]
 var t := 0
-var i := 0
+var i := int(OS.get_environment("TU"))      # chia phần chạy song song: TU = lượt đầu, DEN = lượt dừng (bỏ trống: cả 60 lượt)
+var den := int(OS.get_environment("DEN")) if OS.get_environment("DEN") != "" else 60
 var hang := {}
 var tieu := {}
 func phim(k: Key, bam: bool) -> void:
@@ -22,7 +23,7 @@ func _physics_process(_d: float) -> bool:
 	var ten: String = NV[i / 3]
 	if t == 5:
 		nv._nap_hinh(ten); nv.huong = HUONG[i % 3]; nv.hoi_chieu = 0.0
-	nv.kiem_khi = 999.0
+	nv.noi_luc_toi_da = 999.0; nv.noi_luc = 999.0
 	nv.mau = maxf(nv.mau, 50.0)
 	for b in [20, 50, 80, 420, 450]:
 		if t == b: phim(KEY_J, true)
@@ -39,5 +40,5 @@ func _physics_process(_d: float) -> bool:
 	if t > 690:
 		print("KQ ", ten, " ", HUONG[i % 3], " hang:cot ", hang, " ", tieu.keys())
 		hang = {}; tieu = {}; t = 0; i += 1
-		if i >= NV.size() * 3: return true
+		if i >= den: return true
 	return false

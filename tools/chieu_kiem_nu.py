@@ -38,8 +38,8 @@ def lam(don):
     for h, (l, ks) in BO[don].items():
         q = f'{D}lan{RA}/{h}/'; os.makedirs(q, exist_ok=True); [os.remove(q + f) for f in os.listdir(q)]
         for n, k in enumerate(ks):
-            lk, k = k if isinstance(k, tuple) else (l, k)      # (lần, khung) = mượn khung của lần khác
-            im = Image.open(f'{D}lan{lk}/{h}/{k:02d}.png').convert('RGBA')
+            dk, lk, k = (don, l, k) if isinstance(k, int) else (don, *k) if len(k) == 2 else k      # (lần, khung) hoặc (đòn, lần, khung) = mượn khung chỗ khác
+            im = Image.open(f'{G}{dk}/lan{lk}/{h}/{k:02d}.png').convert('RGBA')
             if n == 0: co = im.size
             if im.size != co: W = Image.new('RGBA', co); W.paste(im, ((co[0] - im.width) // 2, (co[1] - im.height) // 2)); im = W      # hai lần khác cỡ khung: canh giữa cho khớp chỗ chân
             a = np.array(im); lb, s = nd.label(a[..., 3] > 0, T8); sz = nd.sum(lb > 0, lb, range(1, s + 1))

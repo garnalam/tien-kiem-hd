@@ -72,4 +72,4 @@ func _quet(ban_kinh: float) -> void:
 			continue
 		da_trung[q] = true
 		if q.trung_don(sat * randf_range(0.9, 1.15), huong * 8.0, true) and da_trung.size() <= 3:
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 2.0)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 2.0)

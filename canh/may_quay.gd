@@ -13,6 +13,8 @@ extends Camera3D
 const MUC_NHIN := [["Gần", 0.75], ["Vừa", 1.0], ["Xa", 1.4]]
 var lech: Vector3
 var ngo := Vector3.ZERO
+var ngo_chieu := Vector3.ZERO      # chiêu đánh xa kéo máy quay ngó theo (m)
+var ngo_chieu_nay := Vector3.ZERO
 var muc := 1                # đang ở mức nhìn nào
 var ti_le := 1.0            # độ xa hiện tại, đổi từ từ cho mượt
 var nut := Button.new()
@@ -59,7 +61,8 @@ func _process(delta: float) -> void:
 	# Vị trí đã nội suy giữa hai nhịp vật lý, nên nhân vật không giật so với máy quay
 	var p := muc_tieu.get_global_transform_interpolated().origin
 	ngo = ngo.lerp(muc_tieu.velocity.limit_length(7.0) * ngo_truoc, 1.0 - exp(-3.0 * delta))
-	position = position.lerp(p + ngo + lech * ti_le, 1.0 - exp(-muot * delta))
+	ngo_chieu_nay = ngo_chieu_nay.lerp(ngo_chieu, 1.0 - exp(-3.0 * delta))
+	position = position.lerp(p + ngo + ngo_chieu_nay + lech * ti_le, 1.0 - exp(-muot * delta))
 	if vat_lieu:
 		vat_lieu.set_shader_parameter("nhan_vat", p)
 	for v in vat_lieu_phu:

@@ -31,7 +31,6 @@ var hop := {}
 var gio := 0.0
 var mau_tre := 100.0
 var mau_hien := 100.0
-var khi_hien := 0.0
 var luc_hien := 100.0      # nội lực
 var quai_tre := 1.0
 var quai_hien := 1.0
@@ -54,7 +53,7 @@ func _ready() -> void:
 	for n in ["o_mat", "bien_ten", "thanh_quai", "ban_do_nho", "bang_nhiem_vu", "bang_tin", "khay_chieu",
 			"bt_j_chem", "bt_k_kiem", "bt_l_luot", "bt_n_ngua", "bt_thuoc_do", "bt_thuoc_xanh"]:
 		tx[n] = load(D + n + ".png")
-	for n in ["thanh_mau", "thanh_noi_luc", "thanh_kiem_khi", "thanh_kinh_nghiem", "o_chieu"]:
+	for n in ["thanh_mau", "thanh_noi_luc", "thanh_kinh_nghiem", "o_chieu"]:
 		tx[n] = load(K + n + ".png")
 	hop.khay = _hop(tx.khay_chieu, 24, 24, 16, 16)
 	hop.quai = _hop(tx.thanh_quai, 46, 20, 0, 0)
@@ -86,7 +85,6 @@ func _ready() -> void:
 	_tin("[Hệ thống] Đã vào %s." % TEN_BAN_DO.get(ten_canh, "Kinh Thành"), Color(1.0, 0.85, 0.45))
 	mau_tre = nguoi.mau
 	mau_hien = nguoi.mau
-	khi_hien = nguoi.kiem_khi
 	hoi = preload("res://ui/hoi_thoai/hoi_thoai.gd").new()
 	hoi.nguoi = nguoi
 	hoi.hud = self
@@ -200,7 +198,6 @@ func _process(delta: float) -> void:
 	mau_hien = move_toward(mau_hien, nguoi.mau, maxf(absf(nguoi.mau - mau_hien) * 10.0, 30.0) * delta)
 	mau_tre = maxf(move_toward(mau_tre, nguoi.mau, 40.0 * delta), nguoi.mau)
 	luc_hien = lerpf(luc_hien, nguoi.noi_luc, 1.0 - exp(-12.0 * delta))
-	khi_hien = lerpf(khi_hien, nguoi.kiem_khi, 1.0 - exp(-12.0 * delta))
 	nhay_nv[0] = maxf(nhay_nv[0] - delta, 0.0)
 	nhay_nv[1] = maxf(nhay_nv[1] - delta, 0.0)
 	# yêu thú đang đánh
@@ -281,20 +278,6 @@ func _ve_tren_trai() -> void:
 	_chu(Vector2(110, 79), "%d / %d" % [ceili(nguoi.mau), tm], 13, Color.WHITE, 272)
 	_thanh(tx.thanh_noi_luc, Vector2(110, 84), Rect2(17, 5, 238, 9), luc_hien / nguoi.noi_luc_toi_da, luc_hien / nguoi.noi_luc_toi_da, 1.7)
 	_chu(Vector2(110, 99), "%d / %d" % [floori(nguoi.noi_luc), nguoi.noi_luc_toi_da], 13, Color.WHITE, 272)
-	# kiếm khí 4 ô: ô đầy sáng nhịp, ô dở mờ
-	var p := Vector2(110, 103)
-	draw_texture(tx.thanh_kiem_khi, p)
-	var o: int = roundi(nguoi.kiem_khi_toi_da / nguoi.kiem_khi_chieu)
-	var bien := [[15, 74], [77, 134], [137, 194], [197, 254]]
-	for i in mini(o, 4):
-		var t: float = clampf(khi_hien / nguoi.kiem_khi_chieu - i, 0.0, 1.0)
-		var r := Rect2(p.x + bien[i][0], p.y + 3, bien[i][1] - bien[i][0], 13)
-		var trong := Rect2(r.position.x + r.size.x * t, r.position.y, r.size.x * (1.0 - t), r.size.y)
-		draw_rect(trong, Color(0.16, 0.08, 0.06, 0.92))
-		if t >= 1.0:
-			draw_rect(r, Color(1, 0.95, 0.7, 0.12 + 0.12 * sin(gio * 5.0 + i)))
-		elif t > 0.0:
-			draw_rect(Rect2(r.position, Vector2(r.size.x * t, r.size.y)), Color(0.1, 0.05, 0.03, 0.35))
 	if nguoi.mau < nguoi.mau_toi_da * 0.3 and nguoi.mau > 0.0:
 		var a := 0.35 + 0.3 * sin(gio * 8.0)
 		draw_circle(Vector2(59.5, 61), 41, Color(1, 0.1, 0.1, a * 0.5), false, 4.0)
@@ -419,7 +402,7 @@ func _o(p: Vector2, phim: String, bt) -> void:
 		"K":
 			if nguoi.sap_hat():
 				nhan = "Hất!"
-			mo = nguoi.kiem_khi < nguoi.kiem_khi_chieu
+			mo = nguoi.noi_luc < nguoi.noi_luc_k
 			if mo:
 				draw_rect(ruot, Color(0, 0, 0, 0.45))
 		"1", "2", "3", "4", "5":
