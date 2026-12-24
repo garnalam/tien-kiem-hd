@@ -41,7 +41,7 @@ def doc2(P, t, H, quai_):      # hướng xuống / lên, xếp trước sau the
             if hien > .02: them(qy, lambda a=a, X0=X0, Y0=Y0, hien=hien: dan(P, a, X0, Y0, hien))
             if w > 0: them(qy - .4, lambda l=loai, X0=X0, Y0=Y0, w=w, yeu=yeu: tan_bui(P, quai(l, 2, True), X0, Y0, w, lech=0 if yeu else 30))
             if not yeu or hien > .5: them(9999, lambda qx=qx, qy=qy, z=z, d=d, m_=m_: mau_(P, qx, qy - z - 104, d, m_, 48))
-    tr = max(y, yd) + 60; them(y + .3, lambda: vet6(P, H, t)); them(tr, lambda: (kham2(P, H, t), da6(P, H, t)))
+    tr = max(y, yd) + 60; them(y + (.3 if H != 'north' else -.3), lambda: vet6(P, H, t)); them(tr, lambda: (kham2(P, H, t), da6(P, H, t)))
     for i in range(5):
         if 0 <= t - H5[i] < .8: hx, hy = trung(i); hx -= 8; hy -= (84, 66, 62, 44, 60)[i]; them(tr + 1, lambda i=i, hx=hx, hy=hy: (no4(P, MAU5[i], t - H5[i] - .02, hx, hy, .9), lua3(P, 'no', t - H5[i], hx, hy, .24, .75, 4)))
     if 0 <= t - H5[4] < .6: hx, hy = trung(4); them(tr + 1, lambda: lua3(P, 'nol', t - H5[4] - .02, hx, hy - 92, .5, .8))
