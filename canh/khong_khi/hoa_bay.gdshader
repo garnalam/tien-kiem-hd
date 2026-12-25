@@ -2,6 +2,8 @@ shader_type particles;
 // Cánh hoa rụng từ các cây hoa trong cảnh, theo từng đợt gió; chạm đất thì nằm lại rồi tan.
 // Không có cây hoa nào (so_cay = 0) thì không rơi.
 #include "res://canh/khong_khi/gio.gdshaderinc"
+// chiều gió đẩy lá: 1 = sang đông, âm = sang tây
+uniform float chieu = 1.0;
 uniform vec3 tam = vec3(0.0);
 uniform vec3 rong = vec3(17.0, 0.0, 13.0);
 uniform vec4 cay[24];          // xyz: gốc cây, w: bán kính tán
@@ -44,7 +46,7 @@ void process() {
 		float p = CUSTOM.x;
 		float g = gio(TIME);
 		if (TRANSFORM[3].y > 0.06) {
-			VELOCITY = vec3(g * 1.1 + 0.6 * sin(TIME * 1.5 + p), -0.55 - 0.25 * sin(TIME * 2.3 + p * 2.0), 0.2 + 0.5 * cos(TIME * 1.1 + p * 1.7));
+			VELOCITY = vec3(chieu * g * 1.1 + 0.6 * sin(TIME * 1.5 + p), -0.55 - 0.25 * sin(TIME * 2.3 + p * 2.0), 0.2 + 0.5 * cos(TIME * 1.1 + p * 1.7));
 		} else {
 			VELOCITY = vec3(0.0);
 			TRANSFORM[3].y = 0.05;

@@ -6,7 +6,17 @@ extends Node3D
 @export var anh_hoa: Texture2D
 ## Cây nào rụng hoa/lá: tên nút bắt đầu bằng một trong các tên này. Cảnh không có cây nào như vậy thì không rơi.
 @export var cay_roi: PackedStringArray = ["anh_dao", "cay_dao", "cay_hoa", "dao_co_thu", "ngan_hanh", "phong"]
+## Có bướm bay không (cảnh tuyết thì tắt).
+@export var co_buom := true
+## Có vệt nắng xiên không (cảnh chiều tối, ban đêm thì tắt).
+@export var co_tia := true
+## Gió đẩy lá rơi: 1 = sang đông, âm = sang tây (số lớn hơn 1 thì bay xiết hơn).
+@export var chieu_gio := 1.0
+## Màu hạt sáng lơ lửng; trong suốt = giữ màu nắng vàng sẵn có.
+@export var mau_hat := Color(0, 0, 0, 0)
 const ANH_BUOM := preload("res://canh/khong_khi/buom.png")
+## Chỗ bướm bay (tối đa 5 con); để trống thì dùng chỗ của Kinh Thành.
+@export var cho_buom: PackedVector3Array
 const CHO_BUOM := [Vector3(9.4, 1.3, 6), Vector3(-9.4, 1.2, 6), Vector3(16.8, 1.3, 6), Vector3(-13, 1.3, -3.4), Vector3(12.5, 1.2, -3.2)]
 
 var bat := true
@@ -21,6 +31,15 @@ var den: Array[Node] = []
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	den = get_parent().find_children("Den", "OmniLight3D", true, false)
+	if mau_hat.a > 0.0:
+		var q: QuadMesh = sang.draw_pass_1.duplicate()
+		var vl: StandardMaterial3D = q.material.duplicate()
+		vl.albedo_color = mau_hat
+		q.material = vl
+		sang.draw_pass_1 = q
+	if not co_tia:
+		for n in find_children("TiaNang*", "MeshInstance3D", false):
+			(n as Node3D).visible = false
 	var cay := PackedVector4Array()
 	for n in get_parent().get_children():
 		if n is Node3D and cay.size() < 24:
@@ -31,6 +50,10 @@ func _ready() -> void:
 					break
 	var pm := (hoa.process_material as ShaderMaterial)
 	pm.set_shader_parameter("so_cay", cay.size())
+	if chieu_gio != 1.0:
+		pm = pm.duplicate() as ShaderMaterial
+		hoa.process_material = pm
+		pm.set_shader_parameter("chieu", chieu_gio)
 	if cay.size() > 0:
 		cay.resize(24)
 		pm.set_shader_parameter("cay", cay)
@@ -40,7 +63,9 @@ func _ready() -> void:
 		m.set_shader_parameter("anh", anh_hoa)
 		q.material = m
 		hoa.draw_pass_1 = q
-	for i in CHO_BUOM.size():
+	if cho_buom.is_empty():
+		cho_buom = PackedVector3Array(CHO_BUOM)
+	for i in (cho_buom.size() if co_buom else 0):
 		var s := Sprite3D.new()
 		s.texture = ANH_BUOM
 		s.hframes = 4
@@ -61,7 +86,7 @@ func _process(delta: float) -> void:
 	bui.emitting = bat and muc_tieu.get_real_velocity().length() > 4.5
 	for i in buom.size():
 		var k := t * 0.8 + i * 2.1
-		buom[i].position = CHO_BUOM[i] + Vector3(sin(k) * 1.4 + sin(k * 2.7) * 0.4, sin(k * 3.1) * 0.3, cos(k * 0.8) * 1.0)
+		buom[i].position = cho_buom[i] + Vector3(sin(k) * 1.4 + sin(k * 2.7) * 0.4, sin(k * 3.1) * 0.3, cos(k * 0.8) * 1.0)
 		buom[i].frame = (i % 2) * 2 + int(t * 9.0 + i) % 2
 	for i in den.size():
 		den[i].light_energy = 0.8 + 0.12 * sin(t * 7.0 + i * 2.0) + 0.08 * sin(t * 13.7 + i)
