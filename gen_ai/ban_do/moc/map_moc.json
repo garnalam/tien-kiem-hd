@@ -1,0 +1,184 @@
+{
+  "gioi_thieu": "Theo truyện vùng Mộc (vung_moc.md) và bối cảnh thế giới (17/12/2026). Mộc nằm ở lục giác trên trái: Thủy ở đông bắc, Trung Châu ở đông nam, Kim ở nam. Đủ khung 20 map của một vùng: 6 khu thành và nhà hai phái, 2 trấn/làng, 6 hoang dã, 3 bí cảnh, 3 cửa ải. Bốn map 12 → 13 → 16 → 17 là bốn chặng của trận lớn (mỗi chặng một người ở lại). Vẽ map 00 trước để chốt vị trí.",
+  "sua_vung": [["Không ra vùng Mộc (thiếu rừng, sai màu)", "Make it clearly the old-forest Mộc region: huge old trees with thick trunks, moss, ferns and vines, warm brown wood, deep greens, soft beams of sunlight through the leaves, jade green only on roofs, banners and lanterns, a few leaves drifting."]],
+  "chung": "I uploaded ONE reference sheet with three labelled panels.\nA = the real art style of my game: HD-2D pixel art, crisp pixels, soft warm lighting, long soft shadows, slight blur at the far top edge. Copy this style and this camera exactly: high three-quarter top-down view, camera looking north. Ignore any UI.\nB = old low-resolution maps. Use them ONLY as layout ideas. Do not copy their colours or their flat look.\nC = my player characters. Put one of them in the scene at the same small size as the character in A (about two floor tiles tall), so the scale is clear.\n\nDraw one concept sketch of a walkable game map in the Mộc region: an ancient forest where trees are so big that several people together cannot hug one trunk. Mộc colours: deep greens, moss, warm brown wood and bark, and jade green only on roofs, banners and lanterns. Soft beams of sunlight through the leaves, a few leaves drifting.\n\nMAP: ",
+  "luat": "\n\nRules: tall things (big trees, cliffs, buildings) along the top (north) edge; open walkable ground in the middle; clear paths leaving the map where exits are listed. Landscape 3:2. No text, letters, numbers or UI.",
+  "a_game": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/chup_trung_chau.png",
+  "kho": "D:/tien-kiem-hd/kho/ban_do/",
+  "nv": "D:/tien-kiem-hd/gen_ai/chatgpt_cay_ky_nang/ref/nhan_vat/",
+  "nhom": ["Toàn vùng", "Thanh Lâm thành", "Trấn và làng", "Hoang dã", "Bí cảnh", "Cửa ải"],
+  "map": [
+    {
+      "id": "00_toan_vung_moc", "nhom": "Toàn vùng", "ten": "Toàn cảnh vùng Mộc", "loai": "Sơ đồ vùng", "cap": "",
+      "vi_tri": "Lục giác trên trái của thế giới",
+      "noi": "Thủy ở đông bắc, Trung Châu ở đông nam, Kim ở nam",
+      "truyen": "Vẽ trước để thống nhất vị trí của 20 map: Mẫu Thụ ở giữa rừng, thành Thanh Lâm ở phía đông trên đường sang Trung Châu, Thụ Ốc và dải rừng cháy nằm giữa thành và Mẫu Thụ, vách dây leo và rừng phát sáng ở tây.",
+      "quai": "",
+      "a": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/vung/pa_pro.png",
+      "b": ["D:/tien-kiem-hd/docs/ban_do/the_gioi_de_xuat.png"],
+      "b_cat": [[560, 110, 1880, 1480]],
+      "nv_list": [],
+      "prompt": "I uploaded ONE reference sheet with two labelled panels.\nA = a region map I already have for my central kingdom. Copy this exact style: illustrated pixel-art region map seen from straight above, rich colours, small buildings and trees, a hexagon-shaped land with a dark frame.\nB = my world layout. Mộc is the upper-left hexagon. The water kingdom Thủy is to its upper right, the central kingdom is to its lower right, and the snowy kingdom Kim is below it.\n\nDraw the Mộc region as ONE hexagon map in the same style as A. Mộc is an ancient forest of giant trees. Colours: deep greens, moss, warm brown wood, jade-green roofs.\nPlace these places inside the hexagon:\n- Centre: Mẫu Thụ, one gigantic ancient tree, far bigger than all others, its roots spreading across the land.\n- Just east of the giant tree: a village of tree houses high in the branches, half of it cut down; next to it a strip of burned black forest and fresh stumps.\n- East: Thanh Lâm, a city of wooden halls with jade-green roofs among big trees, with a round open arena, a palace garden and a herb market; a road leaves the lower-right edge toward the central kingdom.\n- South of the city: a valley full of flowers and herb gardens; further south a woodcutters' village and a mountain road leaving the bottom edge toward snowy land.\n- North: a bamboo forest, a small bamboo town, a mossy swamp; a road leaves the upper-right edge toward rivers and lakes.\n- West: dense old forest, a tall cliff wall covered in vines, a forest that glows softly at the edge of a deep chasm, and a patch of giant mushrooms.\nRoads and paths connect all of them. No text, letters, numbers or labels. Square image."
+    },
+    {
+      "id": "01_cong_chinh", "nhom": "Thanh Lâm thành", "ten": "Thanh Lâm thành: Cổng Chính", "loai": "Kinh thành", "cap": "1–5",
+      "vi_tri": "Đông thành", "noi": "Ải Thanh Môn (đông), Đài Tuyển Người (tây), Chợ Thảo Dược (bắc)",
+      "truyen": "\"Ở Mộc, kẻ địch đi vào bằng cổng chính, và ai cũng chào hắn.\" Ôn Hành, đệ tử giỏi nhất cũ của Bách Thảo Cốc, đi qua đây vào ngày tuyển người.",
+      "quai": "Sự kiện mở đầu",
+      "b": ["tien-kiem-van-tam/1a00000c.png", "tien-kiem-van-tam/1a00000b.png"], "nv_list": ["con_nu", "con_nam"],
+      "prompt": "The main gate of Thanh Lâm, the forest capital. A big wooden gate house with a jade-green tiled roof, built between two giant tree trunks, with green banners and paper lanterns; guards on both sides; a wide wooden-plank road with flower pots and a welcome arch going in. Festival day: green ribbons hanging from branches, a few visitors walking in. Exits: east road out of the city toward the pass, west road to the arena, north road to the herb market."
+    },
+    {
+      "id": "02_dai_tuyen_nguoi", "nhom": "Thanh Lâm thành", "ten": "Thanh Lâm thành: Đài Tuyển Người", "loai": "Kinh thành", "cap": "1–5",
+      "vi_tri": "Giữa thành", "noi": "Cổng Chính (đông), Hoa Viên Cung (bắc), Thụ Ốc (tây), Thung Lũng Hoa (nam)",
+      "truyen": "Ngày tuyển người: Ôn Hành quỳ trước Cổ Bách rồi đánh gục thầy bằng côn xương quỷ. Người của hắn đốt rừng từ ba phía. Bốn nhân vật Mộc đều thua hắn ở đây.",
+      "quai": "Sự kiện mở đầu: Ôn Hành, người Hắc Vực",
+      "b": ["tien-kiem-van-tam/1a00000d.png", "tien-kiem-van-tam/1a000010.png"], "nv_list": ["cung_nam", "cung_nu", "con_nam", "con_nu"],
+      "prompt": "The Recruitment Arena of the forest capital: a large round fighting ground of packed earth and wooden planks in a clearing, ringed by giant tree trunks whose roots form natural seats for the crowd. A wooden judges' platform with a jade-green roof on the north side, green banners between the trees, archery targets at the edge. Smoke rising far away behind the trees at the top edge. Exits: east to the main gate, north to the palace garden, west to the tree-house village, south to the flower valley."
+    },
+    {
+      "id": "03_hoa_vien_cung", "nhom": "Thanh Lâm thành", "ten": "Thanh Lâm thành: Hoa Viên Cung", "loai": "Kinh thành", "cap": "1–15",
+      "vi_tri": "Bắc thành", "noi": "Đài Tuyển Người (nam)",
+      "truyen": "Cung điện của vùng, nơi hai đoàn trưởng Phong Cửu Nương và Cổ Bách gặp nhau bàn việc. Mười năm nay hai người không nói với nhau câu nào.",
+      "quai": "Không có quái. Nhận nhiệm vụ chính",
+      "b": ["tien-kiem-van-tam/1a00000e.png", "tien-kiem-van-tam/1a00000f.png"], "nv_list": ["cung_nu", "con_nam"],
+      "prompt": "The Garden Palace of the forest region: a wooden palace with jade-green roofs along the north edge, half grown into a giant living tree whose branches form part of the roof. In front, a calm garden of ponds with lotus, stone paths, flowering shrubs and two long benches facing away from each other. Quiet and solemn. Exit: south path back to the arena."
+    },
+    {
+      "id": "04_cho_thao_duoc", "nhom": "Thanh Lâm thành", "ten": "Thanh Lâm thành: Chợ Thảo Dược", "loai": "Kinh thành", "cap": "1–15",
+      "vi_tri": "Đông bắc thành", "noi": "Cổng Chính (nam), Rừng Trúc Xanh (bắc)",
+      "truyen": "Bách Thảo Cốc bán thuốc ở đây. Người Kim hay sang mua gỗ làm than; sau trận cháy rừng, Mộc không bán nữa.",
+      "quai": "Không có quái. Cửa hàng thuốc, sạp người chơi",
+      "b": ["tien-kiem-van-tam/18000013.png", "tien-kiem-van-tam/18000012.png"], "nv_list": ["con_nu"],
+      "prompt": "A herb market under giant trees. Stalls with leaf-thatched roofs selling dried herbs in bundles, roots, mushrooms, glass jars of medicine, baskets of fruit; drying racks of herbs; a small apothecary house with a jade-green roof on the north side; a stack of logs with a sign of refusal (just a rope across it, no letters). Exits: south to the main gate, north road into the bamboo forest."
+    },
+    {
+      "id": "05_thu_oc", "nhom": "Thanh Lâm thành", "ten": "Thụ Ốc (Truy Phong Trại)", "loai": "Nhà phái Cung", "cap": "1–10",
+      "vi_tri": "Giữa vùng, giữa thành và Mẫu Thụ", "noi": "Đài Tuyển Người (đông), Rừng Tro (tây)",
+      "truyen": "Nhà trên cây của Truy Phong Trại; ai vào phái cũng có một cây mang tên mình. Để chặn lửa, Đỗ Linh Chi hạ lệnh đốn: nửa Thụ Ốc không còn. Thanh Nha hay ghé chơi với lũ trẻ ở đây.",
+      "quai": "Đấu tập bắn cung, nhiệm vụ của phái",
+      "b": ["tien-kiem-van-tam/18000003.png", "tien-kiem-van-tam/1a000002.png"], "nv_list": ["cung_nam", "cung_nu"],
+      "prompt": "Tree-house village of the archer sect. On the left half: giant trees with wooden houses built high in their branches, rope bridges and ladders between them, lanterns, archery targets nailed to trunks. On the right half: the same kind of trees cut down recently, a field of big fresh stumps, fallen tree houses and broken rope bridges on the ground, each stump with a small ribbon tied to it. The cut and the living forest meet in the middle. Exits: east path to the arena, west path into a burned forest."
+    },
+    {
+      "id": "06_thung_lung_hoa", "nhom": "Thanh Lâm thành", "ten": "Thung Lũng Hoa (Bách Thảo Cốc)", "loai": "Nhà phái Côn", "cap": "1–10",
+      "vi_tri": "Nam thành", "noi": "Đài Tuyển Người (bắc), Làng Tiều Phu (nam)",
+      "truyen": "Bách Thảo Cốc: học chữa người trước, học đánh người sau. Cần đất trồng thuốc nên muốn mở rừng, vì thế cãi nhau với Truy Phong Trại mấy đời.",
+      "quai": "Đấu tập; nhiệm vụ hái thuốc, chữa người",
+      "b": ["tien-kiem-van-tam/1a00000a.png", "tien-kiem-van-tam/1a000004.png"], "nv_list": ["con_nam", "con_nu"],
+      "prompt": "Flower Valley, home of the healing staff sect: a sunny valley with terraced herb gardens full of flowers, a small stream with stepping stones, a long wooden infirmary hall with a jade-green roof and open sides where patients lie on mats, a practice yard where students train with wooden staffs. At the edge, a few trees have been cleared for new garden beds. Peaceful and bright. Exits: north path up to the arena, south road to the woodcutters' village."
+    },
+    {
+      "id": "07_truc_huong_tran", "nhom": "Trấn và làng", "ten": "Trúc Hương trấn", "loai": "Trấn/làng", "cap": "5–10",
+      "vi_tri": "Bắc", "noi": "Rừng Trúc Xanh (nam), Đầm Rêu (tây), Đèo Bắc Lâm (bắc)",
+      "truyen": "Đỗ Linh Chi gặp những người được Ôn Hành chữa khỏi bằng máu quỷ. Hết thuốc, họ lên cơn, cào cấu cả người nhà: thuốc ấy không chữa, chỉ cho vay.",
+      "quai": "Người lên cơn thèm thuốc (sự kiện), Hầu Yêu",
+      "b": ["xxlyz2/013.png", "xxlyz2/003.png"], "nv_list": ["con_nu"],
+      "prompt": "Bamboo Fragrance town: a small town of bamboo houses on short stilts in a bamboo grove, a tea house, a well, drying racks for bamboo shoots. Something is wrong: a few houses have their doors barred, scratch marks on a wooden wall, a sick man sitting alone on a porch with shaking hands. Quiet, uneasy, misty. Exits: south path to the bamboo forest, west path to a mossy swamp, north road to the northern pass."
+    },
+    {
+      "id": "08_lang_tieu_phu", "nhom": "Trấn và làng", "ten": "Làng Tiều Phu", "loai": "Trấn/làng", "cap": "5–10",
+      "vi_tri": "Nam", "noi": "Thung Lũng Hoa (bắc), Đèo Nam Lâm (nam)",
+      "truyen": "Làng đốn gỗ, bán gỗ cho người Kim làm than. Từ khi rừng cháy, Mộc không bán nữa: mối ân oán Kim và Mộc.",
+      "quai": "Lợn rừng, người mua gỗ lậu",
+      "b": ["xxlyz2/012.png", "xxlyz2/005.png"], "nv_list": ["con_nam"],
+      "prompt": "Woodcutters' village at the forest edge: log cabins, a sawmill with a water wheel on a stream, big stacks of logs tied with rope and left unsold, ox carts waiting empty, axes stuck in chopping blocks. Only old dead trees have been cut; living giant trees still stand around the village. Exits: north path to the flower valley, south mountain road toward the snowy pass."
+    },
+    {
+      "id": "09_thien_nien_lam", "nhom": "Hoang dã", "ten": "Thiên Niên Lâm", "loai": "Hoang dã", "cap": "3–8",
+      "vi_tri": "Tây bắc Mẫu Thụ", "noi": "Rừng Tro (đông), Rừng Trúc Xanh (bắc), Vách Dây Leo (tây), Nấm Lâm (nam)",
+      "truyen": "Rừng già mấy nghìn năm. Truy Phong Trại thả đệ tử vào đây, tự tìm đường về.",
+      "quai": "Hươu, sói, Hầu Yêu, yêu mộc",
+      "b": ["xxlyz2/000.png", "tien-kiem-van-tam/18000004.png"], "nv_list": ["cung_nam"],
+      "prompt": "Thousand-Year Forest: a deep old forest of gigantic trees with trunks as wide as houses, huge roots crossing the ground like low walls, ferns and moss everywhere, a clear stream winding through, a white deer drinking. Light falls in thin beams; the canopy is very dark green. A narrow animal trail winds between the roots. Exits: east toward a burned area, north into bamboo, west toward a cliff wall of vines, south toward giant mushrooms."
+    },
+    {
+      "id": "10_rung_tro", "nhom": "Hoang dã", "ten": "Rừng Tro", "loai": "Hoang dã", "cap": "5–12",
+      "vi_tri": "Giữa vùng, giữa Thụ Ốc và Mẫu Thụ", "noi": "Thụ Ốc (đông), Mẫu Thụ (tây, lối vào gốc), Thiên Niên Lâm (bắc)",
+      "truyen": "Dải rừng bị đốt bằng lửa trộn máu quỷ và dải bị đốn để chặn lửa. Gốc nào dính tro độc thì đen dần; một cây Kha Trì canh cả tháng hóa yêu mộc. Đêm đêm Linh Chi ra đây đọc tên trên từng gốc cây rồi trồng lại.",
+      "quai": "Yêu mộc, quỷ nhỏ từ tro độc",
+      "b": ["xxlyz2/002.png"], "nv_list": ["con_nam", "con_nu"],
+      "prompt": "Ash Forest: a strip of forest destroyed by a poisoned fire. Black burned trunks, grey ash on the ground with faint purple poison smoke in low places, some stumps turning black and twisted, one dead tree that has come alive as a monster with glowing eyes. In one corner, rows of tiny green saplings newly planted with little wooden stakes, and a small lantern left beside them. Sad but with hope. Exits: east path to the tree-house village, west path toward the gigantic tree, north into the old forest."
+    },
+    {
+      "id": "11_rung_truc_xanh", "nhom": "Hoang dã", "ten": "Rừng Trúc Xanh", "loai": "Hoang dã", "cap": "3–8",
+      "vi_tri": "Bắc", "noi": "Chợ Thảo Dược (đông), Trúc Hương trấn (bắc), Thiên Niên Lâm (tây)",
+      "truyen": "Nơi Lâm Vọng tập bắn bịt mắt suốt một tháng sau khi Phong Cửu Nương mù; nghe tiếng chân mà bắn, trúc mọc vây quanh.",
+      "quai": "Rắn trúc, khỉ, Hầu Yêu",
+      "b": ["xxlyz2/011.png", "tien-kiem-van-tam/18000008.png"], "nv_list": ["cung_nam"],
+      "prompt": "Green Bamboo Forest: tall dense bamboo in soft green light, a stone path, a small clearing with straw archery targets and a blindfold hanging on a bamboo stalk, fallen bamboo leaves on the ground, a little stream with a bamboo water pipe. Calm and windy, bamboo swaying. Exits: east to the herb market, north to the bamboo town, west to the old forest."
+    },
+    {
+      "id": "12_vach_day_leo", "nhom": "Hoang dã", "ten": "Vách Dây Leo", "loai": "Hoang dã, chặng 1 trận lớn (Cung nữ)", "cap": "8–15",
+      "vi_tri": "Tây", "noi": "Thiên Niên Lâm (đông), Linh Mộc Cấm Địa (tây)",
+      "truyen": "Nhà của Thanh Nha, chỗ rừng rậm nhất, đi đâu cũng đu dây. Chặng 1: yêu thú và người Hắc Vực leo lên vách; Thanh Nha tự tay cắt dây leo nhà mình, cả một mặt vách đổ xuống.",
+      "quai": "Yêu thú leo vách, người Hắc Vực",
+      "b": ["xxlyz2/006.png", "tien-kiem-van-tam/18000006.png"], "nv_list": ["cung_nu"],
+      "prompt": "Vine Cliff: a tall cliff wall along the top of the map covered completely in thick hanging vines and flowers; long vines used as swing ropes hang from giant branches above; a small hidden home of woven vines and planks on a ledge, with dandelion seeds floating in the air. The ground is a narrow forest shelf at the cliff top, with a drop-off at the bottom edge where monsters are climbing up. Exits: east into the old forest, west path toward a glowing forest by a chasm."
+    },
+    {
+      "id": "13_linh_moc_cam_dia", "nhom": "Hoang dã", "ten": "Linh Mộc Cấm Địa", "loai": "Hoang dã, chặng 2 trận lớn (Cung nam)", "cap": "10–15",
+      "vi_tri": "Tây xa, bên vực", "noi": "Vách Dây Leo (đông), Hang Rễ Cổ (cửa hang)",
+      "truyen": "Cao thủ Mộc chết được chôn dưới gốc cây, công lực truyền vào rễ, nên rừng sáng lên trong đêm. Chặng 2: rừng đã tắt, Lâm Vọng buộc khăn che mắt, đứng trên mỏm đá bên vực bắn che cho hai người kia chạy.",
+      "quai": "Yêu mộc, cung thủ Hắc Vực",
+      "b": ["thien-tinh-su/031.png", "thien-tinh-su/034.png"], "nv_list": ["cung_nam"],
+      "prompt": "Spirit Wood Forbidden Ground: a night forest at the edge of a deep black chasm. Trees with pale bark and leaves that glow soft green-white, glowing roots, small grave stones at the foot of some trees. Half of the glow has gone dark: some trees are black and lifeless. A rocky outcrop juts over the chasm. Enemy archers hide among the dark trees. Exits: east back toward the vine cliff, a cave opening in the roots at the top leading down to the root cave."
+    },
+    {
+      "id": "14_dam_reu", "nhom": "Hoang dã", "ten": "Đầm Rêu", "loai": "Hoang dã (cày cấp lại ở 30–45)", "cap": "8–12, 30–45",
+      "vi_tri": "Tây bắc", "noi": "Trúc Hương trấn (đông)",
+      "truyen": "Đầm lầy phủ rêu. Quỷ nhỏ lọt ra nhập vào cóc thành Thiềm Yêu.",
+      "quai": "Thiềm Yêu, đỉa, quỷ nhỏ",
+      "b": ["tien-kiem-van-tam/1800000a.png", "tien-kiem-van-tam/1800000c.png"], "nv_list": ["con_nam"],
+      "prompt": "Moss Swamp: a misty swamp of dark green water, mossy logs and roots as walkways, lily pads, reeds, hanging moss from crooked trees, glowing fungus, huge toads with demonic glowing markings sitting on stones. Damp, green and gloomy. Exit: east path back to the bamboo town."
+    },
+    {
+      "id": "15_nam_lam", "nhom": "Bí cảnh", "ten": "Nấm Lâm", "loai": "Bí cảnh (cày cấp lại ở 30–45)", "cap": "12–15, 30–45",
+      "vi_tri": "Tây nam", "noi": "Thiên Niên Lâm (bắc)",
+      "truyen": "Rừng nấm khổng lồ mọc trên thân cây đổ. Bách Thảo Cốc lấy thuốc quý ở đây; tro độc bay tới làm nấm hóa yêu.",
+      "quai": "Nấm yêu, bào tử độc; trùm nấm mẹ",
+      "b": ["tien-kiem-van-tam/18000005.png", "tien-kiem-van-tam/1a000001.png"], "nv_list": ["con_nu"],
+      "prompt": "Mushroom Grove: giant mushrooms as tall as trees growing on huge fallen logs, glowing spores floating in the air, caps in red, orange and pale blue, small paths of moss between them; at the top a giant mother mushroom with a circle of smaller ones, a boss arena. Some mushrooms look sick and purple. Dim and magical. Exit: north path back to the old forest."
+    },
+    {
+      "id": "16_hang_re_co", "nhom": "Bí cảnh", "ten": "Hang Rễ Cổ", "loai": "Bí cảnh (trùm), chặng 3 trận lớn (Côn nữ)", "cap": "13–15",
+      "vi_tri": "Dưới Mẫu Thụ", "noi": "Linh Mộc Cấm Địa (cửa hang), Mẫu Thụ (lên trên)",
+      "truyen": "Ôn Hành đổ máu quỷ thẳng vào rễ Mẫu Thụ. Chặng 3: Đỗ Linh Chi đập vỡ cái lọ, đánh vào cánh tay run của sư huynh, giơ gậy lên rồi hạ xuống. Hắn bỏ chạy.",
+      "quai": "Rễ hóa yêu; trùm: Ôn Hành",
+      "b": ["tien-kiem-van-tam/1b000008.png", "tien-kiem-van-tam/1b00000a.png"], "nv_list": ["con_nu"],
+      "prompt": "Ancient Root Cave: a huge underground cave made of the roots of one gigantic tree; roots as thick as towers form the walls, ceiling and bridges. Faint green light glows inside the healthy roots, but dark red demon blood has been poured into the main root, which is turning black and purple. At the top, a wide flat space where the roots meet: a boss arena. Exits: a tunnel at the bottom back to the glowing forest, a root staircase at the top going up to the tree."
+    },
+    {
+      "id": "17_mau_thu", "nhom": "Bí cảnh", "ten": "Mẫu Thụ", "loai": "Bí cảnh (trùm), trụ trấn Mộc, chặng 4 trận lớn (Côn nam)", "cap": "13–15",
+      "vi_tri": "Giữa vùng", "noi": "Hang Rễ Cổ (dưới), Rừng Tro (đông)",
+      "truyen": "Trụ trấn của lá chắn Mộc. Hai đoàn trưởng ngồi tựa lưng nhau dưới gốc truyền công lực. Chặng 4: Kha Trì cắm côn, hút độc qua người mình, rồi lần đầu chịu bỏ: tự tay đập gãy cái rễ đã thối. Sáng ra cây nảy chồi non.",
+      "quai": "Yêu thú xông vào gốc; trùm: rễ thối hóa yêu",
+      "b": ["tien-kiem-van-tam/1a000005.png", "tien-kiem-van-tam/18000000.png"], "nv_list": ["con_nam"],
+      "prompt": "The Mother Tree: the gigantic oldest tree of the forest fills the top of the map, its trunk wider than a castle, its roots spreading across the whole clearing. People worship it: small shrines, ribbons and offerings among the roots. At the foot of the trunk, two old people sit back to back on the roots. The lower part of the trunk and one huge root are turning black and rotten from poison, glowing faint purple. In front of the trunk, a ring of roots about three steps wide where a fighter stands guard. Exits: a root stair at the bottom-left down into the root cave, east path to the burned forest."
+    },
+    {
+      "id": "18_ai_thanh_mon", "nhom": "Cửa ải", "ten": "Ải Thanh Môn", "loai": "Cửa ải sang Trung Châu", "cap": "13–15",
+      "vi_tri": "Đông nam", "noi": "Cổng Chính (tây), Trung Châu: Rừng Phong Đỏ / Ải Mộc (đông)",
+      "truyen": "Đường từ Mộc lên vương đô. Sau trận lớn, bốn người Mộc đi qua đây; ở vương đô họ gặp bốn người Kim, mối thù gỗ và than nổ ra.",
+      "quai": "Cướp đường; sự kiện đoàn người lên vương đô",
+      "b": ["xxlyz2/052.png"], "nv_list": ["cung_nam", "cung_nu", "con_nam", "con_nu"],
+      "prompt": "Green Gate Pass: a big gate tower of wood and stone with a jade-green roof across a forest road, guard posts, a toll booth, a horse carriage stopped on the road. On the far (east) side of the gate the trees change to red and orange maples, toward the central kingdom. Exits: west road back to the forest capital; the gate itself leads east to the central kingdom."
+    },
+    {
+      "id": "19_deo_bac_lam", "nhom": "Cửa ải", "ten": "Đèo Bắc Lâm", "loai": "Cửa ải sang Thủy", "cap": "10–15",
+      "vi_tri": "Đông bắc", "noi": "Trúc Hương trấn (nam), Thủy: Bến đò Tây (bắc)",
+      "truyen": "Đường sang Thủy. Mộc và Thủy thân nhau: gỗ rừng đóng thuyền, thuyền chở hàng của rừng đi bán.",
+      "quai": "Rắn nước, cướp gỗ",
+      "b": ["xxlyz2/007.png", "tien-kiem-van-tam/18000007.png"], "nv_list": ["cung_nu"],
+      "prompt": "North Forest Pass: a forest road climbing over a low green ridge, a wooden bridge over a river, rafts of logs tied together floating down the river toward the north, a small rest pavilion with a jade-green roof. At the top edge, beyond the pass, the land opens to wide water and lakes. Exits: south road back to the bamboo town, north road over the pass toward the water kingdom."
+    },
+    {
+      "id": "20_deo_nam_lam", "nhom": "Cửa ải", "ten": "Đèo Nam Lâm", "loai": "Cửa ải sang Kim", "cap": "10–15",
+      "vi_tri": "Nam", "noi": "Làng Tiều Phu (bắc), Kim: Đèo Tuyết (nam)",
+      "truyen": "Đường sang Kim, nơi người Kim sang mua gỗ làm than. Rừng thưa dần, tuyết bắt đầu phủ.",
+      "quai": "Sói, người đốn gỗ lậu từ Kim",
+      "b": ["xxlyz2/008.png", "xxlyz1/048.png"], "nv_list": ["con_nam"],
+      "prompt": "South Forest Pass: a mountain road leaving the forest. In the upper part the trees thin out into pines and the ground gets the first patches of snow; in the lower part the green forest is still thick. A wooden checkpoint with a jade-green roof, a rope barrier, an abandoned cart of logs, stumps where someone cut trees illegally. Exits: the road at the bottom edge goes back to the woodcutters' village, the road at the top edge climbs over the pass toward the snowy land."
+    }
+  ]
+}
