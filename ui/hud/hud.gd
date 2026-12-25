@@ -10,16 +10,29 @@ var nguoi: CharacterBody3D
 var tui: Control                    # cửa sổ Nhân vật + Túi đồ (phím B)
 var hoi: Control                    # hộp thoại NPC (phím E khi đứng gần)
 var the_gioi: Control                # bản đồ thế giới (phím M)
+var ban_do_map: Control              # bản đồ của map đang đứng (bấm vào bản đồ nhỏ)
+var nut_nho: Button                  # vùng bấm trên bản đồ nhỏ
+var cay: Control                     # cây kỹ năng (phím T)
 
 const D := "res://ui/hud/"
 const K := "res://ui/bo_khung/"
 const KN := preload("res://chien_dau/ky_nang.gd")
 const TEN_BAN_DO := {
-	"quang_truong": "Quảng Trường", "cho_dong": "Chợ Đông", "pho_tay": "Phố Tây", "hau_uyen": "Hậu Uyển",
+	"bai_san_ho": "Bãi San Hô", "quang_truong": "Quảng Trường", "cho_dong": "Chợ Đông", "pho_tay": "Phố Tây", "hau_uyen": "Hậu Uyển",
 	"dich_tram": "Dịch Trạm", "ngu_hanh_dien": "Ngũ Hành Điện", "thien_co_cac": "Thiên Cơ Các", "trung_chau": "Trung Châu",
+	"dai_tuyen_nguoi": "Đài Tuyển Người", "kim_dien": "Kim Điện", "pho_ren_kiem": "Phố Rèn Kiếm", "cho_tuyet": "Chợ Tuyết", "dong_tuyet": "Đồng Tuyết Trắng", "lang_tho_mo": "Làng Thợ Mỏ Bạc", "vo_duong": "Võ Đường Kiếm Tông",
+	"cong_chinh": "Cổng Chính", "dai_tuyen_moc": "Đài Tuyển Người", "hoa_vien_cung": "Hoa Viên Cung", "cho_thao_duoc": "Chợ Thảo Dược", "thu_oc": "Thụ Ốc", "rung_tro": "Rừng Tro",
+	"ben_cang": "Bến Cảng", "dai_tuyen_thuy": "Đài Tuyển Người", "pho_kenh": "Phố Kênh", "cho_noi": "Chợ Nổi", "van_thuy_cung": "Vân Thủy Cung", "van_dao": "Vân Đảo",
+	"dau_truong": "Đấu Trường", "pho_da_do": "Phố Đá Đỏ", "cho_sa_mac": "Chợ Sa Mạc", "hoang_sa": "Hoàng Sa", "hoa_vuong_cung": "Hỏa Vương Cung", "phuong_hoang_son": "Phượng Hoàng Sơn", "xich_viem_giao": "Xích Viêm Giáo",
+	"dai_tuyen_tho": "Đài Tuyển Người",
+	"thach_son_phai": "Thạch Sơn Phái",
+	"cao_nguyen_gio": "Cao Nguyên Gió", "dong_co": "Đồng Cỏ Chăn Thả",
+	"pho_bac_thang": "Phố Bậc Thang", "cho_gom": "Chợ Gốm", "hoang_tho_cung": "Hoàng Thổ Cung", "cong_do": "Cổng Đổ", "pho_ma": "Phố Ma", "te_dan": "Tế Đàn", "tien_dien": "Tiền Điện", "huyet_hoa": "Đồng Huyết Hoa", "trai_luu_day": "Trại Lưu Đày", "dam_doc": "Đầm Độc",
 }
+## Thư mục bản đồ (canh/<tên>/...) -> số vùng trên bản đồ thế giới (ui/ban_do/ban_do.gd).
+const VUNG_THU_MUC := {"trung_chau": 1, "thuy": 2, "moc": 3, "hoa": 4, "kim": 5, "tho": 6, "hac_vuc": 7}
 const KINH_THANH := ["quang_truong", "cho_dong", "pho_tay", "hau_uyen", "dich_tram", "ngu_hanh_dien", "thien_co_cac"]
-const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "coc": "Thiềm Yêu"}
+const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "coc": "Thiềm Yêu", "soi": "Sói Tuyết", "quy": "Quỷ Nhỏ", "yeu_moc": "Yêu Mộc", "yeu_moc_nho": "Yêu Mộc Con", "nhong_den": "Kỳ Nhông Đen", "cua_da": "Cua Đá", "bo_cap": "Bọ Cạp Cát", "cuop": "Cướp Sa Mạc"}
 const QUAI_CAN := 10
 
 const VANG := Color(1.0, 0.86, 0.5)
@@ -44,6 +57,21 @@ var cam_nho: Camera3D
 var mat: TextureRect
 var tren: Control
 var ten_canh := ""
+var vung := 1                      # vùng đang đứng, cho bản đồ thế giới
+const LOP_MUI_TEN := 1 << 19        # lớp hiển thị của mũi tên ở cổng (canh/cong_canh.gd): các bản đồ không chụp lớp này
+const HINH_MUI: Array[Vector2] = [Vector2(0, -7), Vector2(7, 1), Vector2(3, 1), Vector2(3, 6), Vector2(-3, 6), Vector2(-3, 1), Vector2(-7, 1)]
+const MAU_MO := Color(1.0, 0.78, 0.25)
+const MAU_KHOA := Color(0.72, 0.70, 0.76)
+const R_DAU := 53.0                 # dấu cổng trên bản đồ nhỏ không ra quá vành này (điểm ảnh)
+const PHONG := 1.2                  # vành bản đồ nhỏ phóng to bấy nhiêu lần so với ảnh gốc; biển tên giữ cỡ gốc cho chữ nét
+const CO_BD := Vector2(162, 176)    # cả cụm biển tên + vành
+const TAM_BD := Vector2(81, 100)    # tâm bản đồ tròn trong cụm
+const RONG_NV := 245.0
+var nv_hien := 1.0                  # 0..1 bảng nhiệm vụ đang trượt ra
+var nut_nv: Button                  # tay nắm kéo ra, thu vào
+var vanh: TextureRect
+var goc_mui := 0.0                 # hướng mũi tên trên bản đồ nhỏ: 0 = lên (bắc), quay theo chiều kim đồng hồ
+var dich_mui := 0.0
 
 
 func _ready() -> void:
@@ -61,6 +89,9 @@ func _ready() -> void:
 	hop.tin = _hop(tx.bang_tin, 10, 10, 10, 10, false)
 	hop.kn = _hop(tx.thanh_kinh_nghiem, 14, 14, 0, 0)
 	ten_canh = get_tree().current_scene.scene_file_path.get_file().get_basename() if get_tree().current_scene else ""
+	vung = _vung_cua(get_tree().current_scene.scene_file_path) if get_tree().current_scene else 1
+	dich_mui = _goc_huong(nguoi.nhin())
+	goc_mui = dich_mui
 	_tao_ban_do_nho()
 	mat = TextureRect.new()
 	mat.texture = load("res://chien_dau/mat.png")
@@ -82,7 +113,7 @@ func _ready() -> void:
 	ChuyenCanh.da_den[ten_canh] = true
 	if moi and ten_canh in KINH_THANH and ChuyenCanh.da_den.size() > 1:
 		nhay_nv[0] = 1.2
-	_tin("[Hệ thống] Đã vào %s." % TEN_BAN_DO.get(ten_canh, "Kinh Thành"), Color(1.0, 0.85, 0.45))
+	_tin("[Hệ thống] Đã vào %s." % ten_ban_do(), Color(1.0, 0.85, 0.45))
 	mau_tre = nguoi.mau
 	mau_hien = nguoi.mau
 	hoi = preload("res://ui/hoi_thoai/hoi_thoai.gd").new()
@@ -95,6 +126,45 @@ func _ready() -> void:
 	tui.nguoi = nguoi
 	add_child(tui)
 	add_child(the_gioi)                  # sau túi đồ: nằm trên cùng, nhận phím trước
+	cay = preload("res://ui/cay_ky_nang/cay_ky_nang.gd").new()
+	cay.nguoi = nguoi
+	cay.hud = self
+	add_child(cay)
+	ban_do_map = preload("res://ui/ban_do/ban_do_map.gd").new()
+	ban_do_map.hud = self
+	ban_do_map.nguoi = nguoi
+	add_child(ban_do_map)                # trên cùng, nhận phím và chuột trước
+
+
+## Tên bản đồ đang đứng. Bản đồ mới phải thêm vào TEN_BAN_DO (tools/_thu_ban_do_nho.gd báo bản đồ nào còn thiếu).
+func ten_ban_do() -> String:
+	return TEN_BAN_DO.get(ten_canh, ten_canh.capitalize())
+
+
+static func _vung_cua(duong: String) -> int:
+	for k: String in VUNG_THU_MUC:
+		if duong.begins_with("res://canh/" + k + "/"):
+			return VUNG_THU_MUC[k]
+	return 1
+
+
+## Góc của một hướng trên mặt đất, nhìn từ trên xuống (bắc = -z ở phía trên).
+static func _goc_huong(v: Vector3) -> float:
+	return atan2(v.x, -v.z)
+
+
+## Mũi tên bản đồ nhỏ: đang đi thì theo hướng đi (đủ tám hướng); đứng yên thì giữ hướng vừa đi,
+## chỉ quay lại khi nhân vật tự xoay người sang phía khác (ra đòn, nói chuyện).
+func _quay_mui(delta: float) -> void:
+	var v: Vector3 = nguoi.van
+	if Vector2(v.x, v.z).length() > 0.7:
+		dich_mui = _goc_huong(v)
+	else:
+		var n := _goc_huong(nguoi.nhin())
+		if absf(angle_difference(dich_mui, n)) > deg_to_rad(60.0):
+			dich_mui = n
+	goc_mui = wrapf(lerp_angle(goc_mui, dich_mui, 1.0 - exp(-16.0 * delta)), -PI, PI)
+
 
 func _hop(t: Texture2D, l: int, r: int, tr: int, d: int, giua := true) -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
@@ -115,14 +185,15 @@ func _vong() -> ShaderMaterial:
 
 func _tao_ban_do_nho() -> void:
 	var sv := SubViewport.new()
-	sv.size = Vector2i(112, 112)
+	sv.size = Vector2i(134, 134)
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	sv.positional_shadow_atlas_size = 0
 	add_child(sv)
 	cam_nho = Camera3D.new()
 	cam_nho.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam_nho.size = 36.0
+	cam_nho.size = 42.0
 	cam_nho.far = 200.0
+	cam_nho.cull_mask &= ~LOP_MUI_TEN
 	cam_nho.rotation_degrees = Vector3(-90, 0, 0)
 	cam_nho.attributes = CameraAttributesPractical.new()   # không làm mờ xa như máy quay chính
 	var we := get_tree().current_scene.find_children("*", "WorldEnvironment", true, false) if get_tree().current_scene else []
@@ -138,20 +209,74 @@ func _tao_ban_do_nho() -> void:
 	ban_do = TextureRect.new()
 	ban_do.texture = sv.get_texture()
 	ban_do.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ban_do.position = Vector2(_o_ban_do().x + 12, _o_ban_do().y + 32)
-	ban_do.size = Vector2(111, 111)
+	ban_do.size = Vector2(133, 133)
 	ban_do.material = _vong()
 	ban_do.mouse_filter = MOUSE_FILTER_IGNORE
 	ban_do.texture_filter = TEXTURE_FILTER_LINEAR
 	add_child(ban_do)
+	# vành: phóng 4 lần không làm mờ rồi thu lại, để điểm ảnh đều nhau ở cỡ lẻ
+	var a: Image = tx.ban_do_nho.get_image()
+	a.decompress()
+	a = a.get_region(Rect2i(0, 29, 135, 122))
+	a.resize(135 * 4, 122 * 4, Image.INTERPOLATE_NEAREST)
+	a.generate_mipmaps()
+	vanh = TextureRect.new()
+	vanh.texture = ImageTexture.create_from_image(a)
+	vanh.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	vanh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vanh.size = Vector2(135, 122) * PHONG
+	vanh.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(vanh)
+	nut_nho = Button.new()
+	nut_nho.flat = true
+	nut_nho.focus_mode = Control.FOCUS_NONE
+	nut_nho.size = CO_BD
+	nut_nho.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	nut_nho.tooltip_text = "Bấm để xem bản đồ"
+	for k in ["normal", "hover", "pressed", "focus", "disabled"]:
+		nut_nho.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+	nut_nho.pressed.connect(func(): ban_do_map.mo_ra())
+	add_child(nut_nho)
+	nut_nv = Button.new()
+	nut_nv.flat = true
+	nut_nv.focus_mode = Control.FOCUS_NONE
+	nut_nv.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for k in ["normal", "hover", "pressed", "focus", "disabled"]:
+		nut_nv.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+	nut_nv.pressed.connect(func(): ChuyenCanh.nv_mo = not ChuyenCanh.nv_mo)
+	add_child(nut_nv)
+	nv_hien = 1.0 if ChuyenCanh.nv_mo else 0.0
+	_dat_goc_phai()
 
 
 func _o_ban_do() -> Vector2:
-	return Vector2(size.x - 135 - 10, 6)
+	return Vector2(size.x - CO_BD.x - 10, 6)
+
+
+## Bảng nhiệm vụ: kéo ra thì nằm sát mép phải, thu vào thì trượt hẳn ra ngoài, chỉ còn tay nắm.
+func _o_nv() -> Rect2:
+	return Rect2(size.x - (RONG_NV + 8.0) * ease(nv_hien, -2.0), 220, RONG_NV, 112)
+
+
+## Tay nắm ở mép trái bảng; thu vào thì dài ra cho đủ chữ "Nhiệm vụ".
+func _o_nam() -> Rect2:
+	var w := lerpf(104.0, 24.0, ease(nv_hien, -2.0))
+	return Rect2(_o_nv().position.x - w + 3.0 * nv_hien - 6.0 * (1.0 - nv_hien), 220 + 6.0 * nv_hien, w, 30)
+
+
+func _dat_goc_phai() -> void:
+	var o := _o_ban_do()
+	ban_do.position = o + TAM_BD - ban_do.size * 0.5
+	vanh.position = o + Vector2(0, 29.5)
+	nut_nho.position = o
+	var n := _o_nam()
+	nut_nv.position = n.position
+	nut_nv.size = n.size
 
 
 func _tao_nut() -> void:
-	var ten := [["nut_tui", "Túi đồ"], ["nut_nguoi", "Nhân vật"], ["nut_ban_do", "Bản đồ thế giới"], ["nut_cai_dat", "Cài đặt"]]
+	# nut_ky_nang.png: PixelLab vẽ từ nut_nguoi (tools/ve_nut_ky_nang.py). 5 nút xếp sát (bước 43) để không chạm khay chiêu.
+	var ten := [["nut_tui", "Túi đồ (B)"], ["nut_nguoi", "Nhân vật (B)"], ["nut_ky_nang", "Kỹ năng (T)"], ["nut_ban_do", "Bản đồ thế giới (M)"], ["nut_cai_dat", "Cài đặt"]]
 	for i in ten.size():
 		var b := TextureButton.new()
 		b.texture_normal = load(D + ten[i][0] + ".png")
@@ -160,7 +285,7 @@ func _tao_nut() -> void:
 		b.anchor_right = 1.0
 		b.anchor_top = 1.0
 		b.anchor_bottom = 1.0
-		b.offset_left = -10 - (4 - i) * 47
+		b.offset_left = -6 - 41 - (ten.size() - 1 - i) * 43
 		b.offset_top = -52
 		b.offset_right = b.offset_left + 41
 		b.offset_bottom = b.offset_top + 41
@@ -171,6 +296,8 @@ func _tao_nut() -> void:
 		if i < 2:
 			b.pressed.connect(func(): tui.mo_ra())       # túi đồ / nhân vật: cùng một cửa sổ
 		elif i == 2:
+			b.pressed.connect(func(): cay.mo_ra())
+		elif i == 3:
 			b.pressed.connect(func(): the_gioi.mo_ra())
 		else:
 			b.pressed.connect(func(): ChuyenCanh.bao(ten[i][1] + ": đang làm"))
@@ -222,8 +349,11 @@ func _process(delta: float) -> void:
 	for k in loe.keys():
 		loe[k] = maxf(loe[k] - delta, 0.0)
 	# máy quay bản đồ nhỏ đi theo người; khung bản đồ bám góc phải kể cả khi cửa sổ đổi cỡ
-	ban_do.position = _o_ban_do() + Vector2(12, 32)
+	nv_hien = move_toward(nv_hien, 1.0 if ChuyenCanh.nv_mo else 0.0, 4.5 * delta)
+	_dat_goc_phai()
+	ban_do.modulate = Color(1.18, 1.16, 1.1) if nut_nho.is_hovered() else Color.WHITE
 	cam_nho.global_position = nguoi.global_position + Vector3(0, 60, 0)
+	_quay_mui(delta)
 	queue_redraw()
 	tren.queue_redraw()
 
@@ -315,10 +445,14 @@ func _ve_quai() -> void:
 
 func _ve_tren_phai() -> void:
 	var o := _o_ban_do()
-	draw_texture(tx.ban_do_nho, o)
-	_chu(Vector2(o.x + 10, o.y + 19), TEN_BAN_DO.get(ten_canh, "Kinh Thành"), 14, KEM, 115)
+	var bx := roundf(o.x + (CO_BD.x - 135) * 0.5)
+	draw_texture_rect_region(tx.ban_do_nho, Rect2(bx, o.y, 135, 29), Rect2(0, 0, 135, 29))
+	_chu(Vector2(bx + 10, o.y + 19), ten_ban_do(), 14, KEM, 115)
+	_ve_tay_nam()
 	# nhiệm vụ
-	var r := Rect2(size.x - 245 - 8, 166, 245, 112)
+	if nv_hien <= 0.0:
+		return
+	var r := _o_nv()
 	draw_rect(r.grow(-6), Color(0.1, 0.05, 0.04, 0.7))
 	draw_style_box(hop.nv, r)
 	var den := 0
@@ -337,6 +471,21 @@ func _ve_tren_phai() -> void:
 		var c_ten: Color = Color(0.6, 1.0, 0.6) if nv[i][2] else mau_dau.lerp(Color.WHITE, n)
 		_chu(Vector2(r.position.x + 36, y), nv[i][0], 14, c_ten, 200, HORIZONTAL_ALIGNMENT_LEFT)
 		_chu(Vector2(r.position.x + 36, y + 18), nv[i][1], 13, KEM.lerp(VANG, n), 200, HORIZONTAL_ALIGNMENT_LEFT)
+
+
+## Tay nắm bảng nhiệm vụ: mũi tên chỉ phía bảng sẽ trượt; bảng đang thu mà nhiệm vụ tăng thì nháy vàng.
+func _ve_tay_nam() -> void:
+	var n := _o_nam()
+	var bao: float = maxf(nhay_nv[0], nhay_nv[1]) * (0.5 + 0.5 * sin(gio * 12.0)) * (1.0 - nv_hien)
+	var sang := 0.12 if nut_nv.is_hovered() else 0.0
+	draw_rect(n, VIEN)
+	draw_rect(n.grow(-1), Color(0.78, 0.55, 0.22).lerp(Color(1, 0.95, 0.6), maxf(bao, sang * 3.0)))
+	draw_rect(n.grow(-3), Color(0.45 + sang, 0.09 + sang * 0.5, 0.08).lerp(Color(0.8, 0.55, 0.2), clampf(bao, 0.0, 1.0)))
+	var c := Vector2(n.position.x + 12, n.get_center().y)
+	var h := 1.0 if ChuyenCanh.nv_mo else -1.0
+	draw_colored_polygon(PackedVector2Array([c + Vector2(4 * h, 0), c + Vector2(-3 * h, -6), c + Vector2(-3 * h, 6)]), VANG)
+	if nv_hien < 0.4:
+		_chu(Vector2(n.position.x + 24, n.position.y + 19), "Nhiệm vụ", 14, Color(KEM, 1.0 - nv_hien * 2.5), 76)
 
 
 func _ve_duoi_trai() -> void:
@@ -434,12 +583,43 @@ func _o(p: Vector2, phim: String, bt) -> void:
 		_chu(p + Vector2(-6, 66), nhan, 13, Color(1.0, 0.92, 0.6), 66)
 
 
+## Dấu các cổng trên bản đồ nhỏ: vàng = đi được, xám = chưa mở. Cổng còn xa thì dấu nằm ở viền, chỉ về phía cổng;
+## vào tầm bản đồ thì dấu nằm đúng chỗ cổng, chỉ hướng đi ra.
+func _dau_cong() -> Array:
+	var ds := []
+	var goc := get_tree().current_scene.get_node_or_null("Cong") if get_tree().current_scene else null
+	if goc == null:
+		return ds
+	for c in goc.get_children():
+		if not "mui" in c or c.mui == null:
+			continue
+		var v := Vector2(c.global_position.x - nguoi.global_position.x, c.global_position.z - nguoi.global_position.z) * ban_do.size.x / cam_nho.size
+		var xa := v.length() > R_DAU
+		ds.append({"ten": String(c.name), "p": v.limit_length(R_DAU), "goc": _goc_huong(Vector3(v.x, 0, v.y) if xa else c.ra), "mo": c.khoa == "", "xa": xa})
+	ds.sort_custom(func(x, y): return not x.mo and y.mo)      # cổng mở vẽ sau, nằm trên
+	return ds
+
+
+func _ve_dau_cong(o: Vector2) -> void:
+	for d in _dau_cong():
+		var s: float = (0.9 + 0.08 * sin(gio * 4.0)) if d.mo else 0.8
+		var pts := PackedVector2Array()
+		for q: Vector2 in HINH_MUI:
+			pts.append(o + d.p + q.rotated(d.goc) * s)
+		var vong := pts + PackedVector2Array([pts[0]])
+		tren.draw_polyline(vong, VIEN, 3.0)
+		tren.draw_colored_polygon(pts, MAU_MO if d.mo else MAU_KHOA)
+
+
 func _ve_tren() -> void:
-	# dấu người chơi ở giữa bản đồ nhỏ: tam giác vàng phập phồng
-	var o := _o_ban_do() + Vector2(67, 87)
-	var s := 1.0 + 0.15 * sin(gio * 4.0)
-	tren.draw_circle(o, 9 * s, Color(1, 0.85, 0.4, 0.25))
-	var pts := PackedVector2Array([o + Vector2(0, -7) * s, o + Vector2(5, 5) * s, o + Vector2(0, 2) * s, o + Vector2(-5, 5) * s])
+	# dấu người chơi ở giữa bản đồ nhỏ: mũi tên vàng phập phồng, chỉ theo hướng đang đi
+	var o := _o_ban_do() + TAM_BD
+	_ve_dau_cong(o)
+	var s := 1.1 + 0.15 * sin(gio * 4.0)
+	tren.draw_circle(o, 11 * s, Color(1, 0.85, 0.4, 0.25))
+	var pts := PackedVector2Array()
+	for q: Vector2 in [Vector2(0, -9), Vector2(6, 6), Vector2(0, 2.5), Vector2(-6, 6)]:
+		pts.append(o + q.rotated(goc_mui) * s)
 	tren.draw_colored_polygon(pts, Color(1, 0.88, 0.4))
 	tren.draw_polyline(pts + PackedVector2Array([pts[0]]), VIEN, 1.0)
 

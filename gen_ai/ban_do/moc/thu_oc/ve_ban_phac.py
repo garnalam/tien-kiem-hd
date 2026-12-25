@@ -1,0 +1,76 @@
+import math
+from PIL import Image, ImageDraw, ImageFont
+F = lambda s, b=False: ImageFont.truetype('C:/Windows/Fonts/' + ('arialbd.ttf' if b else 'arial.ttf'), s)
+S, OX, OY = 14, 20, 74; X0, ZN = -38, -32; RX, RZ = 76, 60
+W, H = RX * S + 40, RZ * S + 94
+pl = Image.new('RGB', (W, H), (34, 36, 44)); d = ImageDraw.Draw(pl)
+P = lambda x, z: (OX + (x - X0) * S, OY + (z - ZN) * S)
+def r(x0, z0, x1, z1, c, o=None, w=1): d.rectangle([*P(x0, z0), *P(x1, z1)], fill=c, outline=o, width=w)
+def tron(x, z, a, b, c, o=None, w=2): X, Y = P(x, z); d.ellipse([X - a, Y - b, X + a, Y + b], fill=c, outline=o, width=w)
+def chu(x, z, t, s=12, c=(255, 255, 255)):
+    X, Y = P(x, z); f = F(s, True)
+    for i, l in enumerate(t.split('\n')): d.text((X - d.textlength(l, font=f) / 2, Y + i * (s + 3)), l, fill=c, font=f)
+def da_giac(q, c, o=None, w=3): d.polygon([P(*p) for p in q], fill=c); o and d.line([P(*p) for p in q + q[:1]], fill=o, width=w, joint='curve')
+def so(dr, n, X, Y):
+    dr.ellipse([X - 13, Y - 13, X + 13, Y + 13], fill=(230, 60, 50), outline=(255, 255, 255), width=2)
+    t = str(n); f = F(15, True); w = dr.textlength(t, font=f); dr.text((X - w / 2, Y - 9), t, fill=(255, 255, 255), font=f)
+CO, DA, DAL, NGOC, VIEN, GO, THAN = (112, 158, 84), (164, 160, 152), (196, 192, 182), (52, 140, 100), (20, 70, 50), (104, 70, 44), (120, 78, 48)
+d.text((20, 12), 'BẢN PHÁC BỐ CỤC 3D – THỤ ỐC, TRUY PHONG TRẠI (nhìn từ trên, 76 × 60 đơn vị, bắc ở trên)', fill=(240, 220, 150), font=F(17, True))
+d.text((20, 42), 'Nâu đậm: thân cây.  Nâu vàng: sàn gỗ, cầu treo (đi lên được).  Vàng nhạt: gốc đã đốn.  Xanh sáng: cây con.  Chấm vàng: đèn.  Chấm trắng: người.', fill=(200, 200, 210), font=F(14))
+CO, DAT, DUONG, NGOC, VIEN, GO, THAN, SAN = (112, 158, 84), (158, 120, 84), (196, 160, 116), (52, 140, 100), (20, 70, 50), (104, 70, 44), (120, 78, 48), (206, 152, 92)
+GOC, CAY, HONG, TRANG, NAU, NON, CON = (236, 204, 146), (46, 104, 58), (226, 110, 160), (240, 240, 226), (70, 34, 16), (142, 186, 92), (120, 220, 90)
+r(-38, -32, 38, 28, CO); r(-38, -32, 2, -27, (34, 74, 48)); r(2, -32, 38, -29, (34, 74, 48))
+da_giac([(3, -29), (38, -29), (38, 28), (1, 28), (3, 20), (-.5, 13), (2, 7), (0, 0), (4, -6), (1.5, -12), (4, -20)], DAT, (110, 80, 54), 3)
+da_giac([(-38, -12), (-34, -10), (-32.6, -2), (-33, 12), (-35, 17), (-38, 18)], (74, 70, 72), (50, 46, 48), 2)
+da_giac([(-38, 1.2), (-12, 2), (4, .8), (20, 2), (38, 1.2), (38, 6.8), (20, 6.4), (2, 7), (-14, 6.4), (-38, 6.8)], DUONG, (150, 116, 80), 2)
+for x, z, a in ((9, -12, 1.6), (24, -13, 1.3), (27, 8.6, 1.4), (9, 21, 1.7), (33, 12, 1.1), (12, 9, 1.2), (35, -9, 1)): tron(x, z, 24 * a, 15 * a, NON)
+def caylon(x, z, R, t, R2):
+    tron(x, z, R * 1.95 * S, R * 1.7 * S, None, (190, 235, 150), 2)
+    for k in range(9):
+        a = math.radians(k * 40 + 12); X, Y = P(x, z); d.line([(X, Y), (X + R * 1.6 * S * math.cos(a), Y + R * 1.3 * S * math.sin(a))], fill=THAN, width=12)
+    tron(x, z, R2 * S, R2 * .86 * S, SAN, (110, 70, 36), 4); tron(x, z - .6, R * .8 * S, R * .7 * S, THAN, (70, 44, 26), 3); chu(x, z + R2 * .55, t, 12, NAU)
+def cau(q, w=20): d.line([P(*p) for p in q], fill=(110, 70, 36), width=w + 6, joint='curve'); d.line([P(*p) for p in q], fill=SAN, width=w, joint='curve')
+cau([(-18, -12.5), (-13, -14.6), (-8, -17)]); cau([(-4, -19), (4, -22.6), (11, -22.4)]); d.line([P(-2, -14.6), P(1.6, -11.4), P(4.4, -11)], fill=(150, 100, 56), width=8)
+caylon(-22, -13, 5, 'SÀN THẤP\nđi lên được', 7.2); caylon(-5, -19.4, 4, 'SÀN HAI', 5.6)
+def nha(x, z, w, h, t=''): r(x - w / 2, z - h / 2, x + w / 2, z + h / 2, NGOC, VIEN, 3); d.line([P(x - w / 2, z), P(x + w / 2, z)], fill=(170, 235, 190), width=3); chu(x, z - h / 2 + .2, t, 11)
+nha(-22, -16.4, 7, 4.6, 'NHÀ LỚN'); nha(-5, -22, 6, 4, 'NHÀ NHỎ')
+r(-20.6, -6.6, -18.6, -1.6, (150, 100, 56), (80, 50, 30), 2)
+for i in range(6): r(-20.6, -6.4 + i * .8, -18.6, -6.1 + i * .8, SAN)
+chu(-15.6, -3.4, 'thang lên', 11, NAU)
+def goc(x, z, R, khan=1, t=''):
+    for k in range(9): a = math.radians(k * 40 + 5); X, Y = P(x, z); d.line([(X, Y), (X + R * 1.35 * S * math.cos(a), Y + R * 1.15 * S * math.sin(a))], fill=THAN, width=max(5, int(R * 3)))
+    for j in range(4): q = 1 - j * .24; tron(x, z, R * S * q, R * .86 * S * q, GOC if j % 2 == 0 else (216, 176, 116), (150, 104, 60), 1)
+    if khan: X, Y = P(x, z + R * .86); d.polygon([(X - 12, Y - 5), (X + 12, Y - 5), (X + 6, Y + 14), (X, Y + 4), (X - 6, Y + 14)], fill=(50, 180, 90), outline=(20, 90, 50))
+    t and chu(x, z - .8, t, 12, NAU)
+goc(14, -22, 3.2, 1, 'GỐC 1'); goc(17.6, -8.6, 4.2, 1, 'GỐC 2'); goc(20, 15.4, 5, 1, 'GỐC LỚN')
+for x, z, R, k in ((8.6, -16, 1.1, 0), (33, 2 - 6, 2, 1), (33.6, 21.6, 2.4, 1), (8, 24, 1.6, 0), (25.6, -15.8, 1.1, 0)): goc(x, z, R, k)
+for (x, z), (x1, z1) in (((24, -27), (36, -24.4)), ((28, -21.4), (37.4, -18.4))): d.line([P(x, z), P(x1, z1)], fill=(150, 98, 58), width=46); X, Y = P(x, z); d.ellipse([X - 12, Y - 24, X + 12, Y + 24], fill=GOC, outline=(110, 70, 40), width=3)
+chu(31, -27, 'hai thân cây đổ', 11)
+for i in range(5): r(27, -13.4 + i * .7, 34, -12.9 + i * .7, (190, 134, 82), (90, 54, 30), 1)
+chu(30.6, -9.6, 'ván xẻ xếp gọn', 10, NAU)
+def con(x, z): tron(x, z, 15, 12, (170, 168, 160), (90, 88, 84)); tron(x, z, 10, 9, CON, (40, 110, 40))
+for p in ((7.2, -3.4), (25.4, -3.6), (28.6, 10.4), (9.8, 15.4), (15.4, 23.4), (27.8, 22.6)): con(*p)
+r(6, 9, 10.4, 11.2, (150, 98, 58), (80, 50, 30), 2); [tron(6.8 + i, 9.9, 6, 6, CON, (40, 110, 40)) for i in range(4)]; chu(8.2, 11.3, 'xe cây con', 10, NAU)
+for x, z in ((-12.6, 11), (-16.6, 16.4)): tron(x, z, 15, 13, (240, 214, 160), (140, 80, 40), 3); tron(x, z, 6, 5, (210, 60, 50))
+def gia(x, z): r(x - 2, z - .4, x + 2, z + .4, GO); [d.line([P(x - 1.5 + i, z - .8), P(x - 1.5 + i, z + .8)], fill=(230, 180, 110), width=3) for i in range(4)]
+gia(-8.6, -5.6); gia(-27.6, 17.4); r(-24.4, 16.2, -22.2, 17.4, (190, 134, 82), (80, 50, 30), 2); r(-22, 23, -17.4, 24.2, (190, 134, 82), (80, 50, 30), 2)
+chu(-19, 8.6, 'BÃI TẬP CUNG', 13, NAU); chu(17, -1.2, 'ĐẤT ĐANG TRỒNG LẠI', 13, NAU)
+for x, z in ((-29, -9.6), (-15.6, -9.4), (-11.4, -15.6), (-9.6, -12.8), (0.4, -16), (7.4, -22), (-27.6, -17.4), (-15, -18.6)): tron(x, z, 6, 6, (250, 220, 90), (255, 250, 190))
+for x, z in ((-35.6, -7), (-36.4, -2), (-34.6, 10), (-36.2, 13.6)): X, Y = P(x, z); d.line([(X, Y + 14), (X, Y - 14)], fill=(20, 18, 18), width=5); d.line([(X, Y - 4), (X + 9, Y - 13)], fill=(20, 18, 18), width=3); tron(x, z + 1.2, 4, 3, (240, 120, 40))
+for x, z, c, k in ((-12.4, -8, HONG, 1), (-29.6, -4, HONG, .8), (-7, 14, HONG, 1), (-5, 9.8, TRANG, .9), (-24, 11.4, TRANG, .8), (-10.6, 22, HONG, .9), (-28.6, 23.6, HONG, .8), (12.4, 4.6 + 4, TRANG, .6), (23.6, -13.4, TRANG, .6), (6, 20.6, TRANG, .6)): tron(x, z, 14 * k, 11 * k, c, (250, 235, 235))
+for x, z, a in ((-12, 25.6, 1.2), (-5, 24, 1), (-10.4, .2, .5), (35.4, 14.6, 1), (4, 25.6, .9)): tron(x, z, 17 * a, 13 * a, (140, 144, 146), (200, 204, 206))
+for x, z in ((-33.6, -24), (-27, -28.6), (-14, -28), (-36.6, -17), (-31.4, 15), (-36, 22), (4, -28.6), (12, -30), (21, -30.6), (34, -30.4)): tron(x, z, 24, 20, CAY, (90, 160, 90))
+for x, z in ((-32.6, 25.6), (-25, 26.6), (-1.6, 26), (22, 26.8), (32, 26.6)): tron(x, z, 18, 13, (96, 168, 72), (150, 210, 110))
+for x, z in ((-24.4, -8.6), (-10.6, -15.6), (3, -22), (-17, 13.4), (-21.6, 15), (-14, 9.6 + 10), (-19.6, 22.4), (-11, -3.6), (5.4, -2), (9, -2.4), (26.8, -2.4), (30, 11.6), (11.8, 16.4), (5, 10.6), (26, 24), (-3, 4), (14, 4.4)): tron(x, z, 6, 6, (250, 250, 255), (30, 90, 60))
+chu(-34.6, 2.4, 'đi Rừng Tro', 11, NAU); chu(-34.6, 3.7, '(tạm khóa)', 11, (170, 50, 30)); chu(33.6, 2.2, 'đi Đài\nTuyển Người', 11, NAU); chu(33.6, 4.9, 'vào từ đây', 11, (170, 50, 30))
+DS = [(1, -26.6, -17.6, 100, 60), (2, -28.6, -12.6, 48, 104), (3, -17.4, -5.4, 152, 180), (4, -13, -16.8, 222, 92), (5, -9, -24.4, 250, 34), (6, 5, -24.6, 360, 70), (7, 3.4, -13, 350, 130), (8, 11, -24.6, 420, 66), (9, 22.2, -11.2, 506, 148), (10, 14.6, 12, 440, 290), (11, 22, -27.4, 486, 34), (12, 25.6, -11.6, 590, 108), (13, 24, -5.6, 543, 172), (14, 11.6, 9, 400, 278), (15, 28.6, 6.6, 590, 270), (16, -15, 9.4, 236, 276), (17, -30.2, 18.6, 112, 340), (18, -5.4, -7.2, 268, 190), (19, -35.6, 8.4, 16, 244), (20, -7.6, 4, 176, 246)]
+for n, x, z, a, b in DS: so(d, n, *P(x, z))
+K = 1.5
+ch = Image.open('gen_ai/ban_do/moc/y_tuong/thu_oc_chot.png').convert('RGB').resize((948, 636), Image.NEAREST); dc = ImageDraw.Draw(ch)
+for n, x, z, a, b in DS: so(dc, n, a * K, b * K)
+X2 = W + 10; o = Image.new('RGB', (W + 968, max(H, 1034)), (34, 36, 44)); o.paste(pl, (0, 0)); o.paste(ch, (X2, 74)); d3 = ImageDraw.Draw(o)
+d3.text((X2, 34), 'ẢNH CHỐT: BẢN 2 (số trùng với bản phác)', fill=(240, 220, 150), font=F(20, True))
+CHU = ['1  Nhà lớn trên cây, mái ngọc, khối 3D', '2  Sàn gỗ tròn quanh thân, lan can, đèn', '3  Thang gỗ: nhân vật leo lên được', '4  Cầu treo, đi qua được, đung đưa', '5  Nhà nhỏ trên cây hai', '6  Cầu treo sang Gốc 1', '7  Cầu đứt, dây rủ đung đưa', '8  Gốc 1, đứng trên nhìn xuống cả làng', '9  Gốc 2 buộc khăn xanh, khăn phất gió', '10 Gốc lớn nhất, rễ rêu 3D',
+       '11 Hai thân cây đổ, dây leo', '12 Ván xẻ xếp gọn', '13 Sáu cây con buộc cọc, vòng đá', '14 Xe chở cây con, xô nước, xẻng', '15 Người hai phái cùng trồng cây', '16 Bãi tập cung, hai bia rơm', '17 Giá cung, bàn, ghế, thùng', '18 Giá cung chân cây, bia trên thân', '19 Cây cháy đen, tro, khói mỏng', '20 Đường đất ngang, thoáng']
+for i, t in enumerate(CHU): d3.text((X2 + (i // 10) * 480, 736 + (i % 10) * 28), t, fill=(225, 225, 235), font=F(16))
+o.save('gen_ai/ban_do/moc/thu_oc/ban_phac_bo_cuc.png'); print(o.size)

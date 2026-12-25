@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b8motood2x1ex"
+path="res://.godot/imported/bon_cay.obj-d905d71a67d4f5e5d731723a370d9966.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bon_cay.obj-d905d71a67d4f5e5d731723a370d9966.mesh"]
+
+source_file="res://canh/hoa/dau_truong/bon_cay.obj"
+dest_files=["res://.godot/imported/bon_cay.obj-d905d71a67d4f5e5d731723a370d9966.mesh", "res://.godot/imported/bon_cay.obj-d905d71a67d4f5e5d731723a370d9966.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

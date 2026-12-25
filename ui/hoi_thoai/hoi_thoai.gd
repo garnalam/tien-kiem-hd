@@ -31,6 +31,8 @@ var chon := 0
 var chon_hien := 0.0                       # các nút trả lời trượt vào
 var gio := 0.0
 var cd: Texture2D
+## Chân dung bè ngang (đeo đàn, cầm giáo) lùi sang trái để không đè lên tên.
+var cd_lui := 0.0
 
 
 func _ready() -> void:
@@ -65,9 +67,13 @@ func dang_mo() -> bool:
 func noi(ai: Node3D) -> void:
 	if mo or get_tree().paused:
 		return
+	if ai.has_method("bam_e"):      # vật bấm E để dùng (khánh đá), không phải người
+		ai.bam_e(nguoi)
+		return
 	npc = ai
 	du_lieu = LOI.cua(ai)
 	cd = load(D + "cd_" + str(du_lieu.cd) + ".png")
+	cd_lui = 28.0 if cd and cd.get_image().get_used_rect().end.x >= 156 else 0.0
 	mo = true
 	if nguoi:
 		nguoi.set_meta("dang_noi", true)
@@ -130,7 +136,7 @@ func _process(delta: float) -> void:
 		hud.modulate.a = 1.0 - hien * 0.85
 	var mq := get_viewport().get_camera_3d()
 	if mq and mq.get("nut") is CanvasItem:
-		mq.nut.modulate.a = 1.0 - hien          # nút góc nhìn (F6) cũng ẩn khi nói chuyện
+		mq.nut.modulate.a = 1.0 - hien          # nút góc nhìn cũng ẩn khi nói chuyện
 	if mo:
 		var cu := int(chu_hien)
 		chu_hien += delta * TOC_CHU
@@ -148,9 +154,13 @@ func _tim_nguoi_gan(delta: float) -> void:
 		var nho := GAN
 		for n: Node3D in get_tree().get_nodes_in_group("nguoi_cho"):
 			var d := n.global_position - nguoi.global_position
+			if absf(d.y) > 3.0:      # người đứng dưới chân tường, mình ở trên mặt tường
+				continue
 			d.y = 0.0
-			if d.length() < nho:
-				nho = d.length()
+			var them: Variant = n.get("xa_them")
+			var xa: float = d.length() - (float(them) if them != null else 0.0)
+			if xa < nho:
+				nho = xa
 				gan = n
 	if gan != gan_nhat and gan != null:
 		bien_hien = 0.0
@@ -222,7 +232,8 @@ func _o_bien() -> Rect2:
 	var mq := get_viewport().get_camera_3d()
 	if not mq:
 		return Rect2()
-	var p := mq.unproject_position(gan_nhat.global_position + Vector3(0, 3.3, 0))
+	var cao: Variant = gan_nhat.get("cao_bien")
+	var p := mq.unproject_position(gan_nhat.global_position + Vector3(0, float(cao) if cao != null else 3.3, 0))
 	return Rect2(p - Vector2(110, 40), Vector2(220, 36))
 
 
@@ -247,7 +258,7 @@ func _draw() -> void:
 	if cd:
 		var dang_noi := not _het_chu()
 		var nhun := sin(gio * 2.2) * 1.0 + (absf(sin(gio * 14.0)) * 1.0 if dang_noi else 0.0)
-		var cp := Vector2(36 - (1.0 - e) * 120.0, 412 - nhun * 2.0) + Vector2(0, lech.y * 0.4)
+		var cp := Vector2(36 - cd_lui - (1.0 - e) * 120.0, 412 - nhun * 2.0) + Vector2(0, lech.y * 0.4)
 		draw_set_transform(cp, 0, Vector2(2, 2))
 		draw_texture_rect_region(cd, Rect2(0, 0, 160, 140 + nhun), Rect2(0, 0, 160, 140 + nhun), mau)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
@@ -316,7 +327,8 @@ func _ve_bien() -> void:
 	h.modulate_color = Color(1, 1, 1, a)
 	draw_style_box(h, Rect2(Vector2.ZERO, r.size / 2.0))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-	_chu(r.position + Vector2(0, 25), "E  Nói chuyện", 24, Color(VANG, a), r.size.x, HORIZONTAL_ALIGNMENT_CENTER, true)
+	var chu: Variant = gan_nhat.get("chu_bien")
+	_chu(r.position + Vector2(0, 25), String(chu) if chu != null else "E  Nói chuyện", 24, Color(VANG, a), r.size.x, HORIZONTAL_ALIGNMENT_CENTER, true)
 
 
 func _chu(p: Vector2, chu: String, co: int, mau: Color, rong: float, can := HORIZONTAL_ALIGNMENT_LEFT, vien := false) -> void:

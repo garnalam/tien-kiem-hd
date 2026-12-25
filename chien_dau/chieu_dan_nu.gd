@@ -668,7 +668,7 @@ func _lua_quai() -> void:
 			dinh[q] = t + 0.4
 			_trung(q, 0.35, Vector3.ZERO)
 			_toe(q.position + Vector3(0, 0.9, 0.1), 5)
-		if xa_ > 0.05 and not q.so.get("trum", false):      # quái to đứng yên, chỉ đau
+		if xa_ > 0.05 and not q.so.has("nang"):      # quái to đứng yên, chỉ đau
 			var h := x / xa_
 			q.day = h * clampf((xa_ - 0.75) * 6.0, 0.0, 8.5) + Vector3(h.z, 0, -h.x) * 2.4 * clampf(xa_ - 0.5, 0.0, 1.0)
 

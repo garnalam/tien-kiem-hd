@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cxvwtplkp6ei2"
+path="res://.godot/imported/dd_rao_nam.obj-45967d267feaf6bcc38754cf6903300c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/dd_rao_nam.obj-45967d267feaf6bcc38754cf6903300c.mesh"]
+
+source_file="res://canh/hac_vuc/dam_doc/dd_rao_nam.obj"
+dest_files=["res://.godot/imported/dd_rao_nam.obj-45967d267feaf6bcc38754cf6903300c.mesh", "res://.godot/imported/dd_rao_nam.obj-45967d267feaf6bcc38754cf6903300c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

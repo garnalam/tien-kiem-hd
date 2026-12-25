@@ -1,7 +1,7 @@
 extends Control
 ## Bản đồ thế giới (Lệnh 5): nền giấy cổ PixelLab (ui/ban_do/nen.png 688x384, phương án A) vẽ x2 đầy màn hình,
 ## trôi nhẹ theo chuột. Rê chuột vào vùng: vùng sáng lên, viền vàng, bảng giới thiệu bên trái.
-## Dấu "Bạn đang ở đây" nhấp nháy ở Kinh Thành. M mở / đóng, Esc đóng. Mở thì game tạm dừng.
+## Dấu "Bạn đang ở đây" nhấp nháy ở vùng đang đứng (hud.vung). M mở / đóng, Esc đóng. Mở thì game tạm dừng.
 ## Đồ khung dùng lại bộ đồ đã có: biển tên (hoi_thoai, tui_do), khung chú thích, nút đóng (tui_do).
 
 const D := "res://ui/ban_do/"
@@ -19,7 +19,8 @@ const VUNG := {
 }
 const TAM := {1: Vector2(345, 190), 2: Vector2(345, 64), 3: Vector2(235, 127), 4: Vector2(455, 127),
 		5: Vector2(235, 253), 6: Vector2(455, 253), 7: Vector2(345, 316)}
-const KINH_THANH := Vector2(345, 186)      # dấu "Bạn đang ở đây"
+## Chỗ cắm dấu "Bạn đang ở đây" ở mỗi vùng, tránh biển tên của vùng.
+const CHO_DUNG := {1: Vector2(345, 186), 2: Vector2(345, 92), 3: Vector2(235, 133), 4: Vector2(455, 133), 5: Vector2(235, 259), 6: Vector2(455, 259), 7: Vector2(345, 306)}
 
 var hud: Node                               # để lấy tên bản đồ đang đứng
 var tx := {}
@@ -36,6 +37,7 @@ var sang := 0.0
 var troi := Vector2(-48, -24)               # chỗ đặt ảnh (ảnh x2 rộng hơn màn hình 96x48)
 var chuot := Vector2(640, 360)
 var dong_tro := false
+var da_re := false                         # chưa rê chuột từ lúc mở: bảng nói về vùng đang đứng
 
 
 func _ready() -> void:
@@ -86,7 +88,9 @@ func mo_ra() -> void:
 	visible = true
 	hien = 0.0
 	chon = 0
+	da_re = false
 	get_tree().paused = true
+	ChuyenCanh.chu.visible = false       # câu giới thiệu map đang hiện thì cất đi, khỏi đè lên bản đồ
 
 
 func dong() -> void:
@@ -118,7 +122,7 @@ func _process(delta: float) -> void:
 	# vùng dưới chuột
 	var o := ((chuot - troi) / 2.0).floor()
 	var moi := 0
-	if not _tren_bang(chuot):
+	if da_re and not _tren_bang(chuot):
 		moi = _vung_tai(o)
 	if moi != chon:
 		if moi > 0:
@@ -152,7 +156,7 @@ func _tren_bang(p: Vector2) -> bool:
 
 
 func _o_bang() -> Rect2:
-	return Rect2(24, 452, 380, 248)
+	return Rect2(8, 546, 268, 166)        # nép góc dưới trái, không che Bạch Kim Quốc
 
 
 func _o_dong() -> Rect2:
@@ -175,6 +179,7 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif mo and e is InputEventMouseMotion:
 		chuot = e.position.clamp(Vector2.ZERO, Vector2(1280, 720))
+		da_re = true
 		dong_tro = _o_dong().has_point(e.position)
 	elif mo and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		if _o_dong().has_point(e.position):
@@ -242,9 +247,14 @@ func _ve_ten(k: int, i: int) -> void:
 	_chu(r.position + Vector2(0, 26), ten, 24, Color(v[2], t), w, HORIZONTAL_ALIGNMENT_CENTER)
 
 
-## Dấu "Bạn đang ở đây": vòng sáng lan ra ở Kinh Thành, mũi tên nhún, biển tên bản đồ hiện tại.
+## Vùng đang đứng.
+func _vung_dung() -> int:
+	return hud.vung if hud else 1
+
+
+## Dấu "Bạn đang ở đây": vòng sáng lan ra ở vùng đang đứng, mũi tên nhún.
 func _ve_dang_o() -> void:
-	var c := _man(KINH_THANH)
+	var c := _man(CHO_DUNG[_vung_dung()])
 	for j in 3:
 		var t := fmod(gio * 0.7 + j / 3.0, 1.0)
 		var r := 10.0 + t * 46.0
@@ -265,27 +275,26 @@ func _ve_dang_o() -> void:
 
 ## Bảng giới thiệu vùng (góc dưới trái): vùng đang rê chuột, không thì vùng đang đứng.
 func _ve_bang() -> void:
-	var k := chon if chon > 0 else 1
+	var k := chon if chon > 0 else _vung_dung()
 	var v: Array = VUNG[k]
 	var o := _o_bang()
 	o.position.x -= (1.0 - ease(hien, -2.0)) * 60.0
 	_hop_x2(hop.chu_thich, o, Color(1, 1, 1, 0.97))
-	var x := o.position.x + 26
-	_chu(Vector2(x, o.position.y + 56), str(v[0]), 24, v[2], o.size.x - 52)
-	_chu(Vector2(x, o.position.y + 80), "Hệ %s   ·   %s" % [v[1], v[5]], 12, Color(0.85, 0.78, 0.65), o.size.x - 52)
+	var x := o.position.x + 30
+	var rong := o.size.x - 56
+	_chu(Vector2(x, o.position.y + 49), str(v[0]), 24, v[2], rong)
+	_chu(Vector2(x, o.position.y + 68), "Hệ %s   ·   %s" % [v[1], v[5]], 12, Color(0.85, 0.78, 0.65), rong)
 	var f := get_theme_default_font()
-	draw_multiline_string(f, Vector2(x, o.position.y + 114), str(v[4]), HORIZONTAL_ALIGNMENT_LEFT, o.size.x - 52, 24, 3,
+	draw_multiline_string(f, Vector2(x, o.position.y + 88), str(v[4]), HORIZONTAL_ALIGNMENT_LEFT, rong, 12, 3,
 			Color(1.0, 0.95, 0.85), TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND)
 	var noi := ""
 	var mau := Color(0.6, 1.0, 0.6)
-	if k == 1:
-		var ten_canh: String = hud.get("ten_canh") if hud else ""
-		var ten_ban_do: Dictionary = hud.get_script().get_script_constant_map().get("TEN_BAN_DO", {}) if hud else {}
-		noi = "Đang ở: " + str(ten_ban_do.get(ten_canh, "Kinh Thành"))
+	if k == _vung_dung():
+		noi = "Đang ở: " + (hud.ten_ban_do() if hud else "")
 	else:
 		noi = "Chưa mở đường tới"
 		mau = Color(1.0, 0.6, 0.45)
-	_chu(Vector2(x + 34, o.end.y - 28), noi, 12, mau, o.size.x - 86)
+	_chu(Vector2(x + 24, o.end.y - 19), noi, 12, mau, o.size.x - 104)
 
 
 func _chu(p: Vector2, chu: String, co: int, mau: Color, rong: float, can := HORIZONTAL_ALIGNMENT_LEFT, vien := true) -> void:

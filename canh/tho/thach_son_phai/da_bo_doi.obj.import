@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://mfn7aihwa75k"
+path="res://.godot/imported/da_bo_doi.obj-67087ef6e9ed5d4ec0bcb67bf518371c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_bo_doi.obj-67087ef6e9ed5d4ec0bcb67bf518371c.mesh"]
+
+source_file="res://canh/tho/thach_son_phai/da_bo_doi.obj"
+dest_files=["res://.godot/imported/da_bo_doi.obj-67087ef6e9ed5d4ec0bcb67bf518371c.mesh", "res://.godot/imported/da_bo_doi.obj-67087ef6e9ed5d4ec0bcb67bf518371c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3a8h4ej7yntw"
+path="res://.godot/imported/nha_a.obj-1c4b64e65693de2a1a74c5d32491112e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/nha_a.obj-1c4b64e65693de2a1a74c5d32491112e.mesh"]
+
+source_file="res://canh/hoa/dau_truong/nha_a.obj"
+dest_files=["res://.godot/imported/nha_a.obj-1c4b64e65693de2a1a74c5d32491112e.mesh", "res://.godot/imported/nha_a.obj-1c4b64e65693de2a1a74c5d32491112e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
