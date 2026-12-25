@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c2un3eqkqjjxf"
+path="res://.godot/imported/canh_cua_p.obj-cf285048b4026b82db70f7731fbfeebd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/canh_cua_p.obj-cf285048b4026b82db70f7731fbfeebd.mesh"]
+
+source_file="res://canh/hoa/pho_da_do/canh_cua_p.obj"
+dest_files=["res://.godot/imported/canh_cua_p.obj-cf285048b4026b82db70f7731fbfeebd.mesh", "res://.godot/imported/canh_cua_p.obj-cf285048b4026b82db70f7731fbfeebd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
