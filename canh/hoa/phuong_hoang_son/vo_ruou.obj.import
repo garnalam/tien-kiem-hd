@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://coou6d5df78it"
+path="res://.godot/imported/vo_ruou.obj-5f885b71a757596f2170b63834b9ac88.mesh"
+
+[deps]
+
+files=["res://.godot/imported/vo_ruou.obj-5f885b71a757596f2170b63834b9ac88.mesh"]
+
+source_file="res://canh/hoa/phuong_hoang_son/vo_ruou.obj"
+dest_files=["res://.godot/imported/vo_ruou.obj-5f885b71a757596f2170b63834b9ac88.mesh", "res://.godot/imported/vo_ruou.obj-5f885b71a757596f2170b63834b9ac88.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
