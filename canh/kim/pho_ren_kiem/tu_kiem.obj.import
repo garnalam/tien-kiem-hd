@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c5w5m5qbh2qgi"
+path="res://.godot/imported/tu_kiem.obj-930308a9e64b6bc99835bc97503b995c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tu_kiem.obj-930308a9e64b6bc99835bc97503b995c.mesh"]
+
+source_file="res://canh/kim/pho_ren_kiem/tu_kiem.obj"
+dest_files=["res://.godot/imported/tu_kiem.obj-930308a9e64b6bc99835bc97503b995c.mesh", "res://.godot/imported/tu_kiem.obj-930308a9e64b6bc99835bc97503b995c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

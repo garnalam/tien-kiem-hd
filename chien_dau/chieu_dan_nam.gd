@@ -1037,7 +1037,7 @@ func _quan_cham(i: int, p: Vector3) -> void:
 
 ## Quái to không bị nhốt, không bị kéo (quai.gd: LOAI có trum = true).
 func _giu_duoc(q: Node3D) -> bool:
-	return not q.so.get("trum", false)
+	return not q.so.has("nang")
 
 
 ## Vách khép: ai trong tầm bị kéo vào; không ra khỏi vòng được. Lúc ép thì bị cuốn vào tâm, đứng chịu.

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3j87e608ulej"
+path="res://.godot/imported/tan_leo.obj-0117afcc26a3626a406778bcecc19229.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tan_leo.obj-0117afcc26a3626a406778bcecc19229.mesh"]
+
+source_file="res://canh/moc/thu_oc/tan_leo.obj"
+dest_files=["res://.godot/imported/tan_leo.obj-0117afcc26a3626a406778bcecc19229.mesh", "res://.godot/imported/tan_leo.obj-0117afcc26a3626a406778bcecc19229.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cdb1jp38evxiv"
+path="res://.godot/imported/chau_lua.obj-69145d5b241da9c2a6c8f3eb771bef0d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/chau_lua.obj-69145d5b241da9c2a6c8f3eb771bef0d.mesh"]
+
+source_file="res://canh/kim/cho_tuyet/chau_lua.obj"
+dest_files=["res://.godot/imported/chau_lua.obj-69145d5b241da9c2a6c8f3eb771bef0d.mesh", "res://.godot/imported/chau_lua.obj-69145d5b241da9c2a6c8f3eb771bef0d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

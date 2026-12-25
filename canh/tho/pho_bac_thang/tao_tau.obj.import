@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bc8b4im17iwjr"
+path="res://.godot/imported/tao_tau.obj-ff32b92b6ab95f92d6977f03b7d23ba1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tao_tau.obj-ff32b92b6ab95f92d6977f03b7d23ba1.mesh"]
+
+source_file="res://canh/tho/pho_bac_thang/tao_tau.obj"
+dest_files=["res://.godot/imported/tao_tau.obj-ff32b92b6ab95f92d6977f03b7d23ba1.mesh", "res://.godot/imported/tao_tau.obj-ff32b92b6ab95f92d6977f03b7d23ba1.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

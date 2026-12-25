@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3p5s8lemdo6d"
+path="res://.godot/imported/cay_so_n.obj-01061c9564c061d14f9951857152cf58.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cay_so_n.obj-01061c9564c061d14f9951857152cf58.mesh"]
+
+source_file="res://canh/hac_vuc/cong_do/cay_so_n.obj"
+dest_files=["res://.godot/imported/cay_so_n.obj-01061c9564c061d14f9951857152cf58.mesh", "res://.godot/imported/cay_so_n.obj-01061c9564c061d14f9951857152cf58.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

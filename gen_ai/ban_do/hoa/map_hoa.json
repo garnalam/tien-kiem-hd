@@ -1,0 +1,451 @@
+{
+ "gioi_thieu": "Theo truyện vùng Hỏa (vung_hoa.md) và bối cảnh thế giới. Hỏa nằm ở lục giác trên bên phải: Thủy ở tây bắc, Trung Châu ở tây nam, Thổ ở nam, phía bắc và đông là sa mạc không có đường ra. Đủ khung 20 map của một vùng: 6 khu thành và nhà hai phái, 2 trấn, 7 hoang dã, 2 bí cảnh, 3 cửa ải. Khác các vùng trước, cả bốn chặng trận lớn đều đánh trong map 01 Đấu Trường, một đêm bốn trận. Map nào có sự kiện thì vẽ lúc trước sự kiện, nước giếng còn trong, mục \"Trong truyện\" ghi rõ. Cây và vật là của sa mạc đường tơ lụa: hồ dương, liễu đỏ, giàn nho, lau sậy, lạc đà hai bướu; không có xương rồng, không có cọ dừa. Vẽ map 00 trước để chốt vị trí.",
+ "sua_vung": [
+  [
+   "Ra xương rồng hoặc cọ dừa",
+   "Remove every cactus and every palm tree. The only plants in this land are golden desert poplars, red tamarisk bushes, grape vines, reeds and dry grass. Keep everything else the same."
+  ],
+  [
+   "Thành núi lửa, dung nham khắp nơi",
+   "This is a desert, not a volcano. Remove all lava and smoke. Use warm golden sand, red sandstone cliffs, a clear blue sky mood and bright sunlight. Keep the same map content."
+  ],
+  [
+   "Không ra vùng Hỏa (sai màu, giống Ai Cập hoặc Ả Rập)",
+   "Make it clearly the Hỏa region of a Chinese-style fantasy world on the Silk Road: red sandstone walls, flat mud-brick roofs mixed with a few dark red tiled roofs with upturned eaves, crimson and gold banners, brass fire bowls. No pyramids, no onion domes, no minarets."
+  ],
+  [
+   "Nhà san sát, chật chội",
+   "The buildings are too crowded. Use fewer buildings and leave wide open gaps between them, so the map feels airy and walkable."
+  ]
+ ],
+ "chung": "I uploaded ONE reference sheet with three labelled panels.\nA = the real art style of my game: HD-2D pixel art, crisp pixels, soft warm lighting, long soft shadows, slight blur at the far top edge. Copy this style and this camera exactly: high three-quarter top-down view, camera looking north. Ignore any UI.\nB = old low-resolution maps. Use them ONLY as layout ideas. Do not copy their colours, their plants or their flat look.\nC = my player characters. Put one of them in the scene at the same small size as the character in A (about two floor tiles tall), so the scale is clear.\n\nDraw one concept sketch of a walkable game map in the Hỏa region: a Chinese-style Silk Road desert where water is worth more than gold. It is a desert, NOT a volcano. Hỏa colours: golden sand, red sandstone, sun-baked mud brick, crimson and gold banners and awnings, brass fire bowls, a few dark red tiled roofs with upturned eaves among flat mud-brick roofs. Plants are only golden desert poplars, red tamarisk bushes, grape vines, reeds and dry grass: no cactus, no palm trees. Camels have two humps.\n\nMAP: ",
+ "luat": "\n\nRules: tall things (buildings, cliffs, rock columns, big trees) along the top (north) edge; open walkable ground in the middle; clear paths leaving the map where exits are listed. Walkable ground (sand, paving, flat rock) must be wide, joined together and easy to tell apart from cliffs, fire and water. Few buildings, with wide gaps between them. Landscape 3:2. No text, letters, numbers or UI.",
+ "a_game": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/chup_trung_chau.png",
+ "kho": "D:/tien-kiem-hd/kho/ban_do/",
+ "nv": "D:/tien-kiem-hd/gen_ai/chatgpt_cay_ky_nang/ref/nhan_vat/",
+ "nhom": [
+  "Toàn vùng",
+  "Xích Thành và hai phái",
+  "Trấn",
+  "Hoang dã",
+  "Bí cảnh",
+  "Cửa ải"
+ ],
+ "map": [
+  {
+   "id": "00_toan_vung_hoa",
+   "nhom": "Toàn vùng",
+   "ten": "Toàn cảnh vùng Hỏa",
+   "loai": "Sơ đồ vùng",
+   "cap": "",
+   "vi_tri": "Lục giác trên bên phải của thế giới",
+   "noi": "Thủy ở tây bắc, Trung Châu ở tây nam, Thổ ở nam; phía bắc và đông là sa mạc hoang",
+   "truyen": "Vẽ trước để thống nhất vị trí của 20 map. Xích Thành ở giữa. Nước từ Thủy vào ở góc tây bắc, chảy ngầm qua Lục Châu, Ốc Đảo trấn rồi tới giếng trong thành, nên hồ Thủy bẩn thì giếng cả vùng đen theo. Hai phái ở phía đông, Hỏa Diệm Động nằm giữa đất của hai phái. Khung phải là lục giác đều như ba vùng đã chốt.",
+   "quai": "",
+   "b": [
+    "D:/tien-kiem-hd/docs/ban_do/the_gioi_de_xuat.png"
+   ],
+   "nv_list": [],
+   "prompt": "I uploaded ONE reference sheet with two labelled panels.\nA = a finished region map of the neighbouring water kingdom. Copy ONLY its illustrated pixel-art style, its view from straight above and its hexagon frame. Do not copy its water or its places.\nB = my world layout. Hỏa is the red hexagon on the right side of the top half. The water kingdom Thủy is to its upper left, the central kingdom is to its lower left, and the highland kingdom Thổ is directly below it.\n\nDraw the Hỏa region as ONE hexagon map in the same style as A. Frame: a regular hexagon with a flat top edge and a flat bottom edge of the same length, left and right sides perfectly symmetrical, the same carved brown frame as A, plain dark background outside, the whole hexagon visible and filling the image.\nHỏa is a Chinese-style Silk Road desert, NOT a volcano. Colours: golden sand, red sandstone, crimson and gold banners, very little green, very little blue.\nPlace these places inside the hexagon:\n- Centre: Xích Thành, a walled city of red stone with a big round open-air arena in its middle, a palace with dark red roofs on its north side and a market with coloured awnings on its west side.\n- Upper left edge: a mountain pass where one narrow blue canal enters from the water kingdom and disappears into the sand.\n- Left side, below the pass: a small crescent-shaped blue lake with reeds and golden poplars; below it a little oasis town with grape trellises.\n- Lower left: a camel caravan station; on the lower left edge, a big red gate on the road to the green central kingdom.\n- Top: a huge empty sea of golden dunes; at the upper right, very tall smooth dunes, then a ruined ancient city half buried in the sand.\n- Right side: a deep red canyon with a fortress-like fighting school on its cliffs; behind it at the far right edge, a field of cracked ground with burning blue-orange flames.\n- Lower right: a forest of tall red stone columns with a small hidden fire temple among them; between the flames and the stone columns, one dark cave mouth with a faint red glow.\n- Bottom: a forest of golden desert poplars; on the bottom edge, a pass where the sand turns into brown terraced highland.\nDusty caravan roads connect all of them to the city. No cactus, no palm trees, no pyramids. No text, letters, numbers or labels. Square image.",
+   "a": "D:/tien-kiem-hd/gen_ai/ban_do/thuy/y_tuong/vung_thuy_chot.png",
+   "b_cat": [
+    [
+     950,
+     120,
+     1860,
+     1270
+    ]
+   ]
+  },
+  {
+   "id": "01_dau_truong",
+   "nhom": "Xích Thành và hai phái",
+   "ten": "Xích Thành: Đấu Trường",
+   "loai": "Kinh thành, cả bốn chặng trận lớn",
+   "cap": "1–5, 13–15",
+   "vi_tri": "Giữa thành",
+   "noi": "Phố Đá Đỏ (nam), Hỏa Vương Cung (bắc)",
+   "truyen": "Nơi hai phái tuyển người và nơi cả vùng giải quyết mọi chuyện. Viêm Bá chết ở đây, đúng luật, trước mặt cả vùng. Dạ Ảnh nằm trên mái khán đài ngắm cổ Chín Mươi Chín. Đêm trận lớn: bốn trận liền trên đúng sân này. Cửa lớn phía nam là cửa mà ngày xưa nô lệ không được bước qua; nô lệ chỉ đi cửa song sắt phía tây. Vẽ buổi sáng ngày tuyển người, trước khi có chuyện; đuốc đêm và vòng lửa đen làm bằng hiệu ứng sau.",
+   "quai": "Sự kiện mở đầu; bốn trận lớn; về sau là chế độ đấu trường bốn trận liền",
+   "b": [
+    "xxlyz3/009.png",
+    "xxlyz3/040.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "dao_nu",
+    "tieu_nam",
+    "tieu_nu"
+   ],
+   "prompt": "The Great Arena of the red desert city: one very large round fighting ground of pale packed sand with a ring of dark red stone around it, completely open and empty in the middle, big enough for thirty riders. Low stone stands rise in two wide curved blocks on the left and right side, covered by crimson cloth awnings on flat wooden roofs. On the north side, an honour box on a raised stone terrace with two equal seats under a dark red tiled roof; a wide passage opens beside it. On the south side, a grand main gate with gold trim. On the west side, a small, low, dark gate with iron bars, clearly the poor gate. Tall brass fire bowls stand around the ring, unlit; crimson and gold festival banners. Bright festival morning, proud and exciting, no blood. Exits: south through the grand main gate to the city street, north passage to the palace."
+  },
+  {
+   "id": "02_pho_da_do",
+   "nhom": "Xích Thành và hai phái",
+   "ten": "Xích Thành: Phố Đá Đỏ",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Nam thành, bên trong tường thành",
+   "noi": "Đấu Trường (bắc), Chợ Sa Mạc (tây), Phượng Hoàng Sơn (đông), Rừng Hồ Dương (nam)",
+   "truyen": "Phố chính của Xích Thành, có cái giếng lớn cả khu dùng chung. Gần một tháng sau ngày tuyển người, nước giếng có váng đen; sáng sau trận lớn, một đứa trẻ kéo gàu lên và la to: nước đã trong lại. Đạo quân đánh Thủy cũng tập trung trong thành này. Vẽ ngày thường, nước còn trong.",
+   "quai": "Không có quái. Cửa hàng, nhiệm vụ của phái Đao; sự kiện giếng hóa đen",
+   "b": [
+    "xxlyz3/013.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "dao_nu"
+   ],
+   "prompt": "Red Stone Street, the main street of the desert city. A broad paved street of warm red sandstone runs from west to east and widens in the middle into a large open square. In the centre of the square stands the most precious thing in the city: a big old public well with a carved stone rim, a wooden winch and a rope bucket, clear water inside, clay jars lined up beside it. Along the north side, four or five separate mud-brick houses with flat roofs, cloth shades and carved wooden doors, with wide gaps between them: a blacksmith who makes broad sabres, a noodle house, an inn. One golden poplar tree in a stone ring gives shade. Crimson banners, brass lamps, long clear shadows. Exits: north street to the arena, west street to the market, east gate toward red cliffs, south gate toward a golden forest."
+  },
+  {
+   "id": "03_cho_sa_mac",
+   "nhom": "Xích Thành và hai phái",
+   "ten": "Xích Thành: Chợ Sa Mạc",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Tây thành, sát tường thành",
+   "noi": "Phố Đá Đỏ (đông), Hoàng Sa (bắc), Trạm Lạc Đà (tây)",
+   "truyen": "Đoàn buôn nào qua sa mạc cũng dừng ở đây. Nhật Sa đứng giữa chợ kêu rằng nước bẩn thấm vào từ từ, không ai thèm nghe một đứa hay khoe. Hỏa thiếu lúa, năm nào giá lúa Thổ cao là chợ này ồn lên. Vẽ ngày thường.",
+   "quai": "Không có quái. Sạp người chơi, người bán nước, bán lạc đà",
+   "b": [
+    "xxlyz3/013.png",
+    "xxlyz3/019.png"
+   ],
+   "nv_list": [
+    "tieu_nu"
+   ],
+   "prompt": "The Desert Market inside the city wall. A wide open sandy square paved with worn stone in the middle, with eight or nine separate stalls spaced well apart around it, each with one clear kind of goods: carpets, spices in bowls, melons and grapes, brass lamps, leather saddles, sacks of grain, daggers and throwing blades, and one guarded stall that sells water from big clay jars. Large crimson, orange and cream cloth awnings fully cover the stalls. A round low stone platform stands in the middle of the square, where anyone may stand up and speak. Two resting two-humped camels by a hitching rail on the west side. The thick red city wall runs along the north edge. Loud, colourful, dusty golden light. Exits: east street into the city, north city gate to open dunes, west city gate to the caravan road."
+  },
+  {
+   "id": "04_hoa_vuong_cung",
+   "nhom": "Xích Thành và hai phái",
+   "ten": "Hỏa Vương Cung",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Bắc thành, sau Đấu Trường",
+   "noi": "Đấu Trường (nam)",
+   "truyen": "Nơi hai đoàn trưởng của Hỏa gặp nhau bàn việc chung, nên có hai ghế ngang nhau chứ không có ngai vua. Sau ngày tuyển người, ghế của Viêm Bá để trống. Đan Hà hạ lệnh đánh Thủy, Dạ Hồng Liên nói không đi; cả hai việc đặt ở đây là em đề xuất. Vẽ ngày thường.",
+   "quai": "Không có quái. Nhiệm vụ chính",
+   "b": [
+    "xxlyz3/064.png"
+   ],
+   "nv_list": [
+    "dao_nu",
+    "tieu_nam"
+   ],
+   "prompt": "The Fire Palace, where the two sect leaders of the desert meet as equals. Along the north edge, a wide hall of red sandstone with thick columns and layered dark red tiled roofs with gold ridge ornaments, open at the front so we can see two identical stone seats side by side behind a long low table. A broad staircase leads down to a very large clean courtyard of cream and red stone tiles with a simple sun pattern. In the middle of the courtyard burns one big brass fire bowl on a low round base. On the left side the banners are crimson with a golden phoenix shape; on the right side they are dark maroon with a small four-pointed flame shape. Four golden poplars in square stone planters stand at the corners, close to the walls. Hot, calm, dignified. Exit: south gate and stairs back to the arena."
+  },
+  {
+   "id": "05_phuong_hoang_son",
+   "nhom": "Xích Thành và hai phái",
+   "ten": "Phượng Hoàng Sơn (Hẻm Xích Nham)",
+   "loai": "Nhà phái Đao",
+   "cap": "1–15",
+   "vi_tri": "Đông thành, trong hẻm núi đỏ",
+   "noi": "Phố Đá Đỏ (tây), Biển Lửa (đông)",
+   "truyen": "Nhà của phái Đại đao, ai cũng đánh trước mặt mọi người. Viêm Bá từng là nô lệ thắng đủ trăm trận mà ra, về sau làm đoàn trưởng ở đây và chuộc Chu Dã về. Ông chết rồi, Đan Hà cầm đầu tạm, đêm nào cũng có người tới cửa hỏi định làm gì. Vẽ ngày thường, lúc Viêm Bá còn sống.",
+   "quai": "Đấu tập, nhiệm vụ phái Đao",
+   "b": [
+    "xxlyz3/049.png",
+    "xxlyz3/047.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "dao_nu"
+   ],
+   "prompt": "Phoenix Mountain, home of the proud great-sabre sect, on a broad natural terrace inside a canyon of tall layered red cliffs. Along the north edge, a strong wooden and stone hall with a wide dark red tiled roof is built against the cliff; its roof ridge ends look like spread phoenix wings. In front, a very wide open training ground of red rock and sand with a raised square duelling platform where everyone can watch. Around it, well spaced: a row of thick wooden training posts with deep cuts, a rack of heavy broad sabres, a big war drum, a stone table with a wine jar. Crimson banners move in the hot wind. A wide sloping stone path climbs the right side toward an orange glow behind the cliffs. Proud, hot, open. Exits: west road down to the city, east path up toward the sea of fire."
+  },
+  {
+   "id": "06_xich_viem_giao",
+   "nhom": "Xích Thành và hai phái",
+   "ten": "Xích Viêm Giáo (Thạch Lâm Đỏ)",
+   "loai": "Nhà phái Phi tiêu",
+   "cap": "1–15",
+   "vi_tri": "Đông nam, giấu giữa rừng cột đá",
+   "noi": "Thạch Lâm Đỏ (tây), Hỏa Diệm Động (bắc, cửa giấu sau bàn thờ lửa)",
+   "truyen": "Nhà của phái Phi tiêu, thờ lửa, ra tay trong bóng tối. Dạ Hồng Liên có một cuốn sổ, muốn ghi tên ai phải có đủ bằng chứng và nghĩ ba đêm. Cửa sau bàn thờ xuống Hỏa Diệm Động chỉ mình bà biết; chi tiết cửa này là em đề xuất, để có đường cho bà đêm trận lớn giữ động mà không ai hiểu vì sao. Vẽ lúc chiều tối.",
+   "quai": "Đấu tập, nhiệm vụ săn kẻ có tội",
+   "b": [
+    "xxlyz3/038.png",
+    "xxlyz3/037.png"
+   ],
+   "nv_list": [
+    "tieu_nam"
+   ],
+   "prompt": "The hidden home of the fire-worshipping throwing-blade sect, in a round clearing between huge red stone columns. Dusk: deep blue shadows, warm firelight, but the ground is still clearly readable. On the north side, a temple front is carved directly into a giant red rock, with a plain altar before it where one tall steady flame burns in a black stone bowl. In front, a wide round courtyard of dark smooth stone where students learn to catch blades: six short stone pillars stand in a big circle, scarred with thin cuts, with empty space inside. To one side, a small open stone desk with a single closed book, a brush and a lamp. A few simple rooms are cut into the rock on the left and right, with maroon cloth doors. Dark maroon banners, quiet, secret, disciplined. Exits: west path between the columns, and a small half-hidden stone door behind the altar."
+  },
+  {
+   "id": "07_oc_dao_tran",
+   "nhom": "Trấn",
+   "ten": "Ốc Đảo trấn",
+   "loai": "Trấn/làng",
+   "cap": "5–10",
+   "vi_tri": "Tây, dưới Lục Châu",
+   "noi": "Ốc đảo Lục Châu (bắc), Trạm Lạc Đà (nam)",
+   "truyen": "Trấn trồng nho và dưa nhờ nước ngầm từ Lục Châu. Giữa lúc giếng hóa đen, Chu Dã đem hết số tiền từng gom để chuộc Chín Mươi Chín ra mua nước cho cả trấn. Vẽ ngày thường, nước còn trong.",
+   "quai": "Không có quái trong trấn; nhiệm vụ chở nước, sự kiện giếng đen",
+   "b": [
+    "xxlyz3/019.png"
+   ],
+   "nv_list": [
+    "dao_nam"
+   ],
+   "prompt": "Oasis Town, a small quiet farming town in the desert. Five separate mud-brick houses with flat roofs and wooden porches, wide open sand between them. In the middle, a town square with one square stone water cistern, half full of clear water, fed by a narrow stone channel that comes from the north; people treat it with great care. Grape trellises make green shade beside the houses, a small melon patch, a drying house for raisins with small square holes in its walls, clay jars, a sleeping dog, one two-humped camel with water skins. Golden poplars and red tamarisk along the north edge keep the sand away. Beyond them, dunes. Gentle, warm, precious. Exits: north path along the water channel to a crescent lake, south path to the caravan road."
+  },
+  {
+   "id": "08_tram_lac_da",
+   "nhom": "Trấn",
+   "ten": "Trạm Lạc Đà",
+   "loai": "Trấn/trạm",
+   "cap": "5–10",
+   "vi_tri": "Tây nam, trên đường cái ra Trung Châu",
+   "noi": "Chợ Sa Mạc (đông), Ốc Đảo trấn (bắc), Ải Xích Môn (nam)",
+   "truyen": "Nơi đoàn buôn nghỉ, thay lạc đà, thuê người dẫn đường. Nhật Sa lớn lên cùng lạc đà, rồi dẫn các đoàn buôn qua Hoàng Sa. Về sau lạc đà chết trước, rồi mới tới người. Vẽ ngày thường.",
+   "quai": "Trộm lạc đà; nhiệm vụ hộ tống đoàn buôn",
+   "b": [
+    "xxlyz3/016.png",
+    "xxlyz3/018.png"
+   ],
+   "nv_list": [
+    "tieu_nu"
+   ],
+   "prompt": "The Camel Station, a big caravan stop on the main desert road. On the north side, one long two-storey caravan inn of mud brick with an arched gateway, a wooden balcony and a flat roof with colourful blankets hung over it. In front, a very wide sandy yard. On the left, a low-fenced camel pen with a long shaded feeding trough and five two-humped camels lying or standing, one with a bright red and gold saddle. On the right, stacked cargo bales, a cart with a broken wheel being repaired, a saddle maker's awning. A campfire with cushions around it where guides tell stories, and a tall wooden lookout pole with a crimson flag. Friendly, dusty, lively, late afternoon light. Exits: east road to the city, north path to the oasis town, south road to a big red gate."
+  },
+  {
+   "id": "09_hoang_sa",
+   "nhom": "Hoang dã",
+   "ten": "Hoàng Sa",
+   "loai": "Hoang dã",
+   "cap": "3–8",
+   "vi_tri": "Bắc, giữa thành và đường sang Thủy",
+   "noi": "Chợ Sa Mạc (nam), Ốc đảo Lục Châu (tây), Cồn Cát Hát (đông)",
+   "truyen": "Biển cát vàng, map luyện cấp đầu tiên của người Hỏa. Năm mười sáu tuổi, Nhật Sa một mình chống ba mươi tên cướp giữa cồn cát, ném suốt đêm, quanh mình là một vòng lửa. Cô cũng phóng lạc đà qua đây mang lá thư của Giang Trạm về, ba ngày đường mà chỉ có hai. Vết vòng cát cháy còn lại là em đề xuất.",
+   "quai": "Bọ cạp cát, rắn cát, cướp sa mạc; quỷ nhỏ nhập vào thằn lằn",
+   "b": [
+    "xxlyz3/017.png",
+    "xxlyz3/022.png"
+   ],
+   "nv_list": [
+    "tieu_nu"
+   ],
+   "prompt": "The Yellow Sands: an endless sea of golden dunes with clean wind ripples. Broad flat sand valleys between the dunes give plenty of open ground to fight on. A caravan road is marked by a line of wooden poles with faded red cloth strips. In the middle, a flat hollow surrounded by low dunes, with a large perfect ring of dark burned sand on the ground, an old mark from a famous fight. Around the edges: a half-buried broken cart, sun-bleached camel bones, a few red tamarisk bushes, one lonely dead poplar. A big sand scorpion and a small sand-coloured lizard. Bright hot daylight, sharp dune shadows, heat haze at the far north. Exits: south road to the red city wall, west road toward a small oasis, east path toward very tall dunes."
+  },
+  {
+   "id": "10_bien_lua",
+   "nhom": "Hoang dã",
+   "ten": "Hẻm Xích Nham: Biển Lửa",
+   "loai": "Hoang dã",
+   "cap": "8–15",
+   "vi_tri": "Đông, cuối hẻm núi",
+   "noi": "Phượng Hoàng Sơn (tây), Hỏa Diệm Động (nam, chỉ mở theo truyện)",
+   "truyen": "Muốn thành đệ tử thật của Phượng Hoàng Sơn thì phải đi bộ qua đây; ai qua được thì đội vòng vàng. Đan Hà bị bỏng chín lần, rồi nhận ra lửa cũng thở: phồng lên, có một nhịp hạ xuống. Lửa bốc lên từ khe đất vì bên dưới là Hỏa Diệm Động; mối nối này là em đề xuất. Vì phải qua lửa mới tới được cửa động nên không ai lạ biết tới nó.",
+   "quai": "Thằn lằn lửa, bọ lửa; thử thách bước theo nhịp lửa hạ",
+   "b": [
+    "xxlyz3/047.png",
+    "xxlyz3/042.png"
+   ],
+   "nv_list": [
+    "dao_nu"
+   ],
+   "prompt": "The Sea of Fire at the end of a red canyon: a wide field of flat, dry, cracked red-brown rock where natural flames rise straight out of long cracks in the ground, orange at the top and blue at the base, like burning gas. It is fire from cracks, NOT lava. The flames stand in long waves across the field, some high and some very low, and broad bands of safe bare rock lie between them, wide enough to walk and fight on. On the west side, a simple stone arch where students begin the trial, with a low bench, water jars and a row of small gold headbands on a stand. On the far side, at the south-east, almost hidden behind the last flames, a dark cave opening in the cliff. Tall red cliffs along the north edge glow in the firelight. Dangerous, beautiful, like something breathing. Exits: west through the stone arch, south-east into the cave opening."
+  },
+  {
+   "id": "11_thach_lam_do",
+   "nhom": "Hoang dã",
+   "ten": "Thạch Lâm Đỏ",
+   "loai": "Hoang dã (cày cấp lại ở 30–45)",
+   "cap": "8–12, 30–45",
+   "vi_tri": "Đông nam",
+   "noi": "Rừng Hồ Dương (tây), Xích Viêm Giáo (đông)",
+   "truyen": "Rừng cột đá đỏ. Dạ Hồng Liên ném phi tiêu vào Dạ Ảnh ở đây, tiêu dội từ cột này sang cột khác không biết tới từ phía nào; năm năm sau anh bắt được bằng tay không. Vẽ ngày thường.",
+   "quai": "Sói sa mạc, rắn đá, kẻ trốn tội; quỷ nhỏ trong bóng cột",
+   "b": [
+    "xxlyz3/046.png",
+    "xxlyz3/044.png"
+   ],
+   "nv_list": [
+    "tieu_nam"
+   ],
+   "prompt": "The Red Stone Forest: dozens of tall natural columns of layered red sandstone, shaped by wind, standing alone or in small groups like trees. The tallest and thickest ones are along the north edge and the sides; the middle has only a few, far apart, with wide joined sandy lanes between them, so there is open ground to fight on. In one round clearing, the columns around it are marked with many thin fresh cuts, and one four-bladed metal throwing blade is stuck in the stone. Strong contrast between warm sunlit rock and cool blue-violet shadow stripes on the sand. A desert wolf on a low ledge, dry grass, small fallen rocks. Silent, watchful. Exits: west path to a golden forest, east path that narrows between two giant columns."
+  },
+  {
+   "id": "12_luc_chau",
+   "nhom": "Hoang dã",
+   "ten": "Ốc đảo Lục Châu",
+   "loai": "Hoang dã",
+   "cap": "5–10",
+   "vi_tri": "Tây bắc, nơi nước ngầm trồi lên",
+   "noi": "Đèo Bắc (bắc), Ốc Đảo trấn (nam), Hoàng Sa (đông)",
+   "truyen": "Nước từ Thủy chảy ngầm dưới cát rồi trồi lên ở đây, nên đây là chỗ bẩn đầu tiên. Lạc đà của Nhật Sa uống nước hồ này rồi chết; cô nếm thử và biết chất này cũ rồi, thấm từ từ, không phải ai mới đổ vào. Vẽ lúc nước còn trong, váng đen làm bằng hiệu ứng sau.",
+   "quai": "Linh cẩu, rắn nước, cướp nước; yêu thú tới uống nước về đêm",
+   "b": [
+    "xxlyz3/014.png",
+    "xxlyz3/019.png"
+   ],
+   "nv_list": [
+    "tieu_nu"
+   ],
+   "prompt": "The Green Island oasis: a calm crescent-moon-shaped lake of clear blue-green water lying between huge golden dunes, like the famous crescent lake on the Silk Road. Reeds and short green grass grow only in a thin band along the shore; a few golden and green poplars and a small old wooden pavilion with a dark red tiled roof stand on the north bank. A wide flat sandy bank goes around the lake and opens into a large clear area on the south side. A stone trough for camels, one saddled two-humped camel drinking, hoof prints in the sand. On the north side, a round stone shaft with a wooden cover shows where the underground water channel arrives. No lotus, no palm trees. Quiet, cool, like a miracle. Exits: north path along a line of small round well mounds, south path beside a narrow stone channel, east road into the dunes."
+  },
+  {
+   "id": "13_rung_ho_duong",
+   "nhom": "Hoang dã",
+   "ten": "Rừng Hồ Dương",
+   "loai": "Hoang dã",
+   "cap": "3–8",
+   "vi_tri": "Nam",
+   "noi": "Phố Đá Đỏ (bắc), Thạch Lâm Đỏ (đông), Đèo Nam (nam)",
+   "truyen": "Khu rừng duy nhất của Hỏa, cây hồ dương sống ngàn năm, chết ngàn năm không đổ. Thay cho Rừng Xương Rồng trong danh sách cũ, vì xương rồng không mọc ở sa mạc kiểu này. Truyện chưa có cảnh nào ở đây.",
+   "quai": "Cáo sa mạc, lợn rừng, bọ cạp; người đốn trộm củi",
+   "b": [
+    "xxlyz3/021.png",
+    "xxlyz3/017.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "tieu_nu"
+   ],
+   "prompt": "The Golden Poplar Forest: ancient desert poplar trees with thick twisted grey-brown trunks and bright golden autumn leaves, growing out of pale sand. The biggest trees stand along the north edge and the sides; the middle is open, with wide sandy clearings covered in thin patches of fallen golden leaves. Some trees died long ago and still stand, bare, silver and beautifully twisted. A dry shallow river bed of cracked clay crosses the map and is easy to walk on. Red tamarisk bushes, a woodcutter's small camp with a few cut logs and a warning rope with red cloth around the oldest tree. A small desert fox. Warm, peaceful, a little sad. Exits: north road to the red city, east path toward red stone columns, south road toward brown highlands."
+  },
+  {
+   "id": "14_con_cat_hat",
+   "nhom": "Hoang dã",
+   "ten": "Cồn Cát Hát",
+   "loai": "Hoang dã",
+   "cap": "8–12",
+   "vi_tri": "Đông bắc",
+   "noi": "Hoàng Sa (tây), Phế Tích Cổ Quốc (đông)",
+   "truyen": "Cồn cát cao nhất vùng, gió thổi qua thì cát ngân lên như tiếng hát. Hang ổ của đám cướp sa mạc, đám từng vây đoàn của Nhật Sa. Hang ổ ở đây là em đề xuất, truyện chỉ nói có ba mươi tên cướp.",
+   "quai": "Cướp sa mạc, sâu cát, đại bàng; trùm nhỏ: đầu lĩnh cướp",
+   "b": [
+    "xxlyz3/071.png",
+    "xxlyz3/069.png"
+   ],
+   "nv_list": [
+    "tieu_nu"
+   ],
+   "prompt": "The Singing Dunes: the tallest sand dunes in the land, huge smooth golden slopes with razor-sharp curved ridges along the north edge and both sides. Fine sand streams off the ridges in the wind like silk. Between them lies a wide, flat, winding valley of firm sand, good to walk and fight on, opening into one large round basin in the middle. In the basin, a desert bandits' camp: three patched brown tents set well apart, a cold cooking fire, stolen cargo bales, a rack of curved blades, a black flag on a pole. A few tall stones with holes in them stand near the path, and the wind blows through them. Late golden light, long shadows, strange and beautiful. Exits: west path to the lower dunes, east path toward broken towers in the sand."
+  },
+  {
+   "id": "15_phe_tich_co_quoc",
+   "nhom": "Hoang dã",
+   "ten": "Phế Tích Cổ Quốc",
+   "loai": "Hoang dã (cày cấp lại ở 30–45)",
+   "cap": "10–15, 30–45",
+   "vi_tri": "Góc đông bắc",
+   "noi": "Cồn Cát Hát (tây), Lăng Mộ Sa Vương (cầu thang xuống)",
+   "truyen": "Thành cũ của người Hỏa, có từ trước khi có vương đô, bị cát lấn dần rồi vùi hẳn. Dạ Ảnh lén bám theo Chín Mươi Chín; nửa đêm kẻ ấy lên cơn thèm máu quỷ, tự lấy xích trói mình vào cột đá, cắn răng tới sáng để không hại ai. Dạ Ảnh giơ phi tiêu lên, rồi bỏ xuống. Truyện không nói cột đá ở đâu, đặt ở đây là em đề xuất.",
+   "quai": "Hồn lính cổ, bọ cạp lớn, quỷ nhỏ chui lên từ khe nứt",
+   "b": [
+    "xxlyz3/020.png",
+    "xxlyz3/045.png"
+   ],
+   "nv_list": [
+    "tieu_nam"
+   ],
+   "prompt": "The Ruins of the Ancient Kingdom: an old desert city slowly swallowed by sand. Broken walls of eroded mud brick and rammed earth, two leaning watchtowers and a cracked city gate stand along the north edge, half buried. In the middle, a wide old plaza of worn stone slabs with drifts of sand across it, open and walkable; a double row of thick old stone columns runs along it, some broken, some fallen. One standing column has deep fresh grooves around it, as if something heavy had been wrapped around it, and a short piece of iron chain on the ground. Broken pottery, a dry fountain, a faded wall painting of a sun with no writing. On the east side, a dark stone staircase leads down under the plaza. Late evening, deep orange light and long blue shadows, lonely and noble. Exits: west path through the broken gate to the tall dunes, the stairs going down."
+  },
+  {
+   "id": "16_lang_mo_sa_vuong",
+   "nhom": "Bí cảnh",
+   "ten": "Lăng Mộ Sa Vương",
+   "loai": "Bí cảnh (trùm), cày cấp lại ở 30–45",
+   "cap": "12–15, 30–45",
+   "vi_tri": "Dưới Phế Tích Cổ Quốc",
+   "noi": "Phế Tích Cổ Quốc (lên trên)",
+   "truyen": "Mộ vị vua cuối cùng của thành cũ, bị cát vùi. Cả map này là em đề xuất, truyện chưa nhắc tới. Không dùng tượng lính đất, vì tượng lính đất là của Lăng Đất Nung bên Thổ.",
+   "quai": "Hồn lính cổ, bọ hung, bẫy cát; trùm: hồn Sa Vương",
+   "b": [
+    "xxlyz1/079.png",
+    "xxlyz3/039.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "tieu_nam"
+   ],
+   "prompt": "The Tomb of the Sand King, a large underground hall under a buried desert city, Chinese Silk Road style, not Egyptian. Walls of dark red and ochre stone with faded murals of camels, stars and a rising sun, no writing. Thick square pillars stand along the sides. The floor is wide smooth stone, with soft piles of sand where thin streams of golden sand fall from cracks in the ceiling, each lit by a narrow beam of light. A broad central way leads north between two rows of kneeling stone camels, spaced well apart, up a few steps to a big square platform: the boss arena, empty and open. Behind it, a massive closed stone coffin with gold bands under a carved stone canopy, brass lamps with small blue-green flames, gold jars and old saddles as grave gifts. No clay soldiers. Silent, rich, haunted. Exit: wide stone stairs on the south side going up."
+  },
+  {
+   "id": "17_hoa_diem_dong",
+   "nhom": "Bí cảnh",
+   "ten": "Hỏa Diệm Động",
+   "loai": "Bí cảnh (trùm), trụ trấn Hỏa",
+   "cap": "13–15",
+   "vi_tri": "Dưới lòng sa mạc, giữa đất hai phái",
+   "noi": "Biển Lửa (bắc), Xích Viêm Giáo (nam, cửa giấu)",
+   "truyen": "Trụ trấn của lá chắn Hỏa, lửa cháy không bao giờ tắt. Chỉ hai đoàn trưởng biết. Đêm trận lớn, quân Hỏa đã kéo hết về thành, chỉ còn Dạ Hồng Liên giữ nơi này, không rời một bước, dù cả vùng gọi bà là hèn. Vẽ lúc lửa còn sạch, một ghế đã trống. Đây là map duy nhất của Hỏa có dung nham.",
+   "quai": "Yêu thú lửa, quỷ nhỏ từ khe nứt; trùm: yêu thú tràn lên đêm trận lớn",
+   "b": [
+    "xxlyz1/024.png",
+    "thien-tinh-su/024.png"
+   ],
+   "nv_list": [
+    "dao_nu",
+    "tieu_nam"
+   ],
+   "prompt": "The Cave of Eternal Flame, a sacred cavern deep under the desert. In the middle, a huge round platform of smooth black stone, wide, flat and empty: the boss arena, with an old worn pattern of a sun with long rays. At its north side stands the sacred pillar of the land: one tall, calm, perfectly straight column of living fire, gold in the middle and deep crimson at the edges, rising from the rock to the ceiling without smoke. Two worn stone seats face it; one has a folded dark maroon cloth on it, the other is empty with a little dust. Around the platform, far below, slow glowing lava lights the cavern from beneath; wide natural stone bridges connect the platform to the walls. Dark red rock columns, small crystals of dark amber, a few thin cracks in the floor with a faint black shadow inside. Sacred, immense, warm, not evil. Exits: a wide stone bridge at the north-east with stairs going up, a narrow stone bridge on the south-west side to a small plain door."
+  },
+  {
+   "id": "18_ai_xich_mon",
+   "nhom": "Cửa ải",
+   "ten": "Ải Xích Môn",
+   "loai": "Cửa ải sang Trung Châu",
+   "cap": "13–15",
+   "vi_tri": "Cạnh tây nam",
+   "noi": "Trạm Lạc Đà (bắc), Trung Châu: Ải Hỏa (tây nam)",
+   "truyen": "Đường từ Hỏa lên vương đô. Sau trận lớn, bốn người Hỏa đi qua cửa này lên đại hội.",
+   "quai": "Cướp đường; sự kiện đoàn người lên vương đô",
+   "b": [
+    "xxlyz3/048.png",
+    "xxlyz3/014.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "dao_nu",
+    "tieu_nam",
+    "tieu_nu"
+   ],
+   "prompt": "The Red Gate, the border fortress between the desert and the central kingdom. A massive wall of red sandstone crosses the map between two red cliffs. In its middle, a tall square gate tower with a dark red tiled roof and a very wide open archway with heavy gold-studded doors. In front of it, a broad paved road and a large open yard: a guard post with an awning, a rack of sabres, a weighing place for caravan cargo, a water jar stand, two big brass fire bowls, crimson banners. Beyond the wall, at the bottom edge, the sand gives way to dry yellow grass and then the first green hills of the central kingdom. Strong, proud, welcoming to honest people. Exits: north road to the camel station, south road through the gate to the central kingdom."
+  },
+  {
+   "id": "19_deo_bac",
+   "nhom": "Cửa ải",
+   "ten": "Đèo Bắc",
+   "loai": "Cửa ải sang Thủy",
+   "cap": "10–15",
+   "vi_tri": "Cạnh tây bắc",
+   "noi": "Thủy: Cầu Cổng Đông (tây), Ốc đảo Lục Châu (nam)",
+   "truyen": "Con kênh từ Thủy sang tới đây thì chui xuống đất, chảy ngầm cho khỏi bốc hơi. Nước của cả sa mạc nằm trong tay Thủy, nên Hỏa ghét Thủy. Đạo quân của Đan Hà hẹn ngày đánh sang qua đèo này. Nhật Sa phóng lạc đà qua đây tới Thủy Đô xin chép lá thư. Vẽ lúc nước còn trong. Đường nước chảy ngầm là em đề xuất.",
+   "quai": "Bọ cạp cát, cướp đường, lính gác hai bên lườm nhau",
+   "b": [
+    "xxlyz3/043.png",
+    "xxlyz3/041.png"
+   ],
+   "nv_list": [
+    "tieu_nu",
+    "dao_nu"
+   ],
+   "prompt": "The North Pass, where the desert meets the water kingdom. A wide pass between red sandstone cliffs. A straight stone canal of clear blue water comes in from the west edge, runs along the pass and ends at a strong stone intake building, where it flows through an iron grille and disappears underground; from there a line of small round well mounds leads away to the south. A broad sandy road follows the canal and opens into a large clear area in the middle. On the desert side, a red stone guard post with a flat roof, crimson flags and a tall signal fire basket; facing it across a painted border post, one small white-walled guard hut with a blue roof. On the west side the ground still has thin green grass and one willow; to the east there is only sand and rock. Tense but quiet. Exits: west road along the canal to the water kingdom, south road along the well mounds to an oasis."
+  },
+  {
+   "id": "20_deo_nam",
+   "nhom": "Cửa ải",
+   "ten": "Đèo Nam",
+   "loai": "Cửa ải sang Thổ",
+   "cap": "10–15",
+   "vi_tri": "Cạnh nam",
+   "noi": "Rừng Hồ Dương (bắc), Thổ: Đèo Bắc Sơn (nam)",
+   "truyen": "Đường lúa từ Thổ sang. Hỏa thiếu lúa, năm nào giá cao là có chuyện; sau trận lớn, Hỏa mất cả nước lẫn lạc đà, Thổ tăng giá gấp ba. Vẽ ngày thường, trước khi tăng giá.",
+   "quai": "Cướp lúa, dê núi hung dữ; nhiệm vụ hộ tống xe lúa",
+   "b": [
+    "xxlyz3/041.png",
+    "xxlyz3/045.png"
+   ],
+   "nv_list": [
+    "dao_nam"
+   ],
+   "prompt": "The South Pass, where the desert climbs into the brown highland kingdom. A broad winding road goes from the sandy north down to a wide open trading yard in the middle, between low red cliffs that slowly turn brown. In the yard, grain is bought and sold: three ox carts loaded with sacks, a big wooden balance scale, a neat pile of grain sacks under a canvas roof, a guard post with a crimson awning on the left and a stone hut with an ochre-yellow flag on the right. Red tamarisk and dry grass at the top; at the bottom edge, stone terraces with golden wheat and green grass begin, and the road rises between them. Windy, hard-working, bargaining mood, clear light. Exits: north road to the golden poplar forest, south road up into the highlands."
+  }
+ ]
+}

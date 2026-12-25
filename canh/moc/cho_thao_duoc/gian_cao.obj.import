@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cmvn1ibr27ifv"
+path="res://.godot/imported/gian_cao.obj-b56dc324b77797dc9278e2349aedef53.mesh"
+
+[deps]
+
+files=["res://.godot/imported/gian_cao.obj-b56dc324b77797dc9278e2349aedef53.mesh"]
+
+source_file="res://canh/moc/cho_thao_duoc/gian_cao.obj"
+dest_files=["res://.godot/imported/gian_cao.obj-b56dc324b77797dc9278e2349aedef53.mesh", "res://.godot/imported/gian_cao.obj-b56dc324b77797dc9278e2349aedef53.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

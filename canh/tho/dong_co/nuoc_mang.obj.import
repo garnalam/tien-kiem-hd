@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://df0gcfhretwlk"
+path="res://.godot/imported/nuoc_mang.obj-4617b9a9709880033e8254bcea6e47fa.mesh"
+
+[deps]
+
+files=["res://.godot/imported/nuoc_mang.obj-4617b9a9709880033e8254bcea6e47fa.mesh"]
+
+source_file="res://canh/tho/dong_co/nuoc_mang.obj"
+dest_files=["res://.godot/imported/nuoc_mang.obj-4617b9a9709880033e8254bcea6e47fa.mesh", "res://.godot/imported/nuoc_mang.obj-4617b9a9709880033e8254bcea6e47fa.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

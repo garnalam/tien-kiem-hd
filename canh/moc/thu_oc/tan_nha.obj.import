@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dggesr6u50obr"
+path="res://.godot/imported/tan_nha.obj-f83e9de4ad6465bbf099af45827281cf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tan_nha.obj-f83e9de4ad6465bbf099af45827281cf.mesh"]
+
+source_file="res://canh/moc/thu_oc/tan_nha.obj"
+dest_files=["res://.godot/imported/tan_nha.obj-f83e9de4ad6465bbf099af45827281cf.mesh", "res://.godot/imported/tan_nha.obj-f83e9de4ad6465bbf099af45827281cf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -21,6 +21,12 @@ const HANG := {"len": 0, "xuong": 1, "trai": 2}
 @export var huong_dung := "xuong"
 ## Lúc đứng, bao nhiêu phần thời gian làm động tác riêng (hàng 6).
 @export var rieng := 0.4
+## Lật ngang động tác riêng (thợ rèn đập búa quay sang phải).
+@export var lat_rieng := false
+## Khung hình mỗi giây của động tác riêng.
+@export var nhip := 9.0
+## Người đứng sau quầy: cộng thêm tầm bắt chuyện để khách đứng trước bàn vẫn nói được.
+@export var xa_them := 0.0
 ## Tới mỗi điểm thì có bao nhiêu phần dừng lại ngó hàng.
 @export var hay_dung := 0.4
 ## Có việc ở từng điểm (cùng số phần tử với duong): đứng bao nhiêu giây (0 = đi qua luôn).
@@ -29,6 +35,10 @@ const HANG := {"len": 0, "xuong": 1, "trai": 2}
 @export var nhin_tai: PackedStringArray
 ## Chọn điểm có việc kế tiếp ngẫu nhiên thay vì đi vòng theo thứ tự.
 @export var ngau_nhien := false
+## > 0: đứng một chỗ, cứ bấy nhiêu giây làm động tác riêng một lần theo đồng hồ chung (hai người tập võ khớp đòn, cung thủ khớp mũi tên canh/ten_bay.gd).
+@export var chu_ky := 0.0
+## Lật gương động tác theo chu_ky (hình vẽ chém sang phải thì thành chém sang trái).
+@export var lat_viec := false
 
 var hinh: Sprite3D
 var vl: ShaderMaterial
@@ -76,6 +86,8 @@ func _ready() -> void:
 	if duong.size() > 1:
 		vi = randi() % duong.size()
 		position = duong[vi]
+		if is_zero_approx(position.y):
+			position.y = MatCao.cao_tai(position.x, position.z)   # vào cảnh đã đứng sẵn trên nền cao thì không chìm chân
 		if _co_viec():
 			_toi_diem(vi)          # bắt đầu ở một chỗ (có thể đang làm việc)
 		else:
@@ -158,6 +170,7 @@ func bat_dau_noi(p: Vector3) -> void:
 
 func het_noi() -> void:
 	dang_noi = false
+	dong_ho = 0.0
 	liec = randf_range(1.0, 2.5)    # nói xong một lúc mới quay lại việc
 
 
@@ -167,6 +180,13 @@ func _process(delta: float) -> void:
 		hinh.frame = HANG[huong] * hinh.hframes + int(khung)
 		hinh.flip_h = phai
 		vl.set_shader_parameter("lat", -1.0 if phai else 1.0)
+		return
+	if chu_ky > 0.0 and so_hang > 6:
+		var g := fmod(Time.get_ticks_msec() / 1000.0, chu_ky) * nhip
+		_dat_huong_dung()
+		hinh.frame = 6 * hinh.hframes + int(g) if g < 8.0 else HANG[huong] * hinh.hframes
+		hinh.flip_h = lat_viec if g < 8.0 else phai
+		vl.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 		return
 	if duong.size() > 1 and nghi <= 0.0:
 		var den := duong[vi] - position
@@ -185,6 +205,7 @@ func _process(delta: float) -> void:
 			var b := den.normalized() * toc * delta
 			position += b if b.length() < den.length() else den
 			position += _tranh() * delta
+			position.y = MatCao.cao_tai(position.x, position.z)   # đi trên hiên, qua cầu
 			dang = "di"
 			if absf(den.x) > absf(den.z):
 				huong = "trai"
@@ -213,11 +234,11 @@ func _process(delta: float) -> void:
 			dang = "rieng" if so_hang > 6 and randf() < rieng else "dung"
 			if dang == "rieng":
 				huong = "xuong"
-				phai = false
+				phai = lat_rieng
 			elif duong.size() <= 1:
 				_dat_huong_dung()
 			dong_ho = randf_range(2.0, 4.0)
-	var fps: float = {"dung": 6.0, "liec": 6.0, "di": 10.0 * toc / 1.3, "rieng": 9.0}[dang]
+	var fps: float = {"dung": 6.0, "liec": 6.0, "di": 10.0 * toc / 1.3, "rieng": nhip}[dang]
 	khung = fmod(khung + delta * fps, 8.0)
 	var h: int = HANG[huong]
 	if dang == "di":

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cojitob4uhev2"
+path="res://.godot/imported/long_san.obj-0a054406640395b6caf8e7f3f901226f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/long_san.obj-0a054406640395b6caf8e7f3f901226f.mesh"]
+
+source_file="res://canh/hoa/xich_viem_giao/long_san.obj"
+dest_files=["res://.godot/imported/long_san.obj-0a054406640395b6caf8e7f3f901226f.mesh", "res://.godot/imported/long_san.obj-0a054406640395b6caf8e7f3f901226f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

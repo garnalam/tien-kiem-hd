@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c1hp3synvdduj"
+path="res://.godot/imported/nha_hang.obj-91d6a66fe8604ad45cd22f747ba2550c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/nha_hang.obj-91d6a66fe8604ad45cd22f747ba2550c.mesh"]
+
+source_file="res://canh/tho/pho_bac_thang/nha_hang.obj"
+dest_files=["res://.godot/imported/nha_hang.obj-91d6a66fe8604ad45cd22f747ba2550c.mesh", "res://.godot/imported/nha_hang.obj-91d6a66fe8604ad45cd22f747ba2550c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cth1yypshy6eq"
+path="res://.godot/imported/mat_tren.obj-74f64b2528e127ea05be4c16808f66ce.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mat_tren.obj-74f64b2528e127ea05be4c16808f66ce.mesh"]
+
+source_file="res://canh/tho/cao_nguyen_gio/mat_tren.obj"
+dest_files=["res://.godot/imported/mat_tren.obj-74f64b2528e127ea05be4c16808f66ce.mesh", "res://.godot/imported/mat_tren.obj-74f64b2528e127ea05be4c16808f66ce.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

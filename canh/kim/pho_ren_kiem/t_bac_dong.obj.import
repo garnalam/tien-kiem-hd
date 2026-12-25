@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://coijdr3q6y23y"
+path="res://.godot/imported/t_bac_dong.obj-378fb45571496a54f22fdaccec9ec7f5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/t_bac_dong.obj-378fb45571496a54f22fdaccec9ec7f5.mesh"]
+
+source_file="res://canh/kim/pho_ren_kiem/t_bac_dong.obj"
+dest_files=["res://.godot/imported/t_bac_dong.obj-378fb45571496a54f22fdaccec9ec7f5.mesh", "res://.godot/imported/t_bac_dong.obj-378fb45571496a54f22fdaccec9ec7f5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
