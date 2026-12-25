@@ -1,0 +1,13 @@
+character: 08828eb5-fe61-4c85-a442-b720c23d963c
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long violet hair and gold crown tassels stream back; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=532e2562-fb29-4f01-a709-e3ea02867981, north-west=19ef08f3-6563-49a8-b315-398db3323a33
+group: cfde0aee-66c0-4514-8027-654eef787f91
+frames: 16 (reference stripped, keep_first_frame=false)
+canvas: south-west 112x112, north-west 112x112 (frames are stored at this size: the character plus room to move)
+cost: 4 generations (2/dir x 2)
+eta: ~2 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="08828eb5-fe61-4c85-a442-b720c23d963c")
+add more directions to this group: animate_character(character_id="08828eb5-fe61-4c85-a442-b720c23d963c", action_description="three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long violet hair and gold crown tassels stream back; hands empty, nothing in the hands", mode="pixminimax", frame_count=16, keep_first_frame=false, animation_group_id="cfde0aee-66c0-4514-8027-654eef787f91", directions=[...]) (its direction_prompts are reused)

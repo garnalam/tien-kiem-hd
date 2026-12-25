@@ -1,0 +1,13 @@
+character: 1fcb1e13-f34e-477b-a75e-56282dee3fbc
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long silver ponytail and tabard stream back; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=7c3f95b8-e0df-4c7c-a09e-05c14c2ea31d, north-west=b6bc6f79-e58e-4621-877b-666060abee88
+group: 91b90963-dd76-4689-9855-74f36fd86d74
+frames: 16 (reference stripped, keep_first_frame=false)
+canvas: south-west 116x116, north-west 112x112 (frames are stored at this size: the character plus room to move)
+cost: 4 generations (2/dir x 2)
+eta: ~3 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="1fcb1e13-f34e-477b-a75e-56282dee3fbc")
+add more directions to this group: animate_character(character_id="1fcb1e13-f34e-477b-a75e-56282dee3fbc", action_description="three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long silver ponytail and tabard stream back; hands empty, nothing in the hands", mode="pixminimax", frame_count=16, keep_first_frame=false, animation_group_id="91b90963-dd76-4689-9855-74f36fd86d74", directions=[...]) (its direction_prompts are reused)
