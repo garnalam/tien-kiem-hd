@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://deaaf6n7dss8y"
+path="res://.godot/imported/chum7_0.obj-011a4fb51bd296d6bd1adfcc75207646.mesh"
+
+[deps]
+
+files=["res://.godot/imported/chum7_0.obj-011a4fb51bd296d6bd1adfcc75207646.mesh"]
+
+source_file="res://canh/tho/cho_gom/chum7_0.obj"
+dest_files=["res://.godot/imported/chum7_0.obj-011a4fb51bd296d6bd1adfcc75207646.mesh", "res://.godot/imported/chum7_0.obj-011a4fb51bd296d6bd1adfcc75207646.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

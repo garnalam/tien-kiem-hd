@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dyk4yidwbr6rh"
+path="res://.godot/imported/gio_ke.obj-93c8d10d1d745a33bfac200c64452fa1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/gio_ke.obj-93c8d10d1d745a33bfac200c64452fa1.mesh"]
+
+source_file="res://canh/tho/pho_bac_thang/gio_ke.obj"
+dest_files=["res://.godot/imported/gio_ke.obj-93c8d10d1d745a33bfac200c64452fa1.mesh", "res://.godot/imported/gio_ke.obj-93c8d10d1d745a33bfac200c64452fa1.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

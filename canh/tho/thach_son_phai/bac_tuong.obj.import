@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://lnlyjnn3qase"
+path="res://.godot/imported/bac_tuong.obj-cf13bc6bd6a2610eeb35a2ac4d4e8cde.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bac_tuong.obj-cf13bc6bd6a2610eeb35a2ac4d4e8cde.mesh"]
+
+source_file="res://canh/tho/thach_son_phai/bac_tuong.obj"
+dest_files=["res://.godot/imported/bac_tuong.obj-cf13bc6bd6a2610eeb35a2ac4d4e8cde.mesh", "res://.godot/imported/bac_tuong.obj-cf13bc6bd6a2610eeb35a2ac4d4e8cde.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
