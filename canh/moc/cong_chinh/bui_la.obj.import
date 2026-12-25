@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dvvkibm00ua1s"
+path="res://.godot/imported/bui_la.obj-98b1f02524481b3e480a97a232d80e5e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bui_la.obj-98b1f02524481b3e480a97a232d80e5e.mesh"]
+
+source_file="res://canh/moc/cong_chinh/bui_la.obj"
+dest_files=["res://.godot/imported/bui_la.obj-98b1f02524481b3e480a97a232d80e5e.mesh", "res://.godot/imported/bui_la.obj-98b1f02524481b3e480a97a232d80e5e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

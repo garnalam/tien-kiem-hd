@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cn30tlu0ebw16"
+path="res://.godot/imported/con_2.obj-c9946c9a902bb1c41462ddec42c597ee.mesh"
+
+[deps]
+
+files=["res://.godot/imported/con_2.obj-c9946c9a902bb1c41462ddec42c597ee.mesh"]
+
+source_file="res://canh/moc/thu_oc/con_2.obj"
+dest_files=["res://.godot/imported/con_2.obj-c9946c9a902bb1c41462ddec42c597ee.mesh", "res://.godot/imported/con_2.obj-c9946c9a902bb1c41462ddec42c597ee.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

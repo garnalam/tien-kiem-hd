@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dchkowudwp3aa"
+path="res://.godot/imported/choi_a.obj-bca74dc52dee1baaec4d7341c857f69c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/choi_a.obj-bca74dc52dee1baaec4d7341c857f69c.mesh"]
+
+source_file="res://canh/moc/dai_tuyen_moc/choi_a.obj"
+dest_files=["res://.godot/imported/choi_a.obj-bca74dc52dee1baaec4d7341c857f69c.mesh", "res://.godot/imported/choi_a.obj-bca74dc52dee1baaec4d7341c857f69c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
