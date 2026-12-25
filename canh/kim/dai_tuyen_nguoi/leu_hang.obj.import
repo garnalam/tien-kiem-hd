@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ciooa3348cd0a"
+path="res://.godot/imported/leu_hang.obj-01654c3aaaadf3596de462822001a0fc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/leu_hang.obj-01654c3aaaadf3596de462822001a0fc.mesh"]
+
+source_file="res://canh/kim/dai_tuyen_nguoi/leu_hang.obj"
+dest_files=["res://.godot/imported/leu_hang.obj-01654c3aaaadf3596de462822001a0fc.mesh", "res://.godot/imported/leu_hang.obj-01654c3aaaadf3596de462822001a0fc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
