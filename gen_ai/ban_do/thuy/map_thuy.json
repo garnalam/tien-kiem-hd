@@ -1,0 +1,451 @@
+{
+ "gioi_thieu": "Theo truyện vùng Thủy (vung_thuy.md) và bối cảnh thế giới (17/12/2026). Thủy nằm ở lục giác trên cùng: Mộc ở tây nam, Trung Châu ở nam, Hỏa ở đông nam, phía bắc là biển. Đủ khung 20 map của một vùng: 6 khu thành và nhà hai phái, 2 trấn/làng, 6 hoang dã, 3 bí cảnh, 3 cửa ải. Trận lớn đi qua ba map: 01 (vượt bão) → 16 (giữ con sóng) → 17 (trước mặt Trầm Uyên, rồi dưới đáy nước). Map nào có sự kiện thì vẽ lúc trước sự kiện, mục \"Trong truyện\" ghi rõ. Vẽ map 00 trước để chốt vị trí.",
+ "sua_vung": [
+  [
+   "Không ra vùng Thủy (thiếu nước, sai màu)",
+   "Make it clearly the Thủy water region: a huge lake and sea, clear deep-blue and turquoise water with reflections and soft ripples, white walls, pale wood, dark blue tiled roofs, blue and white banners, warm lanterns, a little lotus pink."
+  ],
+  [
+   "Nước chiếm hết, không có chỗ đi",
+   "Too much water and not enough ground to walk on. Keep the same place, but make the stone, sand and plank areas much wider, about six floor tiles wide for paths, with one large open area in the middle, all joined together so a player can walk to every exit."
+  ],
+  [
+   "Nhà san sát, chật chội",
+   "The buildings are too crowded. Use fewer buildings and leave wide open gaps between them, so the map feels airy and walkable."
+  ]
+ ],
+ "chung": "I uploaded ONE reference sheet with three labelled panels.\nA = the real art style of my game: HD-2D pixel art, crisp pixels, soft warm lighting, long soft shadows, slight blur at the far top edge. Copy this style and this camera exactly: high three-quarter top-down view, camera looking north. Ignore any UI.\nB = old low-resolution maps. Use them ONLY as layout ideas. Do not copy their colours or their flat look.\nC = my player characters. Put one of them in the scene at the same small size as the character in A (about two floor tiles tall), so the scale is clear.\n\nDraw one concept sketch of a walkable game map in the Thủy region: a land of water, a huge lake that opens into the sea, where houses stand on the water and people travel by boat. Thủy colours: deep blue and turquoise water with soft ripples and reflections, white walls, pale wood, dark blue tiled roofs, blue and white banners, warm lanterns, small touches of lotus pink.\n\nMAP: ",
+ "luat": "\n\nRules: tall things (buildings, cliffs, big trees, masts) along the top (north) edge; open walkable ground in the middle; clear paths leaving the map where exits are listed. Walkable ground (stone, sand, grass or planks) must be wide, joined together and easy to tell apart from water. Few buildings, with wide gaps between them. Landscape 3:2. No text, letters, numbers or UI.",
+ "a_game": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/chup_trung_chau.png",
+ "kho": "D:/tien-kiem-hd/kho/ban_do/",
+ "nv": "D:/tien-kiem-hd/gen_ai/chatgpt_cay_ky_nang/ref/nhan_vat/",
+ "nhom": [
+  "Toàn vùng",
+  "Thủy Đô",
+  "Trấn và làng",
+  "Hoang dã",
+  "Bí cảnh",
+  "Cửa ải"
+ ],
+ "map": [
+  {
+   "id": "00_toan_vung_thuy",
+   "nhom": "Toàn vùng",
+   "ten": "Toàn cảnh vùng Thủy",
+   "loai": "Sơ đồ vùng",
+   "cap": "",
+   "vi_tri": "Lục giác trên cùng của thế giới",
+   "noi": "Mộc ở tây nam, Trung Châu ở nam, Hỏa ở đông nam, phía bắc là biển",
+   "truyen": "Vẽ trước để thống nhất vị trí của 20 map. Hồ lớn ở giữa, thông ra biển ở phía bắc. Vân Thủy Cung giữa hồ; Thủy Đô ở bờ đông nam hồ, bến cảng nằm ngay chỗ hồ mở ra biển; Vân Đảo ngoài khơi; Long Vương Huyệt ở vùng nước sâu phía bắc hồ, cạnh Sương Hồ.",
+   "quai": "",
+   "b": [
+    "D:/tien-kiem-hd/docs/ban_do/the_gioi_de_xuat.png"
+   ],
+   "nv_list": [],
+   "prompt": "I uploaded ONE reference sheet with two labelled panels.\nA = a region map I already have for my central kingdom. Copy this exact style: illustrated pixel-art region map seen from straight above, rich colours, small buildings and trees, a hexagon-shaped land with a dark frame.\nB = my world layout. Thủy is the top hexagon. The forest kingdom Mộc is to its lower left, the central kingdom is directly below it, and the desert kingdom Hỏa is to its lower right.\n\nDraw the Thủy region as ONE hexagon map in the same style as A. Thủy is a land of water: one huge lake in the middle that opens into the sea at the top. Colours: deep blue and turquoise water, white walls, dark blue roofs, pale wood, lotus pink.\nPlace these places inside the hexagon:\n- Centre: the huge lake, with a palace of white walls and blue roofs standing on the water in the middle of it.\n- South-east shore of the lake: Thủy Đô, the water capital, a city of canals and stone bridges, with a round fighting stage on the water and a floating market; its harbour is at the top of the city, exactly where the lake opens into the sea.\n- Top, out in the open sea: a group of green islands with a fan-shaped hall and a fishing village; to their right a big whirlpool ringed by rocks.\n- Right side, along the coast: a coral beach, and below it a mangrove forest.\n- Upper left part of the lake: a patch of thick white fog with sunken ships in it; between the fog and the harbour, one lonely black rock island with a cave mouth.\n- Left side: a tall waterfall coming down a cliff, below it a lotus town on stilts and a wide lotus marsh that reaches the city.\n- Lower left edge: a ferry landing with timber rafts, next to green forest land.\n- Bottom edge: a water gate fortress where a river leaves the lake toward the central kingdom.\n- Lower right edge: a long stone bridge over a canal that flows toward dry sandy land.\nStone paths, wooden walkways and boat routes connect all of them. No text, letters, numbers or labels. Square image.",
+   "a": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/vung/pa_pro.png",
+   "b_cat": [
+    [
+     560,
+     110,
+     1880,
+     1480
+    ]
+   ]
+  },
+  {
+   "id": "01_ben_cang",
+   "nhom": "Thủy Đô",
+   "ten": "Thủy Đô: Bến Cảng",
+   "loai": "Kinh thành, chặng 1 trận lớn (Quạt nam)",
+   "cap": "1–15",
+   "vi_tri": "Bắc thành, chỗ hồ mở ra biển",
+   "noi": "Đài Tuyển Người (nam), Làng chài Vân Đảo (bắc, đi thuyền), Bãi San Hô (đông), Cửa Long Vương Huyệt (tây, đi thuyền)",
+   "truyen": "Trầm Uyên nhặt Giang Trạm ở bến này năm anh năm tuổi. Thuyền của Tạ Lãng lúc nào cũng quay sẵn mũi ra khơi. Đêm trận lớn, cả bến nhổ neo bỏ chạy, anh bẻ lái ngược vào giữa bão. Vẽ ngày thường, trời đẹp; cảnh bão làm bằng hiệu ứng sau.",
+   "quai": "Sự kiện đêm bão. Nhận nhiệm vụ, đi thuyền sang map khác",
+   "b": [
+    "tien-kiem-van-tam/1800000f.png",
+    "tien-kiem-van-tam/18000011.png"
+   ],
+   "nv_list": [
+    "quat_nam",
+    "truong_nam"
+   ],
+   "prompt": "The harbour of Thủy Đô, the water capital, where a huge lake opens into the sea. A wide stone quay along the middle with mooring posts, coils of rope, crates and fish baskets; three long wooden piers reaching into the water; a harbour office with white walls and a dark blue roof on the north-west side, and a small stone lighthouse at the end of one pier. Junks with blue and cream sails are moored along the piers. One small, slim boat is turned the other way round, its bow already pointing out to the open sea. Busy clear morning, gulls in the air. Exits: south street into the city, east path along the coast to a coral beach, a boat landing on the north side for the islands, a boat landing on the west side for the lake."
+  },
+  {
+   "id": "02_dai_tuyen_nguoi",
+   "nhom": "Thủy Đô",
+   "ten": "Thủy Đô: Đài Tuyển Người",
+   "loai": "Kinh thành",
+   "cap": "1–5",
+   "vi_tri": "Giữa thành, trên mặt nước",
+   "noi": "Phố Kênh (nam), Bến Cảng (bắc), Vân Thủy Cung (tây, đi thuyền)",
+   "truyen": "Hắc Vực đánh đúng ngày tuyển người, từ dưới nước trồi lên, nên đài đặt giữa mặt nước. Bốn nhân vật Thủy đều thua ở đây, rồi Trầm Uyên giết kẻ cầm đầu bằng một chiêu. Trước khi chết hắn nói: \"Thì ra ông cũng uống\". Vẽ buổi sáng lễ, trước khi bị đánh.",
+   "quai": "Sự kiện mở đầu: kẻ cầm đầu và người Hắc Vực trồi lên từ dưới nước",
+   "b": [
+    "xxlyz3/050.png",
+    "xxlyz3/009.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "truong_nu",
+    "quat_nam",
+    "quat_nu"
+   ],
+   "prompt": "The Recruitment Arena of the water capital: one very large round fighting stage of pale stone with a wave pattern, standing in the middle of calm water, joined to the land by two wide stone causeways, north and south. Open water lies all around the stage, dark and deep close to its edge. Covered spectator stands with dark blue roofs stand on stilts to the left and right, well apart from the stage. On the north-west side, a judges' pavilion with white pillars and a blue roof. Blue and white festival banners, paper lanterns floating on the water. Festival morning, bright, joyful, peaceful. Exits: south causeway to the canal street, north causeway to the harbour, a boat landing on the west side for the lake palace."
+  },
+  {
+   "id": "03_pho_kenh",
+   "nhom": "Thủy Đô",
+   "ten": "Thủy Đô: Phố Kênh",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Nam thành, cửa ngõ vào Thủy Đô",
+   "noi": "Đài Tuyển Người (bắc), Chợ Nổi (tây), Ải Thủy Môn (nam), Cầu Cổng Đông (đông)",
+   "truyen": "Khu phố chính của Thủy Đô, kênh chạy giữa phố, nhà nào cũng có bậc xuống nước. Bích Thủy Cung giữ luật ở đây rất nghiêm, có chòi soát thuyền ngay đầu kênh. Trưa ngày thắng trận cả thành đốt pháo. Vẽ ngày thường.",
+   "quai": "Không có quái. Cửa hàng, nhiệm vụ của phái Trượng: bắt thuyền lậu",
+   "b": [
+    "tien-kiem-van-tam/18000010.png",
+    "tien-kiem-van-tam/18000013.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "quat_nu"
+   ],
+   "prompt": "The Canal Street of the water capital. One wide canal runs across the map from west to east through the middle; a broad white stone street follows each bank; two arched stone bridges cross the canal. Along the north side, four or five separate houses with white walls and dark blue roofs, with clear gaps and small willow trees between them, each with stone steps going down to the water. A small checkpoint hut with a raised wooden barrier over the canal, where boats are inspected. A few narrow boats, blue lanterns on posts, flower boxes. Clean, orderly, pretty. Exits: north street to the arena, west street to the floating market, south street to the water gate fortress, east street to a long bridge."
+  },
+  {
+   "id": "04_cho_noi",
+   "nhom": "Thủy Đô",
+   "ten": "Thủy Đô: Chợ Nổi",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Tây thành, trên mặt hồ",
+   "noi": "Phố Kênh (đông), Liên Hoa Trạch (tây)",
+   "truyen": "Cửa buôn của cả nước, hàng năm vùng đều qua đây, hàng lậu cũng vậy. Bà lão buôn vải từng quạt Tạ Lãng rơi xuống biển; ngón quạt của anh học từ bà. Vẽ ngày thường.",
+   "quai": "Không có quái. Sạp người chơi, người bán hàng lậu",
+   "b": [
+    "tien-kiem-van-tam/18000011.png",
+    "tien-kiem-van-tam/18000015.png"
+   ],
+   "nv_list": [
+    "quat_nam"
+   ],
+   "prompt": "The Floating Market on the lake: broad wooden pontoon walkways form a wide open cross shape on the water, wide enough for a crowd. Tied to the edges of the walkways are merchant boats used as shops, spaced well apart, each with one clear kind of goods: fruit, fish, rolls of coloured cloth, pottery, spices, lamps. Cloth awnings in blue, cream and lotus pink cover whole stalls. One old woman's cloth boat has paper fans hanging from its roof. On the north side, a two-storey tea house on stilts with a dark blue roof. Busy and cheerful, reflections and ripples on the water. Exits: east walkway to the canal street, west walkway toward a lotus marsh."
+  },
+  {
+   "id": "05_van_thuy_cung",
+   "nhom": "Thủy Đô",
+   "ten": "Vân Thủy Cung (Bích Thủy Cung)",
+   "loai": "Nhà phái Trượng",
+   "cap": "1–15",
+   "vi_tri": "Giữa hồ lớn",
+   "noi": "Đài Tuyển Người (đông, đi thuyền), Sương Hồ (bắc, đi thuyền)",
+   "truyen": "Nhà của Bích Thủy Cung: một trăm điều luật, rồi mới tới võ. Trầm Uyên dạy Giang Trạm đánh dưới đáy hồ. Thuốc máu quỷ tịch thu cất trong cái kho ở góc cung; Tạ Lãng lẻn vào thì thấy kho rỗng. Vẽ ngày thường.",
+   "quai": "Đấu tập, nhiệm vụ chính. Cái kho niêm phong mở theo truyện",
+   "b": [
+    "xxlyz3/051.png",
+    "xxlyz2/026.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "truong_nu"
+   ],
+   "prompt": "The Cloud Water Palace, home of the strict staff sect, standing on the water in the middle of a huge calm lake. Along the north edge, a tall palace of white walls, silver trim and layered dark blue roofs on a high stone terrace, with a wide staircase down the middle. In front, a very large, perfectly clean stone courtyard with a square pool in the centre; stone steps lead down into the pool, where students train under water. Two rows of tall blank stone tablets stand along the courtyard like a list of laws (no writing on them). In the north-east corner, apart from everything else, a plain heavy storehouse with a thick locked door and chains. Solemn, symmetrical, silent. Exits: a boat landing on the east side for the city, a small boat landing at the north-west corner for a foggy part of the lake."
+  },
+  {
+   "id": "06_van_dao",
+   "nhom": "Thủy Đô",
+   "ten": "Vân Đảo (Băng Tâm Các)",
+   "loai": "Nhà phái Quạt",
+   "cap": "1–15",
+   "vi_tri": "Ngoài khơi phía bắc",
+   "noi": "Làng chài Vân Đảo (nam), Xoáy Nước (đông, đi thuyền)",
+   "truyen": "Nhà của Băng Tâm Các: cho lên thuyền, ra khơi rồi tính. Đoàn trưởng Mạc Hải Đường hay cười, nhớ từng món nợ của từng người, ngửi gió là biết mai có bão. Bà nhờ Tạ Lãng tìm xem thuốc tịch thu đi đâu. Vẽ ngày thường.",
+   "quai": "Đấu tập; nhiệm vụ của phái: đi thuyền, đòi nợ, chở hàng",
+   "b": [
+    "xxlyz2/025.png",
+    "tien-kiem-van-tam/1c000004.png"
+   ],
+   "nv_list": [
+    "quat_nam",
+    "quat_nu"
+   ],
+   "prompt": "Cloud Island, home of the free-spirited fan sect, a green island in the open sea. On the north side, on a low grassy cliff, an airy wooden hall with a wide curved dark blue roof shaped like an open folding fan, open on all sides, with long blue and white ribbons and wind chimes streaming in the sea wind. Below it, a wide grassy training ground where students practise with fans among pinwheels and hanging paper targets. A half-built boat on a wooden frame, hammocks, a table of tea and account books. White clouds drift low around the edges of the island. Relaxed, windy, sunny. Exits: south path down to the fishing village, a small pier on the east side with boats."
+  },
+  {
+   "id": "07_lien_hoa_tran",
+   "nhom": "Trấn và làng",
+   "ten": "Liên Hoa trấn",
+   "loai": "Trấn/làng",
+   "cap": "5–10",
+   "vi_tri": "Tây, trên đầm sen",
+   "noi": "Liên Hoa Trạch (đông), Thác Ngân Hà (bắc), Bến đò Tây (nam)",
+   "truyen": "Trấn nhà sàn sống bằng sen và đóng thuyền, gỗ chở từ Mộc sang. Nhà của ông lão giấu một lọ thuốc nhỏ cho đứa con đang lên cơn; Giang Trạm đọc luật, tay run, và vẫn làm đúng luật. Vẽ ngày thường. Chỗ ở của ông lão là em đề xuất, truyện chưa nói.",
+   "quai": "Người lên cơn thèm thuốc (sự kiện)",
+   "b": [
+    "xxlyz3/054.png",
+    "xxlyz2/025.png"
+   ],
+   "nv_list": [
+    "truong_nam"
+   ],
+   "prompt": "Lotus Town: a quiet town built on wooden stilts over shallow water full of pink lotus. Five or six separate wooden stilt houses with blue-grey roofs and clear open water between them, joined by wide plank walkways around one large wooden town square in the middle. Baskets of lotus seeds and lotus leaves drying on racks, a boat-building yard with stacked timber and one unfinished boat, a small shrine on a round stone island. One poor house at the edge has its shutters closed and a single dim lamp. Gentle, humble, morning light. Exits: east walkway into the lotus marsh, north path toward a waterfall, south path to a ferry landing."
+  },
+  {
+   "id": "08_lang_chai_van_dao",
+   "nhom": "Trấn và làng",
+   "ten": "Làng chài Vân Đảo",
+   "loai": "Trấn/làng",
+   "cap": "5–10",
+   "vi_tri": "Ngoài khơi, chân Vân Đảo",
+   "noi": "Vân Đảo (bắc), Bến Cảng (nam, đi thuyền)",
+   "truyen": "Làng chài dưới chân Vân Đảo, phần lớn là người quen của Băng Tâm Các, nên cũng là nơi thuyền lậu hay ghé. Dân chài kể dưới đáy hồ có rồng ngủ. Thuyền Lam Tuyền từng lật trong xoáy nước ngoài khơi đảo năm cô chín tuổi. Vẽ ngày thường.",
+   "quai": "Cướp biển lẻ; nhiệm vụ của dân chài",
+   "b": [
+    "xxlyz2/024.png"
+   ],
+   "nv_list": [
+    "quat_nu"
+   ],
+   "prompt": "A fishing village on a sandy island shore. Five separate fishermen's huts of pale wood with thatched roofs, well spaced along a wide sandy beach; big fishing nets drying on poles, racks of drying fish, upturned boats, clay jars, a small shrine with a carved wooden dragon where fishermen leave offerings. A long wooden pier on the south side. In one corner, half hidden behind the rocks, a few unmarked crates under a canvas cover. Turquoise shallow water, gentle waves, warm afternoon light. Exits: north path climbing up to the hall on the island, the south pier with boats to the harbour."
+  },
+  {
+   "id": "09_lien_hoa_trach",
+   "nhom": "Hoang dã",
+   "ten": "Liên Hoa Trạch",
+   "loai": "Hoang dã",
+   "cap": "3–8",
+   "vi_tri": "Tây nam hồ",
+   "noi": "Chợ Nổi (đông), Liên Hoa trấn (tây)",
+   "truyen": "Đầm sen mênh mông giữa Thủy Đô và Liên Hoa trấn, map luyện cấp đầu tiên của người Thủy. Vẽ lúc nước còn trong.",
+   "quai": "Cua, ếch, rắn nước; quỷ nhỏ nhập vào cá thành yêu ngư",
+   "b": [
+    "tien-kiem-van-tam/1c000003.png",
+    "tien-kiem-van-tam/1c000006.png"
+   ],
+   "nv_list": [
+    "truong_nu"
+   ],
+   "prompt": "Lotus Marsh: a wide shallow lake covered with giant green lotus leaves and tall pink lotus flowers. Several broad grassy islands are joined by wide wooden plank bridges, so there is plenty of open ground to fight on. A small open pavilion with a dark blue roof on the biggest island, reeds and weeping willows along the north edge, dragonflies, frogs on the leaves, big crabs on the mud banks. Clear water where you can see the bottom. Fresh, soft and bright. Exits: east bridge to the floating market, west bridge to the lotus town."
+  },
+  {
+   "id": "10_bai_san_ho",
+   "nhom": "Hoang dã",
+   "ten": "Bãi San Hô",
+   "loai": "Hoang dã",
+   "cap": "5–10",
+   "vi_tri": "Đông bắc, bờ biển",
+   "noi": "Bến Cảng (tây), Rừng Ngập Mặn (nam)",
+   "truyen": "Cá chết dạt vào bãi. Người lớn bảo vì trời nóng. Nguyệt Triều theo con nước đi ngược lên hồ, thấy nước càng gần Long Vương Huyệt càng đen. Vẽ đúng lúc cá bắt đầu chết.",
+   "quai": "Cua đá, sứa; yêu thú bò ra từ chỗ nước đen",
+   "b": [
+    "xxlyz2/023.png",
+    "tien-kiem-van-tam/1c000005.png"
+   ],
+   "nv_list": [
+    "truong_nu"
+   ],
+   "prompt": "Coral Beach: a wide curved beach of pale sand at low tide, with tide pools and big branches of red, orange and pink coral standing out of the shallow turquoise water. Large shells, starfish, driftwood. Something is wrong: a line of dead silver fish lies along the water's edge, and one thin dark stain drifts in the clear water from the left side of the map. Tall dark sea rocks along the north edge. Beautiful but uneasy. Exits: west path along the shore to the harbour, south path into a mangrove forest."
+  },
+  {
+   "id": "11_rung_ngap_man",
+   "nhom": "Hoang dã",
+   "ten": "Rừng Ngập Mặn",
+   "loai": "Hoang dã (cày cấp lại ở 30–45)",
+   "cap": "8–12, 30–45",
+   "vi_tri": "Đông, ven biển",
+   "noi": "Bãi San Hô (bắc), Cầu Cổng Đông (nam)",
+   "truyen": "Rạch nhỏ chằng chịt, thuyền lậu hay trốn vào đây. Giang Trạm được sai đi bắt thuyền lậu của Tạ Lãng; Tạ Lãng cố tình để bị bắt. Nơi bắt thuyền là em đề xuất, truyện chưa nói.",
+   "quai": "Cá sấu, cua lớn, người buôn lậu; yêu thú nước",
+   "b": [
+    "tien-kiem-van-tam/1c000002.png",
+    "tien-kiem-van-tam/1800000a.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "quat_nam"
+   ],
+   "prompt": "Mangrove Forest: a maze of calm green-blue channels between mangrove trees standing high on arching roots. Wide mud banks and thick root platforms form clear walkable ground, joined by rough plank bridges. A hidden smugglers' hideout: a small camp with a covered lamp, unmarked crates, and two low boats pulled under the branches. Mudskippers, crabs, a crocodile resting on a bank. Thin beams of light, humid, secretive. Exits: north path to the coral beach, south path to a long stone bridge."
+  },
+  {
+   "id": "12_thac_ngan_ha",
+   "nhom": "Hoang dã",
+   "ten": "Thác Ngân Hà",
+   "loai": "Hoang dã",
+   "cap": "3–8",
+   "vi_tri": "Tây bắc, vách núi đầu nguồn hồ",
+   "noi": "Liên Hoa trấn (nam), Sương Hồ (đông)",
+   "truyen": "Thác lớn đổ xuống nuôi cả hồ. Nước ở đây trong nhất vùng, nên nhìn là biết nước hồ bẩn không phải từ nguồn. Đệ tử hai phái đều tới đây tập.",
+   "quai": "Khỉ đá, chim nước, rắn nước",
+   "b": [
+    "tien-kiem-van-tam/1c000008.png",
+    "tien-kiem-van-tam/1c000000.png"
+   ],
+   "nv_list": [
+    "quat_nu"
+   ],
+   "prompt": "Silver River Falls: a very tall, wide waterfall pours down a grey-blue cliff along the north edge, like a river of stars, into a round clear pool. Mist and a faint rainbow at its foot. Wide flat stones and grassy terraces step down on both sides, with stone stairs and one rope bridge; a flat rock right in front of the falls where a student can sit and train. Pine trees and blue flowers. The water is the purest and clearest in the region. Cool, fresh, grand. Exits: south path down to the lotus town, east path along the stream into thick fog."
+  },
+  {
+   "id": "13_suong_ho",
+   "nhom": "Hoang dã",
+   "ten": "Sương Hồ",
+   "loai": "Hoang dã",
+   "cap": "10–15",
+   "vi_tri": "Tây bắc hồ",
+   "noi": "Thác Ngân Hà (tây), Vân Thủy Cung (nam, đi thuyền), Xác Thuyền Ma (bắc), Cửa Long Vương Huyệt (đông, đi thuyền)",
+   "truyen": "Nơi thủy quân đánh chìm đoàn thuyền cướp biển trong một đêm sương mù. Sương từ đó không tan.",
+   "quai": "Hồn cướp biển, quỷ nhỏ trong sương, yêu thú nước",
+   "b": [
+    "tien-kiem-van-tam/1c000007.png",
+    "xxlyz3/053.png"
+   ],
+   "nv_list": [
+    "quat_nam",
+    "quat_nu"
+   ],
+   "prompt": "Mist Lake: a still grey-blue lake under a fog that never lifts. Broad low stone islets and old wide wooden walkways form the paths; some planks are broken. Out of the water rise broken masts, torn black pirate sails, a rusty anchor and the curved ribs of sunken boats. Old stone lanterns with a pale blue flame show the way. The fog is thin over the walkable ground and thick toward the edges of the map. Silent, cold, ghostly, but still readable. Exits: west path toward a waterfall, a boat landing on the south side, a boat landing on the east side, and on the north side a walkway toward the dark shape of one huge wreck."
+  },
+  {
+   "id": "14_xoay_nuoc",
+   "nhom": "Hoang dã",
+   "ten": "Xoáy Nước Vân Đảo",
+   "loai": "Hoang dã",
+   "cap": "8–15",
+   "vi_tri": "Ngoài khơi, đông Vân Đảo",
+   "noi": "Vân Đảo (tây, đi thuyền)",
+   "truyen": "Năm chín tuổi, thuyền Lam Tuyền lật ở đây. Cô để mặc nước cuốn, quay mấy vòng rồi được thả ra. Từ đó cô hay chèo thuyền ra ngồi giữa xoáy, học được: cái gì càng mạnh thì càng dễ xoay.",
+   "quai": "Yêu thú biển, cướp biển; chỗ luyện chiêu trả đòn",
+   "b": [
+    "xxlyz2/023.png",
+    "tien-kiem-van-tam/1c000005.png"
+   ],
+   "nv_list": [
+    "quat_nu"
+   ],
+   "prompt": "The Whirlpool off Cloud Island: a huge, slow, beautiful whirlpool of turquoise and deep blue water fills the centre of the map, with white foam turning in clean spiral lines. A wide ring of flat dark rock goes almost all the way around it, broad enough to walk and fight on, joined by short plank bridges over the gaps. A tiny round boat floats calmly in the very middle of the whirlpool. Pieces of old ships caught between the rocks, sea birds, spray in the air, open sea behind. Powerful but calm. Exit: a small landing with a boat on the west side."
+  },
+  {
+   "id": "15_xac_thuyen_ma",
+   "nhom": "Bí cảnh",
+   "ten": "Xác Thuyền Ma",
+   "loai": "Bí cảnh (trùm), cày cấp lại ở 30–45",
+   "cap": "12–15, 30–45",
+   "vi_tri": "Bắc Sương Hồ",
+   "noi": "Sương Hồ (nam)",
+   "truyen": "Con thuyền chỉ huy của đoàn cướp biển bị đánh chìm. Bốn nhân vật gặp nhau ở đây, mỗi người một mảnh: vết thương liền sau một đêm, dòng nước chảy ngược, cái kho rỗng, câu nói của kẻ sắp chết. Giang Trạm không chịu tin, đánh cả ba.",
+   "quai": "Hồn cướp biển; trùm: hồn thuyền trưởng",
+   "b": [
+    "thien-tinh-su/042.png",
+    "tien-kiem-van-tam/18000014.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "truong_nu",
+    "quat_nam",
+    "quat_nu"
+   ],
+   "prompt": "The Ghost Shipwreck: the wreck of one gigantic pirate warship, stuck on rocks in the fog, lying almost level so that its long broad deck is the walkable ground. The broken main mast has fallen and forms a bridge to a second, smaller wreck. Torn black sails, barnacles, seaweed, broken cannons, treasure chests and pale blue ghost lights. At the north end, the wide raised stern deck with a huge broken ship's wheel and a carved captain's cabin behind it: a boss arena. Dark water and white fog all around. Eerie and grand. Exit: a gangplank at the south end back to the misty lake."
+  },
+  {
+   "id": "16_cua_long_vuong_huyet",
+   "nhom": "Bí cảnh",
+   "ten": "Cửa Long Vương Huyệt",
+   "loai": "Bí cảnh, chặng 2 trận lớn (Trượng nữ)",
+   "cap": "13–15",
+   "vi_tri": "Bắc hồ, vùng nước sâu nhất",
+   "noi": "Bến Cảng (đông, đi thuyền), Sương Hồ (tây, đi thuyền), Long Vương Huyệt (cửa hang, đi xuống)",
+   "truyen": "Đêm ba mươi không trăng, sóng cao hơn cả thành đổ về Thủy Đô. Nguyệt Triều cắm trượng trên mỏm đá cửa hang, giữ con sóng đứng yên cho tới sáng. Vẽ mỏm đá ban đêm, mặt nước yên; con sóng và bão làm bằng hiệu ứng sau.",
+   "quai": "Yêu thú bò lên từ chỗ nước đen",
+   "b": [
+    "thien-tinh-su/041.png"
+   ],
+   "nv_list": [
+    "truong_nu"
+   ],
+   "prompt": "The Mouth of the Dragon King's Cave: one lonely island of black wet rock in the deepest part of the lake, on a dark night with no moon, only stars. The middle of the island is a wide flat stone platform. On the north side, a great cave mouth shaped like an open dragon's jaw, with ancient carved dragon pillars on both sides and stone stairs going down into a faint blue glow. On the south-east side, one bare rock point juts out over the water, facing the far-away tiny lights of a city on the horizon. Around the island the water is turning black like ink. Lonely and tense. Exits: a boat landing on the east side, a boat landing on the west side, the stairs going down inside the cave."
+  },
+  {
+   "id": "17_long_vuong_huyet",
+   "nhom": "Bí cảnh",
+   "ten": "Long Vương Huyệt",
+   "loai": "Bí cảnh (trùm), trụ trấn Thủy, chặng 3 và 4 trận lớn (Quạt nữ, Trượng nam)",
+   "cap": "13–15",
+   "vi_tri": "Dưới đáy hồ",
+   "noi": "Cửa Long Vương Huyệt (lên trên)",
+   "truyen": "Trụ trấn của lá chắn Thủy. Trầm Uyên uống máu quỷ ba năm để giữ lá chắn, nhưng càng cố thì càng làm bẩn nó. Chặng 3: Lam Tuyền đỡ từng đòn, rồi lần đầu tiên trong đời ra đòn trước. Chặng 4: Giang Trạm nhốt hai thầy trò vào một khối nước, đánh trọn bài cũ. Ông dồn công lực sạch còn lại vào trụ và tắt thở khi đang đứng.",
+   "quai": "Yêu thú nước; trùm: Trầm Uyên mất trí",
+   "b": [
+    "thien-tinh-su/042.png",
+    "tien-kiem-van-tam/1b000008.png"
+   ],
+   "nv_list": [
+    "quat_nu",
+    "truong_nam"
+   ],
+   "prompt": "The Dragon King's Cave: an immense, very deep cave under the bottom of the lake. A dome of water hangs overhead like a ceiling, and pale blue light ripples over everything. In the middle, a huge round platform of ancient white stone carved with a coiled sleeping dragon: the boss arena, wide and empty. At its north side stands the sacred pillar, a tall natural column of blue crystal with slow water spiralling around it and two worn stone seats facing it. Half of the crystal still glows clear blue; the other half is stained black, and black veins spread from it across the floor. Giant dragon bones half buried in the walls, pale coral, thin waterfalls falling into the dark around the platform. Sacred, beautiful, poisoned. Exit: long stone stairs on the south side going up."
+  },
+  {
+   "id": "18_ai_thuy_mon",
+   "nhom": "Cửa ải",
+   "ten": "Ải Thủy Môn",
+   "loai": "Cửa ải sang Trung Châu",
+   "cap": "13–15",
+   "vi_tri": "Nam",
+   "noi": "Phố Kênh (bắc), Trung Châu: Ải Thủy / Bến đò Trung Hà (nam)",
+   "truyen": "Đường từ Thủy lên vương đô, sông Trung Hà chảy ra khỏi hồ ở đây. Bích Thủy Cung soát từng thuyền. Sau trận lớn, bốn người Thủy đi qua cửa này.",
+   "quai": "Cướp sông; sự kiện đoàn người lên vương đô",
+   "b": [
+    "tien-kiem-van-tam/18000010.png",
+    "xxlyz2/052.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "truong_nu",
+    "quat_nam",
+    "quat_nu"
+   ],
+   "prompt": "The Water Gate Fortress: a long wall of pale stone with dark blue roofs stands across the map. In its middle, a great arched water gate with a raised iron grille, where a wide river flows out of the region toward the south; right beside it, a big road gate for people. Wide stone quays on both banks, a stone bridge over the river, a guard house, an inspection pier with one cargo boat stopped beside it, blue banners. Beyond the wall, at the bottom edge, the land becomes gentle green fields of the central kingdom. Strict and orderly. Exits: north road back to the canal street, south road through the gate to the central kingdom."
+  },
+  {
+   "id": "19_ben_do_tay",
+   "nhom": "Cửa ải",
+   "ten": "Bến đò Tây",
+   "loai": "Cửa ải sang Mộc",
+   "cap": "10–15",
+   "vi_tri": "Tây nam",
+   "noi": "Liên Hoa trấn (bắc), Mộc: Đèo Bắc Lâm (nam)",
+   "truyen": "Mộc và Thủy thân nhau: gỗ rừng thả bè theo sông sang đây đóng thuyền, thuyền chở hàng của rừng đi bán.",
+   "quai": "Rắn nước, cướp gỗ",
+   "b": [
+    "xxlyz2/025.png",
+    "tien-kiem-van-tam/18000007.png"
+   ],
+   "nv_list": [
+    "quat_nam"
+   ],
+   "prompt": "The West Ferry Landing, where the water land meets the great forest. A wide wooden landing stage and a sandy river bank; big rafts of tied logs arriving from the south, workers pulling timber ashore with ropes, neat stacks of logs, one broad flat ferry boat. A ferryman's house with a dark blue roof next to a friendly tea stall with a jade-green cloth awning. Along the bottom edge and the left edge, huge old forest trees with moss begin; along the top edge, open water and reeds. Warm, friendly, hard-working. Exits: north path to the lotus town, south forest road up toward the green forest kingdom."
+  },
+  {
+   "id": "20_cau_cong_dong",
+   "nhom": "Cửa ải",
+   "ten": "Cầu Cổng Đông",
+   "loai": "Cửa ải sang Hỏa",
+   "cap": "10–15",
+   "vi_tri": "Đông nam",
+   "noi": "Phố Kênh (tây), Rừng Ngập Mặn (bắc), Hỏa: Đèo Bắc (đông)",
+   "truyen": "Nguồn nước vào sa mạc chảy dưới cây cầu này, nằm trong tay Thủy, nên Hỏa ghét Thủy. Về sau nước hồ bẩn chảy sang, giếng sa mạc hóa đen, Hỏa tin là Thủy đầu độc mình. Sau trận lớn, Nhật Sa của Hỏa phóng lạc đà từ Đèo Bắc sang Thủy Đô, xin chép lá thư giải oan. Vẽ lúc nước còn trong.",
+   "quai": "Bọ cạp cát, cướp đường, lính gác hai bên lườm nhau",
+   "b": [
+    "xxlyz3/050.png",
+    "tien-kiem-van-tam/1800000f.png"
+   ],
+   "nv_list": [
+    "truong_nam"
+   ],
+   "prompt": "The East Gate Bridge, on the border between the water land and the desert. A long, wide, strong stone bridge runs from west to east through the middle of the map, over a broad canal of clear blue water that flows away toward the east. Beside the bridge, a big wooden sluice gate with two large wheels that controls the water. On the west side: green banks, willows and a guard house with white walls and a dark blue roof. On the east side: the grass dries out, the ground turns to yellow sand and red rock, with one small sandstone guard post with a red awning, two camels, and a row of empty water jars waiting. Two worlds face each other, tense. Exits: west road back to the canal street, north path to the mangrove forest, east road into the desert."
+  }
+ ]
+}
