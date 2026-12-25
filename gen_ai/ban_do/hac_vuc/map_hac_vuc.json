@@ -1,0 +1,485 @@
+{
+ "gioi_thieu": "Theo bối cảnh thế giới (boi_canh_the_gioi.md, mục 4 về Hắc Vực) và đoạn kết của năm file vùng. Hắc Vực chưa có file truyện riêng, nên mọi nơi truyện đã nhắc đều có map; chỗ nào em thêm thì mục \"Trong truyện\" ghi rõ là em đề xuất. Hắc Vực ở lục giác dưới cùng: Trung Châu ở bắc, Kim ở tây bắc, Thổ ở đông bắc. Cấp 45–60, vùng cuối. Đủ khung 20 map: 5 khu ma thành và nhà hai phái, 3 trấn, 5 hoang dã, 4 bí cảnh, 3 cửa ải. Hai map em thêm hẳn là 08 Trại Bệnh và 14 Luyện Huyết Đường. Tông chung là buồn và đẹp, không kinh dị, không máu me; trong prompt, máu quỷ được gọi là \"demon essence\" để ChatGPT đỡ từ chối vẽ. Màu ánh sáng có nghĩa: lửa cam là nhà dân, trăng bạc là Huyền Nguyệt Giáo, tím là hồn quỷ, đỏ sẫm là máu quỷ. Vẽ map 00 trước để chốt vị trí.",
+ "sua_vung": [
+  [
+   "Tối quá, không thấy đường đi",
+   "Too dark. Make the walkable ground clearly lighter, with soft pale moonlight on it, so every path and open area is easy to read. Keep the dark colours only for cliffs, walls and trees."
+  ],
+  [
+   "Ra dung nham, núi lửa",
+   "Remove all lava, fire rivers and glowing cracks. This is a cold, dead land of ash-violet earth and black-violet stone. Keep the same map content."
+  ],
+  [
+   "Ra đầu lâu, xác, máu me",
+   "Remove every human skull, corpse, blood stain and torture tool. Sad and quiet, not horror. Only clean, dry, giant demon bones like whale bones may stay."
+  ],
+  [
+   "Ra lâu đài phương Tây",
+   "The buildings look European. Redraw them as ancient Chinese buildings: heavy timber frames, wide tiled roofs with upturned eaves, no pointed towers, no gothic windows."
+  ],
+  [
+   "Có đảo bay, đá lơ lửng",
+   "Nothing may float in the air. Every rock and platform must stand on solid ground or rise as a column from below."
+  ],
+  [
+   "Ra cây xanh, hoa đào, nấm phát sáng",
+   "Remove every green tree, blossom tree and glowing mushroom. Trees are only dead and leafless. Keep everything else the same."
+  ],
+  [
+   "Gạch lẻ, đường đứt đoạn",
+   "The paving is broken into loose tiles. Make one continuous paved road from the exit to the building, and plain earth everywhere else."
+  ],
+  [
+   "Nhà san sát, chật chội",
+   "The buildings are too crowded. Use fewer buildings and leave wide open gaps between them, so the map feels airy and walkable."
+  ]
+ ],
+ "chung": "I uploaded ONE reference sheet with three labelled panels.\nA = the real art style of my game: HD-2D pixel art, crisp pixels, soft lighting, long soft shadows, slight blur at the far top edge. Copy this style and this camera exactly: high three-quarter top-down view, camera looking north. Ignore any UI. Do not copy its bright green trees and pink blossoms.\nB = old low-resolution maps. Use them ONLY as layout ideas. Do not copy their colours, their plants, their lava or their flat look.\nC = my player characters. Put one of them in the scene at the same small size as the character in A (about two floor tiles tall), so the scale is clear.\n\nDraw one concept sketch of a walkable game map in Hắc Vực, a small dead land in an ancient Chinese fantasy world. Long ago the last battle against the demons ended here and spoiled the soil, so almost nothing grows. The mood is sad, quiet and beautiful, NOT horror: no gore, no corpses, no human skulls, no torture tools. Hắc Vực colours: ash-violet and grey-purple earth, black-violet stone, charcoal roof tiles, dark weathered timber, pale ivory of old demon bones, small touches of deep crimson. Here and there a huge old demon bone lies half buried, clean and dry like a whale bone. Buildings are ancient Chinese: heavy timber frames, tiled roofs with upturned eaves; never European, never gothic. Trees are only dead, leafless black pines, oaks and willows; other plants are only dry grey grass, thorn bushes and grey reeds. Light: a dim violet evening under high clouds, with soft pale moonlight, but every walkable place stays bright and easy to read. Light has a meaning: warm orange fire = homes of ordinary people; pale silver-blue = the Dark Moon sect who live in peace; violet = trapped demon souls; dull dark red = old demon essence.\n\nMAP: ",
+ "luat": "\n\nRules: tall things (buildings, cliffs, big trees) along the top (north) edge; open walkable ground in the middle; clear paths leaving the map exactly where the exits are listed. The walkable ground is always clearly LIGHTER than the cliffs, walls, water and chasms around it, wide, and joined together in one piece. A paved road runs unbroken from the exit to the building it leads to; no single loose paving tiles scattered on bare earth. Where the land has levels, keep them few and broad, joined by wide stairs or ramps. Few buildings, with wide gaps between them. No carpets, cloths or goods lying on the ground. Every object must show at a glance what it is used for. Everything stands on solid ground: nothing floats in the air. No lava. Landscape 3:2. No text, letters, numbers or UI.",
+ "a_game": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/chup_trung_chau.png",
+ "kho": "D:/tien-kiem-hd/kho/ban_do/",
+ "nv": "D:/tien-kiem-hd/gen_ai/chatgpt_cay_ky_nang/ref/nhan_vat/",
+ "nhom": [
+  "Toàn vùng",
+  "Ma thành và hai phái",
+  "Trấn",
+  "Hoang dã",
+  "Bí cảnh",
+  "Cửa ải"
+ ],
+ "map": [
+  {
+   "id": "00_toan_vung_hac_vuc",
+   "nhom": "Toàn vùng",
+   "ten": "Toàn cảnh Hắc Vực",
+   "loai": "Sơ đồ vùng",
+   "cap": "",
+   "vi_tri": "Lục giác dưới cùng của thế giới",
+   "noi": "Trung Châu ở bắc, Kim ở tây bắc, Thổ ở đông bắc; phía nam là vực, không có nước nào",
+   "truyen": "Vẽ trước để thống nhất vị trí của 20 map. Ba đường vào từ ba nước đều phải qua một vùng đất hỏng: Đầm Độc, Hắc Lâm, Núi Tro. Truyện nói ba nơi này che cho Hắc Vực khó bị tìm tới. Ba đường gặp nhau ở Trại Lưu Đày. Ma Cung dựa lưng vào vách núi đen ở giữa vùng, quay mặt về nam như thành quách ngày xưa, nên từ trại không đi thẳng vào được, phải vòng hai bên rồi vào từ Cổng Đổ. Bãi Xương sát Vô Đáy Uyên vì trận cuối đánh ở đó, quỷ bị dồn xuống vực. Huyết Trì ở chỗ trũng dưới Bãi Xương. Vị trí từng map là em đề xuất.",
+   "quai": "",
+   "b": [
+    "D:/tien-kiem-hd/docs/ban_do/the_gioi_de_xuat.png",
+    "D:/tien-kiem-hd/gen_ai/ban_do/hoa/y_tuong/khung_luc_giac.png"
+   ],
+   "nv_list": [],
+   "prompt": "I uploaded ONE reference sheet with two labelled panels.\nA = a finished region map of the neighbouring farming kingdom. Copy ONLY its illustrated pixel-art style, its view from high above and its hexagon frame. Do not copy its fields, its golden colours or its places.\nB, upper picture = my world layout. Hắc Vực is the purple hexagon at the very bottom. The central kingdom is directly above it, the snow kingdom Kim is to its upper left, the farming kingdom Thổ is to its upper right.\nB, lower picture = the exact empty frame to use.\n\nDraw the Hắc Vực region as ONE hexagon map in the same style as A. Frame: exactly the empty frame in B: a regular hexagon with a flat top edge and a flat bottom edge of the same length, left and right sides perfectly symmetrical, plain dark background outside, the whole hexagon visible and filling the image.\nHắc Vực is a small dead land where the last battle against the demons ended long ago. Colours: ash-violet and grey-purple earth, black-violet rock, ivory old bones, charcoal and dark crimson roofs. Dim violet evening with soft moonlight, but every place is clear and easy to read. Sad and beautiful, not horror. Ancient Chinese buildings, never gothic. No lava, no green plants.\nPlace these places inside the hexagon:\n- Middle of the top edge: a wide old broken stone road coming down from a grey stone gate with an orange-red roof.\n- Below it: a belt of black, dead, leafless forest with mist.\n- Below the forest, upper centre: a refugee camp with a wooden fence and small warm orange lights, where three roads meet, one from the north, one from the left, one from the right.\n- Directly below the camp: a long, sheer ridge of black rock that closes the way south. Built against the SOUTH face of this ridge, in the exact centre of the hexagon: the Demon Palace, dark walls and crimson roofs, facing south.\n- Below the palace, going down toward the south: a ruined walled city with a round altar square, one straight main street and a broken south gate.\n- Upper left edge: a long old stone bridge over a misty ravine, with a little snow at its far end; below it, a grey-green marsh with reeds.\n- Left side: a half-empty village; below it, a small tidy camp of long sheds with thin smoke.\n- Lower left corner, in a hollow hidden between hills: a field of deep red flowers in silver moonlight.\n- Upper right edge: a gorge with two giant black rock pillars and yellow earth at its far end; below it, smooth hills of grey ash.\n- Right side: a wide pale plain with giant rib bones standing like arches.\n- Between the bone plain and the city: a sunken, almost dry lake with rings of old shorelines and a small dark red pool in the middle; beside it, against the city's east wall, a workshop hall with one big chimney.\n- Along the whole bottom edge: a vast bottomless chasm full of violet mist, with tall stone columns rising from its depth. A road follows its upper rim and links the red flower field, the broken city gate and the bone plain.\nEarth roads connect the places as described. No text, letters, numbers or labels. Square image.",
+   "a": "D:/tien-kiem-hd/gen_ai/ban_do/tho/y_tuong/vung_tho_chot.png",
+   "b_cat": [
+    [
+     560,
+     580,
+     1860,
+     1475
+    ],
+    [
+     0,
+     0,
+     1254,
+     1254
+    ]
+   ]
+  },
+  {
+   "id": "01_cong_do",
+   "nhom": "Ma thành và hai phái",
+   "ten": "Phế Thành: Cổng Đổ",
+   "loai": "Ma thành, cổng ngoài",
+   "cap": "52–54",
+   "vi_tri": "Nam của Phế Thành, giữa vùng nhích xuống nam",
+   "noi": "Phố Ma (bắc, qua cổng), Trại Bệnh (tây), Vô Đáy Uyên (nam)",
+   "truyen": "Phế Thành là thành cũ đổ nát, nay là nơi làm phép gọi quỷ. Cổng chính nhìn về nam, nên người từ ba cửa ải xuống đều phải vòng tới đây mới vào được. Thành đổ trong trận cuối ngày xưa là em đề xuất, vì nó nằm ngay cạnh Bãi Xương và Vô Đáy Uyên. Bức tường vỡ mà không ai xây lại, vì trong thành ai cũng chỉ lo thuốc cho ngày mai.",
+   "quai": "Lính Ma Cung canh cổng, chó giữ thành hóa yêu thú, quỷ nhỏ",
+   "b": [
+    "xxlyz3/049.png",
+    "tien-kiem-van-tam/1b000008.png"
+   ],
+   "nv_list": [
+    "thuong_nam",
+    "riu_nam"
+   ],
+   "prompt": "The Fallen Gate, the south gate of a huge ruined Chinese city, seen from outside. Along the top edge, a massive city wall of black-violet brick crosses the whole map; several parts have collapsed into slopes of rubble. In its centre stands the gatehouse: the left half of its charcoal tiled roof is still up, the right half has fallen in, but the wide arch under it is open and clear, with one giant bronze-studded door leaning against the wall beside it. A broad road of old dark-grey paving runs in one unbroken strip from the bottom edge straight through the arch into the city. In front of the gate lies a very wide empty square of pale ash-violet earth, good for a fight. At its sides, well apart: a fallen watchtower lying in big blocks, two iron fire baskets on tall stands with a low violet flame, a wooden guard shelter with a spear rack, a few plain black banners with a crimson border on straight poles, three dead black pines, one giant rib bone half buried. Silent and proud, once a great city. Exits: north through the arch, west road to a camp of the sick, south road toward the rim of a great chasm."
+  },
+  {
+   "id": "02_pho_ma",
+   "nhom": "Ma thành và hai phái",
+   "ten": "Phế Thành: Phố Ma",
+   "loai": "Ma thành, phố chính",
+   "cap": "54–56",
+   "vi_tri": "Giữa Phế Thành",
+   "noi": "Cổng Đổ (nam), Tế Đàn (bắc), Luyện Huyết Đường (đông), Hầm Ngục Ma (tây, bậc xuống hầm)",
+   "truyen": "Phố của con cháu những người lính uống máu quỷ ngày xưa. Truyện nói họ mài xương quỷ thành binh khí, vẽ bùa, và uống thuốc luyện từ máu quỷ, nên phố có đúng ba thứ nhà ấy: thợ mài xương, thợ vẽ bùa, quầy đổi thuốc. Quầy thuốc nay gần như trống vì Huyết Trì sắp cạn. Ban đêm Ma Ảnh, cái bóng của người đã mất trí, đi dọc phố. Cách chia phố và quầy đổi thuốc là em đề xuất.",
+   "quai": "Ma Ảnh, thợ săn thuê, lính Ma Cung; có nhà thợ mài xương để đổi đồ",
+   "b": [
+    "xxlyz2/019.png",
+    "xxlyz1/073.png"
+   ],
+   "nv_list": [
+    "quat_nam",
+    "tieu_nam"
+   ],
+   "prompt": "Ghost Street, the main street of a ruined Chinese city where a few poor people still live. One very broad street of old dark-grey paving runs unbroken from the bottom edge to the top edge, wide enough for a crowd, and crosses one equally clean side street from left to right in the middle. Only five old two-storey houses with charcoal roofs and broken paper windows, with wide gaps of rubble and bare earth between them; most are dark, three are in use and each shows its trade clearly. A bone carver's workshop: open front, a big round whetstone wheel, a rack with half-finished pale bone blades. A charm painter's house: strips of yellow paper with simple ink strokes, no readable letters, drying on lines under the eaves, ink pots on a table. A medicine counter: a long wooden counter with tall shelves behind it, almost all of the shelves empty, only a few small dark red bottles left. A dry stone well with a wooden cover, two leaning street lamps with violet light, one dead oak in a square stone planter. On the left side street, a heavy iron gate stands open over wide stone stairs that go down under the ground. Lonely and hungry, not scary. Exits: south to the broken city gate, north to a great altar square, east street to a workshop with a chimney, west stairs down to a dungeon."
+  },
+  {
+   "id": "03_te_dan",
+   "nhom": "Ma thành và hai phái",
+   "ten": "Phế Thành: Tế Đàn",
+   "loai": "Ma thành, nơi làm phép gọi quỷ",
+   "cap": "56–58",
+   "vi_tri": "Bắc của Phế Thành, dưới chân Ma Cung",
+   "noi": "Phố Ma (nam), Ma Cung: Tiền Điện (bắc)",
+   "truyen": "Nơi làm phép gọi quỷ. Tổ tiên người Hắc Vực từng là lính trong cuộc chiến ngày xưa, đã thấy cửa được đóng thế nào. Vì vậy em đề xuất nền Tế Đàn lát đúng ngôi sao năm cánh của Quảng trường Ngũ Hành ở vương đô, đầu mỗi cánh có một cột, mỗi cột là một lá chắn. Cột nào rạn là lá chắn đó đang yếu. Người chơi đã thấy ngôi sao ấy ở vương đô nên nhìn là hiểu: ở kia để đóng cửa, ở đây để mở. Kim, Thủy và Hỏa đã mất một đoàn trưởng nên ba cột ấy rạn sâu; Mộc và Thổ còn đủ người nên chỉ rạn nhẹ.",
+   "quai": "Người làm phép, quỷ nhỏ, hồn quỷ; đợt đánh nhiều người chặn lễ gọi quỷ",
+   "b": [
+    "tien-kiem-van-tam/1b00000b.png",
+    "tien-kiem-van-tam/1b00000c.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "dan_nam"
+   ],
+   "prompt": "The Summoning Altar, an enormous round open square in a ruined Chinese city. The whole square is one very wide, flat, round floor of pale grey stone, completely empty in the middle, with a five-pointed star made of thin lines of white stone set flat into the paving. The star lies entirely on the open floor and never runs under any stairs, pillars or lamps. Just outside the five tips of the star stand five thick round stone pillars, each about three times as high as a person, each with a band of one colour near the top: white-gold, green, blue, red, ochre. The white-gold, blue and red pillars are badly cracked and dim; the green and ochre pillars have only thin cracks and still glow softly. Low broad steps lead up to the round floor on its south side and on its north side. On the north side a second, much wider staircase of black stone climbs toward a dark palace gate. Along the edges: broken city walls, a few bronze bowls on stone stands with violet flames, black banners with a crimson border. Solemn, cold, moonlit, like a copy of a holy place used for the wrong purpose. Exits: south street into the city, north staircase up to the Demon Palace."
+  },
+  {
+   "id": "04_tien_dien",
+   "nhom": "Ma thành và hai phái",
+   "ten": "Ma Cung: Tiền Điện",
+   "loai": "Nhà của Ma Vương, sân trước",
+   "cap": "57–59",
+   "vi_tri": "Giữa vùng, dựa vào vách núi đen",
+   "noi": "Tế Đàn (nam), Ngai Ma Vương (bắc, qua cửa điện), Hầm Ngục Ma (góc tây nam, bậc kín)",
+   "truyen": "Nơi Ma Vương ở. Người trong cung mang lưỡi hái mài từ xương quỷ, bên trong nhốt hồn quỷ. Kẻ cầm lưỡi hái từng đánh vào Bạch Ngọc thành là người của cung này; ba năm trước hắn thua Yến Sương rồi bỏ xuống đây. Truyện nói Huyền Nguyệt Giáo dẫn đường vào Ma Cung; em đề xuất lối ấy là bậc kín từ Hầm Ngục Ma lên góc sân này.",
+   "quai": "Cận vệ lưỡi hái, hồn quỷ; trùm nhỏ: kẻ cầm lưỡi hái",
+   "b": [
+    "xxlyz2/018.png",
+    "xxlyz3/040.png"
+   ],
+   "nv_list": [
+    "kiem_nu",
+    "kiem_nam"
+   ],
+   "prompt": "The Front Court of the Demon Palace, an ancient Chinese palace built against a sheer cliff of black rock. Along the top edge, a very wide palace front: black-violet walls, thick dark crimson columns, a sweeping double roof of dark crimson tiles with upturned eaves and pale bone ornaments at the corners, and tall bronze doors in the centre. A very broad staircase of black stone leads up to the doors. Below it lies one huge, clean, rectangular courtyard of smooth dark-grey paving, lighter than the walls, empty in the middle like a training ground. Along the left and right sides, in two straight rows with wide spaces: tall bronze braziers with violet flames, and weapon stands that each hold one big scythe with a curved pale bone blade. Black banners with a crimson border hang between the columns. In the lower left corner, half hidden behind a stone screen wall, a narrow dark stairway comes up from under the ground. Two low side halls with charcoal roofs stand far apart at the left and right edges. Powerful, cold, orderly, no monsters shown. Exits: south staircase down to the altar square, north through the bronze doors, lower left hidden stairs down."
+  },
+  {
+   "id": "05_canh_dong_huyet_hoa",
+   "nhom": "Ma thành và hai phái",
+   "ten": "Cánh Đồng Huyết Hoa",
+   "loai": "Nhà của Huyền Nguyệt Giáo",
+   "cap": "50–60",
+   "vi_tri": "Góc tây nam, trong lòng chảo khuất sau đồi",
+   "noi": "Trại Bệnh (đông), Vô Đáy Uyên (nam, lối kín)",
+   "truyen": "Nơi Huyền Nguyệt Giáo ở, những người đang tìm cách bỏ máu quỷ. Ma Vương coi họ là phản bội, nên họ ở góc xa Ma Cung nhất. Chín Mươi Chín, người từng thắng chín mươi chín trận ở Đấu Trường, tìm tới đây; đêm nào hắn cũng tự xích mình lại để cơn thèm không hại ai. Em đề xuất: hàng cột đá có mái che, chiếu và chum nước để người ta tự buộc mình qua đêm; dây treo ở cửa nhà, mỗi nút thắt là một ngày bỏ được thuốc. Huyết hoa vẽ theo hoa bỉ ngạn đỏ có thật: nở khi chưa ra lá, hay mọc quanh mồ mả, chịu được đất xấu.",
+   "quai": "Không có quái. Nhiệm vụ giúp người bỏ thuốc; về sau là nhà của phái roi xích",
+   "b": [
+    "xxlyz2/017.png",
+    "xxlyz2/021.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "dao_nu"
+   ],
+   "prompt": "The Field of Crimson Flowers, the hidden home of the Dark Moon sect, people who are trying to heal. A quiet round hollow between low dark hills, in clear silver-blue moonlight: the most beautiful place in this dead land. The left and right parts of the map are filled with red spider lilies: bare green stems without any leaves, each with one deep red flower with long curling petals. Through them runs one wide clean path of pale earth, leading to a broad open yard of pale earth in the middle. At the top edge stand three simple dark timber houses on low stone bases, well apart, with charcoal roofs, silver-blue lanterns and dark blue-violet banners with one thin silver crescent; beside each door hang long cords with many knots. On the right side of the yard, a straight row of six thick stone posts, widely spaced; each post has its own little tiled roof, one iron chain hanging neatly from a ring, a straw mat and a water jar at its foot, so it is clear that people come here of their own will to get through a bad night. In the yard: a stone table with herbs and a mortar, a big soup pot over a small warm fire with wooden stools around it. Calm, sad, full of hope. Exits: east path between the hills, south a narrow half-hidden path between two rocks."
+  },
+  {
+   "id": "06_trai_luu_day",
+   "nhom": "Trấn",
+   "ten": "Trại Lưu Đày",
+   "loai": "Trấn, chỗ nghỉ chính của vùng",
+   "cap": "45–60",
+   "vi_tri": "Giữa vùng nhích lên bắc, dưới Hắc Lâm",
+   "noi": "Hắc Lâm (bắc), Đầm Độc (tây), Núi Tro (đông)",
+   "truyen": "Nơi ở của người trốn xuống từ năm vùng: người thua cuộc, người bị truy nã, người không bỏ được thuốc. Ba đường từ ba cửa ải gặp nhau ở đây nên ai chạy xuống cũng tới chỗ này trước. Phía nam là vách núi sau lưng Ma Cung, không có lối đi. Em đề xuất: mỗi nhà dựng theo kiểu quê cũ của chủ nhà, nên một trại có đủ nhà của năm vùng; đất ở đây gieo gì cũng không lên, họ phải trồng kiều mạch trong thùng gỗ đựng đất mang từ quê.",
+   "quai": "Không có quái. Cửa hàng, chỗ nghỉ, nhận nhiệm vụ của vùng",
+   "b": [
+    "xxlyz3/012.png",
+    "xxlyz3/007.png"
+   ],
+   "nv_list": [
+    "quat_nu",
+    "riu_nu"
+   ],
+   "prompt": "The Exiles' Camp, a poor but warm settlement of people who ran away from five different kingdoms. It is ringed by a fence of dark sharpened logs, with a simple wooden gate where each road enters. In the middle, a very wide round yard of packed pale earth where three roads meet, with one big shared campfire and log benches around it. Around the yard stand only five small homes with wide gaps between them, each built in the style its owner remembers from home: a log cabin with a steep roof and a stone chimney; a hut woven from branches with a thick leaf roof; a hut on short posts with a reed roof and a fishing net hung on its wall; a sand-coloured tent with a striped awning; a little house of yellow packed earth with an arched door. Beside the homes, raised wooden boxes filled with brown soil hold a few thin buckwheat plants with small white flowers, the only crop here. Also: a covered well with a bucket, a laundry line between two posts, a wooden notice board with blank papers, a handcart. Along the bottom edge, a line of tall black rocks closes the camp. Orange firelight against the violet evening, tired and kind. Exits: north gate toward a dead forest, west gate toward a marsh, east gate toward ash hills. No exit to the south."
+  },
+  {
+   "id": "07_lang_bo_hoang",
+   "nhom": "Trấn",
+   "ten": "Làng Bỏ Hoang",
+   "loai": "Trấn/làng",
+   "cap": "47–50",
+   "vi_tri": "Phía tây, dưới Đầm Độc",
+   "noi": "Đầm Độc (bắc), Trại Bệnh (nam)",
+   "truyen": "Làng cũ của người Hắc Vực, chủ nhà bỏ đi vì ruộng chết, nay người trốn xuống từ năm vùng vào ở nhờ. Nhà nào có đèn là có người, nhà nào tối thì đừng gõ cửa. Truyện chỉ nói đây là chỗ ở của người trốn xuống; lý do làng bị bỏ và chuyện nửa sáng nửa tối là em đề xuất. Máu quỷ ngấm từ đầm sang nên ruộng trắng, giếng phải đậy.",
+   "quai": "Quỷ nhỏ trong nhà hoang, chó hoang, quạ; nửa làng phía nam yên",
+   "b": [
+    "xxlyz3/041.png",
+    "xxlyz2/015.png"
+   ],
+   "nv_list": [
+    "con_nam",
+    "thuong_nu"
+   ],
+   "prompt": "The Half-Empty Village. An old farming village whose first owners left because the soil died; now a few refugees live in some of the houses. One wide road of pale earth runs from the top edge down to the bottom edge and opens into a broad village square in the middle. Six old timber farmhouses with charcoal tiled roofs stand far apart: three are dark, with sagging roofs, missing tiles and boards nailed over the windows; three are repaired with new planks and straw, with warm orange light in the paper windows and thin smoke. In the square: a stone well closed with a heavy wooden lid and a rope, an old stone grain mill covered with dust, a stone roller, one dead oak in a round stone planter with a bench under it. At the sides lie old dry fields with straight empty furrows, cracked grey-violet earth and rotten fence posts; in one corner a small shrine with one burning candle. A few crows on a roof ridge. The southern half looks lived in and safe, the northern half silent. Melancholy, not horror. Exits: north road to a marsh, south road to a camp of the sick."
+  },
+  {
+   "id": "08_trai_benh",
+   "nhom": "Trấn",
+   "ten": "Trại Bệnh",
+   "loai": "Trấn, nhà thương của Ôn Hành",
+   "cap": "48–60",
+   "vi_tri": "Tây nam, giữa Làng Bỏ Hoang và Phế Thành",
+   "noi": "Làng Bỏ Hoang (bắc), Cánh Đồng Huyết Hoa (tây), Cổng Đổ (đông)",
+   "truyen": "Ôn Hành từng là đệ tử giỏi nhất Bách Thảo Cốc, xuống Hắc Vực vì ở đó có máu quỷ và có rất nhiều người bệnh. Hắn muốn mở Quỷ Môn để cứu mấy nghìn người đang nghiện. Linh Chi gặp những người bệnh ấy và phải trả lời: không mở cửa thì cứu họ bằng cách nào? Cả map là em đề xuất, để những người bệnh trong truyện có chỗ ở. Nó nằm đúng giữa hai câu trả lời: đường đông tới Phế Thành lấy thuốc, đường tây tới Huyền Nguyệt Giáo để bỏ thuốc. Trại xếp giống hệt một sân thuốc ở Bách Thảo Cốc nên Linh Chi nhìn là nhận ra tay ai.",
+   "quai": "Không có quái. Nhiệm vụ của Linh Chi, chữa bệnh, đổi thuốc",
+   "b": [
+    "xxlyz3/009.png",
+    "xxlyz3/008.png"
+   ],
+   "nv_list": [
+    "con_nu"
+   ],
+   "prompt": "The Camp of the Sick, a very clean and careful field hospital kept by one gifted healer in a dead land. A wide yard of smooth pale earth lies in the middle. Along the top edge stand three long open-fronted sheds with straw roofs, well apart; inside, straight rows of low wooden beds with folded white blankets, a few patients sitting up or resting quietly, and paper lanterns with warm light. In the yard, each thing shows its use: a row of three clay medicine stoves with steaming pots, a tall wooden rack with round flat trays of drying herbs, a big wooden medicine cabinet with many small drawers under its own little roof, a stone table with a mortar and a roller for grinding, big water jars, a line of clean bandages drying in the wind. On the left, four raised garden beds with wooden edges, where herbs are planted in perfect neat rows but stay thin and yellowish. On the right, a handcart with one wooden crate of small dark red bottles, only half full. Gentle, tidy, worried, not scary at all. Exits: north road to a village, west path toward silver moonlight between the hills, east road toward a ruined city wall."
+  },
+  {
+   "id": "09_hac_lam",
+   "nhom": "Hoang dã",
+   "ten": "Hắc Lâm",
+   "loai": "Hoang dã",
+   "cap": "45–48",
+   "vi_tri": "Phía bắc, ngay dưới đường từ vương đô xuống",
+   "noi": "Cổ Đạo Hắc Quan (bắc), Trại Lưu Đày (nam)",
+   "truyen": "Rừng chết vì máu quỷ ngấm lâu đời, cây chết đứng không đổ. Một trong ba vùng đất che cho Hắc Vực khó bị tìm tới. Em đề xuất: người trốn xuống đi trước buộc dải vải lên cành cho người đi sau, đủ năm màu của năm vùng; đi theo vải là ra tới trại, đi sai là lạc vào sương.",
+   "quai": "Hầu Yêu (khỉ bị quỷ nhỏ nhập), sói đen, quạ yêu; trùm nhỏ: Hầu Vương",
+   "b": [
+    "xxlyz2/014.png",
+    "xxlyz2/022.png"
+   ],
+   "nv_list": [
+    "cung_nam",
+    "cung_nu"
+   ],
+   "prompt": "The Black Forest, a forest that died standing long ago. Tall leafless pines and oaks with charcoal-black trunks and bare twisted branches stand in thick groups along the top edge and both sides; no leaves at all, only a little grey shelf fungus on the trunks. At the top edge the last few steps of an old grey paved road come in and end cleanly where the forest begins. From there one broad path of pale ash-violet earth winds to the bottom edge, opening into two large clearings that are good for a fight, plus one wide side loop around a low rock hill. Strips of old cloth in five colours, white, green, blue, red and ochre, are tied to branches beside the path at regular distances like signposts for lost travellers. A fallen giant trunk makes a natural arch over a side path; a cold campfire ring with two logs to sit on; one curved demon rib as tall as a tree stands among the trunks, almost looking like a tree itself. Low violet mist lies only between the trees, never on the path. Soft moonlight falls through the branches and draws long clear shadows. Quiet, lost, a little magical. Exits: north path to an old stone road, south path to a camp with warm lights."
+  },
+  {
+   "id": "10_dam_doc",
+   "nhom": "Hoang dã",
+   "ten": "Đầm Độc",
+   "loai": "Hoang dã",
+   "cap": "46–49",
+   "vi_tri": "Tây bắc, từ cầu sang Kim đi vào",
+   "noi": "Cầu Vong Hồn (tây), Trại Lưu Đày (đông), Làng Bỏ Hoang (nam)",
+   "truyen": "Đầm nước độc vì máu quỷ ngấm lâu đời, một trong ba vùng đất che cho Hắc Vực. Em đề xuất: nước ở đây là tuyết tan từ núi Kim chảy xuống rồi đọng lại, vì vậy đầm nằm sát phía Kim. Người trong vùng lát ván trên cọc để đi, cứ quãng lại có một cây sào đo nước.",
+   "quai": "Thiềm Yêu (cóc bị quỷ nhỏ nhập), đỉa lớn, rắn nước; trùm nhỏ: Thiềm Vương",
+   "b": [
+    "xxlyz2/024.png",
+    "xxlyz1/038.png"
+   ],
+   "nv_list": [
+    "truong_nu",
+    "con_nam"
+   ],
+   "prompt": "The Poison Marsh, a wide, still, shallow marsh. Broad banks of firm pale grey-violet earth form one connected winding way across the map, with three large dry flat areas good for a fight. Between the banks lie flat pools of dull grey-green water with a slightly oily violet sheen, slow round bubbles and a thin low mist that stays over the water. Where the banks are cut by water, wide sturdy plank walkways on thick wooden posts join them, with rope rails. Plants are only tall grey reeds and dry bulrushes along the water, and a few dead leafless willows with long hanging bare twigs. No lily pads, no lotus, no green plants. Useful things beside the path: a row of tall measuring poles in the water, a half-sunk old flat punt tied to a post, a small raised hut on posts with a reed roof and one warm lantern, bundles of cut reeds leaning on a drying frame. At the top left, thin streams of clear cold water run down over dark rocks into the marsh. Muted, damp, quietly dangerous. Exits: west path toward a great stone bridge, east path to a camp, south path to an old village."
+  },
+  {
+   "id": "11_nui_tro",
+   "nhom": "Hoang dã",
+   "ten": "Núi Tro",
+   "loai": "Hoang dã",
+   "cap": "47–50",
+   "vi_tri": "Đông bắc, từ hẻm sang Thổ đi vào",
+   "noi": "Hẻm Hắc Môn (bắc), Trại Lưu Đày (tây), Bãi Xương (nam)",
+   "truyen": "Đồi núi phủ tro, một trong ba vùng đất che cho Hắc Vực. Truyện chỉ nói đất hỏng vì máu quỷ. Em đề xuất: sau trận cuối người ta kéo xác quỷ từ Bãi Xương lên đây đốt, đốt mấy năm không hết, tro phủ thành núi. Vì vậy Núi Tro nằm ngay trên Bãi Xương. Đây không phải núi lửa, không có dung nham.",
+   "quai": "Yêu thú tro, bọ xương, hồn quỷ; trùm nhỏ: Quỷ Tro",
+   "b": [
+    "xxlyz1/036.png",
+    "xxlyz1/039.png"
+   ],
+   "nv_list": [
+    "tieu_nu",
+    "dan_nu"
+   ],
+   "prompt": "The Ash Hills: smooth rolling hills completely covered with soft light-grey ash, like snow that is not snow. This is NOT a volcano: no lava, no fire rivers, no glowing cracks. Long ago a mountain of demon remains was burned here for years, and the ash never blew away. Along the top edge rise big rounded ash slopes with dark rock ribs sticking out. One wide firm path of darker, trodden grey-violet ground curves between the hills on two broad levels joined by gentle ramps, opening into three large flat areas. Beside the path: old round burning pits with blackened stone rims, now cold and half filled with ash; the ends of giant charred rib bones; tall wooden poles with small bells that marked the way when the ash was blowing; one collapsed lookout shelter; a few dead black pine trunks buried up to half their height. Fine ash falls slowly through the air like light snow and drifts off the ridges in the wind. Pale moonlight makes the ash almost silver, so the map is bright. Lonely, soft, silent. Exits: north path into a dark gorge, west path to a camp, south path down to a plain of bones."
+  },
+  {
+   "id": "12_bai_xuong",
+   "nhom": "Hoang dã",
+   "ten": "Bãi Xương",
+   "loai": "Hoang dã",
+   "cap": "50–53",
+   "vi_tri": "Phía đông",
+   "noi": "Núi Tro (bắc), Huyết Trì (tây, dốc xuống), Vô Đáy Uyên (nam)",
+   "truyen": "Nơi diễn ra trận cuối ngày xưa, xương quỷ và xương người lẫn vào nhau. Người ta uống máu quỷ để đủ sức đánh, và nhờ họ mà thắng. Em đề xuất: có người nhặt xương lính chôn riêng thành từng gò nhỏ xếp hàng, mỗi gò cắm một thanh binh khí cũ; việc chưa xong nên bãi vẫn còn xương quỷ. Khác Chiến Trường Cổ ở Kim: ở đây cái lớn nhất là bộ xương quỷ, không phải kiếm.",
+   "quai": "Bộ xương quỷ nhỏ sống lại, hồn quỷ, kền kền; trùm nhỏ: tướng quỷ xương",
+   "b": [
+    "xxlyz3/045.png",
+    "thien-tinh-su/052.png"
+   ],
+   "nv_list": [
+    "thuong_nu",
+    "thuong_nam"
+   ],
+   "prompt": "The Field of Bones, a huge open plain where the last battle against the demons was fought long ago. The ground is very wide, flat, pale grey-violet dust, open and good for a big fight. Enormous demon skeletons lie half buried like stranded whales: rows of giant curved ivory ribs, twice to four times as high as a person, stand along the top edge and the sides; one row of ribs forms a natural arched passage right over the main path; one great horned demon skull, smooth and old, rests against a low hill at the top edge. All bones are clean, dry, pale and very old, with a little grey grass growing around them. In the lower left, someone has begun to put the fallen human soldiers to rest: three neat rows of small low earth mounds, each with one rusty spear, sword or axe standing upright in it and a small stone in front; next to them a spade, a basket and an oil lamp. A few broken war chariot wheels and torn, faded banner poles. Wide sky light, wind, dignity. No human skeletons visible, no gore. Exits: north path up to ash hills, west a broad ramp down into a sunken lake basin, south path to the rim of a great chasm."
+  },
+  {
+   "id": "13_vo_day_uyen",
+   "nhom": "Hoang dã",
+   "ten": "Vô Đáy Uyên",
+   "loai": "Hoang dã",
+   "cap": "52–55",
+   "vi_tri": "Dọc cạnh nam của vùng",
+   "noi": "Cánh Đồng Huyết Hoa (tây bắc, lối kín), Cổng Đổ (bắc), Bãi Xương (đông bắc)",
+   "truyen": "Vực sâu nơi quỷ rơi xuống trong trận cuối, dưới đó còn hồn quỷ. Đường men miệng vực nối ba nơi: nhà Huyền Nguyệt Giáo, Cổng Đổ, Bãi Xương. Em đề xuất: các trụ đá mọc từ đáy vực lên, nối vào bờ bằng cầu đá tự nhiên, không phải đảo bay; trên một trụ có cái tời gỗ của người Ma Cung thả lồng xuống bắt hồn quỷ để nhốt vào binh khí.",
+   "quai": "Hồn quỷ, dơi vực, người bắt hồn của Ma Cung; trùm nhỏ: hồn quỷ tướng",
+   "b": [
+    "tien-kiem-van-tam/1b00000a.png",
+    "thien-tinh-su/051.png"
+   ],
+   "nv_list": [
+    "cung_nu",
+    "quat_nam"
+   ],
+   "prompt": "The Bottomless Chasm, the southern end of the world map. The upper half of the map is a very wide, solid, flat rim of pale grey-violet rock and dust, with one broad road running along it from left to right; the high cliff face under the rim is clearly visible. The lower half is an immense dark chasm full of slow violet mist. Three huge natural columns of rock rise from the depth of the chasm, their sides going down into the mist, clearly standing and not floating; their flat tops are as wide as a courtyard, and each is joined to the rim by one thick, wide natural stone bridge with no gaps. On the middle column stands a strong wooden crane with a big winch wheel and a rope that lowers an iron lantern cage into the mist, to catch the small violet soul lights that drift up. On the rim: low stone posts with chains along the dangerous edge, one demon rib bone, a few thorn bushes, an old stone bench that looks out over the chasm. Small violet lights rise slowly like fireflies. Vast, quiet, dizzying. All three exits are on the top edge: top left a narrow path between two rocks, top centre a paved road to a ruined city gate, top right a path to a plain of giant bones."
+  },
+  {
+   "id": "14_luyen_huyet_duong",
+   "nhom": "Bí cảnh",
+   "ten": "Luyện Huyết Đường",
+   "loai": "Bí cảnh (trùm)",
+   "cap": "54–56",
+   "vi_tri": "Sát tường đông Phế Thành, cạnh Huyết Trì",
+   "noi": "Phố Ma (tây), Huyết Trì (đông)",
+   "truyen": "Nơi luyện máu quỷ thành thuốc. Truyện nói có thuốc và nói Huyết Trì sắp cạn, chưa nói luyện ở đâu, nên cả map và tên gọi là em đề xuất. Đây là chỗ Ma Vương nắm cả vùng: ai giữ lò thì người khác phải nghe. Vẽ kệ để trống quá nửa, để người chơi tự thấy là sắp hết thuốc, chính vì vậy họ mới phải mở Quỷ Môn.",
+   "quai": "Thợ lò uống thuốc quá liều, lính canh kho; trùm: người chủ lò",
+   "b": [
+    "xxlyz1/074.png",
+    "xxlyz3/037.png"
+   ],
+   "nv_list": [
+    "truong_nam",
+    "con_nu"
+   ],
+   "prompt": "The Refinery Hall, a very large old Chinese workshop hall where a dark medicine is brewed. We look into the hall from above and from the south: the roof is not drawn, only the back wall and thick timber columns along the top edge and the sides. In the middle of the back part stands one gigantic round bronze furnace on three thick legs, as high as a house, with a stone fire pit under it burning low, a wooden platform with stairs to reach its lid, and one big copper pipe that goes up through the wall to a chimney. In front of the furnace lies a huge flat empty floor of smooth grey stone: the boss arena. From the right side, one straight stone channel brings a thin stream of dark red liquid to the furnace, with a small wooden sluice gate; the channel is cut deep, but only its very bottom is wet, and two flat stone slabs bridge it. Along the left side, long tables with funnels, scales and rows of small bottles, and tall wooden shelves for hundreds of bottles: more than half of the shelves are empty. Sealed clay jars stand in a row by the wall. Warm furnace light against cool grey stone. Busy place that is running out. Exits: west doors to a street, east archway beside the channel to a sunken lake."
+  },
+  {
+   "id": "15_huyet_tri",
+   "nhom": "Bí cảnh",
+   "ten": "Huyết Trì",
+   "loai": "Bí cảnh (trùm)",
+   "cap": "53–55",
+   "vi_tri": "Chỗ trũng giữa Bãi Xương và Phế Thành",
+   "noi": "Bãi Xương (đông, dốc lên), Luyện Huyết Đường (tây, theo rãnh nước)",
+   "truyen": "Hồ máu quỷ còn lại từ trận cuối, sắp cạn. Hết máu quỷ thì cả Hắc Vực mất sức mạnh và phần lớn sẽ chết. Cả âm mưu của Ma Vương bắt đầu từ cái hồ này. Vẽ rõ các vạch mực nước cũ trên bờ đá và cái cầu tàu nay đứng trên đất khô, để nhìn là biết hồ từng đầy thế nào. Vạch nước, cầu tàu, guồng múc là em đề xuất.",
+   "quai": "Hồn quỷ, đỉa hồ, lính canh hồ; trùm: người canh hồ đời trước, uống quá nhiều nên không còn là người",
+   "b": [
+    "thien-tinh-su/024.png",
+    "thien-tinh-su/019.png"
+   ],
+   "nv_list": [
+    "truong_nu",
+    "kiem_nam"
+   ],
+   "prompt": "The Crimson Pool, a huge round sunken lake basin that is almost dry. Around it rise natural stone banks like a wide shallow bowl, marked with many horizontal rings of old shorelines, dark red at the bottom and paler toward the top, so we see at once how full the lake once was. The dry lake bed is a very wide, flat, walkable floor of cracked pale grey-violet clay: the boss arena. Only in the upper middle part a small still pool of dark crimson liquid remains, glowing very faintly, with soft mist over it. An old wooden pier on tall posts now stands completely on dry ground, far from the liquid, with a ladder down. Beside the pool, a tall wooden water wheel with buckets lifts the liquid into one straight stone channel that runs along the left side and leaves the map to the west. Two demon ribs stick out of the bed; a few old jars and scoops lie stacked on a stone shelf by the wheel. Eerie, still, strangely beautiful, like the last water of a dead sea. The liquid looks like thick dark wine, no gore. Exits: east a broad ramp up to a plain of bones, west a paved path beside the channel to a workshop hall."
+  },
+  {
+   "id": "16_ham_nguc_ma",
+   "nhom": "Bí cảnh",
+   "ten": "Hầm Ngục Ma",
+   "loai": "Bí cảnh (trùm)",
+   "cap": "55–57",
+   "vi_tri": "Dưới lòng đất, dưới Phế Thành và Ma Cung",
+   "noi": "Phố Ma (đông, bậc lên phố), Ma Cung: Tiền Điện (bắc, bậc kín)",
+   "truyen": "Nơi nhốt những người đã mất trí vì thuốc. Họ là người bệnh, không phải tù phạm. Em đề xuất: người nhà để đồ ở cửa từng phòng, đôi giày, con ngựa gỗ, bát cơm, vì tới đây rồi thì không còn nhận ra ai. Đây cũng là lối kín lên Ma Cung mà Chín Mươi Chín dẫn cả nhóm đi. Không vẽ dụng cụ tra tấn.",
+   "quai": "Ma Ảnh, người mất trí, cai ngục; trùm: Ma Ảnh nghìn bóng",
+   "b": [
+    "xxlyz2/028.png",
+    "xxlyz2/031.png"
+   ],
+   "nv_list": [
+    "dao_nam",
+    "tieu_nam"
+   ],
+   "prompt": "The Dungeon of Lost Minds, a large old underground prison of black-violet stone blocks, where people who lost their minds to a dark medicine are kept safe from others. We look in from above and from the south, no ceiling. A very wide main corridor of smooth lighter grey stone runs from the right side to a big round hall in the middle: the boss arena, flat and empty under a high stone vault held by four thick pillars at its edge. Along the top edge and the left side, a row of eight roomy cells with strong iron bars, not crowded; inside each one only a straw bed, a blanket and a water bowl; in two of them a faint grey human-shaped shadow stands quietly. In front of the cell doors, families have left small gifts on little stone ledges: a pair of cloth shoes, a wooden toy horse, a bowl of rice, a paper lantern. A guard's table with a ring of keys and an oil lamp. Pale violet crystals in iron holders give soft light, a few warm lanterns near the doors. At the top centre, behind a half-open stone panel, a narrow secret staircase goes up. Sorrowful, not cruel: no torture tools, no bodies. Exits: right side wide stairs up to a street, top centre hidden stairs up to the palace."
+  },
+  {
+   "id": "17_ngai_ma_vuong",
+   "nhom": "Bí cảnh",
+   "ten": "Ma Cung: Ngai Ma Vương",
+   "loai": "Bí cảnh, trùm cuối",
+   "cap": "58–60",
+   "vi_tri": "Trong lòng vách núi đen, sau Tiền Điện",
+   "noi": "Ma Cung: Tiền Điện (nam)",
+   "truyen": "Trận cuối. Hồn Quỷ Vương lọt qua khe cửa, nhập vào Ma Vương, người đã quen máu quỷ hơn ai hết. Kẻ tưởng mình điều khiển được quỷ thành cái áo cho quỷ mặc. Phải hạ nó ngay, trước khi nó đủ sức về vương đô mở cửa từ bên ngoài. Vẽ lúc điện còn trống, chưa có trận. Ô cửa tròn như trăng rằm sau ngai là em đề xuất, để ánh chiều rọi xuống đúng sân đấu, đánh trùm không bị tối.",
+   "quai": "Trùm cuối: Ma Vương bị Quỷ Vương nhập",
+   "b": [
+    "tien-kiem-van-tam/1b000013.png",
+    "xxlyz1/080.png"
+   ],
+   "nv_list": [
+    "kiem_nam",
+    "thuong_nam",
+    "truong_nam",
+    "dao_nu"
+   ],
+   "prompt": "The Throne of the Demon King, a gigantic Chinese throne hall cut into black rock. We look in from above and from the south, no ceiling. Along the top edge, a high platform with a broad black staircase carries one huge throne: a wide, heavy ancient Chinese throne of black stone, its tall back framed by two great curved ivory demon horns; it is empty. Behind the throne, high in the smooth rock wall, there is one large round opening like a full moon; pale violet evening light falls through it onto the hall. Below the platform lies an enormous round flat floor of polished dark-grey stone, clearly lighter than the walls, completely empty, with a simple ring of pale stone set flat around its edge: the final arena, big enough for many fighters. Thick dark crimson columns with bronze bases stand along the left and right walls, far from the arena, and between them tall bronze braziers with violet flames. Long black banners with a crimson border hang on the walls. A straight wide aisle of paving leads from the south entrance to the arena. Vast, silent, majestic, holding its breath. No people except the one small player character, no skulls, no gore. Exit: south through tall bronze doors."
+  },
+  {
+   "id": "18_cau_vong_hon",
+   "nhom": "Cửa ải",
+   "ten": "Cầu Vong Hồn",
+   "loai": "Cửa ải sang Kim",
+   "cap": "45–47",
+   "vi_tri": "Cạnh tây bắc",
+   "noi": "Kim: Thành Lũy Hắc Biên (tây), Đầm Độc (đông)",
+   "truyen": "Cầu đá bắc qua khe núi, giữa Thành Lũy Hắc Biên và Hắc Vực. Thiên Cương Môn đứng trên tường ấy, đời nào cũng có người ngã xuống. Em đề xuất: trên lan can có một hàng đèn đá, mỗi ngọn là một người lính không về, Hàn Liệt và Bạch Nhạn đi ngang thì châm lại những ngọn đã tắt. Tên cầu từ đó mà ra. Cầu chạy ngang từ tây sang đông cho đúng hướng hai vùng.",
+   "quai": "Lính Hắc Vực giữ đầu cầu, yêu thú, quỷ nhỏ",
+   "b": [
+    "thien-tinh-su/044.png",
+    "thien-tinh-su/054.png"
+   ],
+   "nv_list": [
+    "thuong_nam",
+    "thuong_nu"
+   ],
+   "prompt": "The Bridge of Lost Souls, a long, massive old Chinese stone bridge that crosses the whole map from the left edge to the right edge, a little below the middle, over a deep misty ravine. We see its paved top, very wide and flat, where many people can fight, and its thick arches on the south side going down into the mist. Low stone railings on both sides; on the railing posts stands a long regular row of small stone lamps, some burning with a warm flame, some dark and waiting to be lit. In the middle, the bridge widens into a broad stone square with one open pavilion with a charcoal tiled roof at its north side. The left end is the edge of a snow kingdom: a little snow on dark blue-grey rock, and at the far left edge the outer face of a huge dark fortress wall with torches and an open iron gate. The right end is the dead land: ash-violet earth, grey reeds, two dead willows and a broken wooden barricade pushed to the side of the road. Dark cliffs of the ravine rise along the top edge, with a frozen waterfall on the left side. Cold wind, mist, memory and respect. Exits: west through the fortress gate, east road to a marsh."
+  },
+  {
+   "id": "19_hem_hac_mon",
+   "nhom": "Cửa ải",
+   "ten": "Hẻm Hắc Môn",
+   "loai": "Cửa ải sang Thổ",
+   "cap": "45–47",
+   "vi_tri": "Cạnh đông bắc",
+   "noi": "Thổ: Trường Thành Nam, Cổng Chính (bắc), Núi Tro (nam)",
+   "truyen": "Con hẻm từ đồng trống trước Trường Thành Nam đi xuống Hắc Vực. Sau trận bảy ngày, Trường Thành Nam là nơi quân năm vùng tập hợp trước khi vào Hắc Vực, nên đây là đường vào chính. Em đề xuất: quân và yêu thú vây tường ngày ấy đã đi qua hẻm này; hai cột đá đen tự nhiên giữa hẻm là \"cổng đen\" trong tên gọi; đá vàng của Thổ qua hai cột ấy thì sẫm dần thành tím đen; chỗ đóng trại cũ của chúng còn cọc, bếp nguội và chuồng nhốt yêu thú.",
+   "quai": "Lính Hắc Vực, yêu thú; chỗ dựng cờ của quân năm vùng",
+   "b": [
+    "xxlyz3/044.png",
+    "xxlyz1/077.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "dan_nam"
+   ],
+   "prompt": "The Black Gate Gorge, a broad natural gorge that leads from a farming kingdom down into a dead land. One very wide flat road of packed earth runs from the top edge to the bottom edge between high rock walls on the left and right. At the top edge the gorge opens onto a field of dry yellow grass, and far away behind it we see the outer face of a long, gigantic wall of grey-yellow stone with ochre banners and a big gatehouse. In the upper part the gorge walls are layered yellow-brown rock; toward the bottom the same rock slowly darkens to grey-violet and black. In the middle, two gigantic natural pillars of black rock stand on both sides of the road like gate posts, with the road passing wide and open between them. Just below them the gorge widens into a large round open area, good for a fight, with an old empty camp at its side: a half-burned wooden palisade, a cold cooking pit, a broken siege ladder leaning on the rock, big empty wooden beast cages with open doors. On the other side, a new small guard post with five banners in white, green, blue, red and ochre. Evening light in the north, violet shade in the south. Exits: north to the field in front of the great wall, south toward grey ash hills."
+  },
+  {
+   "id": "20_co_dao_hac_quan",
+   "nhom": "Cửa ải",
+   "ten": "Cổ Đạo Hắc Quan",
+   "loai": "Cửa ải sang Trung Châu",
+   "cap": "45–46",
+   "vi_tri": "Giữa cạnh bắc",
+   "noi": "Trung Châu: Hắc Quan (bắc), Hắc Lâm (nam)",
+   "truyen": "Hắc Quan là cửa thứ sáu của vương đô, nhìn về Hắc Vực, lúc nào cũng có lính canh; cửa ấy thuộc Trung Châu. Map này là con đường bên ngoài cửa. Em đặt tên khác để hai map không trùng tên. Ba mươi năm trước Hắc Vực theo đường này đánh thẳng vào vương đô rồi thua. Em đề xuất: hai bên đường còn xe phá cổng, thang và lều trại của trận ấy, gỗ đã mục, không ai dọn.",
+   "quai": "Lính Hắc Vực lẻ, chó hoang, quỷ nhỏ; dễ nhất vùng",
+   "b": [
+    "xxlyz1/040.png",
+    "xxlyz2/020.png"
+   ],
+   "nv_list": [
+    "kiem_nu",
+    "quat_nu"
+   ],
+   "prompt": "The Old War Road outside the Black Pass. Along the top edge stands the outer face of a strong border gate of the rich central kingdom: a high wall of clean light-grey stone, thick red columns, a sweeping orange-red tiled roof, bright warm lanterns, two guards standing on the wall, one big closed double door with a smaller open door in it. From the gate one very wide straight road of old grey paving runs unbroken down to the bottom edge. Near the gate the ground beside the road still has short green-grey grass; further down the grass turns grey, then the earth becomes ash-violet, and at the bottom edge the first black leafless trees of a dead forest begin with thin mist. On both sides of the road, on wide open flat ground, stand the forgotten machines of a battle lost thirty years ago, grey, rotten and half sunk in the earth: a big battering ram on wheels under a broken roof, two siege ladders on frames, a tilted war cart, a row of bare tent poles. A stone boundary marker without any writing stands beside the road where the colour of the ground changes. Clear, wide, a border between two worlds. Exits: north through the gate, south into the dead forest."
+  }
+ ]
+}
