@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsuu2p3seorv4"
+path="res://.godot/imported/thung_go.obj-b880b6b0f5d3fb4f0c8810ab3dda65ea.mesh"
+
+[deps]
+
+files=["res://.godot/imported/thung_go.obj-b880b6b0f5d3fb4f0c8810ab3dda65ea.mesh"]
+
+source_file="res://canh/tho/pho_bac_thang/thung_go.obj"
+dest_files=["res://.godot/imported/thung_go.obj-b880b6b0f5d3fb4f0c8810ab3dda65ea.mesh", "res://.godot/imported/thung_go.obj-b880b6b0f5d3fb4f0c8810ab3dda65ea.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

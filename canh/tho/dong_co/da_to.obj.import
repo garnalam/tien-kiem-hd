@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clu5vsjrv72cm"
+path="res://.godot/imported/da_to.obj-20c95e4270d5a63da9b9e429338a549e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_to.obj-20c95e4270d5a63da9b9e429338a549e.mesh"]
+
+source_file="res://canh/tho/dong_co/da_to.obj"
+dest_files=["res://.godot/imported/da_to.obj-20c95e4270d5a63da9b9e429338a549e.mesh", "res://.godot/imported/da_to.obj-20c95e4270d5a63da9b9e429338a549e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

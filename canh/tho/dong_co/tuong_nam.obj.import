@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://xidlwe6fm022"
+path="res://.godot/imported/tuong_nam.obj-ec0c34a2325c76b1660c03582492706b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tuong_nam.obj-ec0c34a2325c76b1660c03582492706b.mesh"]
+
+source_file="res://canh/tho/dong_co/tuong_nam.obj"
+dest_files=["res://.godot/imported/tuong_nam.obj-ec0c34a2325c76b1660c03582492706b.mesh", "res://.godot/imported/tuong_nam.obj-ec0c34a2325c76b1660c03582492706b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

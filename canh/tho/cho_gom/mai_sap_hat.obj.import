@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ddpg4dy7bcck2"
+path="res://.godot/imported/mai_sap_hat.obj-d07c23a0c274b97b9977b20e080cdf90.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mai_sap_hat.obj-d07c23a0c274b97b9977b20e080cdf90.mesh"]
+
+source_file="res://canh/tho/cho_gom/mai_sap_hat.obj"
+dest_files=["res://.godot/imported/mai_sap_hat.obj-d07c23a0c274b97b9977b20e080cdf90.mesh", "res://.godot/imported/mai_sap_hat.obj-d07c23a0c274b97b9977b20e080cdf90.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
