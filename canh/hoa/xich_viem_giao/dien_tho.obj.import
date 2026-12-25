@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bg1dslyr71fdf"
+path="res://.godot/imported/dien_tho.obj-46b6c200868374b661ae7c9bc19ac06d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/dien_tho.obj-46b6c200868374b661ae7c9bc19ac06d.mesh"]
+
+source_file="res://canh/hoa/xich_viem_giao/dien_tho.obj"
+dest_files=["res://.godot/imported/dien_tho.obj-46b6c200868374b661ae7c9bc19ac06d.mesh", "res://.godot/imported/dien_tho.obj-46b6c200868374b661ae7c9bc19ac06d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

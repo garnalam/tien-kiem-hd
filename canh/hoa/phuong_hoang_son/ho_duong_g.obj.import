@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c4vps228woyjl"
+path="res://.godot/imported/ho_duong_g.obj-546ae099120f70bad3ce8e111840eec7.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ho_duong_g.obj-546ae099120f70bad3ce8e111840eec7.mesh"]
+
+source_file="res://canh/hoa/phuong_hoang_son/ho_duong_g.obj"
+dest_files=["res://.godot/imported/ho_duong_g.obj-546ae099120f70bad3ce8e111840eec7.mesh", "res://.godot/imported/ho_duong_g.obj-546ae099120f70bad3ce8e111840eec7.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
