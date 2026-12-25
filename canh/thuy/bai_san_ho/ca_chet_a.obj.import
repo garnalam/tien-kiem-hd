@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ces5bbf0ds3ij"
+path="res://.godot/imported/ca_chet_a.obj-759f66c4dbfc0a413bf2e9f452b5e136.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ca_chet_a.obj-759f66c4dbfc0a413bf2e9f452b5e136.mesh"]
+
+source_file="res://canh/thuy/bai_san_ho/ca_chet_a.obj"
+dest_files=["res://.godot/imported/ca_chet_a.obj-759f66c4dbfc0a413bf2e9f452b5e136.mesh", "res://.godot/imported/ca_chet_a.obj-759f66c4dbfc0a413bf2e9f452b5e136.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
