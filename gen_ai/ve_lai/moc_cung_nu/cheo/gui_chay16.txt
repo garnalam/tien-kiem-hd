@@ -1,0 +1,13 @@
+character: f33239ee-8926-41e1-a3cf-1c024fd17264
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long ponytail and leaf skirt stream back; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=4d23b5a1-7388-4bc1-88f7-487954661d6b, north-west=a09e9f14-0019-47d3-841f-15768c21a13a
+group: f55b0b27-0a10-4e13-ad10-549bde527946
+frames: 16 (reference stripped, keep_first_frame=false)
+canvas: south-west 128x128, north-west 124x124 (frames are stored at this size: the character plus room to move)
+cost: 4 generations (2/dir x 2)
+eta: ~3 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="f33239ee-8926-41e1-a3cf-1c024fd17264")
+add more directions to this group: animate_character(character_id="f33239ee-8926-41e1-a3cf-1c024fd17264", action_description="three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long ponytail and leaf skirt stream back; hands empty, nothing in the hands", mode="pixminimax", frame_count=16, keep_first_frame=false, animation_group_id="f55b0b27-0a10-4e13-ad10-549bde527946", directions=[...]) (its direction_prompts are reused)

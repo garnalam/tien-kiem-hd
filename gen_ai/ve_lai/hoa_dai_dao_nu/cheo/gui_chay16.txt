@@ -1,0 +1,13 @@
+character: 73093f2e-ca79-495a-ab55-66374953c7ea
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long red hair and red ribbon stream back; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=4a571b76-9936-4e64-b7d8-5c6d3234b96f, north-west=a07bef5a-308e-4227-b71c-9dd5888c13de
+group: c223df46-2c53-4e21-9a79-e2811814eced
+frames: 16 (reference stripped, keep_first_frame=false)
+canvas: south-west 112x112, north-west 112x112 (frames are stored at this size: the character plus room to move)
+cost: 4 generations (2/dir x 2)
+eta: ~2 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="73093f2e-ca79-495a-ab55-66374953c7ea")
+add more directions to this group: animate_character(character_id="73093f2e-ca79-495a-ab55-66374953c7ea", action_description="three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long red hair and red ribbon stream back; hands empty, nothing in the hands", mode="pixminimax", frame_count=16, keep_first_frame=false, animation_group_id="c223df46-2c53-4e21-9a79-e2811814eced", directions=[...]) (its direction_prompts are reused)
