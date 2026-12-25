@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ceuu5upg3rqga"
+path="res://.godot/imported/xa.obj-c0ab70a6deeb7f7bc9009a8523978159.mesh"
+
+[deps]
+
+files=["res://.godot/imported/xa.obj-c0ab70a6deeb7f7bc9009a8523978159.mesh"]
+
+source_file="res://canh/thuy/pho_kenh/xa.obj"
+dest_files=["res://.godot/imported/xa.obj-c0ab70a6deeb7f7bc9009a8523978159.mesh", "res://.godot/imported/xa.obj-c0ab70a6deeb7f7bc9009a8523978159.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
