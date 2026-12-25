@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://duwfun1bq7086"
+path="res://.godot/imported/trac_bach.obj-d037c4433a909bbec8d0a36333eec077.mesh"
+
+[deps]
+
+files=["res://.godot/imported/trac_bach.obj-d037c4433a909bbec8d0a36333eec077.mesh"]
+
+source_file="res://canh/tho/dai_tuyen_tho/trac_bach.obj"
+dest_files=["res://.godot/imported/trac_bach.obj-d037c4433a909bbec8d0a36333eec077.mesh", "res://.godot/imported/trac_bach.obj-d037c4433a909bbec8d0a36333eec077.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

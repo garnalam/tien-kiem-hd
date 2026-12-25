@@ -1,0 +1,467 @@
+{
+ "gioi_thieu": "Theo truyện vùng Thổ (vung_tho.md) và bối cảnh thế giới. Thổ nằm ở lục giác dưới bên phải: Hỏa ở ngay phía bắc, Trung Châu ở tây bắc, Hắc Vực ở tây nam, sau bức Trường Thành Nam. Đủ khung 20 map của một vùng: 6 khu thành và nhà hai phái, 2 trấn, 7 hoang dã, 2 bí cảnh, 3 cửa ải. Trận lớn bảy ngày: ngày một, ba và bảy đánh ở map 20 Cổng Chính, ngày năm ở map 17 Lăng Đất Nung. Map nào có sự kiện thì vẽ ngày thường, trước sự kiện, lúa còn tốt; mục \"Trong truyện\" ghi rõ, chỗ nào em thêm ngoài truyện thì ghi là em đề xuất. Cây và nhà lấy theo cao nguyên đất vàng có thật: thông, trắc bách, táo tàu, hồng, hắc mai biển, nhà hang đào trong vách đất. Tượng lính đất chỉ có ở Lăng Đất Nung. Vẽ map 00 trước để chốt vị trí.",
+ "sua_vung": [
+  [
+   "Ra sa mạc, giống vùng Hỏa",
+   "This is a farming highland, not a desert. Remove the sand dunes and the red sandstone. Use yellow-brown packed earth, layered ochre earth cliffs, grey-yellow stone, green grass and golden crops. Keep the same map content."
+  ],
+  [
+   "Ra tre, cọ dừa, hoa anh đào, rừng nhiệt đới",
+   "Remove every bamboo, palm tree, cherry blossom and jungle plant. The only plants in this land are pine trees, dark cypress trees, jujube trees, persimmon trees with orange fruit, low bushes with orange berries, silver grass, rice, millet and wheat. Keep everything else the same."
+  ],
+  [
+   "Có tượng lính đất ở map không phải Lăng Đất Nung",
+   "Remove every clay soldier statue. Clay soldiers exist only inside one secret tomb, not here. Keep everything else the same."
+  ],
+  [
+   "Nhà san sát, chật chội",
+   "The buildings are too crowded. Use fewer buildings and leave wide open gaps between them, so the map feels airy and walkable."
+  ]
+ ],
+ "chung": "I uploaded ONE reference sheet with three labelled panels.\nA = the real art style of my game: HD-2D pixel art, crisp pixels, soft warm lighting, long soft shadows, slight blur at the far top edge. Copy this style and this camera exactly: high three-quarter top-down view, camera looking north. Ignore any UI.\nB = old low-resolution maps. Use them ONLY as layout ideas. Do not copy their colours, their plants or their flat look.\nC = my player characters. Put one of them in the scene at the same small size as the character in A (about two floor tiles tall), so the scale is clear.\n\nDraw one concept sketch of a walkable game map in the Thổ region: a high, windy, Chinese-style plateau of yellow-brown earth that grows the food of the whole country. It is a farming highland, NOT a desert. Thổ colours: ochre and brown layered earth cliffs, grey-yellow stone, golden crops, soft green grass, dark brown timber, ochre-gold tiled roofs with upturned eaves, ochre and bronze-brown banners. Many homes are cave houses: rooms dug into an earth cliff, with an arched stone front, a wooden door and paper windows. Plants are only pine trees, dark cypress trees, jujube trees, persimmon trees with orange fruit, low bushes with orange berries, silver grass, rice, millet and wheat: no bamboo, no palm trees, no cherry blossom, no cactus. Clear autumn light and wind.\n\nMAP: ",
+ "luat": "\n\nRules: tall things (buildings, cliffs, big trees) along the top (north) edge; open walkable ground in the middle; clear paths leaving the map where exits are listed. Walkable ground (packed earth, paving, grass) must be wide, joined together and easy to tell apart from cliffs, crops and water. Where the land has levels, keep them few and broad, joined by wide stairs or ramps. Few buildings, with wide gaps between them. Landscape 3:2. No text, letters, numbers or UI.",
+ "a_game": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/chup_trung_chau.png",
+ "kho": "D:/tien-kiem-hd/kho/ban_do/",
+ "nv": "D:/tien-kiem-hd/gen_ai/chatgpt_cay_ky_nang/ref/nhan_vat/",
+ "nhom": [
+  "Toàn vùng",
+  "Sơn thành và hai phái",
+  "Trấn",
+  "Hoang dã",
+  "Bí cảnh",
+  "Cửa ải"
+ ],
+ "map": [
+  {
+   "id": "00_toan_vung_tho",
+   "nhom": "Toàn vùng",
+   "ten": "Toàn cảnh vùng Thổ",
+   "loai": "Sơ đồ vùng",
+   "cap": "",
+   "vi_tri": "Lục giác dưới bên phải của thế giới",
+   "noi": "Hỏa ở bắc, Trung Châu ở tây bắc, Hắc Vực ở tây nam; phía đông là núi hoang",
+   "truyen": "Vẽ trước để thống nhất vị trí của 20 map. Sơn thành ở giữa. Đường lúa đi từ Đồi Bậc Thang ra hai cửa: lên Hỏa và sang Trung Châu. Trường Thành Nam chạy dọc cạnh tây nam rồi men theo cạnh nam, đầu phía tây nối sang tường của Kim, nên đêm cuối lính Kim chạy dọc tường sang được. Nhà hai phái cách nhau đúng một con hẻm: Rìu ở chân tường, Đàn trên cao nguyên. Đoạn tường phía tây ở xa Cao Nguyên Gió nhất, nên đêm gió lớn tiếng đàn tới đó chỉ còn rất nhỏ. Vị trí từng map là em đề xuất.",
+   "quai": "",
+   "b": [
+    "D:/tien-kiem-hd/docs/ban_do/the_gioi_de_xuat.png",
+    "D:/tien-kiem-hd/gen_ai/ban_do/hoa/y_tuong/khung_luc_giac.png"
+   ],
+   "nv_list": [],
+   "prompt": "I uploaded ONE reference sheet with two labelled panels.\nA = a finished region map of the neighbouring desert kingdom. Copy ONLY its illustrated pixel-art style, its view from high above and its hexagon frame. Do not copy its sand, its red rock or its places.\nB, upper picture = my world layout. Thổ is the brown hexagon on the right side of the bottom half. The desert kingdom Hỏa is directly above it, the central kingdom is to its upper left, and the dark land Hắc Vực is to its lower left.\nB, lower picture = the exact empty frame to use.\n\nDraw the Thổ region as ONE hexagon map in the same style as A. Frame: exactly the empty frame in B: a regular hexagon with a flat top edge and a flat bottom edge of the same length, left and right sides perfectly symmetrical, plain dark background outside, the whole hexagon visible and filling the image.\nThổ is a high Chinese-style farming plateau of yellow-brown earth, NOT a desert. Colours: ochre earth cliffs, golden and green terraced fields, dark pine green, grey-yellow stone, ochre-gold roofs. It must look clearly greener and more farmed than A.\nPlace these places inside the hexagon:\n- Centre: Sơn thành, a city built up a hillside in broad steps, with cave houses in the earth cliffs, a palace with ochre-gold roofs at the very top, a stone gate at the bottom, and on its right side a market full of big clay jars.\n- Top edge: a mountain pass where red sand from the desert ends and brown earth begins.\n- Below the pass, upper left to centre: large curved terraced fields, green and gold, like stairs for giants.\n- Upper left edge: a big ochre gate on the road to the green central kingdom; next to it, a farming village with round grain stores and threshing yards.\n- Upper right: a wide grassland with herds of yellow-brown cattle.\n- Right corner: the highest and windiest plateau, with a few low round stone halls and one lone flagpole standing across a narrow gorge.\n- Right side, below the grassland: a big waterfall over grey rock with a pool; below it, a stone temple hanging on a cliff.\n- Right of the city: a potters' village with round smoking kilns.\n- Lower right: a deep winding gorge of layered yellow rock running from the high plateau down to the bottom edge; left of it, mountains covered with dark pine forest, with one plain closed stone door in a mountain side.\n- Along the whole lower left edge and the bottom edge: the Great Southern Wall, a huge long wall of grey-yellow stone with square watchtowers, ending at the gorge. In the middle of the lower left part is its great gate, with a stone training fort just inside it. The far left end of the wall is older and damaged. Outside the wall, a thin strip of dead dark purple-grey land.\nSmall stone pavilions stand on hilltops here and there, each in sight of the next. Earth roads connect all places to the city. No bamboo, no palm trees, no sand dunes. No text, letters, numbers or labels. Square image.",
+   "a": "D:/tien-kiem-hd/gen_ai/ban_do/hoa/y_tuong/vung_hoa_chot.png",
+   "b_cat": [
+    [
+     950,
+     360,
+     1860,
+     1475
+    ],
+    [
+     0,
+     0,
+     1254,
+     1254
+    ]
+   ]
+  },
+  {
+   "id": "01_dai_tuyen_nguoi",
+   "nhom": "Sơn thành và hai phái",
+   "ten": "Trường Thành Nam: Đài Tuyển Người",
+   "loai": "Khu chân tường, nơi mở đầu",
+   "cap": "1–5",
+   "vi_tri": "Chân Trường Thành Nam, phía trong",
+   "noi": "Phố Bậc Thang (bắc), Thạch Sơn Phái (đông), Cổng Chính (nam), Đoạn Tường Phía Tây (tây, lên mặt tường)",
+   "truyen": "Đài đấu của Thổ dựng ngay dưới chân tường. Trịnh Khuê mặc áo choàng lính cũ đứng lẫn trong đám lính giữ đài. Hắn thắng cả bốn người, bắt Tần Hoài kéo qua một khe tường mà chỉ lính cũ mới biết. Lục Sơn Hà hét: \"Đóng cổng!\". Vẽ buổi sáng ngày tuyển người, trước khi có chuyện. Khe tường vẽ thật kín, người chơi đi qua dễ bỏ sót.",
+   "quai": "Sự kiện mở đầu. Không có quái",
+   "b": [
+    "xxlyz3/009.png",
+    "tien-kiem-van-tam/1b000011.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "riu_nu",
+    "dan_nam",
+    "dan_nu"
+   ],
+   "prompt": "The Recruiting Ground at the inner foot of the Great Southern Wall. The gigantic wall of grey-yellow stone blocks runs along the whole left side of the map from top to bottom: we see its wide paved top with battlements on the far left edge, and one broad stone staircase coming down from it into the yard. The rest of the map is a very wide, flat yard of packed earth and worn paving. In the middle stands the duelling stage: one large square platform of thick stone slabs, knee-high, completely empty on top, with one broad stair on its south side. On the north side of the yard, a long roofed timber stand with two equal seats, brown awning and ochre banners. Around the yard, spaced well apart: a rack of battle axes, a stand with two long seven-string zithers, a big drum, and simple wooden benches. In one shadowy corner where the wall meets a stone buttress, a narrow dark crack is half hidden by dry bushes, easy to miss. Fresh festival morning, wind in the banners, proud and calm. Exits: north road to the city, east road to a training fort, south road along the foot of the wall to the great gate, west by the staircase onto the wall top."
+  },
+  {
+   "id": "02_thach_son_phai",
+   "nhom": "Sơn thành và hai phái",
+   "ten": "Thạch Sơn Phái (Trường Thành Nam)",
+   "loai": "Nhà phái Rìu",
+   "cap": "1–15",
+   "vi_tri": "Sát chân tường, phía đông Đài Tuyển Người",
+   "noi": "Đài Tuyển Người (tây), Rừng Thông Núi (bắc), Hẻm Hoàng Thạch (đông)",
+   "truyen": "Nhà của phái Rìu: \"Đứng cho vững đã, đánh tính sau\". Tảng đá to hơn người mà Nghiêm Thạch mỗi ngày bổ một nhát, ba năm sau tách làm đôi, nằm ở sân này. Hai phái cãi nhau chuyện cứu Tần Hoài, Nghiêm Thạch đứng ngay đó mà không nói được. Trại ở trong vách đất là em đề xuất, theo kiểu nhà hang của cao nguyên.",
+   "quai": "Đấu tập, nhiệm vụ phái Rìu",
+   "b": [
+    "xxlyz1/036.png",
+    "tien-kiem-van-tam/1b000011.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "riu_nu"
+   ],
+   "prompt": "The home fort of the axe sect, the soldiers who guard the Great Southern Wall. Along the north edge rises a tall cliff of layered ochre earth with a row of six arched cave barracks dug into it, stone fronts and thick wooden doors, and in the middle one bigger stone hall with a heavy ochre-gold tiled roof. In front lies a very wide open drill yard of packed earth, worn flat by many feet. Clearly visible near the middle, with free space all around it: one huge grey boulder, taller than a man, split cleanly into two halves, with hundreds of small old axe marks on one side. Around the edges, well apart: a rack of double-bladed axes, a row of heavy round lifting stones, thick chopping stumps, a long table with big soup pots where everybody eats together. In the lower right corner stands one thick square watchtower of the Great Wall, and the paved top of the wall runs away from it out of the map. Solid, plain, patient. Exits: west road to the recruiting ground, north mountain path into a pine forest, east path toward a yellow gorge."
+  },
+  {
+   "id": "03_cao_nguyen_gio",
+   "nhom": "Sơn thành và hai phái",
+   "ten": "Cao Nguyên Gió (Thiên Âm Môn)",
+   "loai": "Nhà phái Đàn",
+   "cap": "1–15",
+   "vi_tri": "Góc đông, chỗ cao nhất và gió nhất vùng",
+   "noi": "Đồng Cỏ Chăn Thả (tây), Hẻm Hoàng Thạch (nam)",
+   "truyen": "Nhà của phái Đàn: \"Nghe cho đúng đã, gảy tính sau\". Cao Tịch ngồi gảy ngược gió ở chỗ gió to nhất, lá cờ cắm bên kia hẻm. Năm thứ tư cờ động, năm thứ sáu cờ đứt đôi, tức là đúng năm truyện bắt đầu, nên vẽ cờ đã đứt làm hai mảnh. Phù Dao bị phạt nhiều nhất phái cũng ở đây.",
+   "quai": "Đấu tập, nhiệm vụ phái Đàn",
+   "b": [
+    "tien-kiem-van-tam/1b000002.png",
+    "xxlyz1/047.png"
+   ],
+   "nv_list": [
+    "dan_nam",
+    "dan_nu"
+   ],
+   "prompt": "The Windy Plateau, home of the zither sect, the highest and windiest place in the land. A wide open tableland of short silver-green grass and pale rock. Along the north edge, three low round stone halls stand far apart, with thick walls and heavy round ochre roofs held down by hanging stones, built low so the wind passes over them. In the middle, a large round listening platform of smooth stone with thin curved lines cut into it like sound waves, open and empty, with a few straw mats at its rim. On the right side the plateau ends at a sharp cliff edge above a deep narrow gorge; at the very edge is one flat rock seat with a seven-string wooden zither on a low stone table. Straight across the gorge, on a lone rock, stands a thin flagpole with an ochre flag split cleanly into two halves. A few old pine trees are bent in one direction by the wind; long cloth ribbons on poles stream the same way; grass bends in waves. Airy, lonely, clear light, wide sky feeling. Exits: west path down to the grassland, south path down into the gorge."
+  },
+  {
+   "id": "04_pho_bac_thang",
+   "nhom": "Sơn thành và hai phái",
+   "ten": "Sơn thành: Phố Bậc Thang",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Giữa vùng, trên sườn đồi",
+   "noi": "Hoàng Thổ Cung (bắc), Chợ Gốm (đông), Làng Nông Trại (tây), Đài Tuyển Người (nam, qua Cổng Đá)",
+   "truyen": "Phố chính của thành, xây theo bậc: sân nhà trên là mái nhà dưới. Cổng Đá ở chân dốc gộp luôn vào map này. Lúc giá lúa tăng gấp ba, người vùng khác tới đây chửi, người Thổ chỉ đáp \"Không sao đâu\". Vẽ ngày thường, trước khi tăng giá. Lối xây sân trên mái là có thật ở làng cao nguyên đất vàng.",
+   "quai": "Không có quái. Cửa hàng, quán trọ, thợ rèn rìu, thợ làm đàn",
+   "b": [
+    "thien-tinh-su/000.png",
+    "xxlyz3/013.png"
+   ],
+   "nv_list": [
+    "riu_nu",
+    "dan_nu"
+   ],
+   "prompt": "Stair Street, the main street of a mountain city built in broad steps up a hillside. The map has three wide flat terraces, one above another, each as wide as the whole map and joined in the middle by one very broad stone staircase. The earth wall behind each terrace holds a few cave houses with arched stone fronts, wooden doors, paper windows and strings of drying golden millet ears and red dates; the flat roof of each house is the yard of the terrace above. Only two or three house fronts on each terrace, with wide gaps between them: a noodle house with steam, a blacksmith who makes axes, a workshop with unfinished wooden zithers, an inn. On the middle terrace, a small square with one big old jujube tree in a round stone planter and a stone grain mill. At the bottom edge stands the Stone Gate, a thick low city gate of grey-yellow stone. Ochre banners, stone lamps, warm afternoon light, slow and friendly life. Exits: top of the stairs to the palace, east street to the pottery market, west street to a farming village, south through the Stone Gate."
+  },
+  {
+   "id": "05_cho_gom",
+   "nhom": "Sơn thành và hai phái",
+   "ten": "Sơn thành: Chợ Gốm",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Đông thành",
+   "noi": "Phố Bậc Thang (tây), Làng Thợ Gốm (đông)",
+   "truyen": "Phù Dao lớn lên ở đây, giữa hàng nghìn cái chum cái bát. Cô cầm đũa gõ khắp chợ, thấy không có hai cái chum nào kêu giống nhau, và ngân cho một cái chum tự vỡ. Cấp 5–10 cô gõ bát mới thấy cái nào cũng kêu đục. Vẽ ngày thường. Tường xếp bằng chum cũ, đường lát mảnh sành là lấy theo một làng gốm cổ có thật.",
+   "quai": "Không có quái. Sạp người chơi; nhiệm vụ gõ chum tìm tiếng",
+   "b": [
+    "xxlyz3/013.png"
+   ],
+   "nv_list": [
+    "dan_nu"
+   ],
+   "prompt": "The Pottery Market of the mountain city. A wide open square paved with countless small broken pottery pieces in warm brown, cream and black, laid in simple rings. The low walls around the market are built from old round jars stacked on their sides. Thousands of clay jars are for sale, but arranged in neat separate blocks along the edges so the middle stays wide and empty: a block of huge brown water jars taller than a child, a block of black wine jars with red cloth lids, shelves of cream bowls, a block of ochre glazed vases. Seven or eight market stalls with ochre and brown cloth roofs that fully cover them stand well apart, each with one clear kind of goods: bowls, teapots, clay whistles and toys, seeds, noodles, cloth. In the middle of the square, one low round stone stand with seven jars of different sizes in a row, meant to be tapped with a stick. Behind the north wall, one jujube tree and one persimmon tree with orange fruit. Cheerful, clinking, sunny. Exits: west street into the city, east road to the potters' village."
+  },
+  {
+   "id": "06_hoang_tho_cung",
+   "nhom": "Sơn thành và hai phái",
+   "ten": "Hoàng Thổ Cung",
+   "loai": "Kinh thành",
+   "cap": "1–15",
+   "vi_tri": "Đỉnh Sơn thành",
+   "noi": "Phố Bậc Thang (nam)",
+   "truyen": "Nơi hai đoàn trưởng của Thổ gặp nhau bàn việc chung, nên có hai ghế ngang nhau chứ không có ngai vua. Sáu năm nay hai phái thù nhau, nên hai ghế kê cách xa hẳn, chỗ giữa để trống; sau ngày tuyển người thì ghế Tần Hoài bỏ không, chẳng ai dám ngồi. Việc hai ghế kê xa là em đề xuất.",
+   "quai": "Không có quái. Nhiệm vụ chính",
+   "b": [
+    "tien-kiem-van-tam/1b00000e.png",
+    "thien-tinh-su/004.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "dan_nam"
+   ],
+   "prompt": "The Yellow Earth Palace at the top of the mountain city, where the two sect leaders of the highland meet as equals. Along the north edge, on a high platform of smooth packed earth faced with grey-yellow stone, stands one wide hall with thick dark timber columns and a broad double ochre-gold tiled roof, open at the front: inside we see two identical plain stone seats placed far apart from each other, with an empty space between them. A very broad staircase leads down to a large clean courtyard of square stone slabs with a simple pattern of steps and mountains. In the middle of the courtyard, a big square bronze vessel filled with golden grain on a low stone base. The left side has bronze-brown banners with a plain mountain shape and a row of standing stones; the right side has pale ochre banners with a simple wave-line shape and a row of hanging stone chimes on a wooden frame. Four dark cypress trees in square stone planters stand at the corners, close to the walls. Heavy, quiet, honest, a little sad. Exit: south stairs down to the city street."
+  },
+  {
+   "id": "07_lang_nong_trai",
+   "nhom": "Trấn",
+   "ten": "Làng Nông Trại",
+   "loai": "Trấn/làng",
+   "cap": "5–10",
+   "vi_tri": "Tây bắc Sơn thành",
+   "noi": "Đồi Bậc Thang (bắc), Ải Hoàng Môn (tây), Phố Bậc Thang (đông), Đoạn Tường Phía Tây (nam)",
+   "truyen": "Làng nuôi cơm cả nước. Đây là làng nằm sau đoạn tường phía tây; đêm gió lớn Lục Sơn Hà đóng cổng là để giặc không tràn vào làng này. Hội vật mùa gặt Kiều Mãn thắng ba năm liền, giải thưởng năm thứ ba là cây rìu đồng. Ông lái buôn Hỏa để lại cho làng nửa số túi nước. Tên làng gắn với đêm gió lớn, sân vật đặt ở làng là em đề xuất.",
+   "quai": "Không có quái trong làng. Nhiệm vụ mùa gặt; trò chơi hội vật",
+   "b": [
+    "xxlyz3/031.png",
+    "xxlyz3/030.png"
+   ],
+   "nv_list": [
+    "riu_nu"
+   ],
+   "prompt": "The Farming Village that feeds the whole country, at harvest time. In the middle, a very wide round threshing ground of hard smooth earth, part of it covered with a thin golden layer of drying grain; next to it a clear round wrestling ring marked by a thick straw rope on the ground. Along the north edge, an earth bank with three cave houses with arched doors, and two farmhouses with thatched roofs, well apart. Around the threshing ground, spaced out: four round grain stores of woven reed and clay with cone-shaped straw roofs, a stone roller pulled by one yellow-brown ox, ox carts with sacks, a stone well with a small roof, a haystack. Small vegetable beds and low earth walls at the sides, two persimmon trees with orange fruit, some chickens. Golden warm afternoon, generous and hard-working. Exits: north path up to the terraced hills, west road to a big border gate, east road to the mountain city, south path toward the far wall on the horizon."
+  },
+  {
+   "id": "08_lang_tho_gom",
+   "nhom": "Trấn",
+   "ten": "Làng Thợ Gốm",
+   "loai": "Trấn/làng",
+   "cap": "5–10",
+   "vi_tri": "Đông Sơn thành",
+   "noi": "Chợ Gốm (tây), Thác Đá (bắc), Rừng Thông Núi (nam)",
+   "truyen": "Gốm bán ở chợ là nung ở đây. Thợ bảo Phù Dao đất sét năm nay lạ lắm, chỉ cho cô chỗ lấy đất trong rừng phía nam, gần Lăng Đất Nung. Nước nhào đất dẫn từ Thác Đá về là em đề xuất.",
+   "quai": "Không có quái trong làng. Nhiệm vụ nung gốm, tìm nguồn đất lạ",
+   "b": [
+    "xxlyz1/042.png",
+    "xxlyz3/033.png"
+   ],
+   "nv_list": [
+    "dan_nu"
+   ],
+   "prompt": "The Potters' Village on a gentle slope of ochre earth. Along the north edge stand three big round brick kilns shaped like steamed buns, dark from smoke, with small glowing fire mouths and thin smoke, and beside them one long low kiln climbing the slope like a sleeping dragon. In the middle, a wide open work yard of packed earth: two potters' wheels under an open straw roof, long wooden racks with rows of unfired grey bowls and jars drying in the sun, a square pit of wet reddish-brown clay, neat stacks of firewood. Two cave houses with walls decorated by old jars set into the clay. A narrow stone water channel comes in from the north and fills a small stone basin. One jujube tree by the houses. Plenty of free space between everything. Earthy, busy, warm smoke smell, soft light. Exits: west road to the pottery market, north path along the water channel to a waterfall, south path into a pine forest."
+  },
+  {
+   "id": "09_doi_bac_thang",
+   "nhom": "Hoang dã",
+   "ten": "Đồi Bậc Thang",
+   "loai": "Hoang dã",
+   "cap": "3–8",
+   "vi_tri": "Tây bắc, dưới Đèo Bắc Sơn",
+   "noi": "Đèo Bắc Sơn (bắc), Đồng Cỏ Chăn Thả (đông), Làng Nông Trại (nam)",
+   "truyen": "Ruộng nuôi cơm cả nước. Kiều Mãn lôi ông lái buôn Hỏa lên đây cho xem ruộng nhà mình tốt thế nào: mấy bậc sát đường thì xanh, lên tới trên ruộng đen hết, chết từ gốc. Vẽ lúc còn tốt; ruộng đen là bản đổi màu của mấy bậc trên cùng, làm sau.",
+   "quai": "Lợn rừng phá ruộng, chuột đồng to, bù nhìn rơm bị quỷ nhập",
+   "b": [
+    "thien-tinh-su/008.png",
+    "xxlyz3/062.png"
+   ],
+   "nv_list": [
+    "riu_nu"
+   ],
+   "prompt": "The Terraced Hills, the rice bowl of the country. One big hillside shaped into five broad curved steps like giant stairs, rising from the bottom of the map to the top. Each step is a wide field with a clear grass path along its front edge, and low walls of packed earth and stones between the steps. The two lowest steps, next to the road, hold shallow water with bright green rice; the higher steps carry golden rice and golden millet with heavy bent heads. Two wide earth ramps with stone edges go up through all the steps, so a player can walk everywhere. A few simple things stand far apart: a straw scarecrow, a small straw-roofed resting hut on wooden posts, cut sheaves standing in rows, one persimmon tree with orange fruit on a corner. On the highest step, a small open stone pavilion against the sky. Soft layered light, wind making waves in the grain. Exits: north path at the top to a mountain pass, east path to a grassland, south road at the bottom to a farming village."
+  },
+  {
+   "id": "10_dong_co_chan_tha",
+   "nhom": "Hoang dã",
+   "ten": "Đồng Cỏ Chăn Thả",
+   "loai": "Hoang dã",
+   "cap": "3–8",
+   "vi_tri": "Đông bắc",
+   "noi": "Đồi Bậc Thang (tây), Cao Nguyên Gió (đông), Thác Đá (nam)",
+   "truyen": "Kiều Mãn lớn lên ở đây, giữa mấy trăm con bò. Cô học đứng từ bò húc nhau: bò thắng nhau bằng chân, con nào trượt chân trước thì con đó thua. Mười sáu tuổi con bò mộng đầu đàn không xô nổi cô.",
+   "quai": "Sói đồng cỏ, bò hoang nổi điên; nhiệm vụ lùa bò, thi đẩy với bò mộng",
+   "b": [
+    "thien-tinh-su/006.png",
+    "xxlyz3/060.png"
+   ],
+   "nv_list": [
+    "riu_nu"
+   ],
+   "prompt": "The Grazing Grassland, a huge gently rolling meadow of green and gold autumn grass on the high plateau. Three low grassy rises with soft edges, joined by broad easy slopes; the middle is a very wide open meadow. A herd of about twelve strong yellow-brown cattle grazes in small groups, well apart, with a few calves; near the centre is a bare round patch of trampled earth where two bulls stand head to head, pushing each other. On the north side, a herder's low stone hut with a grass roof, a pen made of stacked stones and wooden rails, a haystack, a water trough cut from one stone. Scattered grey rocks, low bushes with orange berries, silver grass at the edges, one lone old pine on the highest rise. A large bird of prey circles high above, only its shadow on the grass. Fresh wind, big sky feeling, cheerful and free. Exits: west path to terraced fields, east path climbing to the windy plateau, south path down toward the sound of a waterfall."
+  },
+  {
+   "id": "11_hem_hoang_thach",
+   "nhom": "Hoang dã",
+   "ten": "Hẻm Hoàng Thạch",
+   "loai": "Hoang dã",
+   "cap": "8–13",
+   "vi_tri": "Đông nam, giữa đất hai phái",
+   "noi": "Thạch Sơn Phái (tây), Cao Nguyên Gió (bắc)",
+   "truyen": "Con hẻm ngăn nhà hai phái. Trên vách phía bắc có trạm đàn: đêm ngày ba của trận lớn, cả dãy tường dộng cán rìu theo nhịp của Cao Tịch, trạm bên kia hẻm nghe thấy và gảy tiếp, tin mới đi được khắp nước. Đặt con hẻm giữa hai phái, và mấy cái chum chôn cạnh đàn cho tiếng vang to, là em đề xuất.",
+   "quai": "Dê núi hung dữ, bọ đá, cướp hẻm",
+   "b": [
+    "xxlyz1/043.png",
+    "xxlyz3/042.png"
+   ],
+   "nv_list": [
+    "dan_nam",
+    "riu_nam"
+   ],
+   "prompt": "Yellow Stone Gorge, a deep dry gorge between two high cliffs of striped ochre, cream and brown rock, smoothed into long curves by the wind. The floor of the gorge is a very wide, flat, winding road of pale earth and pebbles, open in the middle. A broad natural ramp climbs in two easy steps up the north cliff to a flat rock shelf, and there stands a relay station of the zither sect: a small open stone pavilion with an ochre roof, a seven-string wooden zither on a low table, and three big clay jars set into the ground beside it to make the sound louder. Across the gorge hangs one strong rope-and-plank bridge high at the back. Fallen boulders, dry silver grass, bushes with orange berries, two or three small pines growing out of the cliff. Thin lines of dust show the wind blowing through. Narrow sky, warm light on one wall and cool shadow on the other. Exits: west along the gorge floor to the axe fort, north up the ramp to the windy plateau."
+  },
+  {
+   "id": "12_rung_thong_nui",
+   "nhom": "Hoang dã",
+   "ten": "Rừng Thông Núi",
+   "loai": "Hoang dã",
+   "cap": "8–12",
+   "vi_tri": "Nam và đông nam, trên núi",
+   "noi": "Làng Thợ Gốm (bắc), Sơn Tự (đông, đường vòng lên núi), Thạch Sơn Phái (nam), Lăng Đất Nung (cửa đá trong vách núi)",
+   "truyen": "Chỗ thợ gốm lấy đất sét nằm ở đây. Phù Dao áp tai xuống đất, nghe hàng nghìn tiếng rất khẽ, đều nhau, như đang thở. Hai đoàn trưởng mỗi tháng đi qua rừng này một lần để vào Lăng Đất Nung. Ngày bảy, đoàn quân đất cũng đi đường này ra tường.",
+   "quai": "Lợn rừng, hổ núi, tinh rễ thông",
+   "b": [
+    "xxlyz1/054.png",
+    "xxlyz2/006.png"
+   ],
+   "nv_list": [
+    "dan_nu",
+    "dan_nam"
+   ],
+   "prompt": "Mountain Pine Forest on brown rocky slopes. Tall old pine trees with reddish trunks and flat layered dark green tops stand in groups along the top and the sides, leaving a wide clearing and a broad needle-covered path through the middle. In the upper part of the map, a tall grey-brown cliff with one plain, huge, closed double door of grey stone, half covered by roots and moss, no decoration except a single straight line down the middle; a few worn steps lead up to it. In the lower left of the clearing, a shallow clay pit where potters dig: steps cut into smooth reddish-brown clay, two wooden shovels, a hand cart with baskets. Fallen pine cones, mushrooms on a log, grey rocks, low bushes with orange berries. Light falls in slanting beams through thin mist. Quiet, old, as if something under the ground is breathing. Exits: north path to the potters' village, east stone path climbing to a cliff temple, south path down to the axe fort, and the closed stone door."
+  },
+  {
+   "id": "13_thac_da",
+   "nhom": "Hoang dã",
+   "ten": "Thác Đá",
+   "loai": "Hoang dã",
+   "cap": "5–10",
+   "vi_tri": "Phía đông, dưới đồng cỏ",
+   "noi": "Đồng Cỏ Chăn Thả (bắc), Sơn Tự (đông), Làng Thợ Gốm (nam), Động Thạch Nhũ (cửa hang sau màn nước)",
+   "truyen": "Nguồn nước của vùng: nước từ đây chảy về làng gốm và ruộng. Truyện chưa nhắc tới map này, việc nối với làng gốm và cái hang sau thác là em đề xuất.",
+   "quai": "Rái cá thành tinh, cua đá, chim săn cá; điểm câu cá",
+   "b": [
+    "xxlyz2/005.png",
+    "xxlyz1/050.png"
+   ],
+   "nv_list": [
+    "riu_nu",
+    "dan_nam"
+   ],
+   "prompt": "Stone Falls, where a mountain river drops over the edge of the high plateau. Along the north edge, a wide waterfall falls in two big steps over dark grey rock shaped like stacked blocks, with white foam and mist and a small rainbow. Behind the thin right side of the falling water, a dark cave opening can just be seen, with a line of flat rocks leading to it. Below, a large clear blue-green pool, then a shallow stream flowing out over smooth pebbles toward the south-west. Broad flat rock shelves and grassy banks surround the pool and are wide and easy to walk on; a low bridge of three thick stone slabs crosses the stream. Pines on the cliffs, silver grass and bushes with orange berries on the banks, a stone water channel beginning beside the stream. No lotus. Fresh, loud, cool light after the dry highland. Exits: north path up beside the falls to the grassland, east stone stairs to a cliff temple, south path along the water channel to the potters' village, and the cave behind the water."
+  },
+  {
+   "id": "14_son_tu",
+   "nhom": "Hoang dã",
+   "ten": "Sơn Tự",
+   "loai": "Hoang dã, chỗ yên tĩnh",
+   "cap": "8–12",
+   "vi_tri": "Trên vách núi phía đông",
+   "noi": "Thác Đá (tây), Rừng Thông Núi (nam)",
+   "truyen": "Chùa của những người rửa tay gác kiếm. Ai lên đây cũng để binh khí lại dưới chân bậc đá. Bức vách cắm binh khí cũ là em đề xuất. Đây là chỗ cho người chơi nghỉ và nhận nhiệm vụ của người già, quái chỉ có ngoài đường lên núi.",
+   "quai": "Trong chùa không có quái; đường lên có khỉ núi, rắn đá",
+   "b": [
+    "tien-kiem-van-tam/1b00000f.png",
+    "tien-kiem-van-tam/1b000003.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "dan_nu"
+   ],
+   "prompt": "The Mountain Temple, a quiet temple for warriors who have given up fighting, built against a tall cliff. Along the north edge, a wide main hall with grey stone walls and a simple ochre-gold tiled roof is set half into the rock; beside it, a wooden gallery on long posts runs along the cliff face to a small bell pavilion with one big bronze bell. In front, a broad swept stone courtyard, open and calm, with a big round bronze incense burner standing off the main path. At the left, near the entrance stairs, a long low rock wall where many old weapons have been laid down for good: rusty swords, spears, axes and bows leaning or resting there, with moss and small grass growing over them. One very old cypress tree in a stone ring, a stone water basin, a broom leaning on a step, a small vegetable garden at the side. Thin mist below the courtyard edge. Peaceful morning light, no monsters. Exits: west stone stairs down toward a waterfall, south path down into the pine forest."
+  },
+  {
+   "id": "15_doan_tuong_phia_tay",
+   "nhom": "Hoang dã",
+   "ten": "Đoạn Tường Phía Tây",
+   "loai": "Hoang dã (cày cấp lại ở 30–45)",
+   "cap": "10–15, 30–45",
+   "vi_tri": "Đầu phía tây của Trường Thành Nam",
+   "noi": "Làng Nông Trại (bắc), Đài Tuyển Người (đông, theo mặt tường)",
+   "truyen": "Chỗ một trăm lính giữ tường mất trong đêm gió lớn sáu năm trước. Lính mới Nghiêm Thạch được đội trưởng Trịnh Khuê đẩy qua cổng, rồi cổng đóng lại. Bia khắc tên một trăm người đứng ở đây, trong đó có tên Trịnh Khuê. Đất sau tường đắp cao gần bằng mặt tường, nên giặc lên được tường là tràn vào sân, và cánh cổng phía bắc là lối vào làng duy nhất. Hình dáng khu này và chỗ đặt bia là em đề xuất. Lá chắn yếu thì ở đây có khe nứt quỷ nhỏ.",
+   "quai": "Quỷ nhỏ, lính Hắc Vực leo tường, oán hồn trong gió",
+   "b": [
+    "thien-tinh-su/001.png",
+    "xxlyz1/038.png"
+   ],
+   "nv_list": [
+    "riu_nam"
+   ],
+   "prompt": "The Western Stretch of the Great Southern Wall, a place of loss, six years after a terrible night. The ground behind the wall has been filled up almost as high as the wall itself, so the whole map is one wide high terrace. Along the bottom edge runs the paved top of the wall with a long line of worn battlements, some broken and patched with newer stone; beyond them the ground drops away into dead purple-grey land and mist. Behind it lies a very wide, empty garrison yard of cracked paving with dry grass in the joints: an old barracks with a fallen roof, a rusted signal bell on a post, a few old axes left standing against a wall. Along the north edge, a strong inner stone wall with one heavy closed-looking wooden gate, its planks marked by old scratches, standing slightly open now. In the middle of the yard, with free space around it, one tall smooth grey memorial stone on a stone base, with only faint thin lines, no readable writing; fresh millet, a small oil lamp and a cup of wine lie before it. Wind, long evening light, silent and heavy, no blood. Exits: north through the wooden gate to a farming village, east along the wall top to the recruiting ground."
+  },
+  {
+   "id": "16_dong_thach_nhu",
+   "nhom": "Bí cảnh",
+   "ten": "Động Thạch Nhũ",
+   "loai": "Bí cảnh (trùm), cày cấp lại ở 30–45",
+   "cap": "10–13, 30–45",
+   "vi_tri": "Trong núi, sau Thác Đá",
+   "noi": "Thác Đá (lối ra sau màn nước)",
+   "truyen": "Hang đá vôi sau thác. Truyện chưa nhắc tới, cả map và con trùm là em đề xuất. Nhũ đá gõ vào có tiếng cao thấp khác nhau, hợp với chuyện gõ chum của Phù Dao. Danh sách cũ còn có mỏ Thạch Quặng; em bỏ vì Kim đã có Mỏ Sắt Sâu.",
+   "quai": "Dơi hang, thằn lằn đá, tinh đá; trùm: Trăn Đá nghìn năm",
+   "b": [
+    "xxlyz1/045.png",
+    "xxlyz1/079.png"
+   ],
+   "nv_list": [
+    "dan_nu",
+    "riu_nu"
+   ],
+   "prompt": "The Singing Stone Cave, a huge limestone cavern inside the mountain. Cream, honey and pale orange stalactites hang from the ceiling at the top edge and thick stalagmites stand along the sides, some joined into tall ribbed columns like organ pipes. The floor is wide, smooth, pale stone, dry and easy to walk on, winding from the entrance to a very large round open space at the north: the boss arena, flat and empty, with a ring of low natural stone steps around it like a shallow bowl. Along one side, shallow terraces of still clear water shine turquoise, one below another. A few narrow beams of daylight fall through cracks in the roof; small pale glowing crystals give soft light in the dark corners. Near the path, one row of slim stone columns of different heights, clearly like a musical instrument. A long smooth groove in the floor shows that something very large and heavy slides through here. Beautiful, echoing, a little dangerous. Exit: south passage with blue daylight and falling water behind it."
+  },
+  {
+   "id": "17_lang_dat_nung",
+   "nhom": "Bí cảnh",
+   "ten": "Lăng Đất Nung",
+   "loai": "Bí cảnh (trùm), trụ trấn Thổ, chặng ngày năm của trận lớn",
+   "cap": "13–15",
+   "vi_tri": "Trong lòng núi, dưới Rừng Thông Núi",
+   "noi": "Rừng Thông Núi (lên trên, cửa đá)",
+   "truyen": "Trụ trấn của lá chắn Thổ, chỉ hai đoàn trưởng biết. Hai đoàn trưởng đời đầu cho nặn cả đội quân bằng đất để canh nó mãi mãi. Mỗi tháng Lục Sơn Hà và Tần Hoài gặp nhau ở đây, một người đứng đầu hàng quân, một người đứng cuối hàng. Ngày năm, một nửa số tượng ngấm máu quỷ đen lại; Phù Dao gõ từng người tìm tiếng, rồi hàng nghìn bước chân đất cùng giậm xuống. Vẽ lúc tượng còn sạch. Cả đội quay mặt vào lối giữa, để sau trận lớn cái người đứng lệch nửa bước, quay mặt về phía nam, mới lạ mắt. Kiểu hầm có tường đất ngăn hàng, sàn lát gạch, mái dầm gỗ là theo hầm tượng lính có thật.",
+   "quai": "Tượng đất ngấm máu quỷ, quỷ nhỏ; trùm: tượng tướng đất hóa đen. Đợt gọi quân đất trong trận bảy ngày",
+   "b": [
+    "tien-kiem-van-tam/1b000006.png",
+    "xxlyz1/041.png"
+   ],
+   "nv_list": [
+    "dan_nu",
+    "riu_nu"
+   ],
+   "prompt": "The Terracotta Tomb, a vast secret hall under a mountain, Chinese style, not Egyptian. Hundreds of life-size soldiers made of baked ochre-brown clay stand in perfect rows, all turned toward the middle of the hall: the soldiers on the left side look right, the soldiers on the right side look left; calm faces, hair in topknots, clay armour, empty hands or simple clay weapons. They stand in long straight sunken lanes on the left side and on the right side of the map, separated by thick low walls of packed earth, with floors of small grey bricks. Through the middle runs one very wide, empty avenue of grey bricks leading north to a large square open platform: the boss arena, flat and clear. At the north end of the platform rises the sacred pillar of the land: one massive, plain, square pillar of living yellow earth and stone reaching the ceiling, with thin golden light glowing in its natural layers. One worn straw mat lies in front of the pillar at the head of the rows, and one more mat lies far away at the south end of the avenue, so two people could sit at opposite ends. Huge dark timber beams on wooden posts hold the ceiling at the top edge; a few bronze oil lamps. Still, sacred, enormous, as if the whole army is quietly breathing, not evil. Exit: wide stone stairs at the south end going up."
+  },
+  {
+   "id": "18_ai_hoang_mon",
+   "nhom": "Cửa ải",
+   "ten": "Ải Hoàng Môn",
+   "loai": "Cửa ải sang Trung Châu",
+   "cap": "13–15",
+   "vi_tri": "Cạnh tây bắc",
+   "noi": "Trung Châu: Ải Thổ (tây), Làng Nông Trại (đông)",
+   "truyen": "Đường lúa của cả nước đi qua cửa này. Sau trận lớn, bốn người Thổ lên đường tới vương đô, mang theo đúng một bao gạo. Trạm đàn trên cửa ải là em đề xuất: tiếng đàn báo tin tới đây là hết đất Thổ.",
+   "quai": "Cướp xe lúa; sự kiện đoàn người lên vương đô",
+   "b": [
+    "thien-tinh-su/003.png",
+    "xxlyz3/048.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "riu_nu",
+    "dan_nam",
+    "dan_nu"
+   ],
+   "prompt": "The Yellow Gate, the border fortress between the highland and the green central kingdom. On the left side of the map, a thick wall of ochre earth faced with grey-yellow stone runs from the top edge to the bottom edge between two earth cliffs. In its middle stands a strong square gate tower with an ochre-gold tiled roof and a very wide open archway, big enough for two ox carts side by side. To the right of the gate lies a large open yard of packed earth and paving: three ox carts loaded with grain sacks waiting in a loose line, a big wooden balance scale, a guard post with a brown awning and an axe rack, a stone drinking trough. On a rock at the north side, a small open stone pavilion with a seven-string zither, the last signal station of the land. Beyond the wall at the left edge, the brown earth turns into soft green meadows of the central kingdom; at the right edge, the first golden terraces. Reliable, slow, welcoming. Exits: west road through the gate to the central kingdom, east road to a farming village."
+  },
+  {
+   "id": "19_deo_bac_son",
+   "nhom": "Cửa ải",
+   "ten": "Đèo Bắc Sơn",
+   "loai": "Cửa ải sang Hỏa",
+   "cap": "10–15",
+   "vi_tri": "Cạnh bắc",
+   "noi": "Hỏa: Đèo Nam (bắc), Đồi Bậc Thang (nam)",
+   "truyen": "Đường lúa sang Hỏa. Năm nào giá cao là có chuyện; ông lái buôn Hỏa chửi Thổ hút máu cũng đi đường này vào. Ngày bảy, đoàn lạc đà của Hỏa kéo qua đây, bụi mù phía bắc, vì trạm đàn trên đèo đã gảy tiếp tin báo sang. Map nối thẳng với Đèo Nam bên Hỏa.",
+   "quai": "Cướp đèo, dê núi hung dữ, đại bàng núi; nhiệm vụ hộ tống xe lúa",
+   "b": [
+    "xxlyz3/043.png",
+    "xxlyz1/036.png"
+   ],
+   "nv_list": [
+    "riu_nu",
+    "dan_nam"
+   ],
+   "prompt": "The North Mountain Pass, where the brown highland meets the red desert. A broad road comes down from the north edge, where the ground is still red sand with dry tamarisk bushes between low red rocks, and climbs in two wide easy bends to a big flat resting yard in the middle, where the earth has turned ochre and brown and grass begins. In the yard: a guard post built of grey-yellow stone with an ochre banner, two two-humped camels with water skins resting next to an ox cart full of grain sacks, a stone table with teacups where traders bargain, a water trough. On a tall rock at the right side, reached by a stone stair, a small open stone pavilion with a seven-string zither and a signal fire basket: the relay station that can be heard far into the desert. At the bottom edge, the first green and golden terraced fields and a few pine trees. Windy, wide view, half friendly and half suspicious. Exits: north road down to the desert, south road to the terraced hills."
+  },
+  {
+   "id": "20_cong_chinh",
+   "nhom": "Cửa ải",
+   "ten": "Trường Thành Nam: Cổng Chính",
+   "loai": "Cửa ải sang Hắc Vực, chặng ngày một, ba và bảy của trận lớn",
+   "cap": "13–15",
+   "vi_tri": "Cạnh tây nam",
+   "noi": "Đài Tuyển Người (bắc), Hắc Vực: Hẻm Hắc Môn (nam, chỉ mở về sau)",
+   "truyen": "Chỗ của trận bảy ngày. Ngày một Kiều Mãn tựa lưng giữ cánh cổng gãy then. Ngày ba Cao Tịch gảy đàn trên mặt tường, cả trăm lính dộng cán rìu theo nhịp. Ngày bảy Nghiêm Thạch mở cổng đi ra một mình, chẻ đôi cây chùy của Trịnh Khuê; Lục Sơn Hà nói \"Để mở\". Đồng trống trước tường là chỗ Hắc Vực phục kích và dựng giàn gỗ trói Tần Hoài. Vẽ ngày thường, tường chưa nứt, chưa có giàn gỗ. Về sau đây là nơi quân năm vùng tập hợp.",
+   "quai": "Trận thủ thành nhiều đợt cho đông người chơi; yêu thú Hắc Vực, quỷ nhỏ",
+   "b": [
+    "thien-tinh-su/000.png",
+    "xxlyz3/048.png"
+   ],
+   "nv_list": [
+    "riu_nam",
+    "riu_nu",
+    "dan_nam",
+    "dan_nu"
+   ],
+   "prompt": "The Great Gate of the Southern Wall. The gigantic wall of grey-yellow stone blocks crosses the whole map from the left edge to the right edge, a little above the middle, and we look at its outer face from the south. The wall is thick and strong, about three times as high as a person, with a very wide paved walkway and battlements on top where many people can stand, a signal bell, a big war drum, fire baskets, axe racks and ochre banners. In its exact centre stands a massive gatehouse with an ochre-gold roof and one huge double door of dark timber with bronze bands, closed, never broken. Square watchtowers stand at both ends. Behind the wall at the top, a wide inner yard of packed earth with two broad stairs up to the walkway and a road leaving north. In front of the wall, the whole lower half of the map is one wide, flat, empty field of dry yellow grass and hard earth, open and good for a big battle; toward the bottom edge the grass turns grey and dead and thin purple mist begins. Immense, calm, watchful, evening light. No army, no blood. Exits: north road behind the wall to the recruiting ground, south across the field toward the dark land."
+  }
+ ]
+}
