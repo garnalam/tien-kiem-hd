@@ -10,7 +10,8 @@ var dang := false
 var gio_chu := 0.0
 var bo_hinh := ""         # nhân vật đang chọn (F2), giữ qua các bản đồ
 var cuoi := false         # đang cưỡi ngựa
-var goc_nhin := 1         # góc nhìn máy quay đang chọn (F6: 0 gần, 1 vừa, 2 xa), giữ qua các bản đồ (canh/may_quay.gd)
+var goc_nhin := 1         # góc nhìn máy quay đang chọn (0 gần, 1 vừa, 2 xa), giữ qua các bản đồ (canh/may_quay.gd)
+var nv_mo := true         # bảng nhiệm vụ đang kéo ra hay thu vào (ui/hud/hud.gd)
 # HUD (ui/hud/hud.gd) giữ qua các bản đồ
 var da_den := {}          # bản đồ đã tới (đường dẫn .tscn) cho nhiệm vụ khám phá
 var so_quai := 0          # yêu thú đã hạ
@@ -29,8 +30,10 @@ func _ready() -> void:
 	chu = Label.new()
 	chu.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	chu.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	chu.position = Vector2(-300, 120)
-	chu.size = Vector2(600, 40)
+	chu.offset_left = -600.0      # khung rộng, chữ canh giữa, câu dài thì xuống dòng
+	chu.offset_right = 600.0
+	chu.offset_top = 120.0
+	chu.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	chu.add_theme_font_size_override("font_size", 24)
 	chu.add_theme_color_override("font_outline_color", Color.BLACK)
 	chu.add_theme_constant_override("outline_size", 6)
@@ -61,6 +64,8 @@ func di_toi(canh: String, cong: String) -> void:
 	var tw := create_tween()
 	tw.tween_property(man, "color:a", 1.0, TOI)
 	await tw.finished
+	gio_chu = 0.0                    # dòng chữ của bản đồ cũ không theo sang bản đồ mới
+	chu.visible = false
 	get_tree().change_scene_to_file(canh)
 	await get_tree().process_frame
 	await get_tree().process_frame

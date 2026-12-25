@@ -22,6 +22,7 @@ const DAN_CA := [
 ## Dùng chung cho hồ khác: mặt nạ nước (lưới 0.5 đơn vị), chiều sâu bản đồ, đàn cá. Để trống = hồ Hậu uyển.
 @export var anh_mask: Texture2D
 @export var sau_ban_do := D0
+@export var rong_ban_do := W0
 @export var dan: Array = []
 ## Bộ koi nhiều giống (8 cột khung bơi x n hàng giống): mỗi con trong dan thêm [hàng giống, cỡ]. Để trống = cá chép Hậu uyển.
 @export var anh_koi: Texture2D
@@ -62,7 +63,7 @@ func _ready() -> void:
 
 
 func la_nuoc(x: float, z: float) -> bool:
-	var j := int((x + W0 / 2.0) * 2.0)
+	var j := int((x + rong_ban_do / 2.0) * 2.0)
 	var i := int((z + sau_ban_do / 2.0) * 2.0)
 	if i < 0 or j < 0 or i >= mask.get_height() or j >= mask.get_width():
 		return false

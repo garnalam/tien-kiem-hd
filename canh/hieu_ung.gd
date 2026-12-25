@@ -1,5 +1,5 @@
 extends WorldEnvironment
-## F1 làm mờ xa, F2 phát sáng, F3 đổ bóng góc, F4 ẩn/hiện bảng này, F5 hoa lá, F6 góc nhìn (máy quay lo).
+## F1 làm mờ xa, F2 phát sáng, F3 đổ bóng góc, F4 ẩn/hiện bảng này, F5 hoa lá.
 ## Làm mờ xa lùi theo góc nhìn để nhân vật luôn nét.
 
 var chu := Label.new()
@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 	var mq := get_viewport().get_camera_3d()
 	var goc := ""
 	if mq and mq.has_method("ten_goc"):
-		goc = "\nF6 Góc nhìn: " + mq.ten_goc()
+		goc = "\nGóc nhìn: " + mq.ten_goc()
 		if camera_attributes:
 			camera_attributes.dof_blur_far_distance = mo_xa * float(mq.get("ti_le"))
 			camera_attributes.dof_blur_near_distance = mo_gan * float(mq.get("ti_le"))
