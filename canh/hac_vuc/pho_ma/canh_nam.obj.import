@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dcftp3lrpj4yw"
+path="res://.godot/imported/canh_nam.obj-56a273618a14e16f98ca6280efb4fba5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/canh_nam.obj-56a273618a14e16f98ca6280efb4fba5.mesh"]
+
+source_file="res://canh/hac_vuc/pho_ma/canh_nam.obj"
+dest_files=["res://.godot/imported/canh_nam.obj-56a273618a14e16f98ca6280efb4fba5.mesh", "res://.godot/imported/canh_nam.obj-56a273618a14e16f98ca6280efb4fba5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

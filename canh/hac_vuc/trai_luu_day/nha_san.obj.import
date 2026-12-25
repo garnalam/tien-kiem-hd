@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://chn8igq3g5fbf"
+path="res://.godot/imported/nha_san.obj-f8350bb8dcb60fc8f328806d912d159d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/nha_san.obj-f8350bb8dcb60fc8f328806d912d159d.mesh"]
+
+source_file="res://canh/hac_vuc/trai_luu_day/nha_san.obj"
+dest_files=["res://.godot/imported/nha_san.obj-f8350bb8dcb60fc8f328806d912d159d.mesh", "res://.godot/imported/nha_san.obj-f8350bb8dcb60fc8f328806d912d159d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
