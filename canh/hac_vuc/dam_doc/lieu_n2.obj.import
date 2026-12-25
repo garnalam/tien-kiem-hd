@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsx7i8skr8wny"
+path="res://.godot/imported/lieu_n2.obj-37349a92413ea4a73a0db53109e2e36f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lieu_n2.obj-37349a92413ea4a73a0db53109e2e36f.mesh"]
+
+source_file="res://canh/hac_vuc/dam_doc/lieu_n2.obj"
+dest_files=["res://.godot/imported/lieu_n2.obj-37349a92413ea4a73a0db53109e2e36f.mesh", "res://.godot/imported/lieu_n2.obj-37349a92413ea4a73a0db53109e2e36f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

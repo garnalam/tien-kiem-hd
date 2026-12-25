@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cyk4ir1kxyv70"
+path="res://.godot/imported/mat_san.obj-89635d7ae69a5bf3c685a08ff5d5a00f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mat_san.obj-89635d7ae69a5bf3c685a08ff5d5a00f.mesh"]
+
+source_file="res://canh/hac_vuc/te_dan/mat_san.obj"
+dest_files=["res://.godot/imported/mat_san.obj-89635d7ae69a5bf3c685a08ff5d5a00f.mesh", "res://.godot/imported/mat_san.obj-89635d7ae69a5bf3c685a08ff5d5a00f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

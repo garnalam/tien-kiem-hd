@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c0nt06cjs6ios"
+path="res://.godot/imported/cot_xich_lon.obj-cbc14aa163aea3586b806b202e2bae33.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cot_xich_lon.obj-cbc14aa163aea3586b806b202e2bae33.mesh"]
+
+source_file="res://canh/hac_vuc/huyet_hoa/cot_xich_lon.obj"
+dest_files=["res://.godot/imported/cot_xich_lon.obj-cbc14aa163aea3586b806b202e2bae33.mesh", "res://.godot/imported/cot_xich_lon.obj-cbc14aa163aea3586b806b202e2bae33.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

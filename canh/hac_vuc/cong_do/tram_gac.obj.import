@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bxunl1t3rtlop"
+path="res://.godot/imported/tram_gac.obj-2cd11f29d3250c9e34d61fdd7089ba4f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tram_gac.obj-2cd11f29d3250c9e34d61fdd7089ba4f.mesh"]
+
+source_file="res://canh/hac_vuc/cong_do/tram_gac.obj"
+dest_files=["res://.godot/imported/tram_gac.obj-2cd11f29d3250c9e34d61fdd7089ba4f.mesh", "res://.godot/imported/tram_gac.obj-2cd11f29d3250c9e34d61fdd7089ba4f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
