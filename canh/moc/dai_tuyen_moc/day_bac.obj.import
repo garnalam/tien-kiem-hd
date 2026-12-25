@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://btfgd5d8f0v7c"
+path="res://.godot/imported/day_bac.obj-5ec2c6da358da3ccb0f720123e6f86fd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/day_bac.obj-5ec2c6da358da3ccb0f720123e6f86fd.mesh"]
+
+source_file="res://canh/moc/dai_tuyen_moc/day_bac.obj"
+dest_files=["res://.godot/imported/day_bac.obj-5ec2c6da358da3ccb0f720123e6f86fd.mesh", "res://.godot/imported/day_bac.obj-5ec2c6da358da3ccb0f720123e6f86fd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
