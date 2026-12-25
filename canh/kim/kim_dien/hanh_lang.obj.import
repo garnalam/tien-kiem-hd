@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cyowfme6qdqvt"
+path="res://.godot/imported/hanh_lang.obj-923ce38a6e6aba0ffb91066476779f9b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hanh_lang.obj-923ce38a6e6aba0ffb91066476779f9b.mesh"]
+
+source_file="res://canh/kim/kim_dien/hanh_lang.obj"
+dest_files=["res://.godot/imported/hanh_lang.obj-923ce38a6e6aba0ffb91066476779f9b.mesh", "res://.godot/imported/hanh_lang.obj-923ce38a6e6aba0ffb91066476779f9b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
