@@ -1,0 +1,147 @@
+{
+  "group_id": "bb234d3a-1131-4f30-9b9c-463616f31585",
+  "states": [
+    {
+      "character": {
+        "id": "3c1f4b13-daa2-4f7b-a457-457d01f6cedc",
+        "name": "Idle",
+        "prompt": "chibi xianxia hero, empty hands",
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-25T02:06:53.392503+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "dung8_b": {
+            "south-west": [
+              "Idle/animations/dung8_b/south-west/frame_000.png",
+              "Idle/animations/dung8_b/south-west/frame_001.png",
+              "Idle/animations/dung8_b/south-west/frame_002.png",
+              "Idle/animations/dung8_b/south-west/frame_003.png",
+              "Idle/animations/dung8_b/south-west/frame_004.png",
+              "Idle/animations/dung8_b/south-west/frame_005.png",
+              "Idle/animations/dung8_b/south-west/frame_006.png",
+              "Idle/animations/dung8_b/south-west/frame_007.png"
+            ]
+          },
+          "di16": {
+            "north-west": [
+              "Idle/animations/di16/north-west/frame_000.png",
+              "Idle/animations/di16/north-west/frame_001.png",
+              "Idle/animations/di16/north-west/frame_002.png",
+              "Idle/animations/di16/north-west/frame_003.png",
+              "Idle/animations/di16/north-west/frame_004.png",
+              "Idle/animations/di16/north-west/frame_005.png",
+              "Idle/animations/di16/north-west/frame_006.png",
+              "Idle/animations/di16/north-west/frame_007.png",
+              "Idle/animations/di16/north-west/frame_008.png",
+              "Idle/animations/di16/north-west/frame_009.png",
+              "Idle/animations/di16/north-west/frame_010.png",
+              "Idle/animations/di16/north-west/frame_011.png",
+              "Idle/animations/di16/north-west/frame_012.png",
+              "Idle/animations/di16/north-west/frame_013.png",
+              "Idle/animations/di16/north-west/frame_014.png",
+              "Idle/animations/di16/north-west/frame_015.png"
+            ],
+            "south-west": [
+              "Idle/animations/di16/south-west/frame_000.png",
+              "Idle/animations/di16/south-west/frame_001.png",
+              "Idle/animations/di16/south-west/frame_002.png",
+              "Idle/animations/di16/south-west/frame_003.png",
+              "Idle/animations/di16/south-west/frame_004.png",
+              "Idle/animations/di16/south-west/frame_005.png",
+              "Idle/animations/di16/south-west/frame_006.png",
+              "Idle/animations/di16/south-west/frame_007.png",
+              "Idle/animations/di16/south-west/frame_008.png",
+              "Idle/animations/di16/south-west/frame_009.png",
+              "Idle/animations/di16/south-west/frame_010.png",
+              "Idle/animations/di16/south-west/frame_011.png",
+              "Idle/animations/di16/south-west/frame_012.png",
+              "Idle/animations/di16/south-west/frame_013.png",
+              "Idle/animations/di16/south-west/frame_014.png",
+              "Idle/animations/di16/south-west/frame_015.png"
+            ]
+          },
+          "chay16": {
+            "south-west": [
+              "Idle/animations/chay16/south-west/frame_000.png",
+              "Idle/animations/chay16/south-west/frame_001.png",
+              "Idle/animations/chay16/south-west/frame_002.png",
+              "Idle/animations/chay16/south-west/frame_003.png",
+              "Idle/animations/chay16/south-west/frame_004.png",
+              "Idle/animations/chay16/south-west/frame_005.png",
+              "Idle/animations/chay16/south-west/frame_006.png",
+              "Idle/animations/chay16/south-west/frame_007.png",
+              "Idle/animations/chay16/south-west/frame_008.png",
+              "Idle/animations/chay16/south-west/frame_009.png",
+              "Idle/animations/chay16/south-west/frame_010.png",
+              "Idle/animations/chay16/south-west/frame_011.png",
+              "Idle/animations/chay16/south-west/frame_012.png",
+              "Idle/animations/chay16/south-west/frame_013.png",
+              "Idle/animations/chay16/south-west/frame_014.png",
+              "Idle/animations/chay16/south-west/frame_015.png"
+            ],
+            "north-west": [
+              "Idle/animations/chay16/north-west/frame_000.png",
+              "Idle/animations/chay16/north-west/frame_001.png",
+              "Idle/animations/chay16/north-west/frame_002.png",
+              "Idle/animations/chay16/north-west/frame_003.png",
+              "Idle/animations/chay16/north-west/frame_004.png",
+              "Idle/animations/chay16/north-west/frame_005.png",
+              "Idle/animations/chay16/north-west/frame_006.png",
+              "Idle/animations/chay16/north-west/frame_007.png",
+              "Idle/animations/chay16/north-west/frame_008.png",
+              "Idle/animations/chay16/north-west/frame_009.png",
+              "Idle/animations/chay16/north-west/frame_010.png",
+              "Idle/animations/chay16/north-west/frame_011.png",
+              "Idle/animations/chay16/north-west/frame_012.png",
+              "Idle/animations/chay16/north-west/frame_013.png",
+              "Idle/animations/chay16/north-west/frame_014.png",
+              "Idle/animations/chay16/north-west/frame_015.png"
+            ]
+          },
+          "dung8": {
+            "north-west": [
+              "Idle/animations/dung8/north-west/frame_000.png",
+              "Idle/animations/dung8/north-west/frame_001.png",
+              "Idle/animations/dung8/north-west/frame_002.png",
+              "Idle/animations/dung8/north-west/frame_003.png",
+              "Idle/animations/dung8/north-west/frame_004.png",
+              "Idle/animations/dung8/north-west/frame_005.png",
+              "Idle/animations/dung8/north-west/frame_006.png",
+              "Idle/animations/dung8/north-west/frame_007.png"
+            ],
+            "south-west": [
+              "Idle/animations/dung8/south-west/frame_000.png",
+              "Idle/animations/dung8/south-west/frame_001.png",
+              "Idle/animations/dung8/south-west/frame_002.png",
+              "Idle/animations/dung8/south-west/frame_003.png",
+              "Idle/animations/dung8/south-west/frame_004.png",
+              "Idle/animations/dung8/south-west/frame_005.png",
+              "Idle/animations/dung8/south-west/frame_006.png",
+              "Idle/animations/dung8/south-west/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-25T02:14:04.372517"
+}

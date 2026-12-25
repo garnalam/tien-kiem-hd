@@ -69,6 +69,12 @@ var co_nguoi := 1.0
 const O := 72  # mỗi khung hình 72x72 pixel
 const KIEU := ["dung", "di", "chay"]
 const HUONG_TEN := ["len", "xuong", "trai"]
+## Hai hướng chéo (chéo phải là lật gương), chỉ dùng cho đứng / đi / chạy / cưỡi ngựa; đòn đánh vẫn theo ba hướng trên.
+## Nhân vật nào có nhan_vat/<bộ>_di_chuyen_8h.png thì tự có đi chéo (tools/di_cheo.py, tools/cuoi_cheo.py), chưa có thì đi như cũ.
+const CHEO_TEN := ["cheo_xuong", "cheo_len"]
+const CHEO_TOI := 0.42     # đang đi thẳng: lệch quá mức này (tỉ lệ cạnh ngắn / cạnh dài) mới quay chéo
+const CHEO_THOI := 0.30    # đang đi chéo: còn dưới mức này mới quay thẳng lại
+const CHEO_GIU := 0.08     # buông hai phím không đều tay thì vẫn đứng lại ở hướng chéo
 const SO_KHUNG := [8, 8, 8]
 const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
 const THE := {"trai": 0, "xuong": 1, "len": 2}
@@ -84,7 +90,14 @@ const KN := preload("res://chien_dau/ky_nang.gd")
 
 enum { THUONG, CHEM, CHIEU, LUOT, DAU, CHET, GONG, DAM, KY_NANG }
 
-var huong := "xuong"
+var huong := "xuong":
+	set(v):
+		huong = v
+		cheo = ""       # đổi hướng đánh / bị đánh / qua cổng thì thôi quay chéo
+var cheo := ""            # đang quay chéo: cheo_xuong, cheo_len; rỗng = quay thẳng
+var co_cheo := false      # bộ hình đang dùng có hướng chéo không
+var ngua_cheo := false
+var gio_thang := 0.0      # đã bấm phím thẳng bao lâu kể từ lúc thôi bấm chéo
 var trang_thai := THUONG
 var dong_ho := 0.0        # thời gian trong trạng thái hiện tại
 var khung := 0
@@ -196,9 +209,13 @@ func _ready() -> void:
 ## Cắt ảnh thành 9 animation: dung_len, dung_xuong, dung_trai, di_len, ...
 func _nap_hinh(ten_bo: String) -> void:
 	bo_hinh = ten_bo
-	var anh: Texture2D = load(BO_HINH[ten_bo][0])
+	var p8 := "res://nhan_vat/%s_di_chuyen_8h.png" % ten_bo
+	co_cheo = ResourceLoader.exists(p8)
+	cheo = ""
+	var anh: Texture2D = load(p8 if co_cheo else BO_HINH[ten_bo][0])
 	# Ô vuông, 9 hàng. Ô 72 (chân ở 36,68) hoặc ô to hơn với chân cách tâm ô đúng 32 pixel (ô 112: chân ở 56,88).
-	var o: int = anh.get_height() / 9
+	# Bản 8 hướng: 9 hàng đầu y như cũ, thêm 6 hàng (đứng, đi, chạy x chéo xuống, chéo lên).
+	var o: int = anh.get_height() / (15 if co_cheo else 9)
 	# Số khung mỗi hàng theo bề ngang ảnh (8 hoặc 16); nhiều khung thì chạy nhanh hơn cho cùng nhịp bước.
 	var so: int = anh.get_width() / o
 	var bo := SpriteFrames.new()
@@ -212,12 +229,21 @@ func _nap_hinh(ten_bo: String) -> void:
 				khung_anh.atlas = anh
 				khung_anh.region = Rect2(i * o, (k * 3 + h) * o, o, o)
 				bo.add_frame(ten, khung_anh)
+		for h: int in (2 if co_cheo else 0):
+			var ten: String = KIEU[k] + "_" + CHEO_TEN[h]
+			bo.add_animation(ten)
+			bo.set_animation_speed(ten, [6.0, 12.0, 17.0][k] * so / 8.0)
+			for i: int in so:
+				var khung_anh := AtlasTexture.new()
+				khung_anh.atlas = anh
+				khung_anh.region = Rect2(i * o, (9 + k * 2 + h) * o, o, o)
+				bo.add_frame(ten, khung_anh)
 	var dang := String(hinh.animation)
 	var khung_cu := hinh.frame
 	hinh.sprite_frames = bo
 	var vl: ShaderMaterial = hinh.material_override
 	vl.set_shader_parameter("anh", anh)
-	vl.set_shader_parameter("khoi", load(BO_HINH[ten_bo][1]))
+	vl.set_shader_parameter("khoi", load(p8.replace(".png", "_khoi.png") if co_cheo else BO_HINH[ten_bo][1]))
 	# Phóng to / thu nhỏ quanh chân (chân đứng ở mặt đất nên chỉ cần nhân độ cao tâm hình)
 	co_nguoi = CO_NGUOI.get(ten_bo, 1.0)
 	var co_di: float = CO_DI.get(ten_bo, co_nguoi)
@@ -292,6 +318,10 @@ func _nap_ngua() -> void:
 		if cuoi:
 			xuong_ngua()
 		return
+	var p8 := "res://nhan_vat/%s_cuoi_ngua_8h.png" % bo_hinh
+	ngua_cheo = ResourceLoader.exists(p8)
+	if ngua_cheo:
+		p = p8
 	var anh: Texture2D = load(p)
 	var so: int = anh.get_width() / NGUA_O.x
 	var bo := SpriteFrames.new()
@@ -305,11 +335,20 @@ func _nap_ngua() -> void:
 				kh.atlas = anh
 				kh.region = Rect2(i * NGUA_O.x, (k * 3 + h) * NGUA_O.y, NGUA_O.x, NGUA_O.y)
 				bo.add_frame(ten, kh)
+		for h: int in (2 if ngua_cheo else 0):
+			var ten: String = ["dung", "phi"][k] + "_" + CHEO_TEN[h]
+			bo.add_animation(ten)
+			bo.set_animation_speed(ten, [8.0, 14.0][k])
+			for i: int in so:
+				var kh := AtlasTexture.new()
+				kh.atlas = anh
+				kh.region = Rect2(i * NGUA_O.x, (6 + k * 2 + h) * NGUA_O.y, NGUA_O.x, NGUA_O.y)
+				bo.add_frame(ten, kh)
 	hinh_ngua.sprite_frames = bo
 	var vl: ShaderMaterial = hinh_ngua.material_override
 	vl.set_shader_parameter("anh", anh)
-	vl.set_shader_parameter("khoi", load("res://nhan_vat/%s_cuoi_ngua_khoi.png" % bo_hinh))
-	hinh_ngua.play("dung_" + huong)
+	vl.set_shader_parameter("khoi", load(p.replace(".png", "_khoi.png")))
+	hinh_ngua.play("dung_" + _mat(ngua_cheo))
 
 
 func len_ngua() -> void:
@@ -318,7 +357,7 @@ func len_ngua() -> void:
 	cuoi = true
 	hinh_ngua.visible = true
 	hinh_ngua.flip_h = hinh.flip_h
-	hinh_ngua.play("dung_" + huong)
+	hinh_ngua.play("dung_" + _mat(ngua_cheo))
 	$BongChan.scale = Vector3(1.9, 1, 1.5)
 	_nho_ngua()
 
@@ -408,7 +447,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	position.x = clampf(position.x, gioi_han_min.x, gioi_han_max.x)
 	position.z = clampf(position.z, gioi_han_min.y, gioi_han_max.y)
-	position.y = 0.0
+	position.y = MatCao.cao_tai(position.x, position.z)   # đài, bục (canh/mat_cao.gd); không có thì 0
 	hinh.material_override.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 	# Vừa bị đánh thì nhấp nháy, nhưng đang ra đòn thì luôn hiện rõ
 	hinh.visible = not cuoi and (nhay <= 0.0 or trang_thai != THUONG or int(nhay * 16.0) % 2 == 0)
@@ -748,7 +787,7 @@ func _thuong(d: Vector2, delta: float) -> void:
 	# Tăng tốc, phanh và đổi hướng trong khoảng 0,1 giây
 	van = van.move_toward(van_muon, (65.0 if d != Vector2.ZERO else 45.0) * delta)
 	if d != Vector2.ZERO:
-		_quay(d)
+		_quay_di(d, co_cheo, delta)
 	var nhanh := van.length()
 	if nhanh < 0.7:
 		_dien("dung", 1.0)
@@ -762,9 +801,9 @@ func _thuong(d: Vector2, delta: float) -> void:
 func _cuoi(d: Vector2, delta: float) -> void:
 	van = van.move_toward(Vector3(d.x, 0, d.y) * toc_do_ngua, (28.0 if d != Vector2.ZERO else 22.0) * delta)
 	if d != Vector2.ZERO:
-		_quay(d)
+		_quay_di(d, ngua_cheo, delta)
 	hinh_ngua.flip_h = hinh.flip_h      # hàng "trai" là ngựa quay trái như hình người
-	var ten := ("phi_" if van.length() > 1.5 else "dung_") + huong
+	var ten := ("phi_" if van.length() > 1.5 else "dung_") + _mat(ngua_cheo)
 	if hinh_ngua.animation != ten:
 		var kh := hinh_ngua.frame
 		hinh_ngua.play(ten)
@@ -776,7 +815,7 @@ func _cuoi(d: Vector2, delta: float) -> void:
 ## Đổi animation mà giữ nhịp chân, để quay hướng hay đi sang chạy không bị khựng.
 func _dien(kieu: String, nhip: float) -> void:
 	hinh.speed_scale = nhip
-	var ten := kieu + "_" + huong
+	var ten := kieu + "_" + _mat(co_cheo)
 	if hinh.animation == ten:
 		return
 	var cu := String(hinh.animation)
@@ -1393,6 +1432,28 @@ func _quay(d: Vector2) -> void:
 		hinh.flip_h = false
 
 
+## Quay mặt khi đi lại: bấm chéo thì quay chéo, còn lại như _quay. Đi chéo thì đòn đánh tính là góc ngang, đúng phía đang nhìn.
+func _quay_di(d: Vector2, duoc: bool, delta: float) -> void:
+	var x := absf(d.x)
+	var y := absf(d.y)
+	if duoc and minf(x, y) > maxf(x, y) * (CHEO_THOI if cheo != "" else CHEO_TOI):
+		huong = "trai"
+		cheo = "cheo_len" if d.y < 0.0 else "cheo_xuong"
+		hinh.flip_h = d.x > 0.0
+		gio_thang = 0.0
+		return
+	if cheo != "":
+		gio_thang += delta
+		if gio_thang < CHEO_GIU:
+			return
+	_quay(d)
+
+
+## Tên hướng của hình đi lại đang hiện.
+func _mat(duoc: bool) -> String:
+	return cheo if duoc and cheo != "" else huong
+
+
 ## Quay mặt khi ra đòn. Nhân vật chỉ có đòn góc ngang thì luôn quay ngang về phía đánh.
 func _quay_danh(d: Vector2) -> void:
 	if not chi_ngang:
@@ -1405,6 +1466,8 @@ func _quay_danh(d: Vector2) -> void:
 
 ## Hướng đang nhìn trên mặt đất.
 func nhin() -> Vector3:
+	if cheo != "":
+		return Vector3(1.0 if hinh.flip_h else -1.0, 0.0, -1.0 if cheo == "cheo_len" else 1.0).normalized()
 	match huong:
 		"len": return Vector3.FORWARD
 		"xuong": return Vector3.BACK
