@@ -4,9 +4,18 @@ extends Node3D
 @export var nguoi: CharacterBody3D
 @export var may_quay: Camera3D
 ## Giây chờ trước khi con quái khác mọc lại.
+var moi_vao := true          # đang thả lứa quái đầu lúc vào map
 @export var hoi_sinh := 8.0
 ## Bản đồ trong thành (chợ, phố, cung điện) tắt đi: không thả quái.
 @export var co_quai := true
+## Chỗ thả quỷ nhỏ riêng của map (x, y, z); để trống thì thả như Kinh Thành.
+@export var tha_rieng: PackedVector3Array = []
+## Loài thả ở từng chỗ trong tha_rieng (khóa của quai.gd LOAI); thiếu thì là "ma".
+@export var tha_loai: PackedStringArray = []
+## Vùng mà loài có `kieng` không dám bước vào (vòng cát cháy): Vector4(x, z, bán kính x, bán kính z).
+@export var vung_kieng: Array[Vector4] = []
+## Chỗ có đồ để loài có `luc` cúi lục (xe hàng gãy).
+@export var cho_luc := Vector3.ZERO
 
 const QUAI := preload("res://chien_dau/quai.gd")
 const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
@@ -54,7 +63,11 @@ func _ready() -> void:
 	lop.add_child(bang)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	if co_quai:
+	if co_quai and not tha_rieng.is_empty():
+		for i in tha_rieng.size():
+			_tha(tha_loai[i] if i < tha_loai.size() else "ma", tha_rieng[i])
+		moi_vao = false
+	elif co_quai:
 		for q in THA:
 			_tha(q[0], q[1])
 
@@ -64,7 +77,7 @@ func _tha(loai: String, cho: Vector3) -> void:
 	q.loai = loai
 	q.tran = self
 	q.nguoi = nguoi
-	q.position = _cho_trong(cho)
+	q.position = cho if (QUAI.LOAI[loai].has("chui") or QUAI.LOAI[loai].has("gia_cay") or QUAI.LOAI[loai].has("loi")) else _cho_trong(cho)   # loài chui từ khe nứt thì nằm đúng chỗ khe
 	add_child(q)
 
 
@@ -88,12 +101,32 @@ func quai_chet(q: Node3D) -> void:
 	if bang and bang.has_method("ha_quai"):
 		bang.ha_quai(q)
 	var loai: String = q.loai
-	var cho: Vector3 = q.nha
-	no(q.position + Vector3(0, 1, -0.2), 1.3)
-	rung(0.2)
+	var cho: Vector3 = q.khe if q.so.has("chui") else q.nha
+	if q.so.has("chay_tron"):                 # cướp thua thì bỏ chạy, không tan xác
+		hien_so(q.position + Vector3(0, q.so.cao - 1.6, 0), "Chạy thôi!", Color(1.0, 0.93, 0.75), 1.3)
+	else:
+		no(q.position + Vector3(0, 1, -0.2), 1.3)
+		rung(0.2)
 	await get_tree().create_timer(hoi_sinh, false, true).timeout
 	await get_tree().physics_frame
 	_tha(loai, cho)
+
+
+func trong_vong(p: Vector3, noi := 1.0) -> bool:
+	for v in vung_kieng:
+		if Vector2((p.x - v.x) / v.z, (p.z - v.y) / v.w).length() < noi:
+			return true
+	return false
+
+
+## Đứng lấn vào vùng kiêng thì đẩy ra mép.
+func day_khoi_vong(p: Vector3) -> Vector3:
+	for v in vung_kieng:
+		var d := Vector2((p.x - v.x) / v.z, (p.z - v.y) / v.w)
+		if d.length() < 1.08 and d.length() > 0.01:
+			d = d.normalized() * 1.08
+			p = Vector3(v.x + d.x * v.z, p.y, v.y + d.y * v.w)
+	return p
 
 
 ## Quái vừa trúng đòn: HUD hiện tên và máu nó vài giây.

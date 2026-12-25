@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cdkrt2o0r4m05"
+path="res://.godot/imported/sap_rau.obj-8fff0f7f011420ce2de77a904731fe60.mesh"
+
+[deps]
+
+files=["res://.godot/imported/sap_rau.obj-8fff0f7f011420ce2de77a904731fe60.mesh"]
+
+source_file="res://canh/moc/cong_chinh/sap_rau.obj"
+dest_files=["res://.godot/imported/sap_rau.obj-8fff0f7f011420ce2de77a904731fe60.mesh", "res://.godot/imported/sap_rau.obj-8fff0f7f011420ce2de77a904731fe60.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

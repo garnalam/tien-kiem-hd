@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://guoam1phsivt"
+path="res://.godot/imported/gian_thap.obj-0a4ad3e47921b3d6d125c10a6f1dbb6a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/gian_thap.obj-0a4ad3e47921b3d6d125c10a6f1dbb6a.mesh"]
+
+source_file="res://canh/moc/cho_thao_duoc/gian_thap.obj"
+dest_files=["res://.godot/imported/gian_thap.obj-0a4ad3e47921b3d6d125c10a6f1dbb6a.mesh", "res://.godot/imported/gian_thap.obj-0a4ad3e47921b3d6d125c10a6f1dbb6a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

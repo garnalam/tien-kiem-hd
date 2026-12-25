@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c5s1hbo7hgd0i"
+path="res://.godot/imported/nha_dong.obj-ae1e58dec0c4348b7a8040aed80d6abb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/nha_dong.obj-ae1e58dec0c4348b7a8040aed80d6abb.mesh"]
+
+source_file="res://canh/thuy/cho_noi/nha_dong.obj"
+dest_files=["res://.godot/imported/nha_dong.obj-ae1e58dec0c4348b7a8040aed80d6abb.mesh", "res://.godot/imported/nha_dong.obj-ae1e58dec0c4348b7a8040aed80d6abb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

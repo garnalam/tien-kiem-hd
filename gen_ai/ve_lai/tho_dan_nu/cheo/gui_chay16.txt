@@ -1,0 +1,13 @@
+character: 2e45755b-50c8-43cf-b23d-6cb05d105d15
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long dark red hair and skirt stream back; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=480abe5d-292f-4e44-9863-0e992a503303, north-west=15795a27-77f1-473b-a860-6f411e68e119
+group: 3cd456b4-210c-4201-b37d-282ffeb3f143
+frames: 16 (reference stripped, keep_first_frame=false)
+canvas: south-west 104x104, north-west 100x100 (frames are stored at this size: the character plus room to move)
+cost: 4 generations (2/dir x 2)
+eta: ~2 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="2e45755b-50c8-43cf-b23d-6cb05d105d15")
+add more directions to this group: animate_character(character_id="2e45755b-50c8-43cf-b23d-6cb05d105d15", action_description="three-quarter front view, body and face turned diagonally toward the lower left, fast looping run cycle in place toward the lower left of the screen: big strides, knees lift high, each foot kicks back behind the body in turn so both boots are clearly seen below the clothes, arms pump back and forth with bent elbows, body bounces up and down, the long dark red hair and skirt stream back; hands empty, nothing in the hands", mode="pixminimax", frame_count=16, keep_first_frame=false, animation_group_id="3cd456b4-210c-4201-b37d-282ffeb3f143", directions=[...]) (its direction_prompts are reused)

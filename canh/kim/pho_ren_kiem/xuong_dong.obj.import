@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://delu1usn7e3yn"
+path="res://.godot/imported/xuong_dong.obj-a2cb98a660beeaf31a1a46c2da5ccfcd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/xuong_dong.obj-a2cb98a660beeaf31a1a46c2da5ccfcd.mesh"]
+
+source_file="res://canh/kim/pho_ren_kiem/xuong_dong.obj"
+dest_files=["res://.godot/imported/xuong_dong.obj-a2cb98a660beeaf31a1a46c2da5ccfcd.mesh", "res://.godot/imported/xuong_dong.obj-a2cb98a660beeaf31a1a46c2da5ccfcd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bmbb0ip26yimd"
+path="res://.godot/imported/da_reu_nho.obj-d067b460a4997408f56ab71552c8bd46.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_reu_nho.obj-d067b460a4997408f56ab71552c8bd46.mesh"]
+
+source_file="res://canh/moc/hoa_vien_cung/da_reu_nho.obj"
+dest_files=["res://.godot/imported/da_reu_nho.obj-d067b460a4997408f56ab71552c8bd46.mesh", "res://.godot/imported/da_reu_nho.obj-d067b460a4997408f56ab71552c8bd46.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

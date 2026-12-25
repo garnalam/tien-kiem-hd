@@ -1,0 +1,184 @@
+{
+  "gioi_thieu": "Theo truyện vùng Kim và bối cảnh thế giới (17/12/2026). Kim nằm ở lục giác dưới trái: Trung Châu ở đông bắc, Mộc ở bắc, Hắc Vực ở đông nam. Đủ khung 20 map của một vùng: 5 khu kinh thành, 2 trấn/trại, 6 hoang dã, 4 bí cảnh, 3 cửa ải. Vẽ map 00 trước để chốt vị trí.",
+  "sua_vung": [["Thiếu tuyết, không ra vùng Kim", "Make it clearly the snowy Kim region: snow on the ground and on roofs, blue-grey stone, dark iron, gold only on roofs, banners and lanterns, light snow falling."]],
+  "chung": "I uploaded ONE reference sheet with three labelled panels.\nA = the real art style of my game: HD-2D pixel art, crisp pixels, soft warm lighting, long soft shadows, slight blur at the far top edge. Copy this style and this camera exactly: high three-quarter top-down view, camera looking north. Ignore any UI.\nB = old low-resolution maps. Use them ONLY as layout ideas. Do not copy their colours or their flat look.\nC = my player characters. Put one of them in the scene at the same small size as the character in A (about two floor tiles tall), so the scale is clear.\n\nDraw one concept sketch of a walkable game map in the Kim region: snowy mountains, iron mines, and forges that burn all year. Kim colours: white snow, blue-grey stone, dark iron, and gold only on roofs, banners, lanterns and armour trims. Light snow falling.\n\nMAP: ",
+  "luat": "\n\nRules: tall things (walls, buildings, cliffs) along the top (north) edge; open walkable ground in the middle; clear paths leaving the map where exits are listed. Landscape 3:2. No text, letters, numbers or UI.",
+  "a_game": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/chup_trung_chau.png",
+  "kho": "D:/tien-kiem-hd/kho/ban_do/",
+  "nv": "D:/tien-kiem-hd/gen_ai/chatgpt_cay_ky_nang/ref/nhan_vat/",
+  "nhom": ["Toàn vùng", "Bạch Ngọc thành", "Trấn và trại", "Hoang dã", "Bí cảnh", "Cửa ải"],
+  "map": [
+    {
+      "id": "00_toan_vung_kim", "nhom": "Toàn vùng", "ten": "Toàn cảnh vùng Kim", "loai": "Sơ đồ vùng", "cap": "",
+      "vi_tri": "Lục giác dưới trái của thế giới",
+      "noi": "Trung Châu ở phía đông bắc, Mộc ở phía bắc, Hắc Vực ở phía đông nam",
+      "truyen": "Vẽ trước để thống nhất vị trí của 20 map: thành ở giữa, mỏ và đèo ở bắc, hồ băng và Kiếm Trủng ở tây, tường thành Hắc Biên ở đông nam.",
+      "quai": "",
+      "a": "D:/tien-kiem-hd/gen_ai/ban_do/trung_chau/vung/pa_pro.png",
+      "b": ["D:/tien-kiem-hd/docs/ban_do/the_gioi_de_xuat.png"],
+      "b_cat": [[560, 110, 1880, 1480]],
+      "nv_list": [],
+      "prompt": "I uploaded ONE reference sheet with two labelled panels.\nA = a region map I already have for my central kingdom. Copy this exact style: illustrated pixel-art region map seen from straight above, rich colours, small buildings and trees, a hexagon-shaped land with a dark frame.\nB = my world layout. Kim is the bottom-left hexagon. The central kingdom is to its upper right, the forest kingdom Mộc is above it, and the dark land Hắc Vực is to its lower right.\n\nDraw the Kim region as ONE hexagon map in the same style as A. Kim is a land of snowy mountains, iron mines and forges. Colours: white snow, blue-grey stone, dark iron, gold roofs.\nPlace these places inside the hexagon:\n- Centre: Bạch Ngọc, a white stone capital with gold roofs, a round arena in its middle and a palace on its north side.\n- North: a small miners' village by a cliff with a mine entrance; a winding mountain road climbs to the top edge, where the first green trees of the forest kingdom show.\n- East edge (upper right side): a white gate tower on the road to the central kingdom.\n- West: a big frozen lake with an ice cave in its cliff; beyond it an old battlefield full of swords stuck in the snow; at the far west the highest mountain, with rock islands floating above it, glowing faint gold.\n- South-west: a tall snowy ridge with dark pine forest and a tiny watchtower on the peak.\n- South: a wide empty white snow plain; a narrow icy gorge between cliffs.\n- South-east edge (lower right side): a long black stone fortress wall with a row of torches and a spear training tower and army tents behind it; beyond the edge, dark purple dead land.\nRoads connect all of them to the capital. No text, letters, numbers or labels. Square image."
+    },
+    {
+      "id": "01_dai_tuyen_nguoi", "nhom": "Bạch Ngọc thành", "ten": "Bạch Ngọc thành: Đài Tuyển Người", "loai": "Kinh thành", "cap": "1–5",
+      "vi_tri": "Giữa thành", "noi": "Kim Điện (bắc), Phố Rèn Kiếm (tây), Chợ Tuyết (đông), cổng nam ra Đồng Tuyết Trắng",
+      "truyen": "Nơi bốn nhân vật Kim cùng có mặt trong ngày tuyển người. Thắng liền ba trận thì được đội mão vàng, mặc giáp trắng ngay trên đài. Kẻ cầm lưỡi hái đánh vào đây, Thiết Hoành chết ở bậc thềm đài.",
+      "quai": "Sự kiện mở đầu: toán Hắc Vực, kẻ cầm lưỡi hái",
+      "b": ["xxlyz1/008.png", "xxlyz1/009.png"], "nv_list": ["kiem_nam", "kiem_nu", "thuong_nam", "thuong_nu"],
+      "prompt": "The Recruitment Arena in the centre of Bạch Ngọc, the white-stone capital. In the middle, a wide raised square fighting stage of white stone with gold edges, short stairways on all four sides, fire braziers at its corners and a tall gold-and-white banner pole. Wooden spectator stands on the left and right, half covered in snow. Along the north edge, a white wall with a gold-roofed gate leading to the palace. Exits: west road to the forge street, east road to the market, south city gate to the snow plain. Mood: festival morning, coloured flags, cold and bright."
+    },
+    {
+      "id": "02_kim_dien", "nhom": "Bạch Ngọc thành", "ten": "Bạch Ngọc thành: Kim Điện", "loai": "Kinh thành", "cap": "1–15",
+      "vi_tri": "Bắc thành", "noi": "Đài Tuyển Người (nam)",
+      "truyen": "Cung điện của vùng, nơi hai đoàn trưởng Cố Thanh Loan và Thiết Hoành gặp nhau bàn việc chung. Sau khi Thiết Hoành chết, ghế đoàn trưởng Thiên Cương Môn bỏ trống.",
+      "quai": "Không có quái. Nhận nhiệm vụ chính",
+      "b": ["xxlyz1/005.png", "xxlyz1/006.png"], "nv_list": ["kiem_nu", "thuong_nam"],
+      "prompt": "The Kim Palace, where the two sect leaders of the region meet. A white stone palace with gold roof tiles on a high terrace along the north edge, a long wide staircase down the middle, two rows of tall iron pillars shaped like upright swords, snow-covered stone lions, gold lanterns. Quiet and solemn, almost empty. Exit: south stairs back to the arena."
+    },
+    {
+      "id": "03_pho_ren_kiem", "nhom": "Bạch Ngọc thành", "ten": "Bạch Ngọc thành: Phố Rèn Kiếm", "loai": "Kinh thành", "cap": "1–15",
+      "vi_tri": "Tây thành", "noi": "Đài Tuyển Người (đông), Võ Đường Kiếm Tông (bắc), cổng tây ra Băng Hồ",
+      "truyen": "Lò rèn cháy quanh năm, nuôi cả vùng. Thợ rèn, tiệm vũ khí, nâng cấp trang bị.",
+      "quai": "Không có quái. Tiệm rèn, nâng cấp",
+      "b": ["xxlyz1/099.png", "xxlyz1/003.png"], "nv_list": ["kiem_nam"],
+      "prompt": "A narrow snowy street of blacksmith workshops. Open forges glowing orange, anvils, steaming water barrels, racks of swords and spears, piles of iron ore and coal sacks, chimneys with smoke along the north side. Around each forge the snow has melted into wet dark stone, so warm orange light glows against the cold blue snow. Exits: east to the arena, a gate on the north side to the sword school, west city gate to the frozen lake."
+    },
+    {
+      "id": "04_cho_tuyet", "nhom": "Bạch Ngọc thành", "ten": "Bạch Ngọc thành: Chợ Tuyết", "loai": "Kinh thành", "cap": "1–15",
+      "vi_tri": "Đông thành", "noi": "Đài Tuyển Người (tây), cổng bắc ra Làng Thợ Mỏ Bạc, cổng đông ra Ải Bạch Môn",
+      "truyen": "Chợ của vùng: da thú, đồ sắt, thịt khô, trà nóng. Nơi người chơi mua bán.",
+      "quai": "Không có quái. Cửa hàng, sạp người chơi",
+      "b": ["xxlyz1/002.png"], "nv_list": ["kiem_nu"],
+      "prompt": "A market square in the snow. Stalls with thick felt roofs selling furs, iron tools, dried meat, hot tea and steaming food; small braziers between the stalls; a sled cart with a horse. Along the north side, two-storey shop houses with gold signboards (no letters on them). Exits: west to the arena, north gate to the miners' village, east city gate to the White Gate pass."
+    },
+    {
+      "id": "05_vo_duong_kiem_tong", "nhom": "Bạch Ngọc thành", "ten": "Võ Đường Kiếm Tông (Vạn Kiếm Tông)", "loai": "Kinh thành, nhà phái Kiếm", "cap": "5–10",
+      "vi_tri": "Tây bắc thành", "noi": "Phố Rèn Kiếm (nam)",
+      "truyen": "Phái kiếm lớn nhất, dạy một thầy một trò, \"đánh cho đẹp thì mới đánh đúng\". Thẩm Dạ bị gọi là đồ học trộm của người chết; một đệ tử tới đòi đấu vì anh dùng chiêu của thầy người ấy.",
+      "quai": "Đấu tập, thử thách của phái",
+      "b": ["xxlyz1/001.png", "xxlyz1/010.png"], "nv_list": ["kiem_nam", "kiem_nu"],
+      "prompt": "The training hall of the biggest sword sect. A large swept stone courtyard; a white hall with a gold roof along the north edge; a huge stone statue of an upright sword in the middle; racks of practice swords; wooden training dummies; neat rows of square practice tiles where students stand one by one, each facing a teacher. Elegant, proud, very clean, with the snow pushed to the edges. Exit: south gate to the forge street."
+    },
+    {
+      "id": "06_lang_tho_mo_bac", "nhom": "Trấn và trại", "ten": "Làng Thợ Mỏ Bạc", "loai": "Trấn/làng", "cap": "5–10",
+      "vi_tri": "Bắc", "noi": "Chợ Tuyết (nam), Mỏ Sắt Sâu (cửa mỏ), Đèo Tuyết (đông bắc)",
+      "truyen": "Mỏ nuôi cả vùng. Than cho lò rèn lấy từ rừng Mộc, nên Kim và Mộc ghét nhau.",
+      "quai": "Nhiệm vụ làng; quỷ nhỏ chui lên từ mỏ",
+      "b": ["xxlyz1/041.png", "xxlyz1/051.png"], "nv_list": ["thuong_nam"],
+      "prompt": "A small mining village in a snowy valley. Wooden houses with heavy snow on their roofs; a mine entrance with wooden beams cut into the cliff on the north side, with minecart rails coming out of it; ore carts, lanterns, a well, stacks of firewood. A poor but warm workers' village. Exits: south road to the capital market, the mine entrance (north) to the deep iron mine, an east mountain road to the snow pass."
+    },
+    {
+      "id": "07_doanh_trai_thien_cuong", "nhom": "Trấn và trại", "ten": "Doanh Trại Thiên Cương Môn", "loai": "Trại lính, nhà phái Thương", "cap": "5–10",
+      "vi_tri": "Đông nam, sau Thành Lũy", "noi": "Thành Lũy Hắc Biên (bậc lên tường), Tháp Thiết Vệ (đông), Đồng Tuyết Trắng (bắc)",
+      "truyen": "Phái thương ăn chung nồi, dạy cả hàng cùng đâm một nhịp, \"Đứng yên. Giữ hàng\". Lính chửi Vạn Kiếm Tông sau cái chết của Thiết Hoành. Hàn Liệt và Bạch Nhạn chung một hàng.",
+      "quai": "Đấu tập; nhiệm vụ của phái",
+      "b": ["thien-tinh-su/065.png"], "nv_list": ["thuong_nam", "thuong_nu"],
+      "prompt": "The army camp of the spear sect, right behind a huge black border wall. Along the top edge, the inner face of the dark stone wall with wide stairs going up onto it. Below: rows of canvas tents and log barracks, a big cooking pot over a fire where soldiers eat together, spear racks with red tassels, a drill yard with lines drawn in the snow. Practical, rough and crowded. Exits: stairs up to the wall top, east road to the iron training tower, north road back to the snow plain."
+    },
+    {
+      "id": "08_tuyet_linh", "nhom": "Hoang dã", "ten": "Tuyết Lĩnh", "loai": "Hoang dã", "cap": "5–12",
+      "vi_tri": "Tây nam", "noi": "Đồng Tuyết Trắng (dưới), Hẻm Băng Lăng (lối xuống bên phải)",
+      "truyen": "Trạm gác cao nhất vùng nằm trên đỉnh. Bạch Nhạn ở đó ba mùa đông một mình, học võ từ con hạc và chim ưng, đánh đuổi bầy sói. Từ đỉnh cô thấy Hắc Vực đi vòng qua Hẻm Băng Lăng.",
+      "quai": "Sói tuyết, chim ưng, quỷ nhỏ",
+      "b": ["xxlyz1/052.png", "xxlyz1/054.png"], "nv_list": ["thuong_nu"],
+      "prompt": "Snow Ridge: a steep snowy mountain with dark pine forest. A winding path climbs from the bottom to a tiny lonely watchtower of logs and stone on the highest cliff at the top, with a signal horn and a bonfire spot. Cliffs and drop-offs, wolf tracks in the snow, a white crane standing on a rock. Exits: the bottom path to the snow plain, a narrow side path on the right going down into an icy gorge."
+    },
+    {
+      "id": "09_bang_ho", "nhom": "Hoang dã", "ten": "Băng Hồ", "loai": "Hoang dã, trận lớn của Kiếm nữ", "cap": "8–15",
+      "vi_tri": "Tây", "noi": "Phố Rèn Kiếm (cổng tây), Băng Tinh Động (hang ở vách bắc), Chiến Trường Cổ (tây)",
+      "truyen": "Yến Sương tập kiếm trên lớp băng mỏng từ năm sáu tuổi. Trận lớn: con gấu tuyết khổng lồ bị quỷ nhập dẫn cả bầy băng qua hồ; cô nhử nó ra chỗ băng mỏng nhất, băng vỡ, đánh nhát cuối trên mảnh băng trôi.",
+      "quai": "Gấu tuyết, sói; trùm gấu tuyết bị quỷ nhập",
+      "b": ["xxlyz1/049.png", "xxlyz1/056.png"], "nv_list": ["kiem_nu"],
+      "prompt": "Frozen Lake: a big frozen lake covering most of the map. The ice has different thickness: thick white ice near the shore; thin, glassy, blue-black ice in the middle with cracks; a few broken holes showing dark water and floating ice plates. Snowy shore with reeds and pine trees around it, and a small wooden practice platform on the shore. Exits: east path to the city's west gate, a cave in the north cliff, west path to an old battlefield."
+    },
+    {
+      "id": "10_hem_bang_lang", "nhom": "Hoang dã", "ten": "Hẻm Băng Lăng", "loai": "Hoang dã, trận lớn của Thương nữ", "cap": "10–15",
+      "vi_tri": "Nam, giữa Tuyết Lĩnh và Thành Lũy", "noi": "Tuyết Lĩnh (trên), cổng sau Thành Lũy Hắc Biên (dưới)",
+      "truyen": "Hắc Vực đi vòng qua hẻm để đánh vào lưng Thành Lũy. Bạch Nhạn chặn cả toán trong hẻm hẹp, lần đầu thổi tù và gọi người.",
+      "quai": "Toán quân Hắc Vực, yêu thú",
+      "b": ["thien-tinh-su/062.png", "xxlyz1/050.png"], "nv_list": ["thuong_nu"],
+      "prompt": "Icicle Gorge: a narrow gorge between two tall ice cliffs hung with huge icicles. One winding path runs through the middle, so narrow that a few people could block it; fallen icicles and rocks give cover. Blue shadows, a thin strip of pale sky. Exits: the top end climbs to the snow ridge, the bottom end leads to the back gate of the border fortress."
+    },
+    {
+      "id": "11_dong_tuyet_trang", "nhom": "Hoang dã", "ten": "Đồng Tuyết Trắng", "loai": "Hoang dã", "cap": "3–8",
+      "vi_tri": "Nam thành", "noi": "Cổng nam Bạch Ngọc (bắc), Tuyết Lĩnh (tây), Doanh Trại Thiên Cương (nam)",
+      "truyen": "Bạch Nhạn nhìn từ đỉnh núi thấy nhiều nhóm người đi trong tuyết mà không đốt lửa: toán Hắc Vực trà trộn về dự ngày tuyển người.",
+      "quai": "Sói tuyết, thỏ tuyết, quỷ nhỏ từ khe nứt",
+      "b": ["thien-tinh-su/058.png", "xxlyz1/048.png"], "nv_list": ["thuong_nu"],
+      "prompt": "White Snow Plain: a wide open snowfield with low rolling hills, a few bare birch trees, half-buried stones and an old road marked by wooden posts. A line of footprints of a group of people crossing the plain, with no campfire anywhere. Very empty and quiet, wind blowing loose snow. Exits: the capital's south gate at the top, west road to the snow ridge, south road to the army camp."
+    },
+    {
+      "id": "12_chien_truong_co", "nhom": "Hoang dã", "ten": "Chiến Trường Cổ", "loai": "Hoang dã (cày cấp lại ở 30–45)", "cap": "10–15, 30–45",
+      "vi_tri": "Tây", "noi": "Băng Hồ (đông), Kiếm Trủng: Chân Núi (tây)",
+      "truyen": "Một trận lớn với quỷ ngày xưa. Mỗi thanh kiếm là một ngôi mộ, không ai dám nhổ. Đất nứt cho quỷ nhỏ lọt lên khi lá chắn Kim yếu đi.",
+      "quai": "Quỷ nhỏ, xương quỷ sống dậy",
+      "b": ["thien-tinh-su/060.png", "xxlyz1/059.png"], "nv_list": ["kiem_nam"],
+      "prompt": "Ancient Battlefield: a snowy field where a great war against demons happened long ago. Hundreds of old swords stuck in the ground like grave markers, rusty and leaning, some broken; giant old demon bones half buried in the snow; a long crack in the ground glowing faint purple where small demons crawl out. Grey sky, cold and sad. Exits: east to the frozen lake, west up a stone stairway toward the sword tomb mountain."
+    },
+    {
+      "id": "13_kiem_trung_chan_nui", "nhom": "Hoang dã", "ten": "Kiếm Trủng: Chân Núi", "loai": "Hoang dã", "cap": "10–15",
+      "vi_tri": "Tây xa", "noi": "Chiến Trường Cổ (đông), Kiếm Trủng: Đỉnh (bậc đá lên trên)",
+      "truyen": "Nhà người trông coi Kiếm Trủng, cha của Thẩm Dạ. Ban đêm bóng kiếm vàng hiện ra đánh nhau tới sáng; Thẩm Dạ tự học từ những cái bóng ấy suốt mười hai năm.",
+      "quai": "Bóng kiếm vàng hóa điên (sau khi máu quỷ ngấm vào đá)",
+      "b": ["thien-tinh-su/053.png", "xxlyz1/007.png"], "nv_list": ["kiem_nam"],
+      "prompt": "Foot of the Sword Tomb: the bottom of a high mountain, where rock islands start to float in the air above. A small stone hut of the tomb keeper with a lantern and a snow broom; stone stairs and old rope bridges lead up to the first low floating rocks; swords stuck in every rock. It is night: faint transparent golden ghost swordsmen duel each other between the rocks. Exits: east road to the old battlefield, the stairs at the top lead up to the summit islands."
+    },
+    {
+      "id": "14_kiem_trung_dinh", "nhom": "Bí cảnh", "ten": "Kiếm Trủng: Đảo Đá Cao Nhất", "loai": "Bí cảnh (trùm), trụ trấn Kim, trận lớn của Kiếm nam", "cap": "13–15",
+      "vi_tri": "Tây xa, trên mây", "noi": "Kiếm Trủng: Chân Núi (bậc xuống)",
+      "truyen": "Trụ trấn của lá chắn Kim. Cố Thanh Loan ngồi giữa truyền công lực, Thẩm Dạ che cho bà, thắng từng người thầy cũ, rồi thắng cái bóng trên đảo cao nhất bằng một nhát kiếm mới. Máu quỷ đổ xuống làm bẩn trụ.",
+      "quai": "Bóng kiếm hóa điên; trùm: cái bóng trên đảo cao nhất",
+      "b": ["thien-tinh-su/055.png", "thien-tinh-su/054.png"], "nv_list": ["kiem_nam"],
+      "prompt": "Sword Tomb summit: floating rock islands above a sea of clouds at night, linked by narrow stone bridges. Thousands of swords stuck in the rocks. On the largest island in the centre stands the guardian altar: an ancient stone ring surrounded by giant upright swords, glowing soft gold. Dark red demon blood stains spread over the stones and seep into the altar, turning part of the gold glow a dirty red-black. Transparent golden ghost swordsmen stand on the other islands. In front of the altar, a wide flat round space for a boss fight. Exit: stairs at the bottom back down the mountain."
+    },
+    {
+      "id": "15_thap_thiet_ve", "nhom": "Bí cảnh", "ten": "Tháp Thiết Vệ", "loai": "Bí cảnh (tháp nhiều tầng)", "cap": "5–15",
+      "vi_tri": "Đông nam, cạnh Doanh Trại", "noi": "Doanh Trại Thiên Cương (cửa dưới)",
+      "truyen": "Nơi Thiên Cương Môn tập trận. Bạch Nhạn thấy chỗ hở liền nhảy lên một mình, hàng hở ra và một đồng đội bị thương nặng.",
+      "quai": "Hình nhân tập trận, thử thách giữ hàng theo tầng",
+      "b": ["xxlyz1/073.png"], "nv_list": ["thuong_nu", "thuong_nam"],
+      "prompt": "Iron Guard Tower: one floor inside a big training tower of the spear sect. Dark iron and stone walls, a large square wooden drill floor, rows of straw dummies, spear racks with red tassels, a raised platform for the instructor, narrow windows letting in cold snow light, and stairs going up at the top edge. Hard and disciplined mood. Exits: a door at the bottom back to the camp, the stairs at the top to the next floor."
+    },
+    {
+      "id": "16_mo_sat_sau", "nhom": "Bí cảnh", "ten": "Mỏ Sắt Sâu", "loai": "Bí cảnh (cày cấp lại ở 30–45)", "cap": "8–12, 30–45",
+      "vi_tri": "Bắc, dưới Làng Thợ Mỏ", "noi": "Làng Thợ Mỏ Bạc (đường hầm dưới)",
+      "truyen": "Lá chắn yếu thì đất nứt cho quỷ nhỏ lọt lên. Ở Kim, khe nứt mở ngay trong lòng mỏ.",
+      "quai": "Quỷ nhỏ, Hầu Yêu; trùm ở khe nứt",
+      "b": ["xxlyz1/074.png", "xxlyz1/039.png"], "nv_list": ["thuong_nam"],
+      "prompt": "Deep Iron Mine: underground mine tunnels with wooden support beams, minecart rails, veins of iron ore glowing faintly, lanterns and abandoned tools. In the deepest part at the top of the map, the rock floor has split open into a glowing purple crack, and small demons crawl out of it. Dark, with warm lantern light against cold rock. Exit: the tunnel at the bottom back to the village."
+    },
+    {
+      "id": "17_bang_tinh_dong", "nhom": "Bí cảnh", "ten": "Băng Tinh Động", "loai": "Bí cảnh (cày cấp lại ở 30–45)", "cap": "12–15, 30–45",
+      "vi_tri": "Tây, trong vách Băng Hồ", "noi": "Băng Hồ (cửa hang dưới)",
+      "truyen": "Hang của bầy gấu tuyết. Con gấu khổng lồ bị quỷ nhập từ đây dẫn cả bầy đi về Kiếm Trủng.",
+      "quai": "Gấu tuyết, dơi băng; trùm gấu mẹ",
+      "b": ["thien-tinh-su/044.png"], "nv_list": ["kiem_nu"],
+      "prompt": "Ice Crystal Cave: a cave of blue ice inside the cliff of the frozen lake. Huge blue ice crystals, frozen waterfalls, a slippery ice floor, animal bones; at the top of the map, the lair of a giant snow bear: a big nest of fur and bones. Cold blue light shines from the ice. Exit: the opening at the bottom back to the frozen lake."
+    },
+    {
+      "id": "18_thanh_luy_hac_bien", "nhom": "Cửa ải", "ten": "Thành Lũy Hắc Biên", "loai": "Cửa ải sang Hắc Vực, trận lớn của Thương nam", "cap": "10–15",
+      "vi_tri": "Đông nam, sát Hắc Vực", "noi": "Doanh Trại Thiên Cương (bậc xuống), Hẻm Băng Lăng (cổng sau), Hắc Vực: Cầu Vong Hồn (cổng lớn)",
+      "truyen": "Thiên Cương Môn đứng trên tường, đời nào cũng có người ngã xuống. Hàn Liệt giữ hàng ba mươi người tới sáng, bóng thương mọc ba hàng đúng chỗ đồng đội đứng. Đêm có giặc, đuốc trên tường nối nhau như con rồng vàng nằm trên núi.",
+      "quai": "Yêu thú leo tường, toán Hắc Vực; thủ thành theo đợt",
+      "b": ["xxlyz1/007.png", "xxlyz1/076.png"], "nv_list": ["thuong_nam"],
+      "prompt": "Black Border Fortress: we stand on top of a huge dark stone defensive wall that crosses the whole map from left to right. The walkway on top is wide, with battlements, a long row of torches, spear racks, braziers, a war drum and a signal tower. Beyond the wall at the top edge lies the dark southern wasteland: dead purple-grey land and mist. At night the torches along the wall look like a long golden dragon. Exits: stairs at the bottom down to the camp, a small back gate on the right to the icy gorge, the great gate at the top toward the dark land."
+    },
+    {
+      "id": "19_ai_bach_mon", "nhom": "Cửa ải", "ten": "Ải Bạch Môn", "loai": "Cửa ải sang Trung Châu", "cap": "13–15",
+      "vi_tri": "Đông", "noi": "Chợ Tuyết (tây), Trung Châu: Ải Kim (đông)",
+      "truyen": "Sau trận lớn, bốn người ngồi chung cỗ xe ngựa lên vương đô, không ai nói với ai. Gặp cướp ở Ải Bạch Môn thì cả bốn cùng nhảy xuống.",
+      "quai": "Cướp đường; sự kiện xe ngựa",
+      "b": ["xxlyz1/005.png"], "nv_list": ["kiem_nam", "kiem_nu", "thuong_nam", "thuong_nu"],
+      "prompt": "White Gate Pass: a mountain pass with a big white stone gate tower and a gold roof built across the road, guard posts, a toll booth, and a horse carriage stopped on the road; snowy cliffs on both sides. On the far (east) side of the gate the snow gets thinner and grey rocks show, toward the central kingdom. Exits: west road back to the capital market; the gate itself leads east to the central kingdom."
+    },
+    {
+      "id": "20_deo_tuyet", "nhom": "Cửa ải", "ten": "Đèo Tuyết", "loai": "Cửa ải sang Mộc", "cap": "10–15",
+      "vi_tri": "Bắc", "noi": "Làng Thợ Mỏ Bạc (nam), Mộc: Đèo Nam Lâm (bắc)",
+      "truyen": "Đường sang rừng Mộc. Kim cần than từ rừng của Mộc, nên ở đèo hay có chuyện.",
+      "quai": "Sói tuyết, người đốn củi lậu",
+      "b": ["xxlyz1/053.png", "xxlyz1/057.png"], "nv_list": ["kiem_nam"],
+      "prompt": "Snow Pass: a high mountain pass to the forest kingdom. A winding road between snowy peaks, a small stone shrine with offerings, a wooden bridge over a frozen stream, and warning poles standing in deep snow. At the top edge, beyond the pass, the first green trees of the forest appear. Exits: the south road back to the miners' village, the north road over the pass to the forest kingdom."
+    }
+  ]
+}

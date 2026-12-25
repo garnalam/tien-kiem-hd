@@ -334,7 +334,7 @@ func _bung() -> void:
 		var tan: bool = q.mau * 0.5 <= q.so.mau * TAN_BUI
 		if not q.trung_don(q.mau if tan else q.mau * 0.5, Vector3.ZERO, true):
 			continue
-		if q.mau <= 0.0:
+		if q.mau <= 0.0 and not q.so.has("anh"):      # loài mới chưa có hình tan thành bụi riêng: gục theo cách của nó
 			q.hinh.visible = false
 			q.thanh.visible = false
 			q.thanh_mau.visible = false

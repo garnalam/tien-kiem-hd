@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bsgbbyswaj4wc"
+path="res://.godot/imported/kd_dong.obj-f0ec34b37b3ef0b6ffcb1170cd14dbbb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/kd_dong.obj-f0ec34b37b3ef0b6ffcb1170cd14dbbb.mesh"]
+
+source_file="res://canh/thuy/dai_tuyen_thuy/kd_dong.obj"
+dest_files=["res://.godot/imported/kd_dong.obj-f0ec34b37b3ef0b6ffcb1170cd14dbbb.mesh", "res://.godot/imported/kd_dong.obj-f0ec34b37b3ef0b6ffcb1170cd14dbbb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

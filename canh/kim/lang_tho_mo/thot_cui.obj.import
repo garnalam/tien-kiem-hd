@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c0talx32xsm0g"
+path="res://.godot/imported/thot_cui.obj-50fbbb24e5dc33128c05f7e93dc0ceba.mesh"
+
+[deps]
+
+files=["res://.godot/imported/thot_cui.obj-50fbbb24e5dc33128c05f7e93dc0ceba.mesh"]
+
+source_file="res://canh/kim/lang_tho_mo/thot_cui.obj"
+dest_files=["res://.godot/imported/thot_cui.obj-50fbbb24e5dc33128c05f7e93dc0ceba.mesh", "res://.godot/imported/thot_cui.obj-50fbbb24e5dc33128c05f7e93dc0ceba.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

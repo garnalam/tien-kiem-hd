@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://db80yug0fk8x4"
+path="res://.godot/imported/do_chay.obj-5d253c16309f0da057effecfeefa348e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/do_chay.obj-5d253c16309f0da057effecfeefa348e.mesh"]
+
+source_file="res://canh/thuy/pho_kenh/do_chay.obj"
+dest_files=["res://.godot/imported/do_chay.obj-5d253c16309f0da057effecfeefa348e.mesh", "res://.godot/imported/do_chay.obj-5d253c16309f0da057effecfeefa348e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

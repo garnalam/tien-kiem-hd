@@ -1,0 +1,13 @@
+character: 6b02c5ba-d898-4f58-9e5d-f32285f38b38
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, smooth looping walk cycle in place toward the lower left of the screen, relaxed confident steps, legs and boots clearly step in turn below the clothes, arms swinging lightly, the long dark hair and green robe sway softly; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=6d00f875-699b-4b9d-9bde-bbca4c0bc9f1, north-west=565bc3e4-f666-4758-b504-6a9a6b50af12
+group: 6a3be675-22bf-4884-82d1-97a70b1974c8
+frames: 16 (reference stripped, keep_first_frame=false)
+canvas: south-west 112x112, north-west 112x112 (frames are stored at this size: the character plus room to move)
+cost: 4 generations (2/dir x 2)
+eta: ~2 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="6b02c5ba-d898-4f58-9e5d-f32285f38b38")
+add more directions to this group: animate_character(character_id="6b02c5ba-d898-4f58-9e5d-f32285f38b38", action_description="three-quarter front view, body and face turned diagonally toward the lower left, smooth looping walk cycle in place toward the lower left of the screen, relaxed confident steps, legs and boots clearly step in turn below the clothes, arms swinging lightly, the long dark hair and green robe sway softly; hands empty, nothing in the hands", mode="pixminimax", frame_count=16, keep_first_frame=false, animation_group_id="6a3be675-22bf-4884-82d1-97a70b1974c8", directions=[...]) (its direction_prompts are reused)

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://deq7tk31n2rrw"
+path="res://.godot/imported/vo_chong.obj-1b4f0129c7c6461f2797f3cc2cd75156.mesh"
+
+[deps]
+
+files=["res://.godot/imported/vo_chong.obj-1b4f0129c7c6461f2797f3cc2cd75156.mesh"]
+
+source_file="res://canh/hoa/dau_truong/vo_chong.obj"
+dest_files=["res://.godot/imported/vo_chong.obj-1b4f0129c7c6461f2797f3cc2cd75156.mesh", "res://.godot/imported/vo_chong.obj-1b4f0129c7c6461f2797f3cc2cd75156.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

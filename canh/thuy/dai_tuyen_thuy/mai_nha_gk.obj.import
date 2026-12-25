@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bsba672nrktfo"
+path="res://.godot/imported/mai_nha_gk.obj-d02c295f6f17e42edb2226d375343954.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mai_nha_gk.obj-d02c295f6f17e42edb2226d375343954.mesh"]
+
+source_file="res://canh/thuy/dai_tuyen_thuy/mai_nha_gk.obj"
+dest_files=["res://.godot/imported/mai_nha_gk.obj-d02c295f6f17e42edb2226d375343954.mesh", "res://.godot/imported/mai_nha_gk.obj-d02c295f6f17e42edb2226d375343954.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
