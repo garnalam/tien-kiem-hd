@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://urka32jh0f4f"
+path="res://.godot/imported/khanh_1.obj-c48d2861002c025e720345edba59faed.mesh"
+
+[deps]
+
+files=["res://.godot/imported/khanh_1.obj-c48d2861002c025e720345edba59faed.mesh"]
+
+source_file="res://canh/tho/hoang_tho_cung/khanh_1.obj"
+dest_files=["res://.godot/imported/khanh_1.obj-c48d2861002c025e720345edba59faed.mesh", "res://.godot/imported/khanh_1.obj-c48d2861002c025e720345edba59faed.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
