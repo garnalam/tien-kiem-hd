@@ -15,6 +15,7 @@ uniform float bong = 0.0;  // 1 = thành bóng mờ một màu
 uniform vec4 cat = vec4(0.0);   // mặt cắt: chỉ hiện chỗ dot(vị trí, xyz) >= w (sóng chui dần ra từ vũ khí); xyz = 0: không cắt
 uniform vec4 cat2 = vec4(0.0);
 uniform vec2 rang = vec2(0.0);  // mép cắt so le theo hàng / theo cột điểm ảnh, không thẳng băng
+uniform float nen = 0.0;         // hình đất của chiêu đàn: nằm cao hơn mặt đất bấy nhiêu (m)
 uniform float lui = 1.0;        // >1: đẩy độ sâu ra xa máy quay, hình trên màn giữ nguyên
 uniform float san = 0.06;       // mặt đất của hình này cao bao nhiêu (m): nhiều hình nằm chồng trên đất thì hình trên cao hơn một chút
 
@@ -88,8 +89,8 @@ void fragment() {
 	vec3 v = VERTEX * lui;
 	float y = (INV_VIEW_MATRIX * vec4(v, 1.0)).y;
 	float cao = CAMERA_POSITION_WORLD.y;
-	if (y < san) {
-		v *= (cao - san) / (cao - y);
+	if (y < max(san, nen)) {
+		v *= (cao - max(san, nen)) / (cao - y);
 	}
 	vec4 p = PROJECTION_MATRIX * vec4(v, 1.0);
 	DEPTH = p.z / p.w;

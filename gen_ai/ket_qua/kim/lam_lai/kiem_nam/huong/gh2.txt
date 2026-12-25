@@ -1,0 +1,4 @@
+kim_kiem_nam 2 east nhịp 165 trúng [0.43, 1.1, 1.84, 2.75, 3.67]
+kim_kiem_nam 2 south nhịp 165 trúng [0.43, 1.1, 1.84, 2.75, 3.67]
+kim_kiem_nam 2 north nhịp 165 trúng [0.43, 1.1, 1.84, 2.75, 3.67]
+2 hình 822 tấm [3965, 4068, 4006, 274]

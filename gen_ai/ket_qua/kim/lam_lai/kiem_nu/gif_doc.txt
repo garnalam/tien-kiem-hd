@@ -1,0 +1,5 @@
+1 127 khung 3.81 giây
+3 116 khung 3.51 giây
+4 131 khung 3.95 giây
+2 142 khung 4.27 giây
+5 155 khung 4.68 giây

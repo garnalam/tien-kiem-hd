@@ -17,6 +17,7 @@ func _physics_process(_d: float) -> bool:
 		if nv.bo_hinh != BO_NV: nv._nap_hinh(BO_NV)
 	if t == 6 and current_scene.name == "QuangTruong":
 		for k in 5: nv.tran._tha(["coc", "ma", "khi"][k % 3], nv.position + [Vector3(-3.5, 0, 0), Vector3(-5, 0, 1.2), Vector3(4, 0, 0.8), Vector3(0.5, 0, 4), Vector3(5.5, 0, -1)][k])
+	if t == 150 and OS.get_environment("CHUP") != "": root.get_texture().get_image().save_png(OS.get_environment("CHUP"))      # chụp cửa sổ một lần để kiểm
 	nv.noi_luc = nv.noi_luc_toi_da
 	if nv.hoi_kn.has(nv.bo_hinh):
 		for k in 5: nv.hoi_kn[nv.bo_hinh][k] = minf(nv.hoi_kn[nv.bo_hinh][k], 1.0)

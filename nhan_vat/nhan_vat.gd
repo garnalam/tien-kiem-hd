@@ -124,6 +124,7 @@ var buff: Node3D            # rìu nam đang có Thiên Địa Quy Nhất (chien
 var he_toc := 1.0           # đi, chạy nhanh gấp mấy
 var he_danh := 1.0          # ra đòn thường nhanh gấp mấy
 var bac := false            # đang dùng bộ hình tóc bạc (<tấm>_bac.png)
+var ho_the: Node3D          # chiêu đang che chắn (khiên Long Quy của đàn nam): đỡ bớt đòn, không bị đánh khựng
 var chieu_nay: Node3D       # chiêu 1-5 đang ra (chien_dau/chieu_<nv>.gd)
 var cao_kn := 0.0           # độ cao hình của chiêu 1-5 lúc đứng đất
 var ten_dang := "combo"     # tấm hình đòn đang gắn trên hinh_danh
@@ -324,6 +325,8 @@ func _nap_ky_nang() -> void:
 	for i in 5:
 		for duoi in ["", "_khoi"]:
 			_giu_anh.append(load("res://chien_dau/%s_kn%d%s.png" % [bo_hinh, i + 1, duoi]))
+	for duoi in ["", "_khoi"]:          # giữ cả tấm đòn thường: ra chiêu xong khỏi đọc lại từ đĩa
+		_giu_anh.append(load("res://chien_dau/%s%s.png" % [ten_combo, duoi]))
 	for ten: String in KN.BO[bo_hinh].ra.TAM:
 		_giu_anh.append(load("res://chien_dau/%s.png" % ten))
 
@@ -1398,6 +1401,9 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 	var vung: bool = is_instance_valid(buff) and buff.has_method("do_bot")      # Kim Ngưu Giáp: giảm sát thương, không bị đẩy lùi, không bị ngắt đòn
 	if vung:
 		luong = buff.do_bot(luong)
+	var co_khien := is_instance_valid(ho_the)
+	if co_khien:
+		luong = ho_the.khien_do(luong, ai)
 	mau = maxf(mau - luong, 0.0)
 	if mau <= 0.0 and is_instance_valid(ho_menh) and ho_menh.do_chet():
 		tran.hien_so(position, str(roundi(luong)), Color(1.0, 0.35, 0.3), 1.0)
@@ -1405,11 +1411,11 @@ func trung_don(luong: float, luc: Vector3, ai: Node3D = null) -> bool:
 		return true
 	if cuoi:
 		xuong_ngua()
-	var giu_chieu := (trang_thai == KY_NANG or vung) and mau > 0.0      # đang ra chiêu 1-5: mất máu nhưng không bị ngắt
+	var giu_chieu := (trang_thai == KY_NANG or vung or co_khien) and mau > 0.0      # đang ra chiêu 1-5: mất máu nhưng không bị ngắt
 	if not giu_chieu:
 		day = luc
 	bat_tu = 0.8
-	nhay = 0.8
+	nhay = 0.0 if co_khien else 0.8
 	tran.hien_so(position, str(roundi(luong)), Color(1.0, 0.35, 0.3), 1.0)
 	tran.rung(0.2)
 	if not giu_chieu:
