@@ -30,6 +30,36 @@
         "C:/Users/itadori-tran/Documents/tien-kiem-hd/gen_ai/ui/phong_chu"
       ],
       "port": 8766
+    },
+    {
+      "name": "cay-ky-nang",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-I",
+        "-m",
+        "http.server",
+        "8767",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "D:/tien-kiem-hd/gen_ai/ui/cay_ky_nang"
+      ],
+      "port": 8767
+    },
+    {
+      "name": "ban-do",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-I",
+        "-m",
+        "http.server",
+        "8768",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "D:/tien-kiem-hd/gen_ai/ban_do"
+      ],
+      "port": 8768
     }
   ]
 }

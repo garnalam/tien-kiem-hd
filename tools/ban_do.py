@@ -46,12 +46,13 @@ def dan_tron(nen, im, cx, cy, r, mem=6):
 
 # ---------------- bang mau + luoi ----------------
 class Atlas:
-    def __init__(s, n=1024): s.n = n; s.im = Image.new('RGBA', (n, n)); s.cur = [0, 0, 0]
+    def __init__(s, n=1024): s.n = n; s.im = Image.new('RGBA', (n, n)); s.cur = [0, 0, 0]; s.co = {}
     def patch(s, im):
-        w, h = im.size
+        w, h = im.size; khoa_ = (im.size, im.mode, im.tobytes())                # manh giong het da dan roi thi dung lai cho cu
+        if khoa_ in s.co: return s.co[khoa_]
         if s.cur[0] + w + 2 > s.n: s.cur[0] = 0; s.cur[1] += s.cur[2] + 2; s.cur[2] = 0
         x, y = s.cur[0], s.cur[1]; assert y + h < s.n, 'day atlas'
-        s.im.paste(im, (x, y)); s.cur[0] += w + 2; s.cur[2] = max(s.cur[2], h); return (x, y)
+        s.im.paste(im, (x, y)); s.cur[0] += w + 2; s.cur[2] = max(s.cur[2], h); s.co[khoa_] = (x, y); return (x, y)
 
 
 class M:
@@ -352,3 +353,88 @@ def nha_khoi_mai(m, MAT, BEN, MAI, NGOI, HOI, D=3.8, RX=.6):
             for sz in (1, -1):
                 _qa(m, lat2(HOI, abs(za) / U + 1, (yb - H) * .839 / U + 1), (x, H, zc + sz * min(za, D / 2)), (x, H, zc), (x, yb, zc), (x, ya if za <= D / 2 else H + .1, zc + sz * min(za, D / 2)), (s, 0, 0))
     return W, H
+
+
+# ---------------- khoi 3D tu 1 anh (cung cach tools/tao_khoi.py cua Trung Chau, nhung vao bang mau chung) ----------------
+def _nm(x, y, z): l = (x * x + y * y + z * z) ** .5; return (x / l, y / l, z / l)
+
+
+def _quad_dinh(m, P, T, N):
+    """tu giac voi uv (px atlas) + phap tuyen rieng tung dinh"""
+    for i in (0, 1, 2, 0, 2, 3): m.v.append(np.asarray(P[i], float)); m.t.append(T[i]); m.n.append(N[i])
+
+
+def phong_m(m, im, R=24, st=4):
+    """'thoi phong' anh (cay, tuong da, su tu...) thanh khoi tron phong ve phia camera; 1 px anh = 1 px man hinh.
+       R: do phong toi da (px), st: buoc luoi (px). Goc anh dat o (0,0,0), giua theo x."""
+    from scipy import ndimage as nd
+    a = np.array(im.convert('RGBA')); a[a[..., 3] < 128] = 0
+    H, W = a.shape[:2]; ax, ay = m.at.patch(Image.fromarray(a)); s = st * 2
+    mk = np.pad(a[..., 3] > 0, s); d = np.minimum(nd.distance_transform_edt(mk), R)
+    z = np.sqrt(np.clip(1 - (1 - d / R) ** 2, 0, 1)) * R * .85
+    if R >= 16:
+        L = np.pad(a[..., :3] @ np.array([.3, .59, .11]) / 255., s); z += nd.gaussian_filter(np.where(mk, L, 0), 3) * R * .35
+    z *= np.clip((H + s - np.arange(z.shape[0])) / (.3 * H) - .2, 0, 1)[:, None]      # chan ap sat dat
+    z = nd.gaussian_filter(z, 1.5); gy, gx = np.gradient(nd.gaussian_filter(z, 2))
+    ys = list(range(0, H, st)) + [H]; xs = list(range(0, W, st)) + [W]
+    P = lambda x, y: ((x - W / 2) * U, (H - y) * U * DOC, z[y + s, x + s] * U)
+    N = lambda x, y: _nm(-gx[y + s, x + s], gy[y + s, x + s] + .15, 1)
+    T = lambda x, y: (ax + min(W - .02, max(.02, x)), ay + min(H - .02, max(.02, y)))
+    for y0, y1 in zip(ys, ys[1:]):
+        for x0, x1 in zip(xs, xs[1:]):
+            if not a[max(0, y0 - 1):y1 + 1, max(0, x0 - 1):x1 + 1, 3].any(): continue
+            q = [(x0, y1), (x1, y1), (x1, y0), (x0, y0)]
+            _quad_dinh(m, [P(*c) for c in q], [T(*c) for c in q], [N(*c) for c in q])
+
+
+def nha_gap(m, im, doan, day=2.0, x=0.):
+    """'gap' anh nha thanh khoi: doan = [(hang tren, hang duoi, loai)] tu DUOI len; 'w' tuong dung, 'r' mai nga ve sau,
+       's' bac. Hai hong co be day 'day' (tuong) lay mau diem mep anh. Mat truoc chan o z=0, giua theo x."""
+    a = np.array(im.convert('RGBA')); H, W = a.shape[:2]; ax, ay = m.at.patch(im)
+    bac = [e for e in doan if e[2] == 's']; z = sum((b - t) * 1.07 * U for t, b, _ in bac); y = 0.; truoc = None
+    for t, b, k in doan:
+        if k == 'r' and truoc in ('w', 's'): z += .35
+        dy, dz = {'w': (DOC, 0), 'r': (.7, -.75), 's': (.5, -1.07)}[k]; n = _nm(0, -dz, dy)
+        Y = lambda r: y + (b - r) * dy * U; Zr = lambda r: z + (b - r) * dz * U
+        m.quad((x - W / 2 * U, Y(b), Zr(b)), (x + W / 2 * U, Y(b), Zr(b)), (x + W / 2 * U, Y(t), Zr(t)), (x - W / 2 * U, Y(t), Zr(t)),
+               (ax + .02, ay + t + .02, ax + W - .02, ay + b - .02), n)
+        if k == 'w':                                                                      # 2 hong: 1 mat/doan, bam mep than tuong (bo mui mai cong)
+            hs = [np.flatnonzero(a[r, :, 3] > 127) for r in range(t, b)]; hs = [h for h in hs if len(h)]
+            if hs:
+                L_, R_ = max(h[0] for h in hs), min(h[-1] for h in hs) + 1
+                for xp, sg, tx in ((L_, -1, L_ + 1.5), (R_, 1, R_ - 1.5)):
+                    f = x + (xp - W / 2) * U - sg * .01
+                    A, B = (f, Y(b), Zr(b)), (f, Y(t), Zr(t)); A2, B2 = (f, A[1], A[2] - day), (f, B[1], B[2] - day)
+                    u = (ax + tx - .3, ay + t + .02, ax + tx + .3, ay + b - .02)
+                    if sg > 0: m.quad(A, A2, B2, B, u, (1, 0, 0))
+                    else: m.quad(A2, A, B, B2, u, (-1, 0, 0))
+        y += (b - t) * dy * U; z += (b - t) * dz * U; truoc = k
+
+
+def xoay_m(m, goc, dx=0., dz=0., i0=0):
+    """xoay dinh m tu chi so i0 quanh truc y (goc 90: mat +z -> +x) roi doi (dx, dz)"""
+    c_, s_ = math.cos(math.radians(goc)), math.sin(math.radians(goc))
+    for i in range(i0, len(m.v)):
+        q = m.v[i]; m.v[i] = np.array((q[0] * c_ + q[2] * s_ + dx, q[1], -q[0] * s_ + q[2] * c_ + dz))
+        n_ = m.n[i]; m.n[i] = (n_[0] * c_ + n_[2] * s_, n_[1], -n_[0] * s_ + n_[2] * c_)
+
+
+def cau_thang(m, w, cao, sau, MAT, CO, MA, MA_TREN, w_ma=.5, h_ma=.3, h_bac=.2):
+    """cau thang 3D that (user 19/12: 'bac khong 3D'): rong w (giua x=0), chan bac o z=0 (thap, y=0),
+       len dan ve -z toi z=-sau, y=cao. Moi bac: co bac dung (CO) + mat bac nam (MAT). 2 ma ben (MA) mat tren doc (MA_TREN).
+       Xoay/doi cho bang xoay_m."""
+    n = max(1, round(cao / h_bac)); h = cao / n; d = sau / n; x0, x1 = -w / 2, w / 2
+    for i in range(n):
+        y, z = i * h, -i * d
+        _qa(m, lat2(CO, w / U, h * .839 / U), (x0, y, z), (x1, y, z), (x1, y + h, z), (x0, y + h, z), (0, 0, 1))
+        _qa(m, lat2(MAT, w / U, d * .545 / U + 1), (x0, y + h, z), (x1, y + h, z), (x1, y + h, z - d), (x0, y + h, z - d), (0, 1, 0))
+    for a, b, s in ((x0 - w_ma, x0, -1), (x1, x1 + w_ma, 1)):                # 2 ma: khoi doc chay theo bac
+        yt0, yt1 = h_ma + h, cao + h_ma
+        for xx, nx in ((a, -1), (b, 1)):
+            t = lat2(MA, sau / U, (cao + h_ma) * .839 / U)
+            P = [(xx, 0, 0), (xx, 0, -sau), (xx, yt1, -sau), (xx, yt0, 0)]
+            if nx < 0: P = [P[1], P[0], P[3], P[2]]
+            _qa(m, t, *P, (nx, 0, 0))
+        _qa(m, lat2(MA, (b - a) / U, yt0 * .839 / U), (a, 0, 0), (b, 0, 0), (b, yt0, 0), (a, yt0, 0), (0, 0, 1))
+        L = math.hypot(sau, yt1 - yt0)
+        _qa(m, lat2(MA_TREN, (b - a) / U, L * .6 / U), (a, yt0, 0), (b, yt0, 0), (b, yt1, -sau), (a, yt1, -sau), _nm(0, sau, yt1 - yt0))

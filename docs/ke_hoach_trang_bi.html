@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch trang bị, vật phẩm, cường hóa – Tiên Kiếm HD</title>
+<style>
+  :root { --nen:#f6f1e7; --giay:#fffdf8; --chu:#2b2420; --mo:#6f635a; --vien:#dccfb8; --do:#9c2f22; --vang:#b8862b;
+    --kim:#b8862b; --moc:#3f8a4a; --thuy:#2f7fb5; --hoa:#c8482c; --tho:#8a6a3c; --hac:#6b4a94; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--nen); color:var(--chu); font:16px/1.65 "Segoe UI", Arial, sans-serif; }
+  .khung { display:grid; grid-template-columns:250px minmax(0,1fr); max-width:1240px; margin:0 auto; }
+  nav { position:sticky; top:0; align-self:start; height:100vh; overflow:auto; padding:28px 18px; border-right:1px solid var(--vien); }
+  nav b { display:block; color:var(--do); font-size:18px; margin-bottom:4px; }
+  nav small { color:var(--mo); display:block; margin-bottom:16px; }
+  nav a { display:block; padding:6px 10px; border-radius:6px; color:var(--chu); text-decoration:none; font-size:15px; }
+  nav a:hover { background:#ece2cf; }
+  main { padding:34px 40px 80px; min-width:0; }
+  h1 { font-size:30px; margin:0 0 6px; color:var(--do); }
+  h2 { font-size:23px; margin:46px 0 12px; padding-top:14px; border-top:2px solid var(--vien); color:var(--do); }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  p { margin:8px 0; }
+  .dan { color:var(--mo); }
+  .cau { background:var(--giay); border-left:5px solid var(--vang); padding:14px 18px; margin:18px 0; font-size:19px; border-radius:0 8px 8px 0; }
+  .luoi { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); margin:14px 0; }
+  .the { background:var(--giay); border:1px solid var(--vien); border-radius:10px; padding:14px 16px; }
+  .the h3 { margin:0 0 6px; }
+  .the.tu { border-top:5px solid var(--moc); } .the.muon { border-top:5px solid var(--hac); }
+  .bang { overflow-x:auto; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; background:var(--giay); font-size:15px; }
+  th, td { border:1px solid var(--vien); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:#efe5d2; white-space:nowrap; }
+  ul { margin:8px 0; padding-left:22px; } li { margin:4px 0; }
+  .nhan { display:inline-block; padding:1px 9px; border-radius:20px; font-size:13px; font-weight:600; color:#fff; white-space:nowrap; }
+  .moi { background:var(--do); } .giu { background:#7a7067; } .duyet { background:var(--vang); }
+  .kim { color:var(--kim); } .moc { color:var(--moc); } .thuy { color:var(--thuy); } .hoa { color:var(--hoa); } .tho { color:var(--tho); } .hac { color:var(--hac); }
+  .kim, .moc, .thuy, .hoa, .tho, .hac { font-weight:700; }
+  .luu { background:#fbeee0; border:1px solid #e6c9a6; border-radius:8px; padding:12px 16px; margin:14px 0; }
+  .buoc { counter-reset:b; list-style:none; padding:0; }
+  .buoc li { counter-increment:b; background:var(--giay); border:1px solid var(--vien); border-radius:8px; padding:10px 14px 10px 52px; position:relative; margin:8px 0; }
+  .buoc li::before { content:counter(b); position:absolute; left:12px; top:10px; width:28px; height:28px; border-radius:50%; background:var(--do); color:#fff; text-align:center; line-height:28px; font-weight:700; }
+  .buoc span { float:right; color:var(--mo); font-size:14px; margin-left:12px; }
+  @media (max-width:860px) { .khung { grid-template-columns:1fr; } nav { position:static; height:auto; border-right:0; border-bottom:1px solid var(--vien); } main { padding:22px 16px 60px; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --nen:#1d1916; --giay:#27221e; --chu:#ece3d6; --mo:#a99c8e; --vien:#453c33; --do:#e0715f; --vang:#d6a94e; --hac:#a98bd6; --thuy:#62aee0; --moc:#6cbf78; --tho:#c59a62; --hoa:#ee7a5c; --kim:#d6a94e; }
+    th { background:#332c26; } nav a:hover { background:#332c26; } .luu { background:#33281f; border-color:#5a4630; }
+  }
+</style>
+</head>
+<body>
+<div class="khung">
+<nav>
+  <b>Kế hoạch trang bị</b>
+  <small>Tiên Kiếm HD · 24/12/2026 · bản chờ duyệt</small>
+  <a href="#y-chinh">1. Ý chính</a>
+  <a href="#hai-duong">2. Hai con đường</a>
+  <a href="#trang-bi">3. Trang bị</a>
+  <a href="#moc-cap">4. Bảy mốc cấp</a>
+  <a href="#cuong-hoa">5. Cường hóa</a>
+  <a href="#hieu-ung">6. Hiệu ứng từng tầng</a>
+  <a href="#vat-pham">7. Vật phẩm</a>
+  <a href="#nhiem-vu">8. Vật phẩm nhiệm vụ</a>
+  <a href="#gioi-han">9. Giới hạn về hình</a>
+  <a href="#da-bo">10. Những ý đã bỏ</a>
+  <a href="#thu-tu">11. Thứ tự làm</a>
+  <a href="#can-duyet">12. Cần anh duyệt</a>
+</nav>
+<main>
+
+<h1>Kế hoạch trang bị, vật phẩm, cường hóa</h1>
+<p class="dan">Gộp từ hai bản em đã gửi. Bám theo bộ truyện của anh (Quỷ Môn, năm lá chắn, mười phái) và các luật đã chốt trong <code>docs/choi_lau_dai.md</code>, <code>docs/co_che_choi.md</code>. Nhãn <span class="nhan giu">đã chốt</span> là luật có sẵn, <span class="nhan moi">mới</span> là ý em đề xuất.</p>
+
+<h2 id="y-chinh">1. Ý chính</h2>
+<div class="cau">Câu hỏi của cả truyện: <b>muốn mạnh thì tự luyện, hay đi mượn?</b><br>Trang bị là nơi người chơi trả lời câu hỏi đó bằng tay mình.</div>
+<ul>
+  <li><b>Đồ mạnh lên vì người mặc truyền công lực vào nó</b>, giống đoàn trưởng truyền công lực vào trụ trấn. Không có ngọc thần hay thần khí tự phát sáng.</li>
+  <li><b>Món đồ càng lên cao càng mang dấu của vùng đất và của chính người dùng</b>: thương thêm tua, côn thêm hạt gỗ, kiếm tách bóng vàng.</li>
+  <li><b>Có một lối tắt</b>: đồ Hắc Vực. Mạnh ngay, nhưng có giá, và quay đầu được.</li>
+</ul>
+
+<h2 id="hai-duong">2. Hai con đường của trang bị</h2>
+<div class="luoi">
+  <div class="the tu">
+    <h3 class="moc">Đường tự luyện</h3>
+    <p>Đồ của năm vùng. Tự truyền công lực vào mà mạnh dần.</p>
+    <ul><li>Mở từ cấp 1</li><li>Chậm, bền</li><li>Không có giá phải trả ngoài thời gian cày</li><li>Hiệu ứng là lối võ của vùng mình</li></ul>
+  </div>
+  <div class="the muon">
+    <h3 class="hac">Đường đi mượn <span class="nhan moi">mới</span></h3>
+    <p>Đồ Hắc Vực: binh khí mài từ xương quỷ, bên trong nhốt hồn quỷ.</p>
+    <ul><li>Mở ở cấp 30–45, đúng lúc truyện cho Hắc Vực mời một ngụm máu quỷ</li><li>Mạnh hơn hẳn đồ cùng cấp, có ngay</li><li><b>Cơn đói</b>: lâu không đánh thì tụt chỉ số, màn hình ngả tím, trừ điểm Tâm</li><li><b>Gột</b> được ở Huyền Nguyệt Giáo (Đồng Huyết Hoa): mất hồn quỷ, giữ lại món đồ</li></ul>
+  </div>
+</div>
+<p>Thuốc cũng chia hai đường: thuốc Bách Thảo Cốc hồi chậm mà sạch; <b>thuốc máu quỷ</b> hồi và tăng lực tức thì nhưng cộng dồn Cơn đói. Bích Thủy Cung vốn đã tịch thu thứ này trong lời thoại ở Bến Cảng.</p>
+
+<h2 id="trang-bi">3. Trang bị</h2>
+<h3>Sáu ô <span class="nhan giu">đã chốt</span></h3>
+<p>Vũ khí, mũ, giáp, ngọc bội, giày, đai.</p>
+<h3>Số món</h3>
+<div class="bang"><table>
+  <tr><th>Nhóm</th><th>Cách tính</th><th>Số món</th></tr>
+  <tr><td>Vũ khí</td><td>10 loại theo 10 phái × 7 mốc cấp</td><td>70</td></tr>
+  <tr><td>Mũ, giáp, ngọc bội, giày, đai</td><td>5 ô × 7 mốc, dùng chung, đổi màu theo hành</td><td>35</td></tr>
+  <tr><td>Đồ Hắc Vực</td><td>Làm ở đợt cuối, số lượng chốt sau</td><td>chưa tính</td></tr>
+</table></div>
+<h3>Mười loại vũ khí và chi tiết thăng tiến</h3>
+<p class="dan">Mỗi loại lớn dần theo đúng chi tiết đã có trên hình nhân vật.</p>
+<div class="bang"><table>
+  <tr><th>Vùng</th><th>Phái</th><th>Vũ khí</th><th>Lên cấp thì thêm gì</th></tr>
+  <tr><td class="kim" rowspan="2">Kim</td><td>Vạn Kiếm Tông</td><td>Kiếm</td><td>Lưỡi dài và rộng dần, vân vàng trên lưỡi</td></tr>
+  <tr><td>Thiên Cương Môn</td><td>Thương</td><td>Thêm tua, mũi thương nhiều cạnh hơn</td></tr>
+  <tr><td class="moc" rowspan="2">Mộc</td><td>Truy Phong Trại</td><td>Cung</td><td>Dây leo quấn cánh cung, nở hoa</td></tr>
+  <tr><td>Bách Thảo Cốc</td><td>Côn</td><td>Thêm chuỗi hạt gỗ, thân gậy mọc lá</td></tr>
+  <tr><td class="thuy" rowspan="2">Thủy</td><td>Bích Thủy Cung</td><td>Trượng</td><td>Đầu trượng chạm rồng, trăng khuyết lớn dần</td></tr>
+  <tr><td>Băng Tâm Các</td><td>Quạt</td><td>Thêm nan, mặt quạt vẽ sóng nhiều lớp</td></tr>
+  <tr><td class="hoa" rowspan="2">Hỏa</td><td>Phượng Hoàng Sơn</td><td>Đại đao</td><td>Sống đao dày, thêm vòng khuyên</td></tr>
+  <tr><td>Xích Viêm Giáo</td><td>Phi tiêu</td><td>Thêm cánh, viền lửa</td></tr>
+  <tr><td class="tho" rowspan="2">Thổ</td><td>Thạch Sơn Phái</td><td>Rìu</td><td>Lưỡi to dần, khảm đồng rồi khảm vàng</td></tr>
+  <tr><td>Thiên Âm Môn</td><td>Đàn</td><td>Thêm dây, thân đàn chạm khắc</td></tr>
+</table></div>
+<h3>Phẩm chất <span class="nhan giu">đã chốt</span></h3>
+<p>Thường, Tốt, Hiếm, Quý, Thần phẩm. Phẩm quyết định số dòng phụ: 0, 1, 2, 3, 4. Dòng chính tăng theo mốc cấp; ví dụ công của kiếm: 12 → 26 → 48 → 80 → 125 → 185 → 260 (số tạm, cân lại khi có quái thật).</p>
+
+<h2 id="moc-cap">4. Bảy mốc cấp đi theo bốn chặng truyện</h2>
+<div class="bang"><table>
+  <tr><th>Mốc cấp</th><th>Cảnh giới</th><th>Chặng truyện</th><th>Đồ từ đâu ra</th><th>Trông thế nào</th></tr>
+  <tr><td>1</td><td rowspan="2">Luyện Khí</td><td rowspan="2">Ở quê</td><td rowspan="2">Phái phát cho</td><td>Gỗ, sắt thô, vải; không trang trí</td></tr>
+  <tr><td>10</td><td>Thép rèn, da thuộc; quấn chuôi, đinh tán, dấu của phái</td></tr>
+  <tr><td>20</td><td rowspan="2">Trúc Cơ</td><td rowspan="2">Vương đô</td><td rowspan="2">Rèn ở Phố Tây, thưởng đại hội</td><td>Thép xanh, hoa văn khắc, hình sao năm cánh</td></tr>
+  <tr><td>30</td><td>Nạm bạc, dáng to hơn, bắt đầu có màu của hành</td></tr>
+  <tr><td>40</td><td>Kim Đan</td><td>Đi năm vùng</td><td>Pha nguyên liệu vùng khác</td><td>Kiếm Kim cán gỗ Mẫu Thụ, quạt Thủy nan san hô; nạm vàng</td></tr>
+  <tr><td>50</td><td rowspan="2">Nguyên Anh</td><td rowspan="2">Hắc Vực</td><td rowspan="2">Rèn từ đất hỏng và xương quỷ đã gột</td><td>Dáng dữ, gai góc, nhưng sáng màu hành của mình</td></tr>
+  <tr><td>60</td><td>Bản hoàn thiện nhất của mỗi loại, dáng phá cách</td></tr>
+</table></div>
+<p class="dan">Bản đầu của game dừng ở cấp 20, nên đợt 1 chỉ cần ba mốc 1, 10, 20.</p>
+
+<h2 id="cuong-hoa">5. Cường hóa</h2>
+<div class="bang"><table>
+  <tr><th>Dạng</th><th></th><th>Làm gì</th><th>Gắn với truyện thế nào</th></tr>
+  <tr><td><b>Dưỡng khí</b>, 15 tầng</td><td><span class="nhan giu">đã chốt</span></td><td>Tăng chỉ số chính. Tên cũ là "luyện +1 tới +15"</td><td>Truyền công lực vào món đồ, như đoàn trưởng truyền vào trụ trấn</td></tr>
+  <tr><td><b>Khảm</b>, 1–3 lỗ</td><td><span class="nhan giu">đã chốt</span></td><td>Gắn vật năm vùng thay cho ngọc chung chung</td><td>Lấy ở đúng các map có quái đã dựng</td></tr>
+  <tr><td><b>Tương sinh</b></td><td><span class="nhan giu">đã chốt</span></td><td>Mỗi món có một hành; món trước sinh món sau thì bật dòng ẩn</td><td>Ngũ hành</td></tr>
+  <tr><td><b>Thăng bậc</b></td><td><span class="nhan giu">đã chốt</span></td><td>Lên cảnh giới thì nâng món đang mặc, giữ tầng dưỡng và vật khảm</td><td>Rèn lại ở lò</td></tr>
+  <tr><td><b>Tẩy luyện</b></td><td><span class="nhan moi">mới</span></td><td>Rút lại một dòng phụ, khóa được dòng mình ưng</td><td>Nung lại ở lò rèn</td></tr>
+  <tr><td><b>Dấu tích</b></td><td><span class="nhan moi">mới</span></td><td>Hạ trùm, thắng võ đài, giữ cổng Đêm Vá Trời để lại một dấu thấy được trên biểu tượng, kèm chỉ số nhỏ. Không mua được</td><td>Hàn Liệt buộc tua đỏ sau một mùa đông giữ tường; côn nam xâu một hạt gỗ mỗi trận thắng</td></tr>
+  <tr><td><b>Khai danh binh khí</b></td><td><span class="nhan moi">mới</span></td><td>Cấp 30: đặt tên vũ khí. Lần duy nhất hình vũ khí trên tay đổi</td><td>Cùng lúc khai danh ở Ngũ Hành Điện</td></tr>
+  <tr><td><b>Gửi lại</b></td><td><span class="nhan moi">mới</span></td><td>Đổi vũ khí thì gửi món cũ, truyền một phần tầng dưỡng sang món mới</td><td>Người Kim gửi ở Kiếm Trủng, nơi cắm kiếm của người đi trước</td></tr>
+  <tr><td><b>Đồng môn</b></td><td><span class="nhan moi">mới</span></td><td>Mặc đủ bộ của phái mình thì mở thêm chỉ số</td><td>Đồ phái phát, mang dấu phái</td></tr>
+  <tr><td><b>Nhập hồn quỷ</b></td><td><span class="nhan moi">mới</span></td><td>Đường đi mượn ở mục 2</td><td>Hắc Vực nhốt hồn quỷ vào binh khí</td></tr>
+</table></div>
+
+<h3>Tỉ lệ Dưỡng khí <span class="nhan giu">đã chốt</span></h3>
+<div class="bang"><table>
+  <tr><th>Tầng</th><th>Tỉ lệ thành công</th><th>Thất bại thì</th></tr>
+  <tr><td>1 tới 7</td><td>100%</td><td></td></tr>
+  <tr><td>8, 9, 10</td><td>80%, 70%, 60%</td><td rowspan="2">Mất nguyên liệu. Không tụt tầng, không vỡ đồ. Mỗi lần hụt cộng 10% cho lần sau</td></tr>
+  <tr><td>11 tới 15</td><td>50%, 40%, 30%, 25%, 20%</td></tr>
+</table></div>
+
+<h3>Năm vật khảm theo vùng <span class="nhan moi">mới</span></h3>
+<div class="bang"><table>
+  <tr><th>Vùng</th><th>Vật khảm</th><th>Kiếm ở map</th></tr>
+  <tr><td class="kim">Kim</td><td>Tuyết thiết</td><td>Đồng Tuyết Trắng</td></tr>
+  <tr><td class="moc">Mộc</td><td>Hổ phách rừng</td><td>Rừng Tro</td></tr>
+  <tr><td class="thuy">Thủy</td><td>Ngọc trai, san hô</td><td>Bãi San Hô</td></tr>
+  <tr><td class="hoa">Hỏa</td><td>Kính cát nung</td><td>Hoàng Sa</td></tr>
+  <tr><td class="tho">Thổ</td><td>Mảnh gốm đất nung</td><td>Đồng Cỏ Chăn Thả, Chợ Gốm</td></tr>
+</table></div>
+<p>Mỗi vật khảm có 5 cấp, hình từ mảnh vỡ thô tới viên mài nhẵn có vân.</p>
+
+<h2 id="hieu-ung">6. Hiệu ứng theo từng tầng Dưỡng khí</h2>
+<p>Tầng 1–3 chỉ hiện số. Từ tầng 4, lối võ của vùng hiện dần lên món đồ.</p>
+<div class="bang"><table>
+  <tr><th>Vùng</th><th>Tầng 4–6</th><th>Tầng 7–9</th><th>Tầng 10–12</th><th>Tầng 13–15</th></tr>
+  <tr><td class="kim">Kim</td><td>Lưỡi ánh vàng</td><td>Bóng binh khí mờ lệch sau lưỡi</td><td>Bóng tách ra, trễ nửa nhịp</td><td>Bóng vàng đánh cùng mỗi đòn</td></tr>
+  <tr><td class="moc">Mộc</td><td>Chồi non ở cán</td><td>Dây leo quấn dần</td><td>Nở hoa, lá rơi theo bước</td><td>Rễ trồi dưới chân khi đứng yên</td></tr>
+  <tr><td class="thuy">Thủy</td><td>Giọt nước đọng</td><td>Dòng nước lượn quanh</td><td>Sương băng bám</td><td>Sóng nhỏ vỗ theo nhịp đánh</td></tr>
+  <tr><td class="hoa">Hỏa</td><td>Than hồng ở mép</td><td>Lưỡi lửa liếm</td><td>Tàn lửa bay theo</td><td>Rồng lửa (nam), phượng (nữ) thoáng hiện</td></tr>
+  <tr><td class="tho">Thổ</td><td>Bụi đá</td><td>Mảnh đá bay quanh</td><td>Vòng sóng âm</td><td>Đá trồi theo bước, tiếng đàn ngân</td></tr>
+  <tr><td class="hac">Đồ đi mượn</td><td>Khói tím mỏng</td><td>Khói tím đen cuộn</td><td>Mắt quỷ mở trên lưỡi</td><td>Tiếng thở, bóng quỷ sau lưng</td></tr>
+</table></div>
+<h3>Hiện ở đâu</h3>
+<div class="bang"><table>
+  <tr><th>Tầng</th><th>Trên biểu tượng trong túi</th><th>Trên nhân vật</th></tr>
+  <tr><td>4–6</td><td>Viền sáng mờ</td><td>Vệt chém sáng hơn</td></tr>
+  <tr><td>7–9</td><td>Viền sáng chạy vòng</td><td>Hiệu ứng của vùng bám nhẹ quanh người</td></tr>
+  <tr><td>10–12</td><td>Thêm hạt bay lên</td><td>Hạt của vùng rơi theo vũ khí, vệt chém kéo dài</td></tr>
+  <tr><td>13–15</td><td>Tia sáng quét qua, hiệu ứng vùng đầy đủ</td><td>Hiệu ứng đầy đủ khi tung chiêu</td></tr>
+</table></div>
+<h3>Màn dưỡng khí ở lò rèn</h3>
+<p>Búa đập ba nhịp, tia lửa tăng dần theo tầng. Thành công thì lóe sáng và số nảy lên. Thất bại thì khói xám, thanh cộng dồn 10% đầy thêm.</p>
+
+<h2 id="vat-pham">7. Vật phẩm</h2>
+<div class="bang"><table>
+  <tr><th>Nhóm</th><th>Gồm</th><th>Cấp và hình</th></tr>
+  <tr><td>Đan dược</td><td>Hồi máu, hồi nội lực, tăng công hoặc thủ tạm thời, giải độc</td><td>3 cấp: Tiểu, Trung, Đại. Lọ to dần, màu đậm dần</td></tr>
+  <tr><td>Thuốc máu quỷ <span class="nhan moi">mới</span></td><td>Hồi và tăng lực tức thì, cộng dồn Cơn đói</td><td>3 cấp, lọ đen viền đỏ</td></tr>
+  <tr><td>Nguyên liệu chế đồ</td><td>Huyền Thiết, da, vải, xương, gỗ, quặng năm hành</td><td>6 cấp, ghép 3 lấy 1 <span class="nhan giu">đã chốt</span>. Từ quặng thô tới thỏi tinh luyện</td></tr>
+  <tr><td>Vật khảm</td><td>Năm loại theo vùng (mục 5)</td><td>5 cấp</td></tr>
+  <tr><td>Đồ dưỡng khí</td><td>Đá dưỡng, bùa may mắn</td><td>3 cấp</td></tr>
+  <tr><td>Tiêu hao khác</td><td>Bùa truyền tống, cuốc mỏ, bản vẽ chế đồ, rương</td><td>Theo mốc cấp</td></tr>
+  <tr><td>Tiền tệ</td><td>Bạc, Linh Thạch, Quân Công, Cống Hiến</td><td>Không có cấp</td></tr>
+</table></div>
+
+<h2 id="nhiem-vu">8. Vật phẩm nhiệm vụ</h2>
+<p>Không bán, không vứt, có thẻ riêng trong túi.</p>
+<div class="luoi">
+  <div class="the"><h3>Truyện riêng từng nhân vật</h3><ul><li>Cây thương sắt của Thiết Hoành</li><li>Lọ thuốc Ôn Hành để lại</li><li>Tù và của Bạch Nhạn</li><li>Hạt bồ công anh</li></ul></div>
+  <div class="the"><h3>Truyện chung</h3><ul><li>Lệnh bài phái</li><li>Thư tiến cử lên đại hội</li><li>Thẻ qua Hắc Quan</li><li>Tín vật phái cho thử thách cấp 30</li></ul></div>
+  <div class="the"><h3>Theo map đã dựng</h3><ul><li>Nọc rắn nước, tuyến độc Thiềm Yêu (Đầm Độc)</li><li>Vạch đo của Người Đo Nước</li><li>Bó sậy cho Trại Lưu Đày</li><li>Sừng bò hoang (Đồng Cỏ)</li></ul></div>
+</div>
+
+<h2 id="gioi-han">9. Giới hạn về hình anh cần biết</h2>
+<div class="luu">
+  <p><b>Hình 20 nhân vật hiện vẽ liền vũ khí vào người.</b> Muốn vũ khí trên tay ở cấp 20 khác hẳn cấp 10 thì phải vẽ lại toàn bộ hoạt ảnh cho từng mốc, cỡ vài nghìn lượt PixelLab.</p>
+  <p>Cách em đề nghị:</p>
+  <ul>
+    <li>Hình vũ khí đổi rõ ở <b>biểu tượng, bảng chú thích và khung xem trang bị phóng to</b>.</li>
+    <li>Trên người, độ mạnh thể hiện bằng hiệu ứng của vùng, vệt chém, hạt (mục 6).</li>
+    <li>Vũ khí trên tay chỉ đổi hình một lần, ở cấp 30 khi khai danh binh khí.</li>
+  </ul>
+</div>
+
+<h2 id="da-bo">10. Những ý đã bỏ vì lệch truyện</h2>
+<ul>
+  <li>Hình thần thú quấn quanh vũ khí, "linh hồn thú": truyện không có thần thú.</li>
+  <li>Ngọc có linh hồn, thần khí tự phát sáng: truyện nói ngoài thân thể và công lực không có gì khác.</li>
+  <li>Dùng trụ trấn làm nguyên liệu hay đồ khảm: truyện nói nó không phải món đồ để cướp.</li>
+  <li>"Cộng hưởng bộ" chung chung: thay bằng Đồng môn (đồ của phái mình).</li>
+</ul>
+
+<h2 id="thu-tu">11. Thứ tự làm và ước tính lượt PixelLab</h2>
+<ol class="buoc">
+  <li><span>khoảng 45 lượt</span><b>Nền móng.</b> Bảng dữ liệu đồ, túi đồ thật (nhặt, mặc, so sánh), vũ khí và 5 ô cho mốc 1, 10, 20.</li>
+  <li><span>khoảng 15 lượt</span><b>Dưỡng khí.</b> 15 tầng, toàn bộ hiệu ứng theo vùng, màn lò rèn.</li>
+  <li><span>khoảng 60 lượt</span><b>Vật phẩm.</b> Đan dược, nguyên liệu, vật khảm, đá dưỡng; khảm và ghép.</li>
+  <li><span>khoảng 25 lượt</span><b>Vật phẩm nhiệm vụ</b> cho các map đã dựng.</li>
+  <li><span>khoảng 110 lượt</span><b>Phần sau cấp 20.</b> Mốc 30 tới 60, tẩy luyện, dấu tích, khai danh, gửi lại, đường đi mượn.</li>
+</ol>
+<p class="dan">Số lượt là ước tính, chưa gồm vẽ lại hình hỏng. Trước mỗi đợt em gửi bảng tên, chỉ số và vài hình mẫu để anh duyệt rồi mới vẽ hàng loạt.</p>
+
+<h2 id="can-duyet">12. Những điểm cần anh duyệt</h2>
+<div class="bang"><table>
+  <tr><th>Điểm</th><th>Vì sao cần hỏi</th></tr>
+  <tr><td>Đường đi mượn: Cơn đói và gột ở Huyền Nguyệt Giáo</td><td>Chạm vào truyện Hắc Vực và điểm Tâm</td></tr>
+  <tr><td>Đổi tên "luyện" thành Dưỡng khí</td><td>Đổi chữ trong tài liệu đã chốt</td></tr>
+  <tr><td>Năm vật khảm theo vùng</td><td>Thay Bích Ngọc, Tử Tinh đang có trong túi đồ</td></tr>
+  <tr><td>Dấu tích</td><td>Hệ thống mới hoàn toàn</td></tr>
+  <tr><td>Gửi lại ở Kiếm Trủng</td><td>Bốn vùng kia chưa có nơi tương ứng, em sẽ đề xuất sau</td></tr>
+  <tr><td>Cách xử lý hình vũ khí (mục 9)</td><td>Quyết định lượt PixelLab phải bỏ ra</td></tr>
+</table></div>
+
+</main>
+</div>
+</body>
+</html>
