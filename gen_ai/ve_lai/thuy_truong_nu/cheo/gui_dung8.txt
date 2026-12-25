@@ -1,0 +1,13 @@
+character: e622f3d2-9273-4e3b-8d83-645dbbe8daf0
+animation: pixminimax custom (three-quarter front view, body and face turned diagonally toward the lower left, standing still in place, calm idle breathing, shoulders rise and fall gently, eyes stay open and unchanged, face stays exactly the same, the long wavy hair and blue dress ribbons sway softly; hands empty, nothing in the hands)
+directions: south-west, north-west (2 jobs)
+job_ids: south-west=6e6aaaae-129f-4578-9e0f-5ecb7b2b2566, north-west=beff615f-ac8f-487c-ad80-c05d0a8c0cc7
+group: 8feb3336-dc47-4b95-9d99-224c0fdeaeed
+frames: 8 (reference stripped, keep_first_frame=false)
+canvas: south-west 112x112, north-west 112x112 (frames are stored at this size: the character plus room to move)
+cost: 2 generations (1/dir x 2)
+eta: ~2 min/direction
+prompts: one per direction (direction_prompts)
+
+hint: get_character(character_id="e622f3d2-9273-4e3b-8d83-645dbbe8daf0")
+add more directions to this group: animate_character(character_id="e622f3d2-9273-4e3b-8d83-645dbbe8daf0", action_description="three-quarter front view, body and face turned diagonally toward the lower left, standing still in place, calm idle breathing, shoulders rise and fall gently, eyes stay open and unchanged, face stays exactly the same, the long wavy hair and blue dress ribbons sway softly; hands empty, nothing in the hands", mode="pixminimax", frame_count=8, keep_first_frame=false, animation_group_id="8feb3336-dc47-4b95-9d99-224c0fdeaeed", directions=[...]) (its direction_prompts are reused)
