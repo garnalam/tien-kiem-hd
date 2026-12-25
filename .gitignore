@@ -25,3 +25,27 @@ gen_ai/ket_qua/moc/phac_c1/con.png
 
 # Anh dong xem thu chieu: chi de tren may, qua nang de dua len GitHub (game khong dung)
 gen_ai/**/*.gif
+
+# Hinh nguon, hinh tham khao, anh xem thu: nang vai GB ma game khong dung, chi de tren may.
+# Chi dua len ghi chu, lenh va so lieu nho.
+gen_ai/**
+kho/**
+xem_dong_tac/**
+!gen_ai/**/
+!kho/**/
+!xem_dong_tac/**/
+!gen_ai/**/*.md
+!gen_ai/**/*.py
+!gen_ai/**/*.txt
+!gen_ai/**/*.json
+!gen_ai/**/.gdignore
+!kho/**/*.md
+!kho/**/*.py
+!kho/**/*.gd
+!kho/**/*.mid
+!kho/**/*.txt
+!kho/**/*.json
+!kho/**/.gdignore
+__pycache__/
+gen_ai/**/chup/
+gen_ai/don_moi/hoa_dai_dao/dang/coN/
