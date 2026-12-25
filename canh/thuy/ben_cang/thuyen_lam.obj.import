@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dgnfyuclhr4iw"
+path="res://.godot/imported/thuyen_lam.obj-5b3ec8d7b249b9a1b2571e7abc3111d7.mesh"
+
+[deps]
+
+files=["res://.godot/imported/thuyen_lam.obj-5b3ec8d7b249b9a1b2571e7abc3111d7.mesh"]
+
+source_file="res://canh/thuy/ben_cang/thuyen_lam.obj"
+dest_files=["res://.godot/imported/thuyen_lam.obj-5b3ec8d7b249b9a1b2571e7abc3111d7.mesh", "res://.godot/imported/thuyen_lam.obj-5b3ec8d7b249b9a1b2571e7abc3111d7.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

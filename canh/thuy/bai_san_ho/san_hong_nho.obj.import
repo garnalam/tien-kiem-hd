@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://btoahntrj4jwv"
+path="res://.godot/imported/san_hong_nho.obj-00e58b82ba74038189ffcbd74382c422.mesh"
+
+[deps]
+
+files=["res://.godot/imported/san_hong_nho.obj-00e58b82ba74038189ffcbd74382c422.mesh"]
+
+source_file="res://canh/thuy/bai_san_ho/san_hong_nho.obj"
+dest_files=["res://.godot/imported/san_hong_nho.obj-00e58b82ba74038189ffcbd74382c422.mesh", "res://.godot/imported/san_hong_nho.obj-00e58b82ba74038189ffcbd74382c422.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

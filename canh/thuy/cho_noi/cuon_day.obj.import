@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cq4a2sjut6rda"
+path="res://.godot/imported/cuon_day.obj-1f7dc0b0aef19705ceb25b890b591deb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cuon_day.obj-1f7dc0b0aef19705ceb25b890b591deb.mesh"]
+
+source_file="res://canh/thuy/cho_noi/cuon_day.obj"
+dest_files=["res://.godot/imported/cuon_day.obj-1f7dc0b0aef19705ceb25b890b591deb.mesh", "res://.godot/imported/cuon_day.obj-1f7dc0b0aef19705ceb25b890b591deb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

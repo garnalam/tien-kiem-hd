@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clactnmts5k1c"
+path="res://.godot/imported/ta_lang.obj-99a360f5e550477262ff70a0d7b5c2ea.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ta_lang.obj-99a360f5e550477262ff70a0d7b5c2ea.mesh"]
+
+source_file="res://canh/thuy/ben_cang/ta_lang.obj"
+dest_files=["res://.godot/imported/ta_lang.obj-99a360f5e550477262ff70a0d7b5c2ea.mesh", "res://.godot/imported/ta_lang.obj-99a360f5e550477262ff70a0d7b5c2ea.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

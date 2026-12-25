@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clihx8mi84t25"
+path="res://.godot/imported/gio_ca.obj-1677ad7cea605960dd697a525d1ba97a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/gio_ca.obj-1677ad7cea605960dd697a525d1ba97a.mesh"]
+
+source_file="res://canh/thuy/bai_san_ho/gio_ca.obj"
+dest_files=["res://.godot/imported/gio_ca.obj-1677ad7cea605960dd697a525d1ba97a.mesh", "res://.godot/imported/gio_ca.obj-1677ad7cea605960dd697a525d1ba97a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
