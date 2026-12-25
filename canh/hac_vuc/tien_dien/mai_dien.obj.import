@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://6i1mhfwjy61e"
+path="res://.godot/imported/mai_dien.obj-ef07a6864a711f670325b773c5df79a5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mai_dien.obj-ef07a6864a711f670325b773c5df79a5.mesh"]
+
+source_file="res://canh/hac_vuc/tien_dien/mai_dien.obj"
+dest_files=["res://.godot/imported/mai_dien.obj-ef07a6864a711f670325b773c5df79a5.mesh", "res://.godot/imported/mai_dien.obj-ef07a6864a711f670325b773c5df79a5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
