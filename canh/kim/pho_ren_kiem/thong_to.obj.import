@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dgkgcstkur4i"
+path="res://.godot/imported/thong_to.obj-4273c46696c1e6b18a93d7bbc0b3eddc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/thong_to.obj-4273c46696c1e6b18a93d7bbc0b3eddc.mesh"]
+
+source_file="res://canh/kim/pho_ren_kiem/thong_to.obj"
+dest_files=["res://.godot/imported/thong_to.obj-4273c46696c1e6b18a93d7bbc0b3eddc.mesh", "res://.godot/imported/thong_to.obj-4273c46696c1e6b18a93d7bbc0b3eddc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

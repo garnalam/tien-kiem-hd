@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bv0tvx65wr8yh"
+path="res://.godot/imported/vach_16.obj-3a4b2e4f20e3934f1eaa57d31ca84fce.mesh"
+
+[deps]
+
+files=["res://.godot/imported/vach_16.obj-3a4b2e4f20e3934f1eaa57d31ca84fce.mesh"]
+
+source_file="res://canh/kim/dong_tuyet/vach_16.obj"
+dest_files=["res://.godot/imported/vach_16.obj-3a4b2e4f20e3934f1eaa57d31ca84fce.mesh", "res://.godot/imported/vach_16.obj-3a4b2e4f20e3934f1eaa57d31ca84fce.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

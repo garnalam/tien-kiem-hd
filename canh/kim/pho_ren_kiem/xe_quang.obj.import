@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://u6rd587ymy4i"
+path="res://.godot/imported/xe_quang.obj-f0168044fb79e931350ac6f3343331ca.mesh"
+
+[deps]
+
+files=["res://.godot/imported/xe_quang.obj-f0168044fb79e931350ac6f3343331ca.mesh"]
+
+source_file="res://canh/kim/pho_ren_kiem/xe_quang.obj"
+dest_files=["res://.godot/imported/xe_quang.obj-f0168044fb79e931350ac6f3343331ca.mesh", "res://.godot/imported/xe_quang.obj-f0168044fb79e931350ac6f3343331ca.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

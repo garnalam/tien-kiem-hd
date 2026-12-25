@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://detpfcr77km3m"
+path="res://.godot/imported/rao_210.obj-49f9bbd5201bdf1ab87e39c100b7ffca.mesh"
+
+[deps]
+
+files=["res://.godot/imported/rao_210.obj-49f9bbd5201bdf1ab87e39c100b7ffca.mesh"]
+
+source_file="res://canh/kim/lang_tho_mo/rao_210.obj"
+dest_files=["res://.godot/imported/rao_210.obj-49f9bbd5201bdf1ab87e39c100b7ffca.mesh", "res://.godot/imported/rao_210.obj-49f9bbd5201bdf1ab87e39c100b7ffca.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

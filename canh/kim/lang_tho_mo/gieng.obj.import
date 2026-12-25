@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b5xcp0syr1n0i"
+path="res://.godot/imported/gieng.obj-29d97a95dfbbfeac3ceefa628712baea.mesh"
+
+[deps]
+
+files=["res://.godot/imported/gieng.obj-29d97a95dfbbfeac3ceefa628712baea.mesh"]
+
+source_file="res://canh/kim/lang_tho_mo/gieng.obj"
+dest_files=["res://.godot/imported/gieng.obj-29d97a95dfbbfeac3ceefa628712baea.mesh", "res://.godot/imported/gieng.obj-29d97a95dfbbfeac3ceefa628712baea.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

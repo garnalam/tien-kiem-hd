@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://boxki7172rp85"
+path="res://.godot/imported/cua_mo.obj-01d6393233d1f8e505e6a034c1d49692.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cua_mo.obj-01d6393233d1f8e505e6a034c1d49692.mesh"]
+
+source_file="res://canh/kim/lang_tho_mo/cua_mo.obj"
+dest_files=["res://.godot/imported/cua_mo.obj-01d6393233d1f8e505e6a034c1d49692.mesh", "res://.godot/imported/cua_mo.obj-01d6393233d1f8e505e6a034c1d49692.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
