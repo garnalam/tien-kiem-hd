@@ -93,7 +93,7 @@ Cô rơi xuống nước không biết bao nhiêu lần. Mười ba năm sau, c�
 
 | Cấp | Chuyện xảy ra | Học được |
 |---|---|---|
-| **1–5** | Năm nay cô là người giữ đài, ai muốn vào phái phải đánh với cô. Cô đang cúi chào theo lệ thì lưỡi hái bổ tới. Kẻ kia nói: *"Ba năm trước, cũng trên đài này, ngươi thắng ta. Nhớ tên ta không?"* **Cô không nhớ.** Cô thua | **Kim Quang Nhất Thiểm**, bay như chim én. **Mai Hoa Kiếm Vũ**, cánh mai xoáy quanh người |
+| **1–5** | Năm nay cô là người giữ đài, ai muốn vào phái phải đánh với cô. Cô đang cúi chào theo lệ thì lưỡi hái bổ tới. Kẻ kia nói: *"Ba năm trước, cũng trên đài này, ngươi thắng ta. Nhớ tên ta không?"* **Cô không nhớ.** Cô thua | **Kim Quang Nhất Thiểm**, bay như chim én. **Ngũ Hoàn Kiếm Vũ**, năm nhát kiếm vẽ năm vòng vàng, cô bay xuyên qua cả năm |
 | **5–10** | Cô hỏi sư phụ vì sao bỏ đài mà chạy. Bà chỉ nói: *"Ta không trả lời được."* Cô mang cây thương sắt của Thiết Hoành trả về Thành Lũy. Lính đóng cổng, không cho vào. Cô đứng ngoài tuyết tới đêm. Đêm đó yêu thú leo tường, cô nhảy lên **đánh cùng họ** tới sáng. Không trọng tài, không ai cúi chào, không ai vỗ tay | **Kiếm Khí Trảm**: lùi lại rồi chém chéo, chiêu dành cho kẻ to hơn mình |
 | **10–15** | Một con gấu tuyết khổng lồ bị quỷ nhập dẫn cả bầy băng qua Băng Hồ, đi thẳng về Kiếm Trủng. Không ai đứng nổi trên lớp băng ấy để chặn nó, **trừ cô** | Trận lớn, xem mục 5 |
 | **15–30** | Ở đại hội, cô gặp toàn người giỏi ngang mình. Lần đầu tiên có trận cô thua đàng hoàng, và cô nhớ tên từng người mình gặp, thắng hay thua đều hỏi. Cô học cách để kiếm rời tay mà vẫn nghe lời | **Ngự Kiếm Phi Tiên**, đứng yên điều khiển kiếm. **Vạn Kiếm Quy Tông**, đóa sen bằng kiếm mọc từ đất lên |
@@ -115,7 +115,7 @@ Muốn học tiếp thì phải thắng trên đài. Thiết Hoành bảo anh: *
 | Cấp | Chuyện xảy ra | Học được |
 |---|---|---|
 | **1–5** | Anh thắng ba trận, trận nào cũng chỉ một nhát đâm. Khi lưỡi hái tới, Thiết Hoành hét: *"Giữ hàng!"* Anh xếp đám người trẻ thành hàng, che cho họ rút ra. Anh làm đúng lệnh. Lúc quay lại thì đoàn trưởng đã chết | **Long Thương Xuyên Vân**: cú đâm thẳng cũ, nay đâm xa tới mức xuyên cả mây |
-| **5–10** | Anh giận Vạn Kiếm Tông hơn ai hết. Trên tường, hàng của anh thiếu người, phải nhận thêm một cô gái không chịu đứng trong hàng: **Bạch Nhạn**. Hai người cãi nhau mỗi ngày | **Bách Điểm Thương Ảnh**, nhưng mới gọi được một hàng bóng thương. **Phi Long Hồi Thương**: phóng thương đi, thương hóa rồng rồi bay về |
+| **5–10** | Anh giận Vạn Kiếm Tông hơn ai hết. Trên tường, hàng của anh thiếu người, phải nhận thêm một cô gái không chịu đứng trong hàng: **Bạch Nhạn**. Hai người cãi nhau mỗi ngày | **Bách Điểm Thương Ảnh**, nhưng mới gọi được một hàng bóng thương. **Hoành Tảo Thiên Quân**: ở trong hàng thì cấm quét ngang, đứng cạnh cô anh mới dám quét. Hai nhát mở đường, nhát thứ ba kéo theo cả lá cờ trận thêu rồng của Thành Lũy, hất văng cả bầy |
 | **10–15** | Hắc Vực đánh thẳng vào Thành Lũy trong đêm. Hàng của anh có ba mươi người, và không có ai tới thay | Trận lớn, xem mục 5 |
 | **15–30** | Ở đại hội phải đánh một mình. Vòng đầu suýt thua, vì theo thói quen anh chừa chỗ cho người bên cạnh. Anh học cách một mình lấp hết những chỗ trống đó | **Thiên Thương Trụy**: nhảy lên trời rồi lao xuống, như những lần nhảy từ mặt tường. **Kim Long Phá Thiên** |
 

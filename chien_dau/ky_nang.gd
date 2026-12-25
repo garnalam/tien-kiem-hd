@@ -19,7 +19,7 @@ const BO := {
 		"ra": preload("res://chien_dau/chieu_kiem_nu.gd"),
 		"chieu": [
 			{"ten": "Kim Quang Nhất Thiểm", "noi_luc": 15.0, "hoi": 4.0, "anh": "kn_kiem_nu_1"},
-			{"ten": "Mai Hoa Kiếm Vũ", "noi_luc": 20.0, "hoi": 7.0, "anh": "kn_kiem_nu_2"},
+			{"ten": "Ngũ Hoàn Kiếm Vũ", "noi_luc": 20.0, "hoi": 7.0, "anh": "kn_kiem_nu_2"},
 			{"ten": "Kiếm Khí Trảm", "noi_luc": 18.0, "hoi": 6.0, "anh": "kn_kiem_nu_3"},
 			{"ten": "Ngự Kiếm Phi Tiên", "noi_luc": 22.0, "hoi": 8.0, "anh": "kn_kiem_nu_4"},
 			{"ten": "Vạn Kiếm Quy Tông", "noi_luc": 45.0, "hoi": 20.0, "anh": "kn_kiem_nu_5"},
@@ -31,7 +31,7 @@ const BO := {
 		"chieu": [
 			{"ten": "Long Thương Xuyên Vân", "noi_luc": 15.0, "hoi": 4.0, "anh": "kn_giao_nam_1"},
 			{"ten": "Bách Điểm Thương Ảnh", "noi_luc": 20.0, "hoi": 7.0, "anh": "kn_giao_nam_2"},
-			{"ten": "Phi Long Hồi Thương", "noi_luc": 18.0, "hoi": 6.0, "anh": "kn_giao_nam_3"},
+			{"ten": "Hoành Tảo Thiên Quân", "noi_luc": 18.0, "hoi": 6.0, "anh": "kn_giao_nam_3"},
 			{"ten": "Thiên Thương Trụy", "noi_luc": 22.0, "hoi": 8.0, "anh": "kn_giao_nam_4"},
 			{"ten": "Kim Long Phá Thiên", "noi_luc": 45.0, "hoi": 20.0, "anh": "kn_giao_nam_5"},
 		],
@@ -199,6 +199,28 @@ const BO := {
 			{"ten": "Tam Ba Hỏa Ấn", "noi_luc": 22.0, "hoi": 8.0, "anh": "kn_tieu_nam_3"},
 			{"ten": "Phân Thân", "noi_luc": 26.0, "hoi": 12.0, "anh": "kn_tieu_nam_4"},
 			{"ten": "Khẩu Ký Triệu Hồi", "noi_luc": 45.0, "hoi": 20.0, "anh": "kn_tieu_nam_5"},
+		],
+	},
+	"tho_dan_nam": {
+		"khung": preload("res://chien_dau/tho_dan_nam_kn.gd"),
+		"ra": preload("res://chien_dau/chieu_dan_nam.gd"),
+		"chieu": [
+			{"ten": "Liên Châu Thạch", "noi_luc": 18.0, "hoi": 6.0, "anh": "kn_dan_nam_1"},
+			{"ten": "Địa Long Xuất Thế", "noi_luc": 28.0, "hoi": 9.0, "anh": "kn_dan_nam_2"},
+			{"ten": "Long Quy Trấn Địa", "noi_luc": 32.0, "hoi": 16.0, "anh": "kn_dan_nam_3"},
+			{"ten": "Thiên La Kỳ Trận", "noi_luc": 36.0, "hoi": 18.0, "anh": "kn_dan_nam_4"},
+			{"ten": "Ngự Huyền Vũ", "noi_luc": 45.0, "hoi": 26.0, "anh": "kn_dan_nam_5"},
+		],
+	},
+	"tho_dan_nu": {
+		"khung": preload("res://chien_dau/tho_dan_nu_kn.gd"),
+		"ra": preload("res://chien_dau/chieu_dan_nu.gd"),
+		"chieu": [
+			{"ten": "Mộng Điệp", "noi_luc": 18.0, "hoi": 7.0, "anh": "kn_dan_nu_1"},
+			{"ten": "Điệp Vũ Hồi Phong", "noi_luc": 22.0, "hoi": 10.0, "anh": "kn_dan_nu_2"},
+			{"ten": "Vạn Điệp Quy Tâm", "noi_luc": 24.0, "hoi": 12.0, "anh": "kn_dan_nu_3"},
+			{"ten": "Ngự Cầm Phi Điệp", "noi_luc": 28.0, "hoi": 13.0, "anh": "kn_dan_nu_4"},
+			{"ten": "Hổ Phách Lưu Ly", "noi_luc": 42.0, "hoi": 26.0, "anh": "kn_dan_nu_5"},
 		],
 	},
 }
