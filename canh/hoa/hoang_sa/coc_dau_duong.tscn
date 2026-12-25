@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://canh/vat_the.gdshader" id="sh_vat"]
+[ext_resource type="Script" path="res://canh/co_vai.gd" id="cv"]
+[ext_resource type="Texture2D" path="res://canh/hoa/hoang_sa/vai_do.png" id="tv"]
+[ext_resource type="Texture2D" path="res://canh/hoa/hoang_sa/bang_mau.png" id="t"]
+[ext_resource type="ArrayMesh" path="res://canh/hoa/hoang_sa/coc_vai_a.obj" id="a"]
+[ext_resource type="ArrayMesh" path="res://canh/hoa/hoang_sa/coc_vai_c.obj" id="b"]
+
+[sub_resource type="ShaderMaterial" id="m"]
+shader = ExtResource("sh_vat")
+shader_parameter/anh = ExtResource("t")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 0.0
+
+[sub_resource type="BoxShape3D" id="h"]
+size = Vector3(0.55, 2.5, 0.55)
+
+[node name="CocVaiDo" type="Node3D"]
+
+[node name="Coc_a" type="StaticBody3D" parent="."]
+position = Vector3(-16.4, 0, -35.4)
+
+[node name="Hinh" type="MeshInstance3D" parent="Coc_a"]
+material_override = SubResource("m")
+mesh = ExtResource("a")
+
+[node name="VaCham" type="CollisionShape3D" parent="Coc_a"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("h")
+
+[node name="Coc_b" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 0, -36.6)
+
+[node name="Hinh" type="MeshInstance3D" parent="Coc_b"]
+material_override = SubResource("m")
+mesh = ExtResource("b")
+
+[node name="VaCham" type="CollisionShape3D" parent="Coc_b"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("h")
+
+[node name="CoVai" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("cv")
+cho = Array[Vector4]([Vector4(-16.32, 3, -35.37, 1), Vector4(-1.53, 3.3, -36.57, 1.06)])
+anh = ExtResource("tv")
+nhan_vat = NodePath("../../NhanVat")

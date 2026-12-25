@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dkbmk0bxii43s"
+path="res://.godot/imported/hanh_lang_t.obj-5be36ad39af4800708d2977af6984239.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hanh_lang_t.obj-5be36ad39af4800708d2977af6984239.mesh"]
+
+source_file="res://canh/hoa/hoa_vuong_cung/hanh_lang_t.obj"
+dest_files=["res://.godot/imported/hanh_lang_t.obj-5be36ad39af4800708d2977af6984239.mesh", "res://.godot/imported/hanh_lang_t.obj-5be36ad39af4800708d2977af6984239.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

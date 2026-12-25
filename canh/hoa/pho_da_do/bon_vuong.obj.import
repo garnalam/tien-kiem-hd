@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cx5320fseeve2"
+path="res://.godot/imported/bon_vuong.obj-1690ead5ae37e7a9cb4b7ccfa55e4f06.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bon_vuong.obj-1690ead5ae37e7a9cb4b7ccfa55e4f06.mesh"]
+
+source_file="res://canh/hoa/pho_da_do/bon_vuong.obj"
+dest_files=["res://.godot/imported/bon_vuong.obj-1690ead5ae37e7a9cb4b7ccfa55e4f06.mesh", "res://.godot/imported/bon_vuong.obj-1690ead5ae37e7a9cb4b7ccfa55e4f06.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
