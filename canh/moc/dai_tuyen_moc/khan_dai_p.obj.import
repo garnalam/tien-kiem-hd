@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dgr557kn6a6kr"
+path="res://.godot/imported/khan_dai_p.obj-a0831d444960880dcbfe9c418e775086.mesh"
+
+[deps]
+
+files=["res://.godot/imported/khan_dai_p.obj-a0831d444960880dcbfe9c418e775086.mesh"]
+
+source_file="res://canh/moc/dai_tuyen_moc/khan_dai_p.obj"
+dest_files=["res://.godot/imported/khan_dai_p.obj-a0831d444960880dcbfe9c418e775086.mesh", "res://.godot/imported/khan_dai_p.obj-a0831d444960880dcbfe9c418e775086.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

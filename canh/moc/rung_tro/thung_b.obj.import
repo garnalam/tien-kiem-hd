@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c8l2wrh6w6xmw"
+path="res://.godot/imported/thung_b.obj-3426b33e214b6d2cf46a613690b7b6bb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/thung_b.obj-3426b33e214b6d2cf46a613690b7b6bb.mesh"]
+
+source_file="res://canh/moc/rung_tro/thung_b.obj"
+dest_files=["res://.godot/imported/thung_b.obj-3426b33e214b6d2cf46a613690b7b6bb.mesh", "res://.godot/imported/thung_b.obj-3426b33e214b6d2cf46a613690b7b6bb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
