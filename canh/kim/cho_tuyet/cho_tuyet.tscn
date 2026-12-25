@@ -1,0 +1,2088 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://canh/kim/cho_tuyet/nen.png" id="nen"]
+[ext_resource type="Shader" path="res://canh/khong_khi/nen.gdshader" id="sh_nen"]
+[ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
+[ext_resource type="PackedScene" path="res://nhan_vat/nhan_vat.tscn" id="nv"]
+[ext_resource type="Script" path="res://canh/may_quay.gd" id="mq"]
+[ext_resource type="Script" path="res://canh/hieu_ung.gd" id="hu"]
+[ext_resource type="Script" path="res://chien_dau/chien_dau.gd" id="cd"]
+[ext_resource type="Shader" path="res://canh/vat_the.gdshader" id="sh_vat"]
+[ext_resource type="Texture2D" path="res://canh/mo_hinh/bang_mau.png" id="bang_mau"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/ban_hu.obj" id="m_ban_hu"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/chau_lua.obj" id="m_chau_lua"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/cong.obj" id="m_cong"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/cot_co.obj" id="m_cot_co"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/cot_den.obj" id="m_cot_den"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/cua_mo.obj" id="m_cua_mo"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/cum_thong.obj" id="m_cum_thong"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/da_nho.obj" id="m_da_nho"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/da_tuyet.obj" id="m_da_tuyet"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/doi_xa.obj" id="m_doi_xa"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/ghe.obj" id="m_ghe"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/gian_go.obj" id="m_gian_go"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/hu.obj" id="m_hu"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/nha_lon_a.obj" id="m_nha_lon_a"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/nha_lon_b.obj" id="m_nha_lon_b"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/nha_nho_d.obj" id="m_nha_nho_d"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/nha_nho_t.obj" id="m_nha_nho_t"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/sap_an.obj" id="m_sap_an"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/sap_da.obj" id="m_sap_da"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/sap_gao.obj" id="m_sap_gao"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/sap_sat.obj" id="m_sap_sat"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/sap_thit.obj" id="m_sap_thit"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/sap_tra.obj" id="m_sap_tra"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/t_bac.obj" id="m_t_bac"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/t_dong_b.obj" id="m_t_dong_b"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/t_dong_n.obj" id="m_t_dong_n"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/t_nam.obj" id="m_t_nam"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/t_tay_b.obj" id="m_t_tay_b"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/t_tay_n.obj" id="m_t_tay_n"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/thong_to.obj" id="m_thong_to"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/thung.obj" id="m_thung"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/tung.obj" id="m_tung"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/tung_nho.obj" id="m_tung_nho"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/vach.obj" id="m_vach"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/vach_l.obj" id="m_vach_l"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/cho_tuyet/xe_truot.obj" id="m_xe_truot"]
+[ext_resource type="Texture2D" path="res://canh/kim/cho_tuyet/bang_mau.png" id="tex_mat_ct"]
+
+[ext_resource type="Script" path="res://canh/tuyet_roi.gd" id="s_tuyet"]
+[ext_resource type="Script" path="res://canh/nguoi_cho.gd" id="s_nguoi"]
+[ext_resource type="Script" path="res://canh/cong_canh.gd" id="s_cong"]
+[ext_resource type="Script" path="res://canh/lua_chay.gd" id="s_lua"]
+[ext_resource type="Script" path="res://canh/hieu_ung_ren.gd" id="s_ren"]
+[ext_resource type="Script" path="res://canh/hinh_dong.gd" id="s_dong"]
+[ext_resource type="Texture2D" path="res://canh/kim/cho_tuyet/tuyet_ngoai.png" id="t_tuyet"]
+[ext_resource type="Texture2D" path="res://canh/kim/kim_dien/nui.png" id="t_nui"]
+[ext_resource type="Texture2D" path="res://canh/kim/cho_tuyet/dong/ngua.png" id="t_ngua"]
+[ext_resource type="Texture2D" path="res://canh/trung_chau/cho_dong/dong/ga_0.png" id="ga0"]
+[ext_resource type="Texture2D" path="res://canh/trung_chau/cho_dong/dong/ga_1.png" id="ga1"]
+[ext_resource type="Texture2D" path="res://canh/trung_chau/cho_dong/dong/ga_2.png" id="ga2"]
+[ext_resource type="Shader" path="res://canh/khong_khi/tia_nang.gdshader" id="sh_tia"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_da.png" id="n_BanDa"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_da_khoi.png" id="k_BanDa"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_tra.png" id="n_BanTra"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_tra_khoi.png" id="k_BanTra"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_nam.png" id="n_BanThit"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_nam_khoi.png" id="k_BanThit"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_nu.png" id="n_BanGao"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ban_nu_khoi.png" id="k_BanGao"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/dau_bep.png" id="n_DauBep"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/dau_bep_khoi.png" id="k_DauBep"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan.png" id="n_GacBac0"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan_khoi.png" id="k_GacBac0"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan.png" id="n_GacBac1"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan_khoi.png" id="k_GacBac1"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan.png" id="n_GacDong0"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan_khoi.png" id="k_GacDong0"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan.png" id="n_GacDong1"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/linh_tuan_khoi.png" id="k_GacDong1"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/phu_ganh.png" id="n_PhuGanh"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/phu_ganh_khoi.png" id="k_PhuGanh"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/thu_sinh.png" id="n_KhachDa"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/thu_sinh_khoi.png" id="k_KhachDa"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/tieu_thu.png" id="n_TieuThu"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/tieu_thu_khoi.png" id="k_TieuThu"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ba_gia.png" id="n_BaGia"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/ba_gia_khoi.png" id="k_BaGia"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/tre_con.png" id="n_TreCon"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/tre_con_khoi.png" id="k_TreCon"]
+
+[sub_resource type="ShaderMaterial" id="mat_nen"]
+shader = ExtResource("sh_nen")
+shader_parameter/anh = ExtResource("nen")
+
+[sub_resource type="PlaneMesh" id="mesh_nen"]
+material = SubResource("mat_nen")
+size = Vector2(88, 52)
+
+[sub_resource type="Environment" id="mt"]
+background_mode = 1
+background_color = Color(0.62, 0.64, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.72, 0.9, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.22
+glow_bloom = 0.0
+fog_enabled = true
+fog_light_color = Color(0.72, 0.73, 0.88, 1)
+fog_density = 0.0015
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
+
+[sub_resource type="CameraAttributesPractical" id="lay_net"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 56.0
+dof_blur_far_transition = 8.0
+dof_blur_near_distance = 30.0
+dof_blur_near_transition = 3.0
+dof_blur_amount = 0.035
+
+[sub_resource type="ShaderMaterial" id="mat_khoi"]
+shader = ExtResource("sh_vat")
+shader_parameter/anh = ExtResource("bang_mau")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 1.9
+
+[sub_resource type="BoxShape3D" id="box_nha_nho"]
+size = Vector3(4.4, 2, 4.2)
+
+[sub_resource type="BoxShape3D" id="box_dinh"]
+size = Vector3(4.4, 2, 4.4)
+
+[sub_resource type="BoxShape3D" id="box_su_tu"]
+size = Vector3(1.3, 2, 1.1)
+
+[sub_resource type="BoxShape3D" id="box_hang_vai"]
+size = Vector3(3, 2, 1.5)
+
+[sub_resource type="BoxShape3D" id="box_phong"]
+size = Vector3(0.8, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_cay_co"]
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="BoxShape3D" id="box_bui"]
+size = Vector3(1.1, 2, 0.9)
+
+[sub_resource type="ShaderMaterial" id="mat_ct"]
+shader = ExtResource("sh_vat")
+shader_parameter/anh = ExtResource("tex_mat_ct")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 1.9
+
+[sub_resource type="BoxShape3D" id="box_0"]
+size = Vector3(2.6, 2.5, 1.0)
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.4, 2.5, 1.0)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.2, 2.5, 0.8)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(1.2, 2.5, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(2.4, 2.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(1.9, 2.5, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_6"]
+size = Vector3(10.783333333333331, 2.5, 5.6)
+
+[sub_resource type="BoxShape3D" id="box_7"]
+size = Vector3(11.35833333333333, 2.5, 5.6)
+
+[sub_resource type="BoxShape3D" id="box_8"]
+size = Vector3(6.0, 2.5, 4.2)
+
+[sub_resource type="BoxShape3D" id="box_9"]
+size = Vector3(7.8, 2.5, 3.2)
+
+[sub_resource type="BoxShape3D" id="box_10"]
+size = Vector3(5.8, 2.5, 2.6)
+
+[sub_resource type="BoxShape3D" id="box_11"]
+size = Vector3(5.4, 2.5, 2.6)
+
+[sub_resource type="BoxShape3D" id="box_12"]
+size = Vector3(5.0, 2.5, 2.4)
+
+[sub_resource type="BoxShape3D" id="box_13"]
+size = Vector3(5.6, 2.5, 2.6)
+
+[sub_resource type="BoxShape3D" id="box_14"]
+size = Vector3(6.4, 2.5, 2.8)
+
+[sub_resource type="BoxShape3D" id="box_15"]
+size = Vector3(2.4, 2.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="box_16"]
+size = Vector3(4.0, 2.5, 1.6)
+
+[sub_resource type="BoxShape3D" id="ranh_0"]
+size = Vector3(30.51, 2.5, 2.70)
+
+[sub_resource type="BoxShape3D" id="ranh_1"]
+size = Vector3(30.51, 2.5, 2.70)
+
+[sub_resource type="BoxShape3D" id="ranh_2"]
+size = Vector3(1.20, 2.5, 7.00)
+
+[sub_resource type="BoxShape3D" id="ranh_3"]
+size = Vector3(1.20, 2.5, 18.20)
+
+[sub_resource type="BoxShape3D" id="ranh_4"]
+size = Vector3(1.70, 2.5, 5.40)
+
+[sub_resource type="BoxShape3D" id="ranh_5"]
+size = Vector3(1.20, 2.5, 16.40)
+
+[sub_resource type="BoxShape3D" id="ranh_6"]
+size = Vector3(9.00, 2.5, 1.00)
+
+[sub_resource type="BoxShape3D" id="ranh_7"]
+size = Vector3(9.00, 2.5, 1.00)
+
+[sub_resource type="BoxShape3D" id="ranh_8"]
+size = Vector3(68.00, 2.5, 0.80)
+
+[sub_resource type="BoxShape3D" id="ranh_9"]
+size = Vector3(4.11, 2.5, 2.30)
+
+[sub_resource type="BoxShape3D" id="ranh_10"]
+size = Vector3(4.11, 2.5, 2.30)
+
+[sub_resource type="BoxShape3D" id="ranh_11"]
+size = Vector3(3.40, 2.5, 0.50)
+
+[sub_resource type="BoxShape3D" id="ranh_12"]
+size = Vector3(3.37, 2.5, 0.50)
+
+[sub_resource type="BoxShape3D" id="ranh_13"]
+size = Vector3(6.60, 2.5, 1.00)
+
+[sub_resource type="BoxShape3D" id="ranh_14"]
+size = Vector3(3.80, 2.5, 0.80)
+
+[sub_resource type="BoxShape3D" id="ranh_15"]
+size = Vector3(1.20, 2.5, 0.65)
+
+[sub_resource type="BoxShape3D" id="ranh_16"]
+size = Vector3(1.20, 2.5, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="m_tuyet"]
+albedo_texture = ExtResource("t_tuyet")
+texture_filter = 0
+roughness = 1.0
+uv1_scale = Vector3(150, 92, 1)
+
+[sub_resource type="PlaneMesh" id="q_tuyet"]
+material = SubResource("m_tuyet")
+size = Vector2(200, 122)
+
+[sub_resource type="StandardMaterial3D" id="m_nui"]
+shading_mode = 0
+albedo_texture = ExtResource("t_nui")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="q_nui"]
+material = SubResource("m_nui")
+size = Vector2(160, 64)
+
+[sub_resource type="ShaderMaterial" id="m_tia"]
+shader = ExtResource("sh_tia")
+shader_parameter/manh = 0.15
+
+[sub_resource type="QuadMesh" id="q_tia"]
+material = SubResource("m_tia")
+size = Vector2(3.2, 16)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Tay"]
+size = Vector3(1.6, 3, 5.2)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Bac"]
+size = Vector3(2.8, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="hop_cong_Dong"]
+size = Vector3(3.0, 3, 2.2)
+
+[node name="ChoTuyet" type="Node3D"]
+
+[node name="MoiTruong" type="WorldEnvironment" parent="."]
+environment = SubResource("mt")
+camera_attributes = SubResource("lay_net")
+script = ExtResource("hu")
+
+[node name="MatTroi" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-36, -35, 0)
+light_color = Color(1, 0.89, 0.8, 1)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_max_distance = 100.0
+
+[node name="MatDat" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh_nen")
+
+[node name="NhanVat" parent="." instance=ExtResource("nv")]
+position = Vector3(-20.4, 0, -6.0)
+gioi_han_min = Vector2(-30.0, -15.1)
+gioi_han_max = Vector2(27.0, 14.5)
+
+[node name="MayQuay" type="Camera3D" parent="." node_paths=PackedStringArray("muc_tieu")]
+position = Vector3(-20.4, 20.4, 24.2)
+rotation_degrees = Vector3(-33, 0, 0)
+current = true
+fov = 22.0
+script = ExtResource("mq")
+muc_tieu = NodePath("../NhanVat")
+vat_lieu = SubResource("mat_khoi")
+vat_lieu_phu = [SubResource("mat_ct")]
+
+[node name="KhongKhi" parent="." node_paths=PackedStringArray("muc_tieu") instance=ExtResource("kk")]
+muc_tieu = NodePath("../NhanVat")
+co_buom = false
+
+[node name="ChienDau" type="Node3D" parent="." node_paths=PackedStringArray("nguoi", "may_quay")]
+script = ExtResource("cd")
+co_quai = false
+nguoi = NodePath("../NhanVat")
+may_quay = NodePath("../MayQuay")
+
+[node name="VatThe" type="Node3D" parent="."]
+
+[node name="doi_xa_000" type="StaticBody3D" parent="VatThe"]
+position = Vector3(0.00, 0.00, 0.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/doi_xa_000"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_doi_xa")
+
+[node name="cong_001" type="StaticBody3D" parent="VatThe"]
+position = Vector3(0.00, 0.00, -15.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cong_001"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cong")
+
+[node name="cong_002" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.60, 0.00, -6.10)
+rotation_degrees = Vector3(0, -67, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cong_002"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cong")
+
+[node name="t_bac_003" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.61, 0.00, -16.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_bac_003"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_bac")
+
+[node name="t_bac_004" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.61, 0.00, -16.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_bac_004"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_bac")
+
+[node name="t_tay_b_005" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.00, 0.00, -12.50)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_tay_b_005"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_tay_b")
+
+[node name="t_tay_n_006" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-25.00, 0.00, 5.90)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_tay_n_006"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_tay_n")
+
+[node name="t_dong_b_007" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.60, 0.00, -13.50)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_dong_b_007"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_dong_b")
+
+[node name="t_dong_n_008" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.00, 0.00, 6.90)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_dong_n_008"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_dong_n")
+
+[node name="t_nam_009" type="StaticBody3D" parent="VatThe"]
+position = Vector3(0.00, 0.00, 15.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/t_nam_009"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_t_nam")
+
+[node name="nha_lon_a_010" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-11.60, 0.00, -11.40)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/nha_lon_a_010"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_nha_lon_a")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/nha_lon_a_010"]
+position = Vector3(0, 1.25, -1.0)
+shape = SubResource("box_6")
+
+[node name="nha_lon_b_011" type="StaticBody3D" parent="VatThe"]
+position = Vector3(11.80, 0.00, -11.40)
+rotation_degrees = Vector3(0, -10, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/nha_lon_b_011"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_nha_lon_b")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/nha_lon_b_011"]
+position = Vector3(0, 1.25, -1.0)
+shape = SubResource("box_7")
+
+[node name="nha_nho_t_012" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-20.00, 0.00, -11.20)
+rotation_degrees = Vector3(0, 22, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/nha_nho_t_012"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_nha_nho_t")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/nha_nho_t_012"]
+position = Vector3(0, 1.25, -1.1)
+shape = SubResource("box_8")
+
+[node name="nha_nho_d_013" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.20, 0.00, -11.20)
+rotation_degrees = Vector3(0, -22, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/nha_nho_d_013"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_nha_nho_d")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/nha_nho_d_013"]
+position = Vector3(0, 1.25, -1.1)
+shape = SubResource("box_8")
+
+[node name="ban_hu_014" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-16.20, 0.00, -7.90)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/ban_hu_014"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_ban_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/ban_hu_014"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_0")
+
+[node name="ban_hu_015" type="StaticBody3D" parent="VatThe"]
+position = Vector3(7.00, 0.00, -8.90)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/ban_hu_015"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_ban_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/ban_hu_015"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_0")
+
+[node name="hu_016" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-6.60, 0.00, -8.90)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_016"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_016"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="thung_017" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.60, 0.00, -13.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thung_017"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thung")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/thung_017"]
+position = Vector3(0, 1.25, -0.5)
+shape = SubResource("box_15")
+
+[node name="thung_018" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.70, 0.00, -13.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thung_018"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thung")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/thung_018"]
+position = Vector3(0, 1.25, -0.5)
+shape = SubResource("box_15")
+
+[node name="hu_019" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.60, 0.00, -8.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_019"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_019"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="hu_020" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.80, 0.00, -9.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_020"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_020"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="sap_sat_021" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.40, 0.00, 2.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/sap_sat_021"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_sap_sat")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/sap_sat_021"]
+position = Vector3(0, 1.25, -1.1)
+shape = SubResource("box_12")
+
+[node name="sap_thit_022" type="StaticBody3D" parent="VatThe"]
+position = Vector3(9.40, 0.00, 2.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/sap_thit_022"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_sap_thit")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/sap_thit_022"]
+position = Vector3(0, 1.25, -1.2)
+shape = SubResource("box_13")
+
+[node name="sap_da_023" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-18.60, 0.00, 4.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/sap_da_023"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_sap_da")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/sap_da_023"]
+position = Vector3(0, 1.25, -1.2)
+shape = SubResource("box_10")
+
+[node name="sap_gao_024" type="StaticBody3D" parent="VatThe"]
+position = Vector3(18.60, 0.00, 4.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/sap_gao_024"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_sap_gao")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/sap_gao_024"]
+position = Vector3(0, 1.25, -1.2)
+shape = SubResource("box_11")
+
+[node name="sap_an_025" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-17.60, 0.00, 12.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/sap_an_025"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_sap_an")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/sap_an_025"]
+position = Vector3(0, 1.25, -1.5)
+shape = SubResource("box_9")
+
+[node name="sap_tra_026" type="StaticBody3D" parent="VatThe"]
+position = Vector3(20.00, 0.00, 12.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/sap_tra_026"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_sap_tra")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/sap_tra_026"]
+position = Vector3(0, 1.25, -1.3)
+shape = SubResource("box_14")
+
+[node name="chau_lua_027" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.40, 0.00, 3.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/chau_lua_027"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_chau_lua")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/chau_lua_027"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_1")
+
+[node name="chau_lua_028" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.40, 0.00, 3.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/chau_lua_028"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_chau_lua")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/chau_lua_028"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_1")
+
+[node name="chau_lua_029" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-12.00, 0.00, 7.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/chau_lua_029"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_chau_lua")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/chau_lua_029"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_1")
+
+[node name="chau_lua_030" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.40, 0.00, 5.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/chau_lua_030"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_chau_lua")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/chau_lua_030"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_1")
+
+[node name="chau_lua_031" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.60, 0.00, 12.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/chau_lua_031"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_chau_lua")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/chau_lua_031"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_1")
+
+[node name="chau_lua_032" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.40, 0.00, 12.90)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/chau_lua_032"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_chau_lua")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/chau_lua_032"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_1")
+
+[node name="cot_co_033" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-13.60, 0.00, 0.40)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_co_033"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_co")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_co_033"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_2")
+
+[node name="cot_co_034" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.60, 0.00, 0.40)
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_co_034"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_co")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_co_034"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_2")
+
+[node name="cot_co_035" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.40, 0.00, -0.60)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_co_035"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_co")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_co_035"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_2")
+
+[node name="cot_co_036" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.00, 0.00, 4.60)
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_co_036"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_co")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_co_036"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_2")
+
+[node name="cot_co_037" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.90, 0.00, 8.20)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_co_037"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_co")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_co_037"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_2")
+
+[node name="cot_den_038" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-4.20, 0.00, 11.60)
+rotation_degrees = Vector3(0, 14, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_den_038"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_den")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_den_038"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_3")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/cot_den_038"]
+position = Vector3(0, 3.6, 0.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.6
+omni_range = 4.0
+
+[node name="cot_den_039" type="StaticBody3D" parent="VatThe"]
+position = Vector3(4.20, 0.00, 11.60)
+rotation_degrees = Vector3(0, -14, 0)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_den_039"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_den")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_den_039"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_3")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/cot_den_039"]
+position = Vector3(0, 3.6, 0.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.6
+omni_range = 4.0
+
+[node name="xe_truot_040" type="StaticBody3D" parent="VatThe"]
+position = Vector3(12.60, 0.00, 9.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/xe_truot_040"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_xe_truot")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/xe_truot_040"]
+position = Vector3(0, 1.25, -0.8)
+shape = SubResource("box_16")
+
+[node name="thung_041" type="StaticBody3D" parent="VatThe"]
+position = Vector3(8.40, 0.00, 13.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thung_041"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thung")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/thung_041"]
+position = Vector3(0, 1.25, -0.5)
+shape = SubResource("box_15")
+
+[node name="hu_042" type="StaticBody3D" parent="VatThe"]
+position = Vector3(11.20, 0.00, 13.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_042"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_042"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="thung_043" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-23.00, 0.00, 13.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thung_043"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thung")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/thung_043"]
+position = Vector3(0, 1.25, -0.5)
+shape = SubResource("box_15")
+
+[node name="hu_044" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.60, 0.00, 10.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_044"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_044"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="ghe_045" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-15.00, 0.00, 14.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/ghe_045"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_ghe")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/ghe_045"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("box_4")
+
+[node name="thung_046" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-7.20, 0.00, 13.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thung_046"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thung")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/thung_046"]
+position = Vector3(0, 1.25, -0.5)
+shape = SubResource("box_15")
+
+[node name="hu_047" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.60, 0.00, 2.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_047"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_047"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="hu_048" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-21.80, 0.00, 5.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/hu_048"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_hu")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/hu_048"]
+position = Vector3(0, 1.25, -0.3)
+shape = SubResource("box_5")
+
+[node name="vach_049" type="StaticBody3D" parent="VatThe"]
+position = Vector3(34.00, 0.00, -18.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_049"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach")
+
+[node name="cua_mo_050" type="StaticBody3D" parent="VatThe"]
+position = Vector3(31.60, 0.00, -14.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cua_mo_050"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cua_mo")
+
+[node name="gian_go_051" type="StaticBody3D" parent="VatThe"]
+position = Vector3(37.40, 0.00, -14.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/gian_go_051"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_gian_go")
+
+[node name="da_tuyet_052" type="StaticBody3D" parent="VatThe"]
+position = Vector3(27.60, 0.00, -15.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_052"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_nho_053" type="StaticBody3D" parent="VatThe"]
+position = Vector3(35.00, 0.00, -13.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_053"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="vach_l_054" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-33.00, 0.00, -17.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_l_054"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach_l")
+
+[node name="da_nho_055" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-28.60, 0.00, -14.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_055"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="vach_056" type="StaticBody3D" parent="VatThe"]
+position = Vector3(22.00, 3.82, -35.50)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_056"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach")
+
+[node name="vach_l_057" type="StaticBody3D" parent="VatThe"]
+position = Vector3(2.00, 4.03, -39.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_l_057"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach_l")
+
+[node name="vach_l_058" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-14.00, 3.76, -34.50)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_l_058"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach_l")
+
+[node name="vach_059" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-29.00, 3.85, -36.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_059"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach")
+
+[node name="vach_l_060" type="StaticBody3D" parent="VatThe"]
+position = Vector3(36.00, 3.91, -37.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_l_060"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach_l")
+
+[node name="vach_061" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-42.00, 4.00, -38.50)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/vach_061"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_vach")
+
+[node name="cot_den_062" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-2.80, 3.32, -27.10)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_den_062"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_den")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_den_062"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_3")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/cot_den_062"]
+position = Vector3(0, 3.6, 0.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.6
+omni_range = 4.0
+
+[node name="cot_den_063" type="StaticBody3D" parent="VatThe"]
+position = Vector3(3.40, 3.29, -26.70)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_den_063"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_den")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_den_063"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_3")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/cot_den_063"]
+position = Vector3(0, 3.6, 0.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.6
+omni_range = 4.0
+
+[node name="da_tuyet_064" type="StaticBody3D" parent="VatThe"]
+position = Vector3(17.20, 3.56, -31.10)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_064"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_tuyet_065" type="StaticBody3D" parent="VatThe"]
+position = Vector3(6.80, 3.66, -32.90)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_065"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="thong_to_066" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-42.00, 0.31, -19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_066"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="tung_067" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-35.97, 1.04, -21.30)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_067"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_068" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-29.94, 1.77, -23.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_068"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="tung_069" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-24.92, 0.31, -19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_069"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_070" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-18.78, 1.04, -21.30)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_070"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="tung_071" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-8.47, 1.77, -23.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_071"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_072" type="StaticBody3D" parent="VatThe"]
+position = Vector3(8.09, 0.31, -19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_072"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="tung_073" type="StaticBody3D" parent="VatThe"]
+position = Vector3(14.99, 1.04, -21.30)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_073"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_074" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.09, 1.77, -23.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_074"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="tung_075" type="StaticBody3D" parent="VatThe"]
+position = Vector3(30.77, 0.31, -19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_075"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_076" type="StaticBody3D" parent="VatThe"]
+position = Vector3(35.85, 1.04, -21.30)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_076"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="tung_077" type="StaticBody3D" parent="VatThe"]
+position = Vector3(42.12, 1.77, -23.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_077"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_078" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-33.00, 3.40, -28.50)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_078"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_079" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-21.00, 3.49, -30.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_079"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_080" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-7.40, 3.40, -28.50)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_080"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_081" type="StaticBody3D" parent="VatThe"]
+position = Vector3(19.00, 3.49, -30.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_081"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_082" type="StaticBody3D" parent="VatThe"]
+position = Vector3(28.00, 3.40, -28.50)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_082"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="da_nho_083" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-5.40, 0.57, -20.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_083"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="da_nho_084" type="StaticBody3D" parent="VatThe"]
+position = Vector3(5.60, 0.91, -21.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_084"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="da_nho_085" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-12.60, 1.17, -21.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_085"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="cum_thong_086" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-30.63, 0.00, 7.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_086"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_087" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-35.65, 0.00, 8.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_087"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_088" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-41.80, 0.00, 7.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_088"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_089" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-29.61, 0.00, 11.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_089"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_090" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-35.41, 0.00, 12.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_090"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="cum_thong_091" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-41.80, 0.00, 11.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_091"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_092" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-30.09, 0.00, 15.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_092"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_093" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-36.51, 0.00, 17.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_093"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_094" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-41.80, 0.00, 15.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_094"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_095" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-30.63, 0.00, 19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_095"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_096" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-36.57, 0.00, 21.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_096"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="cum_thong_097" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-41.80, 0.00, 19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_097"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_098" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-30.29, 0.00, 23.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_098"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_099" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-35.17, 0.00, 25.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_099"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_100" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-41.80, 0.00, 23.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_100"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_101" type="StaticBody3D" parent="VatThe"]
+position = Vector3(29.67, 0.00, 2.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_101"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_102" type="StaticBody3D" parent="VatThe"]
+position = Vector3(36.36, 0.00, 4.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_102"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="cum_thong_103" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.80, 0.00, 2.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_103"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_104" type="StaticBody3D" parent="VatThe"]
+position = Vector3(30.52, 0.00, 7.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_104"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_105" type="StaticBody3D" parent="VatThe"]
+position = Vector3(36.47, 0.00, 8.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_105"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_106" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.80, 0.00, 7.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_106"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_107" type="StaticBody3D" parent="VatThe"]
+position = Vector3(30.32, 0.00, 11.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_107"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_108" type="StaticBody3D" parent="VatThe"]
+position = Vector3(36.32, 0.00, 12.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_108"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="cum_thong_109" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.80, 0.00, 11.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_109"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_110" type="StaticBody3D" parent="VatThe"]
+position = Vector3(30.55, 0.00, 15.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_110"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_111" type="StaticBody3D" parent="VatThe"]
+position = Vector3(35.28, 0.00, 17.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_111"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_112" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.80, 0.00, 15.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_112"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_113" type="StaticBody3D" parent="VatThe"]
+position = Vector3(29.90, 0.00, 19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_113"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="thong_to_114" type="StaticBody3D" parent="VatThe"]
+position = Vector3(35.68, 0.00, 21.20)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/thong_to_114"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_thong_to")
+
+[node name="cum_thong_115" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.80, 0.00, 19.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_115"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_116" type="StaticBody3D" parent="VatThe"]
+position = Vector3(30.14, 0.00, 23.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_116"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_117" type="StaticBody3D" parent="VatThe"]
+position = Vector3(35.10, 0.00, 25.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_117"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_118" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.80, 0.00, 23.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_118"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="da_tuyet_119" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-32.60, 0.00, -11.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_119"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_tuyet_120" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-30.40, 0.00, 2.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_120"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_tuyet_121" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-38.00, 0.00, 3.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_121"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_tuyet_122" type="StaticBody3D" parent="VatThe"]
+position = Vector3(33.40, 0.00, 2.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_122"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_tuyet_123" type="StaticBody3D" parent="VatThe"]
+position = Vector3(41.00, 0.00, -11.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_123"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="da_tuyet_124" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-41.00, 0.00, -12.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_tuyet_124"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_tuyet")
+
+[node name="tung_125" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-38.50, 0.00, -13.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_125"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung")
+
+[node name="cum_thong_126" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-43.00, 0.00, -2.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_126"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="tung_nho_127" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-34.00, 0.00, 1.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_127"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_128" type="StaticBody3D" parent="VatThe"]
+position = Vector3(38.50, 0.00, 1.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_128"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="cum_thong_129" type="StaticBody3D" parent="VatThe"]
+position = Vector3(42.50, 0.00, -5.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_129"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cot_den_130" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-28.40, 0.00, -2.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_den_130"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_den")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_den_130"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_3")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/cot_den_130"]
+position = Vector3(0, 3.6, 0.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.6
+omni_range = 4.0
+
+[node name="cot_den_131" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-28.40, 0.00, -9.30)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cot_den_131"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cot_den")
+
+[node name="VaCham0" type="CollisionShape3D" parent="VatThe/cot_den_131"]
+position = Vector3(0, 1.25, -0.2)
+shape = SubResource("box_3")
+
+[node name="Den" type="OmniLight3D" parent="VatThe/cot_den_131"]
+position = Vector3(0, 3.6, 0.5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.6
+omni_range = 4.0
+
+[node name="da_nho_132" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-22.50, 0.00, 17.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_132"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="da_nho_133" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-12.00, 0.00, 18.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_133"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="da_nho_134" type="StaticBody3D" parent="VatThe"]
+position = Vector3(3.00, 0.00, 18.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_134"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="da_nho_135" type="StaticBody3D" parent="VatThe"]
+position = Vector3(13.60, 0.00, 17.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_135"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="da_nho_136" type="StaticBody3D" parent="VatThe"]
+position = Vector3(23.20, 0.00, 17.80)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/da_nho_136"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_da_nho")
+
+[node name="tung_nho_137" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-26.40, 0.00, 19.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_137"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_138" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-19.00, 0.00, 20.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_138"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_139" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-9.50, 0.00, 21.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_139"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_140" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-2.60, 0.00, 22.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_140"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_141" type="StaticBody3D" parent="VatThe"]
+position = Vector3(7.40, 0.00, 22.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_141"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_142" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.40, 0.00, 21.40)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_142"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_143" type="StaticBody3D" parent="VatThe"]
+position = Vector3(21.60, 0.00, 20.60)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_143"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="tung_nho_144" type="StaticBody3D" parent="VatThe"]
+position = Vector3(27.00, 0.00, 19.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/tung_nho_144"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_tung_nho")
+
+[node name="cum_thong_145" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-20.00, 0.00, 29.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_145"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_146" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-11.00, 0.00, 29.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_146"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_147" type="StaticBody3D" parent="VatThe"]
+position = Vector3(-2.00, 0.00, 29.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_147"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_148" type="StaticBody3D" parent="VatThe"]
+position = Vector3(7.00, 0.00, 29.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_148"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_149" type="StaticBody3D" parent="VatThe"]
+position = Vector3(16.00, 0.00, 29.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_149"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="cum_thong_150" type="StaticBody3D" parent="VatThe"]
+position = Vector3(25.00, 0.00, 29.00)
+
+[node name="Hinh" type="MeshInstance3D" parent="VatThe/cum_thong_150"]
+material_override = SubResource("mat_ct")
+mesh = ExtResource("m_cum_thong")
+
+[node name="Ranh" type="StaticBody3D" parent="."]
+
+[node name="Ranh0" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(-16.74, 1.25, -15.85)
+shape = SubResource("ranh_0")
+
+[node name="Ranh1" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(16.74, 1.25, -15.85)
+shape = SubResource("ranh_1")
+
+[node name="Ranh2" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(-25.00, 1.25, -12.50)
+shape = SubResource("ranh_2")
+
+[node name="Ranh3" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(-25.00, 1.25, 5.90)
+shape = SubResource("ranh_3")
+
+[node name="Ranh4" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(25.35, 1.25, -13.30)
+shape = SubResource("ranh_4")
+
+[node name="Ranh5" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(25.00, 1.25, 6.80)
+shape = SubResource("ranh_5")
+
+[node name="Ranh6" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(-29.50, 1.25, -9.50)
+shape = SubResource("ranh_6")
+
+[node name="Ranh7" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(-29.50, 1.25, -2.70)
+shape = SubResource("ranh_7")
+
+[node name="Ranh8" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(0.00, 1.25, 15.00)
+shape = SubResource("ranh_8")
+
+[node name="Ranh9" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(24.22, 1.25, -9.36)
+rotation_degrees = Vector3(0, -67, 0)
+shape = SubResource("ranh_9")
+
+[node name="Ranh10" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(26.98, 1.25, -2.84)
+rotation_degrees = Vector3(0, -67, 0)
+shape = SubResource("ranh_10")
+
+[node name="Ranh11" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(25.14, 1.25, -5.90)
+rotation_degrees = Vector3(0, -67, 0)
+shape = SubResource("ranh_11")
+
+[node name="Ranh12" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(0.00, 1.25, -16.35)
+shape = SubResource("ranh_12")
+
+[node name="Ranh13" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(27.70, 1.25, -1.50)
+shape = SubResource("ranh_13")
+
+[node name="Ranh14" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(8.40, 1.25, 8.80)
+shape = SubResource("ranh_14")
+
+[node name="Ranh15" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(-13.60, 1.25, 3.92)
+shape = SubResource("ranh_15")
+
+[node name="Ranh16" type="CollisionShape3D" parent="Ranh"]
+position = Vector3(15.60, 1.25, 11.52)
+shape = SubResource("ranh_16")
+
+[node name="TuyetRoi" type="Node3D" parent="." node_paths=PackedStringArray("muc_tieu")]
+script = ExtResource("s_tuyet")
+muc_tieu = NodePath("../NhanVat")
+so_hat = 450
+
+[node name="TuyetNgoai" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.06, 0)
+cast_shadow = 0
+mesh = SubResource("q_tuyet")
+
+[node name="NuiXa" type="MeshInstance3D" parent="."]
+position = Vector3(0, 18, -60)
+cast_shadow = 0
+mesh = SubResource("q_nui")
+
+[node name="Lua0" type="Node3D" parent="."]
+position = Vector3(-5.40, 1.45, 3.60)
+script = ExtResource("s_lua")
+co = 0.62
+nang_den = 1.5
+tam_den = 4.6
+
+[node name="Lua1" type="Node3D" parent="."]
+position = Vector3(5.40, 1.45, 3.60)
+script = ExtResource("s_lua")
+co = 0.62
+nang_den = 1.5
+tam_den = 4.6
+
+[node name="Lua2" type="Node3D" parent="."]
+position = Vector3(-12.00, 1.45, 7.60)
+script = ExtResource("s_lua")
+co = 0.62
+nang_den = 1.5
+tam_den = 4.6
+
+[node name="Lua3" type="Node3D" parent="."]
+position = Vector3(13.40, 1.45, 6.00)
+script = ExtResource("s_lua")
+co = 0.62
+nang_den = 1.5
+tam_den = 4.6
+
+[node name="Lua4" type="Node3D" parent="."]
+position = Vector3(-9.60, 1.45, 12.20)
+script = ExtResource("s_lua")
+co = 0.62
+nang_den = 1.5
+tam_den = 4.6
+
+[node name="Lua5" type="Node3D" parent="."]
+position = Vector3(13.40, 1.45, 13.10)
+script = ExtResource("s_lua")
+co = 0.62
+nang_den = 1.5
+tam_den = 4.6
+
+[node name="HoiNoi0" type="Node3D" parent="."]
+position = Vector3(-19.20, 2.50, 13.10)
+script = ExtResource("s_ren")
+kieu = "hoi"
+
+[node name="HoiNoi1" type="Node3D" parent="."]
+position = Vector3(-17.20, 2.90, 13.10)
+script = ExtResource("s_ren")
+kieu = "hoi"
+
+[node name="HoiNoi2" type="Node3D" parent="."]
+position = Vector3(-15.20, 3.20, 13.10)
+script = ExtResource("s_ren")
+kieu = "hoi"
+
+[node name="HoiTra" type="Node3D" parent="."]
+position = Vector3(18.40, 3.40, 12.80)
+script = ExtResource("s_ren")
+kieu = "hoi"
+
+[node name="DenBep" type="OmniLight3D" parent="."]
+position = Vector3(-17.00, 2.60, 13.80)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.5
+omni_range = 5.5
+
+[node name="DenTra" type="OmniLight3D" parent="."]
+position = Vector3(20.00, 2.60, 13.60)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.0
+omni_range = 4.5
+
+[node name="DenSat" type="OmniLight3D" parent="."]
+position = Vector3(-7.40, 2.40, 3.00)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 0.8
+omni_range = 4.0
+
+[node name="Den_nha_lon_a_0" type="OmniLight3D" parent="."]
+position = Vector3(-14.92, 2.70, -9.49)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_lon_a_1" type="OmniLight3D" parent="."]
+position = Vector3(-11.37, 2.70, -10.12)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_lon_a_2" type="OmniLight3D" parent="."]
+position = Vector3(-7.83, 2.70, -10.74)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_lon_b_0" type="OmniLight3D" parent="."]
+position = Vector3(8.03, 2.70, -10.74)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_lon_b_1" type="OmniLight3D" parent="."]
+position = Vector3(11.57, 2.70, -10.12)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_lon_b_2" type="OmniLight3D" parent="."]
+position = Vector3(15.12, 2.70, -9.49)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_nho_t_0" type="OmniLight3D" parent="."]
+position = Vector3(-19.51, 2.70, -9.99)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="Den_nha_nho_d_0" type="OmniLight3D" parent="."]
+position = Vector3(19.71, 2.70, -9.99)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.2
+omni_range = 4.6
+
+[node name="DenCongBac0" type="OmniLight3D" parent="."]
+position = Vector3(-2.40, 3.40, -13.40)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.1
+omni_range = 4.4
+
+[node name="DenCongDong0" type="OmniLight3D" parent="."]
+position = Vector3(22.64, 3.40, -7.45)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.1
+omni_range = 4.4
+
+[node name="DenCongBac1" type="OmniLight3D" parent="."]
+position = Vector3(2.40, 3.40, -13.40)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.1
+omni_range = 4.4
+
+[node name="DenCongDong1" type="OmniLight3D" parent="."]
+position = Vector3(24.51, 3.40, -3.03)
+light_color = Color(1, 0.76, 0.44, 1)
+light_energy = 1.1
+omni_range = 4.4
+
+[node name="LuaMo" type="Node3D" parent="."]
+position = Vector3(31.60, 1.20, -13.80)
+script = ExtResource("s_lua")
+co = 0.9
+nang_den = 3.0
+tam_den = 9.0
+
+[node name="ngua" type="Node3D" parent="."]
+position = Vector3(8.4, 0, 9.0)
+script = ExtResource("s_dong")
+anh = ExtResource("t_ngua")
+fps = 5.0
+bong = true
+ti = 1.0
+lat = false
+
+[node name="Ga0" type="Node3D" parent="."]
+position = Vector3(6.4, 0, 12.4)
+script = ExtResource("s_dong")
+anh = ExtResource("ga0")
+lang_thang = 1.2
+ti = 0.55
+
+[node name="Ga1" type="Node3D" parent="."]
+position = Vector3(15.4, 0, 9.0)
+script = ExtResource("s_dong")
+anh = ExtResource("ga1")
+lang_thang = 1.2
+ti = 0.55
+
+[node name="Ga2" type="Node3D" parent="."]
+position = Vector3(-11.0, 0, 9.4)
+script = ExtResource("s_dong")
+anh = ExtResource("ga2")
+lang_thang = 1.2
+ti = 0.55
+
+[node name="Ga3" type="Node3D" parent="."]
+position = Vector3(-7.0, 0, 11.0)
+script = ExtResource("s_dong")
+anh = ExtResource("ga0")
+lang_thang = 1.2
+ti = 0.55
+
+[node name="TiaNang0" type="MeshInstance3D" parent="."]
+position = Vector3(-21.0, 5.2, -6.0)
+rotation_degrees = Vector3(0, 0, -26)
+cast_shadow = 0
+mesh = SubResource("q_tia")
+
+[node name="TiaNang1" type="MeshInstance3D" parent="."]
+position = Vector3(-4.5, 5.2, -7.0)
+rotation_degrees = Vector3(0, 0, -24)
+cast_shadow = 0
+mesh = SubResource("q_tia")
+
+[node name="TiaNang2" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 5.2, 4.0)
+rotation_degrees = Vector3(0, 0, -27)
+cast_shadow = 0
+mesh = SubResource("q_tia")
+
+[node name="TiaNang3" type="MeshInstance3D" parent="."]
+position = Vector3(19.5, 5.2, -4.0)
+rotation_degrees = Vector3(0, 0, -25)
+cast_shadow = 0
+mesh = SubResource("q_tia")
+
+[node name="TiaNang4" type="MeshInstance3D" parent="."]
+position = Vector3(-12.0, 5.2, 9.0)
+rotation_degrees = Vector3(0, 0, -24)
+cast_shadow = 0
+mesh = SubResource("q_tia")
+
+[node name="BanDa" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(-13.6, 0, 4)
+anh = ExtResource("n_BanDa")
+khoi = ExtResource("k_BanDa")
+rieng = 0.5
+
+[node name="BanTra" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(15.6, 0, 11.6)
+anh = ExtResource("n_BanTra")
+khoi = ExtResource("k_BanTra")
+rieng = 0.5
+
+[node name="BanThit" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(5.6, 0, 5.4)
+anh = ExtResource("n_BanThit")
+khoi = ExtResource("k_BanThit")
+rieng = 0.5
+
+[node name="BanGao" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(15.2, 0, 4.6)
+anh = ExtResource("n_BanGao")
+khoi = ExtResource("k_BanGao")
+rieng = 0.5
+
+[node name="DauBep" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(-12.6, 0, 12.9)
+anh = ExtResource("n_DauBep")
+khoi = ExtResource("k_DauBep")
+huong_dung = "trai"
+rieng = 0.6
+
+[node name="GacBac0" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(-2.9, 0, -13.1)
+anh = ExtResource("n_GacBac0")
+khoi = ExtResource("k_GacBac0")
+huong_dung = "xuong"
+
+[node name="GacBac1" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(2.9, 0, -13.1)
+anh = ExtResource("n_GacBac1")
+khoi = ExtResource("k_GacBac1")
+huong_dung = "xuong"
+
+[node name="GacDong0" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(21.88, 0, -8.21)
+anh = ExtResource("n_GacDong0")
+khoi = ExtResource("k_GacDong0")
+huong_dung = "trai"
+
+[node name="GacDong1" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+position = Vector3(24.54, 0, -1.95)
+anh = ExtResource("n_GacDong1")
+khoi = ExtResource("k_GacDong1")
+huong_dung = "trai"
+
+[node name="PhuGanh" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+duong = PackedVector3Array(10.2, 0, 11.2, 4, 0, 11, 4.2, 0, 6.8, 6.4, 0, 5.4, 2, 0, -2.6, -4.6, 0, -6.4, -5.4, 0, -9.8, -2, 0, -4.6, 2.2, 0, 6.4)
+dung_tai = PackedFloat32Array(7, 0, 0, 0, 0, 0, 6, 0, 0)
+nhin_tai = PackedStringArray("len", "", "", "", "", "", "len", "", "")
+anh = ExtResource("n_PhuGanh")
+khoi = ExtResource("k_PhuGanh")
+toc = 1.2
+
+[node name="KhachDa" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+duong = PackedVector3Array(-12.1, 0, 4.5, -9.4, 0, 8.2, -7.4, 0, 5, -3.4, 0, 7, -9.4, 0, 8.2)
+dung_tai = PackedFloat32Array(8, 0, 7, 0, 0)
+nhin_tai = PackedStringArray("trai", "", "len", "", "")
+anh = ExtResource("n_KhachDa")
+khoi = ExtResource("k_KhachDa")
+toc = 1.0
+
+[node name="TieuThu" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+duong = PackedVector3Array(-21, 0, -5, -10.4, 0, -7.2, 0, 0, -6, 12.2, 0, -7.2, 16.4, 0, -2.6, 16.2, 0, 0.6, 0, 0, -2.4)
+dung_tai = PackedFloat32Array(0, 7, 0, 7, 0, 0, 4)
+nhin_tai = PackedStringArray("", "len", "", "len", "", "", "xuong")
+anh = ExtResource("n_TieuThu")
+khoi = ExtResource("k_TieuThu")
+toc = 1.0
+
+[node name="BaGia" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+duong = PackedVector3Array(17.4, 0, 8.4, 16.6, 0, 6.4, 22, 0, 7)
+dung_tai = PackedFloat32Array(8, 7, 4)
+nhin_tai = PackedStringArray("xuong", "len", "trai")
+anh = ExtResource("n_BaGia")
+khoi = ExtResource("k_BaGia")
+toc = 0.7
+
+[node name="TreCon" type="Node3D" parent="."]
+script = ExtResource("s_nguoi")
+duong = PackedVector3Array(5.6, 0, 10.4, -3, 0, 12.2, -6.4, 0, 9, 2, 0, 8.4)
+dung_tai = PackedFloat32Array(6, 4, 5, 0)
+nhin_tai = PackedStringArray("phai", "phai", "xuong", "")
+anh = ExtResource("n_TreCon")
+khoi = ExtResource("k_TreCon")
+co = 0.8
+toc = 1.8
+
+[node name="Cong" type="Node3D" parent="."]
+
+[node name="Tay" type="Area3D" parent="Cong"]
+position = Vector3(-28.60, 0, -6.10)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/kim/dai_tuyen_nguoi/dai_tuyen_nguoi.tscn"
+cong_den = "Dong"
+vao = Vector3(2.8, 0, 0)
+huong_vao = "phai"
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Tay"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Tay")
+
+[node name="Bac" type="Area3D" parent="Cong"]
+position = Vector3(0.00, 0, -14.70)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+toi = "res://canh/kim/lang_tho_mo/lang_tho_mo.tscn"
+cong_den = "Nam"
+vao = Vector3(0, 0, 3.2)
+huong_vao = "xuong"
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Bac"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("hop_cong_Bac")
+
+[node name="Dong" type="Area3D" parent="Cong"]
+position = Vector3(24.31, 0, -5.55)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("s_cong")
+khoa = "Chưa mở: Ải Bạch Môn"
+
+[node name="Vung" type="CollisionShape3D" parent="Cong/Dong"]
+position = Vector3(0, 1.5, 0)
+rotation_degrees = Vector3(0, -67, 0)
+shape = SubResource("hop_cong_Dong")
