@@ -33,12 +33,23 @@ const LOAI := {
 	"bo_hoang": {anh = "bo_hoang", cot = 45, so_hang = 1, chan = 48, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], phi = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22, 23, 24, 25, 26, 27],
 		danh = [28, 29, 30, 31, 32, 33, 34, 35], trung = 1, dau = 36, nga = [37, 38, 39, 40, 41, 42, 43, 44], mau = 230.0, toc = 2.3, sat = 26.0, tam = 2.5, cao = 4.6, bong = 2.8, than = 0.85, xa_nha = 13.0, nang = true, lao = true, lay = 1.0},
 	# Đầm Độc (tools/quai_dam_doc.py): cóc bị quỷ nhỏ nhập lè lưỡi quất; Thiềm Vương chồm lên đè cả thân xuống; rắn nước mổ nhanh, máu ít.
+	# Chiến Trường Cổ (tools/quai_xuong_quy.py): nằm thành đống xương phủ tuyết, người tới gần thì ráp lại đứng dậy; to, chậm, đánh đau.
+	"xuong_quy": {anh = "xuong_quy", cot = 32, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18], trung = 1, dau = 19,
+		nga = [20, 21, 22, 23, 24, 25, 26, 27], gia_cay = [28, 29, 30, 31], mau = 110.0, toc = 2.5, sat = 18.0, tam = 2.2, cao = 4.7, bong = 2.0, than = 0.55, xa_nha = 15.0},
+	# Kiếm Trủng: Chân Núi (tools/quai_bong_kiem.py): bóng kiếm vàng hóa điên, quỳ chống kiếm, người tới gần thì đứng dậy; tự sáng trong đêm, thua thì tan thành bụi vàng.
+	"bong_kiem": {anh = "bong_kiem", cot = 32, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18], trung = 2, dau = 19,
+		nga = [20, 21, 22, 23, 24, 25, 26, 27], gia_cay = [28, 29, 30, 31], mau = 80.0, toc = 3.1, sat = 14.0, tam = 2.3, cao = 4.0, bong = 1.5, than = 0.5, xa_nha = 15.0, sang = 0.6},
 	"thiem_yeu": {anh = "thiem_yeu", cot = 29, so_hang = 1, chan = 28, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13], danh = [14, 15, 16, 17, 18, 19], trung = 1, dau = 20,
 		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 90.0, toc = 2.4, sat = 15.0, tam = 2.6, cao = 2.4, bong = 1.8, than = 0.6, xa_nha = 12.0},
 	"thiem_vuong": {anh = "thiem_vuong", cot = 29, so_hang = 1, chan = 64, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14, 15, 16, 17], danh = [17, 18, 19], trung = 1, dau = 20,
 		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 420.0, toc = 1.5, sat = 34.0, tam = 3.4, cao = 5.6, bong = 4.2, than = 1.4, xa_nha = 9.0, nang = true, lay = 1.1},
 	"ran_nuoc": {anh = "ran_nuoc", cot = 29, so_hang = 1, chan = 30, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 19], trung = 0, dau = 20,
 		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 55.0, toc = 3.6, sat = 11.0, tam = 2.4, cao = 2.2, bong = 2.2, than = 0.5, xa_nha = 12.0},
+	# Rừng Trúc Xanh (tools/quai_rung_truc.py): rắn trúc mổ nhanh, máu ít; Hầu Yêu đầu đàn chiếm bãi bia, giơ nắm tay lên rồi đập xuống, đau nhất map.
+	"ran_truc": {anh = "ran_truc", cot = 29, so_hang = 1, chan = 30, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 19], trung = 0, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 48.0, toc = 3.4, sat = 10.0, tam = 2.4, cao = 2.2, bong = 2.2, than = 0.5, xa_nha = 13.0},
+	"hau_dau_dan": {anh = "hau_dau_dan", cot = 29, so_hang = 1, chan = 66, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 130.0, toc = 3.0, sat = 17.0, tam = 2.6, cao = 5.3, bong = 2.6, than = 0.7, xa_nha = 15.0},
 }
 const CHAY_TRON := 2.6   # cướp thua chạy bấy nhiêu giây rồi khuất trong bụi cát
 const THAY := 6.5      # khoảng cách phát hiện
@@ -56,7 +67,11 @@ const HIEN := 9.5       # quỷ nhỏ nằm dưới khe nứt, người tới g�
 const LOI := 7.0        # kỳ nhông nấp dưới nước, người tới gần chừng này thì trồi lên
 const CHIM := 2.6       # lúc nấp thì chìm sâu chừng này
 
-enum { DAO, DUOI, DANH, DAU, CHET, BAY, NAP, NHAY, TINH, NGU }
+const VUOT_XA := 6.5     # bị khe nứt, tảng đá... chắn thì nhảy qua được xa nhất chừng này
+const VUOT_CHO := 0.35   # bị chắn bấy nhiêu giây thì mới nhảy
+const VUOT_LAY := 0.2    # nhún người trước khi nhảy
+
+enum { DAO, DUOI, DANH, DAU, CHET, BAY, VUOT, NAP, NHAY, TINH, NGU }
 
 var loai := "ma"
 var tran: Node3D
@@ -105,6 +120,12 @@ var co_goc := Vector3.ONE
 var da_danh := false
 var khe := Vector3.ZERO     # chỗ chui lên (loài có `chui`)
 var dap := Vector3.ZERO     # chỗ đáp xuống sau khi nhảy khỏi khe
+var ket := 0.0              # bị vật cản chắn đường được bao lâu
+var vuot_tu := Vector3.ZERO # cú nhảy qua vật cản: từ đâu, tới đâu, lâu bao nhiêu giây, xong thì làm gì tiếp
+var vuot_toi := Vector3.ZERO
+var vuot_lau := 0.6
+var vuot_xong := DUOI
+var lo_nhay := false        # đang bay trên khe (bị đánh văng giữa chừng thì còn trôi về bờ), chưa chạm tường
 var tho := 0.0              # đếm bước chân, đi nhanh thì khung chạy nhanh
 var hinh: Sprite3D
 var vl: ShaderMaterial
@@ -137,6 +158,8 @@ func _ready() -> void:
 	co_goc = hinh.scale
 	anh_thuong = hinh.texture
 	khoi_thuong = vl.get_shader_parameter("khoi")
+	if so.has("sang"):
+		vl.set_shader_parameter("phat", so.sang)
 	bong = nguoi.get_node("BongChan").duplicate()
 	bong.scale.x *= so.get("bong", 1.0)
 	add_child(bong)
@@ -312,6 +335,8 @@ func _physics_process(delta: float) -> void:
 	if mang > 0.0:
 		_bi_mang(delta)
 		return
+	if lo_nhay and (trang_thai != VUOT or pu_giay > 0.0):
+		_ve_bo(delta)
 	if pu_giay > 0.0:
 		_giu_dang(delta)
 		return
@@ -369,6 +394,8 @@ func _physics_process(delta: float) -> void:
 	var nhay := 0.0
 	velocity = Vector3.ZERO
 	match trang_thai:
+		VUOT:
+			khung = _dang_vuot()
 		DAO:
 			var toi := dich - position
 			toi.y = 0.0
@@ -483,20 +510,125 @@ func _physics_process(delta: float) -> void:
 			bong.visible = dong_ho < 0.4 + nam
 			if dong_ho > 0.8 + nam:
 				queue_free()
-	_roi(delta)
+	if trang_thai != VUOT:
+		_roi(delta)
 	van = van.move_toward(velocity, 22.0 * delta) if trang_thai < DAU or (trang_thai == CHET and so.has("chay_tron")) else Vector3.ZERO
 	velocity = (van + day) * that
 	velocity.y = 0.0
 	move_and_slide()
 	if so.has("kieng"):
 		position = tran.day_khoi_vong(position)
-	position.y = MatCao.cao_tai(position.x, position.z)
+	if trang_thai == VUOT:
+		position.y = lerpf(MatCao.cao_tai(vuot_tu.x, vuot_tu.z), MatCao.cao_tai(vuot_toi.x, vuot_toi.z), clampf((dong_ho - VUOT_LAY) / vuot_lau, 0.0, 1.0))
+	else:
+		position.y = MatCao.cao_tai(position.x, position.z)
+		if trang_thai == DUOI or trang_thai == DAO:
+			_do_ket(delta, v)
 	cao_nhay = lerpf(cao_nhay, nhay, 1.0 - exp(-12.0 * delta))
 	# Ô 96x72, chân ở (48, 64)
 	hinh.position.y = 0.0975 + int(so.get("chan", 28)) * 0.04375 + absf(sin(nhip * 9.0)) * cao_nhay + cao
 	thanh.position.y = so.cao + cao
 	thanh_mau.position.y = so.cao + cao
 	hinh.frame = so.hang * int(so.get("cot", 12)) + khung
+
+
+## Đang muốn đi mà bị khe nứt, tảng đá... chắn trước mặt một lúc thì tìm chỗ đáp bên kia rồi nhảy qua.
+func _do_ket(delta: float, v: Vector3) -> void:
+	var h := v if trang_thai == DUOI else dich - position
+	h.y = 0.0
+	var chan := false
+	if van.length() > 0.8 and h.length() > 0.8:
+		for i in get_slide_collision_count():
+			var c := get_slide_collision(i)
+			if c.get_collider() is StaticBody3D and c.get_normal().dot(h.normalized()) < -0.25:
+				chan = true
+	ket = ket + delta if chan else maxf(ket - delta, 0.0)
+	if ket < VUOT_CHO or cao > 0.0 or day.length() > 1.0:
+		return
+	ket = 0.0
+	var cho := _cho_dap(h)
+	if not cho.is_finite():
+		ket = -0.4                             # chưa có chỗ đáp: lát nữa tìm lại
+		return
+	vuot_tu = position
+	vuot_toi = cho
+	vuot_lau = 0.34 + (cho - position).length() * 0.06
+	vuot_xong = trang_thai
+	_nhin(cho.x - position.x)
+	_doi(VUOT)
+
+
+## Chỗ trống gần nhất ở bên kia vật cản, theo hướng h; ưu tiên chỗ thấy thẳng tới đích. Không có thì trả về INF.
+func _cho_dap(h: Vector3) -> Vector3:
+	var dich_ := position + h
+	var du := Vector3.INF
+	for goc: float in [0.0, 0.3, -0.3, 0.6, -0.6]:
+		var hg := h.normalized().rotated(Vector3.UP, goc)
+		var qua := false
+		var d := 0.4
+		while d <= minf(VUOT_XA, h.length() + 1.2):
+			var p := position + hg * d
+			d += 0.25
+			if not _trong(p, 1):
+				qua = true
+				continue
+			if not qua or not _trong(p, 5):
+				continue
+			if (so.has("kieng") and tran.trong_vong(p)) or (so.has("xa_nha") and p.distance_to(nha) > so.xa_nha):
+				continue
+			var tia := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.9, 0), Vector3(dich_.x, p.y + 0.9, dich_.z), 1)
+			if get_world_3d().direct_space_state.intersect_ray(tia).is_empty():
+				return p
+			if not du.is_finite() and Vector2(dich_.x - p.x, dich_.z - p.z).length() < h.length() - 1.0:
+				du = p
+	return du
+
+
+func _trong(p: Vector3, lop: int) -> bool:
+	var tv := PhysicsShapeQueryParameters3D.new()
+	var hc := SphereShape3D.new()
+	hc.radius = float(so.get("than", 0.4)) + 0.12
+	tv.shape = hc
+	tv.collision_mask = lop
+	tv.exclude = [get_rid()]
+	tv.transform.origin = Vector3(p.x, MatCao.cao_tai(p.x, p.z) + 0.9, p.z)
+	return get_world_3d().direct_space_state.intersect_shape(tv, 1).is_empty()
+
+
+## Nhún người, vọt lên theo đường cong rồi đáp xuống. Trả về khung hình.
+func _dang_vuot() -> int:
+	day = Vector3.ZERO
+	vy = 0.0
+	if dong_ho < VUOT_LAY:
+		return int(so.da[0]) if so.has("da") else int(so.dung[0])
+	if not lo_nhay:
+		lo_nhay = true
+		collision_mask = 0
+		tran.bui(position)
+	var t := clampf((dong_ho - VUOT_LAY) / vuot_lau, 0.0, 1.0)
+	var p := vuot_tu.lerp(vuot_toi, t)
+	position.x = p.x
+	position.z = p.z
+	cao = sin(t * PI) * (0.9 + (vuot_toi - vuot_tu).length() * 0.2)
+	if t >= 1.0:
+		cao = 0.0
+		lo_nhay = false
+		collision_mask = 1 | 4
+		tran.bui(position)
+		_doi(vuot_xong)
+	var ds: Array = so.get("chay", so.dung)
+	return ds[int(t * (ds.size() - 1))]
+
+
+## Đang nhảy mà bị chiêu hất hay giữ lại ngay trên khe: trôi nốt về bờ, không để kẹt trong vật cản.
+func _ve_bo(delta: float) -> void:
+	if _trong(position, 1):
+		lo_nhay = false
+		collision_mask = 1 | 4
+		return
+	var p := Vector2(position.x, position.z).move_toward(Vector2(vuot_toi.x, vuot_toi.z), 7.0 * delta)
+	position.x = p.x
+	position.z = p.y
 
 
 ## Bò hoang húc: cào đất lấy đà (ngắm theo người, gần cuối thì khóa hướng), lao thẳng, trúng thì hất sừng, trượt hoặc đâm vào đá thì khựng lại. Trả về khung hình.
@@ -529,6 +661,7 @@ func _lao(delta: float, v: Vector3, xa: float) -> int:
 			da_danh = true                                     # đâm đầu vào đá: choáng một lúc
 			hat_sung = 0.0
 			nghi = 2.4
+			ket = VUOT_CHO                                      # hết choáng mà vẫn bị chắn thì nhảy qua
 			tran.rung(0.35)
 			tran.bui(position + huong_lao * 1.4)
 		return so.phi[int(truoc * 15.0) % so.phi.size()]
@@ -631,7 +764,9 @@ func _bi_mang(delta: float) -> void:
 	mang -= delta
 	nhip += delta
 	dung = maxf(dung - delta, 0.0)
-	collision_mask = 1        # bị mang thì xuyên qua con khác, chỉ tường mới cản
+	collision_mask = 0 if lo_nhay else 1        # bị mang thì xuyên qua con khác, chỉ tường mới cản
+	if lo_nhay and _trong(position, 1):
+		lo_nhay = false
 	var toi := mang_cho - position
 	toi.y = 0.0
 	move_and_collide(toi)
@@ -660,7 +795,7 @@ func _bi_mang(delta: float) -> void:
 		if dong_ho > 0.8:
 			queue_free()
 	if mang <= 0.0:
-		collision_mask = 1 | 4
+		collision_mask = 0 if lo_nhay else 1 | 4
 		hinh.rotation.z = 0.0
 		if trang_thai != CHET:
 			_doi(BAY if cao > 0.0 else DAU)
@@ -770,12 +905,12 @@ func trung_don(luong: float, luc: Vector3, to := false) -> bool:
 	# Đang lơ lửng thì đau hơn; đòn nhẹ giữ nó trên không, đòn nặng đập xuống đất
 	if pu_tinh and pu_giay > 0.0 and mau > luong:
 		_het_dang()
-	var lo_lung := cao > 0.1
+	var lo_lung := cao > 0.1 and trang_thai != VUOT
 	if lo_lung:
 		luong *= 1.25
 		vy = -16.0 if to else maxf(vy, 3.4)
 	# Đã giơ tay chớp đỏ thì đòn nhẹ không ngắt được, phải né hoặc đánh nặng
-	var li := _dang_chop() and not to and mau > luong
+	var li := (_dang_chop() or trang_thai == VUOT) and not to and mau > luong      # đang nhảy qua khe cũng vậy
 	mau -= luong
 	if tran.has_method("danh_trung"):
 		tran.danh_trung(self)

@@ -1164,7 +1164,7 @@ shape = SubResource("hop_cong_Nam")
 [node name="Ben" type="Node3D" parent="."]
 
 [node name="quang_truong" type="Node3D" parent="Ben"]
-position = Vector3(0, 0, -44)
+position = Vector3(0, 0, -68)
 script = ExtResource("s_ben")
 canh = "res://canh/trung_chau/quang_truong/quang_truong.tscn"
 nua = Vector2(24, 24)

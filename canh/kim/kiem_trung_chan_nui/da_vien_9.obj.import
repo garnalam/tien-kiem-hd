@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cxorh1f4djfjp"
+path="res://.godot/imported/da_vien_9.obj-d857742e8f252d410bb92febb59b2cac.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_vien_9.obj-d857742e8f252d410bb92febb59b2cac.mesh"]
+
+source_file="res://canh/kim/kiem_trung_chan_nui/da_vien_9.obj"
+dest_files=["res://.godot/imported/da_vien_9.obj-d857742e8f252d410bb92febb59b2cac.mesh", "res://.godot/imported/da_vien_9.obj-d857742e8f252d410bb92febb59b2cac.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

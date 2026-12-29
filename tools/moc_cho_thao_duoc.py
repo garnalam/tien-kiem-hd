@@ -361,7 +361,7 @@ for ten, a_, cho, them in NGUOI:
     N_.append(f'[node name="{ten}" type="Node3D" parent="."]{NL}script = ExtResource("s_nguoi"){NL}{vt}anh = ExtResource("n_{a_}"){NL}khoi = ExtResource("k_{a_}"){NL}{them}')
 # ---- cong ----
 N_.append('[node name="Cong" type="Node3D" parent="."]')
-for t_, z_, w, kh, them in (('Nam', 28.6, 10.6, 'toi = "res://canh/moc/cong_chinh/cong_chinh.tscn"\ncong_den = "Bac"', 'vao = Vector3(0, 0, -3.2)\nhuong_vao = "len"'), ('Bac', -30.4, 7.6, 'khoa = "Đường vào Rừng Trúc Xanh chưa mở."', 'vao = Vector3(0, 0, 3.6)\nhuong_vao = "xuong"')):
+for t_, z_, w, kh, them in (('Nam', 28.6, 10.6, 'toi = "res://canh/moc/cong_chinh/cong_chinh.tscn"\ncong_den = "Bac"', 'vao = Vector3(0, 0, -3.2)\nhuong_vao = "len"'), ('Bac', -30.4, 7.6, 'toi = "res://canh/moc/rung_truc_xanh/rung_truc_xanh.tscn"\ncong_den = "Dong"', 'vao = Vector3(0, 0, 3.6)\nhuong_vao = "xuong"')):
     SR_.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 5, 1.2)'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3(0, 0, {z_}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{kh}{NL}{them}'); N_.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t_}"]{NL}position = Vector3(0, 0.5, 0){NL}shape = SubResource("hop_cong_{t_}")')
 N_.append(f'[node name="DoHoaNhe" type="Node" parent="."]{NL}script = ExtResource("s_nhe")')
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1); i_ = c.index('[node '); c = c[:i_] + (NL + NL).join(SR_) + NL + NL + c[i_:]; c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL

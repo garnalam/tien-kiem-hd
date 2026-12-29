@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cxjatmdw3w3ym"
+path="res://.godot/imported/tre_2.obj-62db7604a265166ad1d09478a67a9249.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tre_2.obj-62db7604a265166ad1d09478a67a9249.mesh"]
+
+source_file="res://canh/moc/rung_truc_xanh/tre_2.obj"
+dest_files=["res://.godot/imported/tre_2.obj-62db7604a265166ad1d09478a67a9249.mesh", "res://.godot/imported/tre_2.obj-62db7604a265166ad1d09478a67a9249.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

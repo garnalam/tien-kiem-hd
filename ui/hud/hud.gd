@@ -20,7 +20,7 @@ const KN := preload("res://chien_dau/ky_nang.gd")
 const TEN_BAN_DO := {
 	"bai_san_ho": "Bãi San Hô", "quang_truong": "Quảng Trường", "cho_dong": "Chợ Đông", "pho_tay": "Phố Tây", "hau_uyen": "Hậu Uyển",
 	"dich_tram": "Dịch Trạm", "ngu_hanh_dien": "Ngũ Hành Điện", "thien_co_cac": "Thiên Cơ Các", "trung_chau": "Trung Châu",
-	"dai_tuyen_nguoi": "Đài Tuyển Người", "kim_dien": "Kim Điện", "pho_ren_kiem": "Phố Rèn Kiếm", "cho_tuyet": "Chợ Tuyết", "dong_tuyet": "Đồng Tuyết Trắng", "lang_tho_mo": "Làng Thợ Mỏ Bạc", "vo_duong": "Võ Đường Kiếm Tông",
+	"dai_tuyen_nguoi": "Đài Tuyển Người", "kim_dien": "Kim Điện", "pho_ren_kiem": "Phố Rèn Kiếm", "cho_tuyet": "Chợ Tuyết", "dong_tuyet": "Đồng Tuyết Trắng", "chien_truong_co": "Chiến Trường Cổ", "rung_truc_xanh": "Rừng Trúc Xanh", "kiem_trung_chan_nui": "Kiếm Trủng: Chân Núi", "lang_tho_mo": "Làng Thợ Mỏ Bạc", "vo_duong": "Võ Đường Kiếm Tông",
 	"cong_chinh": "Cổng Chính", "dai_tuyen_moc": "Đài Tuyển Người", "hoa_vien_cung": "Hoa Viên Cung", "cho_thao_duoc": "Chợ Thảo Dược", "thu_oc": "Thụ Ốc", "rung_tro": "Rừng Tro",
 	"ben_cang": "Bến Cảng", "dai_tuyen_thuy": "Đài Tuyển Người", "pho_kenh": "Phố Kênh", "cho_noi": "Chợ Nổi", "van_thuy_cung": "Vân Thủy Cung", "van_dao": "Vân Đảo",
 	"dau_truong": "Đấu Trường", "pho_da_do": "Phố Đá Đỏ", "cho_sa_mac": "Chợ Sa Mạc", "hoang_sa": "Hoàng Sa", "hoa_vuong_cung": "Hỏa Vương Cung", "phuong_hoang_son": "Phượng Hoàng Sơn", "xich_viem_giao": "Xích Viêm Giáo",
@@ -32,7 +32,7 @@ const TEN_BAN_DO := {
 ## Thư mục bản đồ (canh/<tên>/...) -> số vùng trên bản đồ thế giới (ui/ban_do/ban_do.gd).
 const VUNG_THU_MUC := {"trung_chau": 1, "thuy": 2, "moc": 3, "hoa": 4, "kim": 5, "tho": 6, "hac_vuc": 7}
 const KINH_THANH := ["quang_truong", "cho_dong", "pho_tay", "hau_uyen", "dich_tram", "ngu_hanh_dien", "thien_co_cac"]
-const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "coc": "Thiềm Yêu", "soi": "Sói Tuyết", "quy": "Quỷ Nhỏ", "yeu_moc": "Yêu Mộc", "yeu_moc_nho": "Yêu Mộc Con", "nhong_den": "Kỳ Nhông Đen", "cua_da": "Cua Đá", "bo_cap": "Bọ Cạp Cát", "cuop": "Cướp Sa Mạc"}
+const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "hau_dau_dan": "Hầu Yêu Đầu Đàn", "ran_truc": "Rắn Trúc", "coc": "Thiềm Yêu", "soi": "Sói Tuyết", "quy": "Quỷ Nhỏ", "xuong_quy": "Xương Quỷ", "bong_kiem": "Bóng Kiếm Hóa Điên", "yeu_moc": "Yêu Mộc", "yeu_moc_nho": "Yêu Mộc Con", "nhong_den": "Kỳ Nhông Đen", "cua_da": "Cua Đá", "bo_cap": "Bọ Cạp Cát", "cuop": "Cướp Sa Mạc"}
 const QUAI_CAN := 10
 
 const VANG := Color(1.0, 0.86, 0.5)
@@ -447,7 +447,7 @@ func _ve_tren_phai() -> void:
 	var o := _o_ban_do()
 	var bx := roundf(o.x + (CO_BD.x - 135) * 0.5)
 	draw_texture_rect_region(tx.ban_do_nho, Rect2(bx, o.y, 135, 29), Rect2(0, 0, 135, 29))
-	_chu(Vector2(bx + 10, o.y + 19), ten_ban_do(), 14, KEM, 115)
+	_chu(Vector2(bx + 5, o.y + 19), ten_ban_do(), 14, KEM, 125)
 	_ve_tay_nam()
 	# nhiệm vụ
 	if nv_hien <= 0.0:
