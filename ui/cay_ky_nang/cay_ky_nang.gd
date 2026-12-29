@@ -13,6 +13,7 @@ extends Control
 const D := "res://ui/cay_ky_nang/"
 const CHU := preload("res://ui/phong_chu/chu.gd")
 const QUAY := preload("res://ui/cay_ky_nang/du_lieu_xem.gd")   # đoạn quay thật 5 chiêu (người + hiệu ứng), tools/quay_xem_chieu.gd
+const CHIEU := preload("res://chien_dau/ky_nang.gd")            # tên 5 chiêu thật của từng nhân vật
 
 const KEM := Color(0.98, 0.93, 0.82)
 const NAU := Color(0.32, 0.14, 0.08)
@@ -25,7 +26,7 @@ const TOI := Color("77739c")
 const DEM := Color("06060e")
 const DAY_TOI := Color("34324f")
 
-# 10 phái: [tên tông, vũ khí, nước (nền), 5 chiêu chính, class trái, class phải]; class = [tên, một câu, màu]
+# 10 phái: [tên tông, vũ khí, nước (nền), 5 chiêu chính (tên chung, xem _ten5), class trái, class phải]; class = [tên, một câu, màu]
 const PHAI := {
 	"kiem": ["Vạn Kiếm Tông", "Kiếm", "kim", ["Kim Quang Nhất Thiểm", "Mai Hoa Kiếm Vũ", "Kiếm Khí Trảm", "Ngự Kiếm Phi Tiên", "Vạn Kiếm Quy Tông"], ["Ảnh Kiếm", "Nhanh tới mức một người thành nhiều người.", "a98bff"], ["Kiếm Tiên", "Không cần lại gần ai nữa.", "f3c45c"]],
 	"thuong": ["Thiên Cương Môn", "Thương", "kim", ["Long Thương Xuyên Vân", "Bách Điểm Thương Ảnh", "Phi Long Hồi Thương", "Thiên Thương Trụy", "Kim Long Phá Thiên"], ["Long Kỵ", "Xông thẳng vào giữa trận, không ai cản nổi.", "5fb4ff"], ["Thần Thương", "Chỉ cần một mũi là đủ.", "f3c45c"]],
@@ -277,10 +278,10 @@ func _tron_mo(co: int, moc: Array, al: Array, mau := Color.WHITE) -> GradientTex
 
 # ---------------------------------------------------------------- dữ liệu
 
+## Tên chiêu lấy đúng chiêu đang dùng trong game (nam nữ mỗi người một bộ); chưa có chiêu 1-5 mới dùng tên chung của phái.
 func _ten5(i: int) -> String:
-	if ma == "thuong" and gt == 1 and i == 4:
-		return "Kim Phượng Phá Thiên"
-	return PHAI[ma][3][i]
+	var c: Array = CHIEU.chieu(bo_hinh)
+	return c[i].ten if i < c.size() else PHAI[ma][3][i]
 
 
 func _lop_cua(b: int) -> Array:
@@ -1171,12 +1172,25 @@ func _mat_na(loai: String, w: int, h: int, r: float) -> Image:
 	return m
 
 
+## Hình ô chiêu chính: đúng hình ở thanh phím 1-5 (ui/hud/kn_*.png, 40x40) phóng lên, đặt giữa ô 68x68 cùng màu nền.
+func _anh_chieu(ten: String) -> Image:
+	var im := _img(load("res://ui/hud/%s.png" % ten))
+	var o := Image.create(68, 68, false, Image.FORMAT_RGBA8)
+	o.fill(im.get_pixel(0, 0))
+	im.resize(60, 60, Image.INTERPOLATE_NEAREST)
+	o.blend_rect(im, Rect2i(0, 0, 60, 60), Vector2i(4, 4))
+	return o
+
+
 func _anh_ic(ic: String) -> Image:
 	var k := "ic" + ic
 	if kho.has(k):
 		return kho[k]
 	var i: Image
-	if ic.length() == 2 and ic[0] in ["k", "v", "c"] and ic[1].is_valid_int():
+	var bo_chieu: Array = CHIEU.chieu(bo_hinh)
+	if ic.length() == 2 and ic[0] == "k" and int(ic[1]) <= bo_chieu.size():
+		i = _anh_chieu(bo_chieu[int(ic[1]) - 1].anh)
+	elif ic.length() == 2 and ic[0] in ["k", "v", "c"] and ic[1].is_valid_int():
 		var s := int(ic[1])
 		var o := Vector2i(s - 1, gt) if ic[0] == "k" else (Vector2i(s % 5, 2 + s / 5) if ic[0] == "v" else Vector2i(s % 4, 4 + s / 4))
 		i = anh.o.get_region(Rect2i(o * 68, Vector2i(68, 68)))

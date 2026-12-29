@@ -11,17 +11,18 @@ extends SceneTree
 
 const RA := "res://ui/cay_ky_nang/xem/"
 const KHUNG := Vector2(264, 124)      # khung xem 272x132 trừ lề
-const W := 1000
-const H := 600
-const LOP := 1 << 19
+const W := 1024                       # chia hết cho 16 (xem _nho)
+const H := 640
+const LOP := 1 << 17                  # lớp riêng của máy quay (1 << 19 là mũi tên cổng map, không để lọt vào hình)
 const DIEM := 0.0416667 * 0.88       # một điểm ảnh hình nhân vật dài bao nhiêu trong cảnh
-const CHO_TRUOC := 120                # số khung chờ hiệu ứng chiêu trước tan hết
+const CANH := "res://canh/trung_chau/quang_truong/quang_truong.tscn"
+const CHO_TRUOC := 40                 # số khung chờ người đứng yên (mỗi lượt nạp lại cảnh nên không dính hiệu ứng, áo, lá chắn của lượt trước)
 const TOI_DA := 330                   # quay nhiều nhất 5,5 giây
 # Vùng được tính (điểm ảnh lượt đầu, so với chân lúc đầu): tên, đạn bay xa quá thì ra khỏi khung, khỏi thu nhỏ cả chiêu.
-const TRAI := 220
+const TRAI := 300
 const PHAI := 460
-const TREN := 170
-const DUOI := 60
+const TREN := 215
+const DUOI := 105
 
 var bo := ""
 var ds_so: Array[int] = [0, 1, 2, 3, 4]
@@ -35,7 +36,10 @@ var t := 0
 var buoc := "nap"
 var i_so := 0
 var luot := 0
+var goi_canh: PackedScene
 var hinh: Array[Image] = []
+var luong: Array[float] = []          # mỗi khung có bao nhiêu hình (để cắt đoạn đứng không ở cuối)
+var xong_don := 0                     # khung cuối cùng còn đang ra chiêu
 var vung := Rect2i()
 var ti := 1.0
 var yen := 0
@@ -56,7 +60,8 @@ func _initialize() -> void:
 			ds_so.append(int(x))
 	root.get_node("ChuyenCanh").bo_hinh = bo
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)   # --fixed-fps giữ nhịp cảnh, máy chạy nhanh được bao nhiêu quay bấy nhiêu
-	change_scene_to_file("res://canh/trung_chau/quang_truong/quang_truong.tscn")
+	goi_canh = load(CANH)
+	change_scene_to_packed(goi_canh)
 
 
 func _process(_d: float) -> bool:
@@ -72,6 +77,8 @@ func _process(_d: float) -> bool:
 			nv.gioi_han_min = Vector2(-500, -500)
 			nv.gioi_han_max = Vector2(500, 500)
 			nv.collision_mask = 0
+			if c.has_node("Cong"):
+				c.get_node("Cong").queue_free()      # chiêu lướt xa không vô ý đi qua cổng
 			_dung_may(c)
 			chan = cam.unproject_position(p0)
 			buoc = "cho"
@@ -79,6 +86,7 @@ func _process(_d: float) -> bool:
 			_dat_lai()
 		"cho":
 			_dat_lai()
+			sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS if t >= CHO_TRUOC - 10 else SubViewport.UPDATE_DISABLED
 			if t >= CHO_TRUOC:
 				cam.size = H * DIEM / (1.0 if luot == 0 else ti)
 				goc_tran = {}
@@ -86,6 +94,8 @@ func _process(_d: float) -> bool:
 					goc_tran[n] = true
 				_ra_don(ds_so[i_so])
 				hinh.clear()
+				luong.clear()
+				xong_don = 0
 				if luot == 0:
 					vung = Rect2i()
 				yen = 0
@@ -100,6 +110,9 @@ func _process(_d: float) -> bool:
 					_do(im)
 				else:
 					hinh.append(im)
+					luong.append(_nho(im).tong)
+					if nv.trang_thai != nv.THUONG:
+						xong_don = hinh.size()
 			yen = yen + 1 if nv.trang_thai == nv.THUONG else 0
 			var con_hieu_ung := false
 			for n in tran.get_children():
@@ -109,8 +122,7 @@ func _process(_d: float) -> bool:
 				if luot == 0:
 					ti = minf(1.0, minf(KHUNG.x / vung.size.x, KHUNG.y / vung.size.y))
 					luot = 1
-					buoc = "cho"
-					t = 0
+					_nap_lai()
 					return false
 				_luu(ds_so[i_so])
 				luot = 0
@@ -118,20 +130,46 @@ func _process(_d: float) -> bool:
 				if i_so >= ds_so.size():
 					_ghi_so_do()
 					return true
-				buoc = "cho"
-				t = 0
+				_nap_lai()
+				return false
 	_gan_lop()
 	return false
 
 
 ## Máy quay phụ: cùng góc chúi 33 độ của máy quay game, chiếu thẳng, chỉ thấy lớp LOP, nền trong suốt.
 func _dung_may(c: Node) -> void:
+	if sv == null:
+		_tao_may()
+	for n in c.get_children():
+		if n is WorldEnvironment:
+			var e: Environment = (n as WorldEnvironment).environment.duplicate()
+			e.background_mode = Environment.BG_CLEAR_COLOR
+			e.fog_enabled = false
+			e.volumetric_fog_enabled = false
+			cam.environment = e
+	# Máy quay chỉ nhận đèn cùng lớp với nó: cho mặt trời và đèn cảnh vào lớp này để người sáng y như trong game.
+	for l in c.find_children("*", "Light3D", true, false):
+		(l as Light3D).layers |= LOP
+
+
+## Nạp lại cảnh cho lượt quay sau: áo, hào quang, lá chắn, thú gọi ra ở lượt trước mất hết.
+func _nap_lai() -> void:
+	nv = null
+	tran = null
+	buoc = "nap"
+	t = 0
+	sv.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	change_scene_to_packed(goi_canh)
+
+
+func _tao_may() -> void:
 	sv = SubViewport.new()
 	sv.size = Vector2i(W, H)
 	sv.transparent_bg = true
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	sv.msaa_3d = Viewport.MSAA_DISABLED
 	root.add_child(sv)
+	root.disable_3d = true               # cửa sổ chính khỏi vẽ cả bản đồ, chỉ máy quay phụ vẽ: quay nhanh hơn nhiều
 	cam = Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = H * DIEM
@@ -141,23 +179,13 @@ func _dung_may(c: Node) -> void:
 	cam.rotation_degrees = Vector3(-33, 0, 0)
 	var td := p0 + Vector3(4.0, 1.8, 0)       # người quay phải: chừa nhiều chỗ phía trước và phía trên
 	cam.position = td + cam.basis.z * 60.0
-	for n in c.get_children():
-		if n is WorldEnvironment:
-			var e: Environment = (n as WorldEnvironment).environment.duplicate()
-			e.background_mode = Environment.BG_CLEAR_COLOR
-			e.fog_enabled = false
-			e.volumetric_fog_enabled = false
-			cam.environment = e
 	cam.attributes = CameraAttributesPractical.new()     # không lấy độ nhoè xa của cảnh (máy quay này đứng xa)
 	sv.add_child(cam)
 	cam.current = true
-	# Máy quay chỉ nhận đèn cùng lớp với nó: cho mặt trời và đèn cảnh vào lớp này để người sáng y như trong game.
-	for l in c.find_children("*", "Light3D", true, false):
-		(l as Light3D).layers |= LOP
 
 
 func _gan_lop() -> void:
-	if nv == null:
+	if nv == null or not is_instance_valid(nv):
 		return
 	for goc: Node in [nv, tran]:
 		for n in goc.find_children("*", "VisualInstance3D", true, false):
@@ -194,19 +222,49 @@ func _ra_don(so: int) -> void:
 	nv.gio_bam = 0.35
 
 
+## Thu hình còn 1/16 rồi xem ô nào có hình đáng kể: hạt tia lửa lẻ bay xa không được tính, khỏi thu nhỏ cả chiêu vì nó.
+func _nho(im: Image) -> Dictionary:
+	var a := im.duplicate() as Image
+	for i in 4:
+		a.shrink_x2()
+	var tong := 0.0
+	var r := Rect2i()
+	for y in a.get_height():
+		for x in a.get_width():
+			var v := a.get_pixel(x, y).a
+			tong += v
+			if v > 0.06:
+				var o := Rect2i(x * 16, y * 16, 16, 16)
+				r = o if r.size == Vector2i.ZERO else r.merge(o)
+	return {"tong": tong, "vung": r}
+
+
 ## Lượt đầu: gộp vùng có hình của từng khung (chỉ trong vùng được tính quanh chỗ đứng).
 func _do(im: Image) -> void:
-	var r := im.get_used_rect()
-	if r.size == Vector2i.ZERO:
-		return
 	var gioi := Rect2i(int(chan.x) - TRAI, int(chan.y) - TREN, TRAI + PHAI, TREN + DUOI)
+	var r: Rect2i = _nho(im).vung
 	r = r.intersection(gioi)
 	if r.size == Vector2i.ZERO:
 		return
 	vung = r if vung.size == Vector2i.ZERO else vung.merge(r)
 
 
+## Cắt đoạn đứng không ở cuối: giữ tới khi hiệu ứng tan, thêm nửa giây (chiêu để lại hào quang quanh người thì thêm một giây).
+func _cat_duoi() -> void:
+	hinh.remove_at(0)            # khung đầu người còn lệch cao một nhịp lúc đổi sang hình ra chiêu
+	luong.remove_at(0)
+	var cuoi: float = luong[-1]
+	var het := xong_don - 1
+	for i in luong.size():
+		if luong[i] > cuoi * 1.25:
+			het = maxi(het, i + 1)
+	het += 30 if cuoi > luong[0] * 1.5 else 14
+	if het < hinh.size():
+		hinh.resize(het)
+
+
 func _luu(so: int) -> void:
+	_cat_duoi()
 	var tam_m := Vector2(W, H) / 2.0
 	var a := tam_m + (Vector2(vung.position) - tam_m) * ti
 	var b := tam_m + (Vector2(vung.end) - tam_m) * ti
