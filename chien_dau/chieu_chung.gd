@@ -16,6 +16,8 @@ var cham: Array             # khung đòn chạm từng chiêu, theo hướng
 var nghi: Array             # sau khi chạm bao lâu thì được cắt sang đòn khác / đi tiếp
 var dai_tong: Array         # sau khi chạm hiệu ứng còn chạy tối đa bao lâu
 
+var mau_sang := VANG       # màu ánh sáng và bóng lướt của bộ chiêu
+
 var tran: Node3D
 var nguoi: CharacterBody3D
 var so := 0                 # 0..4
@@ -29,6 +31,8 @@ var van := Vector3.ZERO
 var roi := false
 var xong := false
 var mien := false           # đang miễn thương
+var cao := 0.0              # người đang ở trên không cao bao nhiêu (m)
+var an := false             # người đã bay khỏi màn hình
 
 var gio: Array
 var moc: Array = []         # giờ bắt đầu từng khung
@@ -72,6 +76,11 @@ func _vao(_cach: float) -> void:
 
 ## Mỗi nhịp của chiêu.
 func _chay(_delta: float) -> void:
+	pass
+
+
+## Có đòn đánh vào lúc đang miễn thương (chiêu 5 quạt nữ: cá nuốt lấy rồi trả lại).
+func do_don(_ai: Node3D) -> void:
 	pass
 
 
@@ -172,12 +181,12 @@ func _bong_luot(delta: float, nhip := 0.045, giay := 0.3, sau := false) -> void:
 	t_bong -= delta
 	if t_bong <= 0.0 and _trong_chieu():
 		t_bong = nhip
-		nguoi._de_bong(giay, 0.1, VANG, 1.3 if sau or van.z < -3.0 else 1.0)
+		nguoi._de_bong(giay, 0.1, mau_sang, 1.3 if sau or van.z < -3.0 else 1.0)
 
 
 func _den(p: Vector3, sang: float, rong: float, giay: float) -> void:
 	var l := OmniLight3D.new()
-	l.light_color = VANG
+	l.light_color = mau_sang
 	l.light_energy = sang
 	l.omni_range = rong
 	l.position = p
@@ -193,7 +202,6 @@ func _trung(q: Node3D, nhan: float, luc: Vector3, nang := false, hat := 0.0) -> 
 		return false
 	if hat > 0.0:
 		q.hat_tung(hat)
-	nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.5)
 	return true
 
 

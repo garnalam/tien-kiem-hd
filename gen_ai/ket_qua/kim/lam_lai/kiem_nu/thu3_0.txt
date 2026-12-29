@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+chiêu 3 bay8 trai: trong bản đồ true cách mép 23.39 anh đi (1.9, 0.0, -0.1) tt 0 | quái còn 8/8 mất máu [43, 40, 42, 39, 41, 43, 40, 41] cao nhất 2.3 xa nhất 6.9 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 bay8 len: trong bản đồ true cách mép 19.39 anh đi (-2.1, 0.0, 1.9) tt 0 | quái còn 8/8 mất máu [42, 41, 40, 39, 40, 42, 40, 42] cao nhất 1.9 xa nhất 10.6 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 chet xuong: trong bản đồ true cách mép 20.13 anh đi (-1.4, 0.0, -2.0) tt 0 | quái còn 0/3 mất máu [] cao nhất 0.0 xa nhất 4.8 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 tuong trai: trong bản đồ true cách mép 5.81 anh đi (-15.7, 0.0, 0.0) tt 0 | quái còn 2/2 mất máu [42, 40] cao nhất 2.3 xa nhất 7.8 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 tuong len: trong bản đồ true cách mép 1.1 anh đi (-20.4, 0.0, 1.8) tt 0 | quái còn 2/2 mất máu [39, 39] cao nhất 1.9 xa nhất 7.0 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+   gục: tt 5 máu 0.0 mất máu [11, 11, 10]
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/QuangTruong/ChienDau/@CanvasLayer@16/@Control@18/@SubViewport@19/@Camera3D@20" (possibly benign).
+   at: _notification (scene/3d/camera_3d.cpp:218)
+chiêu 3 guc xuong: trong bản đồ true cách mép 21.18 anh đi (-0.3, 0.0, 0.5) tt 4 | quái còn 3/3 mất máu [11, 11, 10] cao nhất 0.0 xa nhất 5.0 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 khong trai: trong bản đồ true cách mép 24.0 anh đi (2.5, 0.0, 0.2) tt 0 | quái còn 0/0 mất máu [] cao nhất 0.0 xa nhất 0.0 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 khong len: trong bản đồ true cách mép 20.13 anh đi (-1.4, 0.0, 2.5) tt 0 | quái còn 0/0 mất máu [] cao nhất 0.0 xa nhất 0.0 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 xa xuong: trong bản đồ true cách mép 19.34 anh đi (-2.2, 0.0, 0.7) tt 0 | quái còn 1/1 mất máu [41] cao nhất 1.9 xa nhất 7.2 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+chiêu 3 sat trai: trong bản đồ true cách mép 24.77 anh đi (3.3, 0.0, -0.2) tt 0 | quái còn 2/2 mất máu [40, 39] cao nhất 2.3 xa nhất 5.7 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/QuangTruong/ChienDau/@CanvasLayer@16/@Control@18/@SubViewport@19/@Camera3D@20" (possibly benign).
+   at: _notification (scene/3d/camera_3d.cpp:218)
+chiêu 3 sat len: trong bản đồ true cách mép 19.73 anh đi (-1.8, 0.0, 3.2) tt 0 | quái còn 2/2 mất máu [42, 42] cao nhất 1.9 xa nhất 5.7 | còn bị mang 0 còn lơ lửng 0 nghiêng 0 mặt nạ 0 bạc false tốc 1.0 nắng 0.42 tối {  } sót 0

@@ -87,4 +87,4 @@ func _trung() -> void:
 			tran.rung(0.2)
 			tran.no(q.position + Vector3(0, 0.9, 0.1), 0.7, MAU)
 			if trung <= 3:
-				nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 2.0)
+				nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 2.0)

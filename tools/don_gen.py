@@ -478,6 +478,7 @@ GIOT = {}
 
 def xem(nv, don, ra=None):
     """Làm sạch (chấm lẻ, ánh xanh) + bỏ khung hỏng -> <don>/sach/<hướng>/NN.png, rồi ảnh động 3 hướng phóng 2 lần."""
+    if nv == 'tho_riu' and don in ('j1', 'j2', 'j3', 'k'): raise SystemExit('Rìu nam: dùng tools/sua_riu_nam.py (bộ lọc màu ở đây làm vỡ lưỡi rìu)')
     import chieu_gen as cg
     d = f'{G}{nv}/{don}'; v = json.load(open(d + '/viec.json')); bo = BO.get((nv, don), {})
     ds = {}

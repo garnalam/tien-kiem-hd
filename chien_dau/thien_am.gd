@@ -192,5 +192,5 @@ func _no() -> void:
 			continue
 		tran.no(q.position + Vector3(0, 0.8, 0.1), 1.0, tran.mau_no("tho"))
 		if q.trung_don(nguoi.sat_thuong_chieu * randf_range(0.9, 1.15), (v.normalized() if v.length() > 0.1 else Vector3.BACK) * 6.0, true):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 			q.hat_tung(7.5)

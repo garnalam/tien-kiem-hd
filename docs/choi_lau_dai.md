@@ -1,6 +1,6 @@
 # Vòng chơi: cày, tài nguyên, sự kiện (17/12/2026)
 
-> Đây là phần **chính** của game. Cốt truyện (`cot_truyen.md`) chỉ là một phần, dùng để dẫn người chơi vào các hoạt động dưới đây. Luật đánh và cảnh giới ở `co_che_choi.md`. Các con số là điểm khởi đầu để chơi thử rồi chỉnh.
+> Đây là phần **chính** của game. Cốt truyện (`cot_truyen_ngu_hanh_khuyet.md`) chỉ là một phần, dùng để dẫn người chơi vào các hoạt động dưới đây. Luật đánh và cảnh giới ở `co_che_choi_ngu_hanh_khuyet.md`. Các con số là điểm khởi đầu để chơi thử rồi chỉnh.
 
 ## 1. Một câu
 
@@ -145,7 +145,7 @@ Giả định: 1 giờ kiếm 65 Huyền Thiết, 5 giờ kiếm 235. **Người
 
 **Về sau** mở rộng theo hai hướng: thêm ô và bậc class trên cây kỹ năng, và **phái mới kéo theo truyện mới**. Hai phái Hắc Vực (lưỡi hái, roi xích) đã có thiết kế, sẽ là **nhánh truyện thứ sáu**: người chọn bắt đầu ở Trại Lưu Đày, nhìn câu chuyện từ phía bên kia.
 
-**Chọn phái cũng là chọn truyện.** Từ cấp 16, mỗi hệ đi một nhánh cốt truyện riêng ở nước của mình (`cot_truyen.md`, mục 7).
+**Chọn phái cũng là chọn truyện.** Từ cấp 16, mỗi hệ đi một nhánh cốt truyện riêng ở nước của mình (`cot_truyen_ngu_hanh_khuyet.md`, mục 7).
 
 ## 9. Một ngày của người chơi
 
@@ -219,7 +219,7 @@ Cốt truyện Hồi 1 ngắn, khoảng 2 giờ, rải trong tuần đầu. Mỗ
 
 **Bang hội là một đoàn Hộ Giới** trong truyện. Từ Hồi 4, mỗi mùa giải bang lập nhiều công trạng nhất giữ **ghế Minh Chủ**, thứ mà nhân vật chính và đối thủ hứa tranh nhau từ nhỏ. Việc của ghế là gọi đủ mọi người tới Đêm Vá Trời.
 
-Từ Hồi 4, cốt truyện và cày cuốc gắn làm một qua **sự kiện Đêm Vá Trời** hằng tuần: cả máy chủ giữ cửa theo đợt và góp nguyên liệu cho Thần Thú của hệ mình, đủ năm hệ mới xong. Danh sách sự kiện và lý do trong truyện nằm ở `cot_truyen.md`, mục 8.
+Từ Hồi 4, cốt truyện và cày cuốc gắn làm một qua **sự kiện Đêm Vá Trời** hằng tuần: cả máy chủ giữ cửa theo đợt và góp nguyên liệu cho Thần Thú của hệ mình, đủ năm hệ mới xong. Danh sách sự kiện và lý do trong truyện nằm ở `cot_truyen_ngu_hanh_khuyet.md`, mục 8.
 
 ## 12. Làm gì trước
 

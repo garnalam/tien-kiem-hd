@@ -12,7 +12,21 @@ from concurrent.futures import ThreadPoolExecutor
 
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VAO, RA = G + '/gen_ai/cuoi_ngua/ghep/', G + '/gen_ai/cuoi_ngua/ai/'
-TOK = os.environ['PIXELLAB_SECRET']
+def khoa_pixellab():
+    """Khoa PixelLab: mac dinh PIXELLAB_SECRET. Dat PIXELLAB_KHOA=2 khi chay lenh thi dung khoa phu PIXELLAB_SECRET_2.
+       Khoa vua dat ma chuong trinh chua mo lai: doc thang bien nguoi dung cua Windows. Khong bao gio in khoa ra."""
+    ten = 'PIXELLAB_SECRET_2' if os.environ.get('PIXELLAB_KHOA') == '2' else 'PIXELLAB_SECRET'
+    k = os.environ.get(ten)
+    if not k and os.name == 'nt':
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as h: k = winreg.QueryValueEx(h, ten)[0]
+        except FileNotFoundError: pass
+    if not k or not k.strip(): raise SystemExit(f'Chua dat bien moi truong {ten}')
+    return k.strip()
+
+
+TOK = khoa_pixellab()
 KHOA = threading.Lock()
 NHAT_KY = RA + 'viec.json'
 
@@ -43,7 +57,9 @@ def mcp(ten, doi):
         if m:
             d = json.loads(m.group(1))
             if 'result' in d:
-                return '\n'.join(c.get('text', '') for c in d['result']['content'] if c['type'] == 'text')
+                t = '\n'.join(c.get('text', '') for c in d['result']['content'] if c['type'] == 'text')
+                if 'no generations or credits remaining' in t: raise SystemExit(f'{ten}: khoa PixelLab nay da het luot')      # dung ngay, khong thu lai vo ich
+                return t
         time.sleep(5 + 10 * lan)
     raise RuntimeError(f'{ten}: {r[:300]}')
 
@@ -56,8 +72,11 @@ def tai_len(p):
         if not URL['u'] or time.time() - URL['t'] > 600:
             URL['u'] = re.search(r'https://api\.pixellab\.ai/v2/uploads/\S+', mcp('get_upload_url', {})).group(0); URL['t'] = time.time()
         u = URL['u']
-    r = subprocess.run(['curl', '-sS', '-F', f'file=@{p}', u], capture_output=True, text=True).stdout
-    return json.loads(r)['ref']
+    for lan in range(6):      # máy chủ thỉnh thoảng từ chối khi tải nhiều tệp cùng lúc: chờ rồi thử lại
+        r = subprocess.run(['curl', '-sS', '-m', '120', '-F', f'file=@{p}', u], capture_output=True, text=True).stdout
+        if '"ref"' in r: return json.loads(r)['ref']
+        time.sleep(3 + 4 * lan)
+    raise RuntimeError('tai len hong: ' + r[:200])
 
 
 def cho_xong(job, ra_mau, n=9):
@@ -73,7 +92,7 @@ def cho_xong(job, ra_mau, n=9):
         time.sleep(15)
     for i in range(n):
         for _ in range(20):
-            r = subprocess.run(['curl', '-s', '-L', '-w', '%{http_code}', '-H', f'Authorization: Bearer {TOK}',
+            r = subprocess.run(['curl', '-s', '-m', '120', '-L', '-w', '%{http_code}', '-H', f'Authorization: Bearer {TOK}',
                                 f'https://api.pixellab.ai/mcp/images/{job}/download?index={i}', '-o', ra_mau.format(i)], capture_output=True, text=True).stdout
             if r.strip() == '200':
                 break

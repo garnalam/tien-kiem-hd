@@ -174,7 +174,7 @@ func _dat_lai() -> void:
 	nv.hinh.flip_h = true
 	nv.mau = 100.0
 	nv.noi_luc = 100.0
-	nv.kiem_khi = 100.0
+	nv.noi_luc = 100.0
 	nv.hoi_chieu = 0.0
 	nv.hoi_luot = 0.0
 	nv.cho_bam = ""

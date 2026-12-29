@@ -1,0 +1,50 @@
+# Dạy PHONG CÁCH: ảnh đứng yên (vật phẩm, chân dung, nhân vật đứng).
+# Chạy trên máy thuê:  cd /app/ai-toolkit && python run.py /workspace/du_lieu_ai/1_phong_cach.yaml
+# Khóa cấu hình theo mẫu của ostris/ai-toolkit và hướng dẫn klein LoRA của Black Forest Labs. CHƯA chạy thử.
+job: extension
+config:
+  name: "tkhd_phong_cach"
+  process:
+    - type: "diffusion_trainer"
+      training_folder: "/workspace/ket_qua"
+      device: cuda:0
+      trigger_word: "tkhd"
+      network: {type: "lora", linear: 128, linear_alpha: 64, conv: 64, conv_alpha: 32}
+      save: {dtype: bf16, save_every: 250, max_step_saves_to_keep: 8, push_to_hub: false}
+      datasets:
+        - folder_path: "/workspace/du_lieu_ai/phong_cach"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [1024]        # giữ 1024: nhỏ hơn là ảnh bị thu lại, pixel nhòe
+      train:
+        batch_size: 1
+        steps: 1500
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        timestep_type: "weighted"
+        dtype: bf16
+      model:
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        arch: "flux2_klein_4b"
+        quantize: true
+      sample:                       # toàn món KHÔNG có trong bộ dạy: xem AI học phong cách hay chỉ chép lại
+        sampler: "flowmatch"
+        sample_every: 250
+        width: 1024
+        height: 1024
+        prompts:
+          - "tkhd. game item icon of a warm steamed bun wrapped in paper, centered, flat magenta background"
+          - "tkhd. game item icon of a bronze key with a dragon handle, centered, flat magenta background"
+          - "tkhd. game item icon of a long curved black scythe, centered, flat magenta background"
+          - "tkhd. bust portrait of a stern middle aged woman general with a white plume and silver armor, facing the camera, flat magenta background"
+          - "tkhd. full body of a young man in a ragged black cloak, with a scythe on the back, standing, facing the camera, flat magenta background"
+        seed: 42
+        walk_seed: false
+        guidance_scale: 4
+        sample_steps: 30
+meta:
+  name: "[name]"
+  version: "1.0"

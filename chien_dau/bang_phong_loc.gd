@@ -80,7 +80,7 @@ func _physics_process(delta: float) -> void:
 				if q.trung_don(sat * 0.09 * randf_range(0.9, 1.1), Vector3.ZERO):
 					trung += 1
 		if trung > 0:
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.25 * mini(trung, 3))
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 0.25 * mini(trung, 3))
 			tran.rung(0.06)
 	if t >= SONG:
 		_no()
@@ -98,7 +98,7 @@ func _no() -> void:
 			q.treo = 0.0
 			q.lam_cham(2.5)
 			if q.trung_don(sat * randf_range(0.95, 1.1), (v.normalized() if v.length() > 0.1 else huong) * 9.0, true):
-				nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+				nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 				q.hat_tung(6.0)
 	var tw := create_tween()
 	tw.tween_property(hinh, "scale", co0 * Vector3(1.6, 0.05, 1.0), 0.16)

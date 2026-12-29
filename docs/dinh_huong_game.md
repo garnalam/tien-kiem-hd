@@ -1,6 +1,6 @@
 # Định hướng game (đã chốt các quyết định lớn, 17/12/2026)
 
-> Đọc tệp này trước. Sau đó tới `choi_lau_dai.md` (**phần chính:** cày, tài nguyên, sự kiện), `co_che_choi.md` (luật đánh, cảnh giới, chỗ cần sửa trong code), `co_che_cay_ky_nang.md` (cây kỹ năng, class nâng cao) và `cot_truyen.md` (truyện).
+> Đọc tệp này trước. Sau đó tới `choi_lau_dai.md` (**phần chính:** cày, tài nguyên, sự kiện), `co_che_choi_ngu_hanh_khuyet.md` (luật đánh, cảnh giới, chỗ cần sửa trong code), `co_che_cay_ky_nang.md` (cây kỹ năng, class nâng cao) và `cot_truyen_ngu_hanh_khuyet.md` (truyện).
 
 ## 1. Game này là gì
 
@@ -37,9 +37,9 @@ Tên đề xuất: **Ngũ Hành Khuyết** (chưa chốt). Lý do đổi tên �
 | 4 | Dùng gì của Kim Dung? | **Chỉ lấy tinh thần** | Nhân vật, võ công, cốt truyện tự đặt hết |
 | 5 | Bản đầu gồm gì? | **Trọn Hồi 1, Trung Châu** | 7 bản đồ đã có, thêm 6: bốn bãi cày, một phó bản, một trấn |
 | 6 | Trọng tâm là gì? | **Cày cuốc và sự kiện để lấy tài nguyên.** Cốt truyện chỉ là một phần. Một người chơi nuôi một phái | Tài nguyên, chế đồ, chợ, bang, lịch sự kiện là hệ thống chính (`choi_lau_dai.md`) |
-| 7 | Cốt truyện đi thế nào? | **Đầu chung, sau đó mỗi hệ một nhánh. Không có kết** | Mỗi nước là nhà của một hệ, cùng bậc cấp 16–30. Thêm hồi mới theo một khuôn có sẵn (`cot_truyen.md`, mục 7 và 8) |
+| 7 | Cốt truyện đi thế nào? | **Đầu chung, sau đó mỗi hệ một nhánh. Không có kết** | Mỗi nước là nhà của một hệ, cùng bậc cấp 16–30. Thêm hồi mới theo một khuôn có sẵn (`cot_truyen_ngu_hanh_khuyet.md`, mục 7 và 8) |
 
-**Làm sao để trực tuyến mà vẫn có cốt truyện:** thành và bãi quái là chỗ chung. Đoạn cốt truyện chạy trong **phó bản riêng** cho 1 tới 4 người. Lựa chọn của ai thì tính cho người đó. Chi tiết ở `co_che_choi.md`, mục 2.
+**Làm sao để trực tuyến mà vẫn có cốt truyện:** thành và bãi quái là chỗ chung. Đoạn cốt truyện chạy trong **phó bản riêng** cho 1 tới 4 người. Lựa chọn của ai thì tính cho người đó. Chi tiết ở `co_che_choi_ngu_hanh_khuyet.md`, mục 2.
 
 **Không làm theo quy mô MMO lớn.** Mỗi bản đồ chia kênh, mỗi kênh khoảng 30 người (số khởi điểm, đo rồi chỉnh). Và mọi nội dung phải **chơi được cả khi chỉ có một mình bạn trên máy chủ**. Đây là nhận định của tôi, không phải số liệu: game online mới ra rất dễ có lúc vắng, và nếu vắng là không chơi được thì người mới vào sẽ bỏ đi.
 
@@ -57,7 +57,7 @@ Kết quả đọc code, sau đó chạy thử bằng Godot 4.8 ngày 17/12/2026
 2. Vì vậy nhiệm vụ "Trừ yêu thú 0/10" trên màn hình không thể hoàn thành.
 3. Phần nhập vai mới là giao diện: cấp, cảnh giới, túi đồ, trang bị là chữ và số viết sẵn. Chưa có kinh nghiệm, đồ rơi, lưu game hay âm thanh.
 
-**Chưa có gì cho phần trực tuyến.** Không có dòng code mạng nào, và chiến đấu đang viết cho đúng một người chơi: quái chỉ biết một mục tiêu, mở bản đồ hay túi đồ thì cả game dừng lại. Danh sách chỗ phải sửa ở `co_che_choi.md`, mục 13.
+**Chưa có gì cho phần trực tuyến.** Không có dòng code mạng nào, và chiến đấu đang viết cho đúng một người chơi: quái chỉ biết một mục tiêu, mở bản đồ hay túi đồ thì cả game dừng lại. Danh sách chỗ phải sửa ở `co_che_choi_ngu_hanh_khuyet.md`, mục 13.
 
 Chiêu 1–5 mới có cho 2 trong 20 nhân vật (kiếm nam, kiếm nữ). Chiêu của giáo nam đã có hình nhưng chưa nối vào game.
 

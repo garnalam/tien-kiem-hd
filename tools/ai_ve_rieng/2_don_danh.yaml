@@ -1,0 +1,59 @@
+# Dạy ĐÒN ĐÁNH + ĐI/CHẠY theo cặp: ảnh nhân vật -> bảng khung.
+# Chạy trên máy thuê:  cd /app/ai-toolkit && python run.py /workspace/du_lieu_ai/2_don_danh.yaml
+# Khóa cấu hình theo mẫu của ostris/ai-toolkit và hướng dẫn klein LoRA của Black Forest Labs. CHƯA chạy thử.
+# Báo hết bộ nhớ card (OOM) ở 24 GB: thuê card 48 GB. Đừng hạ resolution, vì ảnh bị thu lại là pixel nhòe.
+job: extension
+config:
+  name: "tkhd_don_danh"
+  process:
+    - type: "diffusion_trainer"
+      training_folder: "/workspace/ket_qua"
+      device: cuda:0
+      network: {type: "lora", linear: 128, linear_alpha: 64, conv: 64, conv_alpha: 32}
+      save: {dtype: bf16, save_every: 250, max_step_saves_to_keep: 12, push_to_hub: false}
+      datasets:
+        - folder_path: "/workspace/du_lieu_ai/don/ra"
+          control_path: "/workspace/du_lieu_ai/don/vao"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [1024]
+        - folder_path: "/workspace/du_lieu_ai/don_rong/ra"
+          control_path: "/workspace/du_lieu_ai/don_rong/vao"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [1152]
+        - folder_path: "/workspace/du_lieu_ai/di_chuyen/ra"
+          control_path: "/workspace/du_lieu_ai/di_chuyen/vao"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          cache_latents_to_disk: true
+          resolution: [1024]
+      train:
+        batch_size: 1
+        steps: 3000
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        timestep_type: "weighted"
+        dtype: bf16
+      model:
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        arch: "flux2_klein_4b"
+        quantize: true
+      sample:                       # bài thi: hai nhân vật cất riêng, so với hình thật trong thi/*/ra
+        sampler: "flowmatch"
+        sample_every: 250
+        width: 1024
+        height: 1024
+        prompts:
+__MAU_THI__
+        seed: 42
+        walk_seed: false
+        guidance_scale: 4
+        sample_steps: 30
+meta:
+  name: "[name]"
+  version: "1.0"

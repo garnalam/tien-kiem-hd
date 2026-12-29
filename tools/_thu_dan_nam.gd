@@ -19,7 +19,7 @@ func _physics_process(_d: float) -> bool:
 	if nv == null or nv.tran == null: return false
 	t += 1
 	if t == 5:
-		nv._nap_hinh("tho_dan_nam" if i < 4 else "tho_dan_nu"); nv.huong = H[i % 4]; nv.hinh.flip_h = i % 4 == 3; nv.mau = 100.0; nv.trang_thai = nv.THUONG; nv.don = 0; nv.gio_noi = 0.0; nv.kiem_khi = 100.0
+		nv._nap_hinh("tho_dan_nam" if i < 4 else "tho_dan_nu"); nv.huong = H[i % 4]; nv.hinh.flip_h = i % 4 == 3; nv.mau = 100.0; nv.trang_thai = nv.THUONG; nv.don = 0; nv.gio_noi = 0.0; nv.noi_luc = 100.0
 		for x: Node in get_nodes_in_group("quai"): x.queue_free()
 	if t == 8:
 		ds = []
@@ -28,7 +28,7 @@ func _physics_process(_d: float) -> bool:
 			q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv)
 			nv.tran.add_child(q); q.mau = 5000.0; ds.append(q)
 	if t > 8:
-		nv.bat_tu = 1.0; nv.kiem_khi = 100.0
+		nv.bat_tu = 1.0; nv.noi_luc = 100.0
 		ds[0].position = nv.position + V[i % 4] * 1.8; ds[1].position = nv.position + V[i % 4] * 5.0
 		var s := ""
 		for x: Node in nv.tran.get_children():

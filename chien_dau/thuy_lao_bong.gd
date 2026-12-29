@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 	if nhip <= 0.0 and t > 0.3 and t < GIU and is_instance_valid(q) and q.con_song():
 		nhip = 0.3
 		if q.trung_don(sat * 0.12, Vector3.ZERO):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.3)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 0.3)
 	if t < GIU and (not is_instance_valid(q) or not q.con_song()):
 		t = GIU
 	if t >= GIU + ROI:
@@ -73,5 +73,5 @@ func _no() -> void:
 	if is_instance_valid(q) and q.con_song():
 		q.treo = 0.0
 		if q.trung_don(sat * randf_range(0.95, 1.1), Vector3.ZERO, true):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 	queue_free()

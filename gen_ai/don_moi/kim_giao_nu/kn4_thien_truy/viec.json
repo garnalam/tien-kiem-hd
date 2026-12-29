@@ -1,0 +1,52 @@
+{
+ "lan": 6,
+ "anim": {
+  "1": {
+   "ten": "kn4_thien_truy_1",
+   "huong": [
+    "east"
+   ],
+   "n": 29
+  },
+  "2": {
+   "ten": "kn4_thien_truy_2",
+   "huong": [
+    "east"
+   ],
+   "n": 29
+  },
+  "3": {
+   "ten": "kn4_thien_truy_3",
+   "huong": [
+    "south"
+   ],
+   "n": 29
+  },
+  "4": {
+   "ten": "kn4_thien_truy_4",
+   "huong": [
+    "south"
+   ],
+   "n": 29
+  },
+  "5": {
+   "ten": "kn4_thien_truy_5",
+   "huong": [
+    "north"
+   ],
+   "n": 29
+  },
+  "6": {
+   "ten": "kn4_thien_truy_6",
+   "huong": [
+    "north"
+   ],
+   "n": 29
+  }
+ },
+ "chon": {
+  "east": 30,
+  "south": 30,
+  "north": 30
+ }
+}

@@ -1,6 +1,6 @@
 # Cốt truyện, hướng mới: Năm chuyến xe (bản nháp, 17/12/2026)
 
-> Bản nháp phát triển từ ý tưởng: ngũ hành là năm thứ các tỉnh phải nộp về kinh, triều đại sụp đổ thành năm nước, và Trung Châu Minh Ước cho đấu võ thay chiến tranh. Chưa thay bản đang dùng (`cot_truyen.md`, bản 6). Tài liệu này kể hết bí mật.
+> Bản nháp phát triển từ ý tưởng: ngũ hành là năm thứ các tỉnh phải nộp về kinh, triều đại sụp đổ thành năm nước, và Trung Châu Minh Ước cho đấu võ thay chiến tranh. Chưa thay bản đang dùng (`cot_truyen_ngu_hanh_khuyet.md`, bản 6). Tài liệu này kể hết bí mật.
 
 ## Tóm tắt nhanh
 

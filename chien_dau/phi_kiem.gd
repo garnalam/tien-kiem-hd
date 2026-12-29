@@ -107,7 +107,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		var h := Vector3(van.x, 0, van.z).normalized()
 		if q.trung_don(sat * randf_range(0.9, 1.1), h * (6.0 if cuoi else 2.5), cuoi):
-			nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 0.4)
+			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 0.4)
 		tran.no_vang(q.position + Vector3(randf_range(-0.2, 0.2), 0.9, -0.2), 0.7)
 		tran.rung(0.12 if cuoi else 0.05)
 		queue_free()

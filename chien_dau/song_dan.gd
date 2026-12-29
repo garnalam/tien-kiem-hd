@@ -193,7 +193,7 @@ func _trung() -> bool:
 		da[q] = true
 		if q.trung_don(sat * randf_range(0.9, 1.15), huong * (15.0 if la_phan else float(L.day)), xuyen):
 			if da.size() <= 3:
-				nguoi.them_kiem_khi(nguoi.kiem_khi_chem * (2.0 if xuyen else 1.0))
+				nguoi.hoi_noi_luc(nguoi.noi_luc_chem * (2.0 if xuyen else 1.0))
 			if hat:
 				q.hat_tung(8.5)
 			tran.rung(0.2 if xuyen else 0.08)

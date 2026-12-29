@@ -121,4 +121,4 @@ func _no() -> void:
 		if q.trung_don(sat * (1.0 if nguoi.la_phan else 0.6) * randf_range(0.9, 1.15), v.normalized() * 6.0 if v.length() > 0.2 else huong * 3.0, true):
 			trung += 1
 	if trung > 0:
-		nguoi.them_kiem_khi(nguoi.kiem_khi_chem * 2.0 * mini(trung, 3))
+		nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 2.0 * mini(trung, 3))
