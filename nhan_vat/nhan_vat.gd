@@ -68,10 +68,17 @@ const BO_GIAP := {
 	"tho_riu_nu": ["res://nhan_vat/tho_riu_nu_giap_di_chuyen.png", "res://nhan_vat/tho_riu_nu_giap_di_chuyen_khoi.png", "tho_riu_nu_giap_combo"],
 }
 var co_nguoi := 1.0
+## Mỗi hướng được vẽ riêng nên to nhỏ lệch nhau 5-10% và có hướng bị nhấc khỏi đất: bảng chỉnh từng hướng (tools/co_huong.py).
+const CO_HUONG := preload("res://nhan_vat/co_huong.gd")
+const CONG_TAC := preload("res://chien_dau/cong_tac.gd")
+## Hạ một điểm ảnh bằng cách nhích hình về phía máy quay (máy nghiêng 33 độ), để mặt đất không cắt mất chân.
+const HA := 0.04375 * 1.54
+var goc_danh := 1.716
 const O := 72  # mỗi khung hình 72x72 pixel
 const KIEU := ["dung", "di", "chay"]
 const HUONG_TEN := ["len", "xuong", "trai"]
-## Hai hướng chéo (chéo phải là lật gương), chỉ dùng cho đứng / đi / chạy / cưỡi ngựa; đòn đánh vẫn theo ba hướng trên.
+## Hai hướng chéo (chéo phải là lật gương) cho đứng / đi / chạy / cưỡi ngựa. Đòn đánh thường (J, JJ, JJJ, hất tung, gồng, lướt đâm) cũng chéo
+## nếu có chien_dau/<bộ>_combo_cheo.png (tools/don_cheo.py) và công tắc chien_dau/cong_tac.gd đang bật; K và chiêu 1-5 vẫn theo ba hướng trên.
 ## Nhân vật nào có nhan_vat/<bộ>_di_chuyen_8h.png thì tự có đi chéo (tools/di_cheo.py, tools/cuoi_cheo.py), chưa có thì đi như cũ.
 const CHEO_TEN := ["cheo_xuong", "cheo_len"]
 const CHEO_TOI := 0.42     # đang đi thẳng: lệch quá mức này (tỉ lệ cạnh ngắn / cạnh dài) mới quay chéo
@@ -143,6 +150,8 @@ var cao_kn := 0.0           # độ cao hình của chiêu 1-5 lúc đứng đ�
 var ten_dang := "combo"     # tấm hình đòn đang gắn trên hinh_danh
 var hoi_luot := 0.0
 var cho_dau := Vector3.ZERO
+var cb_cheo := {}            # đòn thường hướng chéo (chien_dau/<tên>_cheo.gd); rỗng = nhân vật chưa có, đánh chéo thì quay ngang / dọc
+var tam_cheo := false       # hinh_danh đang gắn tấm đòn chéo
 var cb: Dictionary          # giờ từng khung các đòn của nhân vật đang chơi (chien_dau/<tên>.gd)
 var ten_combo := "combo"
 var chi_ngang := false      # đòn đánh chỉ vẽ góc ngang: đánh luôn quay ngang
@@ -162,6 +171,7 @@ var so_ao := 0
 var dan_tranh := ""         # phái đàn tranh: "nu" (sóng âm nặng, JJJ gai đất) / "nam" (sóng âm nhanh, JJJ xả liên hồi)
 var mau_khi := Color(0.25, 0.75, 1.3)   # màu ánh lên người lúc gồng
 var tran: Node3D          # chien_dau.gd tự gán
+var du_day: Node3D        # đang nắm dây đu (canh/day_du.gd): dây lo việc đưa người đi, tới bờ thì thả
 
 @onready var hinh: AnimatedSprite3D = $Hinh
 ## Cưỡi ngựa (13/12): ảnh nhan_vat/<bộ>_cuoi_ngua.png, ô 160x176, 6 hàng (dung/phi x len/xuong/trai), 8 khung.
@@ -186,7 +196,6 @@ func _ready() -> void:
 	noi_luc = noi_luc_toi_da
 	# Ô 150x150, chân ở (75, 112): cao 1.716 thì chân trùng với hình đi.
 	hinh_danh = DUNG_HINH.tao("combo", 1, 1, true)
-	hinh_danh.position.y = 1.716 * co_nguoi
 	hinh_danh.visible = false
 	add_child(hinh_danh)
 	vl_danh = hinh_danh.material_override
@@ -281,11 +290,13 @@ func _nap_tam(b: Array) -> void:
 	for sp: SpriteBase3D in [hinh_danh, vet]:
 		sp.scale = Vector3(0.88, 1.05, 1.0) * co_nguoi
 	hinh.scale = Vector3(0.88, 1.05, 1.0) * co_di
-	hinh.position.y = 1.41 * co_di
 	vet.position.y = 1.716 * co_nguoi
 	# Bộ đòn đánh của nhân vật này
 	ten_combo = b[2]
 	cb = load("res://chien_dau/%s.gd" % ten_combo).get_script_constant_map()
+	var p_cheo := "res://chien_dau/%s_cheo" % ten_combo
+	cb_cheo = load(p_cheo + ".gd").get_script_constant_map() if CONG_TAC.DANH_8_HUONG and co_cheo and ResourceLoader.exists(p_cheo + ".png") else {}
+	_giu_cheo = [load(p_cheo + ".png"), load(p_cheo + "_khoi.png")] if not cb_cheo.is_empty() else []
 	chi_ngang = cb.get("CHI_NGANG", false)
 	ban_xa = cb.get("BAN_XA", false)
 	truong = cb.get("TRUONG", "")
@@ -316,6 +327,7 @@ func _nap_tam(b: Array) -> void:
 ## Gắn tấm hình đòn lên người. cao_chan: ô của tấm chiêu 1-5 có chân cao hơn giữa ô bao nhiêu điểm ảnh (bỏ trống = tấm đòn thường).
 func _gan_tam(ten: String, cot: int, hang: int, cao_chan := INF) -> void:
 	ten_dang = ten
+	tam_cheo = false
 	var anh: Texture2D = load("res://chien_dau/%s.png" % ten)
 	hinh_danh.frame = 0
 	hinh_danh.texture = anh
@@ -324,7 +336,8 @@ func _gan_tam(ten: String, cot: int, hang: int, cao_chan := INF) -> void:
 	vl_danh.set_shader_parameter("anh", _tam_bac("res://chien_dau/" + ten))
 	vl_danh.set_shader_parameter("khoi", load("res://chien_dau/%s_khoi.png" % ten))
 	# Ô đòn đánh to hơn 150 (O_LECH điểm ảnh) thì nâng tâm hình lên cho chân vẫn chạm đất
-	hinh_danh.position.y = (1.716 + cb.get("O_LECH", 0) * 0.04375 if cao_chan == INF else 0.0975 + cao_chan * 0.04375) * co_nguoi
+	goc_danh = (1.716 + (0 if ten.ends_with("_cheo") else cb.get("O_LECH", 0)) * 0.04375 if cao_chan == INF else 0.0975 + cao_chan * 0.04375) * co_nguoi
+	_chinh_huong(true)
 
 
 ## Tấm hình của lúc này: đang tóc bạc mà tấm ấy có bản bạc thì dùng bản bạc.
@@ -344,6 +357,7 @@ func doi_bac(bat: bool) -> void:
 	vl_danh.set_shader_parameter("anh", _tam_bac("res://chien_dau/" + ten_dang))
 
 
+var _giu_cheo := []         # giữ sẵn tấm đòn chéo
 var _giu_anh := []          # giữ sẵn tấm chiêu 1-5 trong bộ nhớ, bấm lần đầu khỏi khựng
 
 func _nap_ky_nang() -> void:
@@ -457,6 +471,9 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_instance_valid(du_day):
+		du_day.du(self, delta)
+		return
 	# Nhớ phím đã bấm: lúc chờ quạt về tay, và lúc J / JJ đang vung chưa tới đoạn nối được (đòn dài mà bấm sớm thì đừng để lỡ)
 	if not (trang_thai == CHEM and (khung < _don_nay().trung + 2 if don < 2 else don == 2 and cb.has("QUAT_BAY") and khung >= _don_nay().trung)):
 		gio_bam -= delta
@@ -499,6 +516,7 @@ func _physics_process(delta: float) -> void:
 	position.x = clampf(position.x, gioi_han_min.x, gioi_han_max.x)
 	position.z = clampf(position.z, gioi_han_min.y, gioi_han_max.y)
 	position.y = MatCao.cao_tai(position.x, position.z)   # đài, bục (canh/mat_cao.gd); không có thì 0
+	_chinh_huong()
 	hinh.material_override.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 	# Vừa bị đánh thì nhấp nháy, nhưng đang ra đòn thì luôn hiện rõ
 	hinh.visible = not cuoi and (nhay <= 0.0 or trang_thai != THUONG or int(nhay * 16.0) % 2 == 0)
@@ -555,7 +573,7 @@ func _nhan_lenh(d: Vector2) -> void:
 		return
 	# Đòn sau cắt được đòn trước khi còn 3 khung cuối, hoặc đã qua khung trúng 2 khung (đòn có đoạn trớn dài, vd Hỏa tiêu nữ)
 	# (JJJ phi quạt: phải đợi quạt bay về tay)
-	if trang_thai not in [THUONG, KY_NANG] and not (trang_thai == CHEM and khung >= (int(cb.QUAT_BAY) if don == 2 and cb.has("QUAT_BAY") else mini(_don_nay().gio.size() - 3, _don_nay().trung + 2))) \
+	if trang_thai not in [THUONG, KY_NANG] and not (trang_thai == CHEM and khung >= (khung_bat() if don == 2 and cb.has("QUAT_BAY") else mini(_don_nay().gio.size() - 3, _don_nay().trung + 2))) \
 			and not (trang_thai == DAM and t_dam > 0.26):
 		return
 	if cho_bam == "chem":
@@ -564,7 +582,7 @@ func _nhan_lenh(d: Vector2) -> void:
 		var lien: bool = trang_thai == CHEM and khung < _don_nay().gio.size() - 5
 		don = don + 1 if don < 2 and (trang_thai in [CHEM, DAM] or gio_noi > 0.0) else 0
 		_doi(CHEM)
-		_dat_khung(0 if don == 0 or not cb.has("VAO_NHANH") else cb[&"VAO_NHANH" if lien else &"VAO_MUON"][don][THE[huong]])
+		_dat_khung(0 if don == 0 or not cb.has("VAO_NHANH") else 1 if _danh_cheo() else cb[&"VAO_NHANH" if lien else &"VAO_MUON"][don][THE[huong]])
 	elif cho_bam == "chieu":
 		if hoi_chieu > 0.0:
 			return
@@ -572,7 +590,7 @@ func _nhan_lenh(d: Vector2) -> void:
 		if noi_luc < noi_luc_k:
 			tran.hien_so(position, "Thiếu nội lực", Color(0.5, 0.75, 1.0), 0.8)
 			return
-		_ngam(d, 11.0 if ban_xa else 7.5)
+		_ngam(d, 11.0 if ban_xa else 7.5, false)
 		noi_luc -= noi_luc_k
 		hoi_chieu = cho_chieu
 		_doi(CHIEU)
@@ -598,7 +616,7 @@ func _ra_ky_nang(so: int, d: Vector2) -> void:
 	if noi_luc < c.noi_luc:
 		tran.hien_so(position, "Thiếu nội lực", Color(0.5, 0.75, 1.0), 0.8)
 		return
-	_ngam(d, 9.0)
+	_ngam(d, 9.0, false)
 	noi_luc -= c.noi_luc
 	hoi_kn[bo_hinh][so] = c.hoi
 	_doi(KY_NANG)
@@ -658,7 +676,7 @@ func _ky_nang(d: Vector2) -> void:
 
 ## Nhắm con quái hợp ý nhất: đang bấm hướng nào thì tìm phía đó, không bấm thì con gần nhất.
 ## Không có con nào thì đánh theo hướng bấm.
-func _ngam(d: Vector2, tam: float) -> void:
+func _ngam(d: Vector2, tam: float, duoc_cheo := true) -> void:
 	var muon := Vector3(d.x, 0, d.y).normalized() if d != Vector2.ZERO else nhin()
 	dich = null
 	ngam = muon
@@ -676,7 +694,7 @@ func _ngam(d: Vector2, tam: float) -> void:
 			tot = xa - 1.5 * thang
 			dich = q
 			ngam = v.normalized()
-	_quay_danh(Vector2(ngam.x, ngam.z))
+	_quay_danh(Vector2(ngam.x, ngam.z), duoc_cheo)
 
 
 func _con_dich() -> bool:
@@ -750,7 +768,7 @@ func _gong(d: Vector2) -> void:
 	elif _con_dich():
 		ngam = (dich.position - position).normalized()
 		_quay_danh(Vector2(ngam.x, ngam.z))
-	_khung_danh(_hang_don(), _don_nay().gong[int(dong_ho * 8.0) % 2])
+	_khung_danh(_hang_don(), _don_nay().gong[int(dong_ho * 8.0) % 2], _danh_cheo())
 	for i in 2:
 		if muc == i and dong_ho >= GIO_GONG[i]:
 			muc = i + 1
@@ -827,8 +845,9 @@ func _dam(delta: float) -> void:
 			vet_dam.scale.x = v.length() + 1.2
 		if not dang_lao and t_dam > 0.1:
 			_tan_vet_dam()
-	var hang: int = HANG_DAM + THE[huong]
-	var dn: Dictionary = cb.DON[hang]
+	var ch := _danh_cheo()
+	var hang: int = CHEO_TEN.find(cheo) * 5 + 4 if ch else HANG_DAM + THE[huong]
+	var dn: Dictionary = (cb_cheo if ch else cb).DON[hang]
 	while dong_ho >= dn.gio[khung]:
 		dong_ho -= dn.gio[khung]
 		if khung == dn.gio.size() - 1:
@@ -837,7 +856,7 @@ func _dam(delta: float) -> void:
 			_doi(THUONG)
 			return
 		khung += 1
-	_khung_danh(hang, khung)
+	_khung_danh(hang, khung, ch)
 
 
 func _tan_vet_dam() -> void:
@@ -884,6 +903,18 @@ func _cuoi(d: Vector2, delta: float) -> void:
 	hinh_ngua.speed_scale = clampf(van.length() / toc_do_ngua, 0.6, 1.0) if ten.begins_with("phi") else 1.0
 
 
+## Đang nắm dây đu: giữ một khung sải chân, quay mặt theo chiều bay.
+func dang_du(chieu: float) -> void:
+	if trang_thai != THUONG:
+		_doi(THUONG)
+	van = Vector3.ZERO
+	cho_bam = ""
+	_quay(Vector2(chieu, 0))
+	_dien("chay", 1.0)
+	hinh.speed_scale = 0.0
+	hinh.material_override.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
+
+
 ## Đổi animation mà giữ nhịp chân, để quay hướng hay đi sang chạy không bị khựng.
 func _dien(kieu: String, nhip: float) -> void:
 	hinh.speed_scale = nhip
@@ -899,10 +930,22 @@ func _dien(kieu: String, nhip: float) -> void:
 
 
 func _don_nay() -> Dictionary:
-	return cb.DON[_hang_don()]
+	return (cb_cheo if _danh_cheo() else cb).DON[_hang_don()]
+
+
+## Đang quay chéo và nhân vật có hình đòn chéo: lấy hàng trong tấm chéo.
+func _danh_cheo() -> bool:
+	return cheo != "" and not cb_cheo.is_empty()
+
+
+## JJJ phi quạt (Thủy quạt nam): khung quạt về tay.
+func khung_bat() -> int:
+	return int(_don_nay().get("bat", cb.QUAT_BAY))
 
 
 func _hang_don() -> int:
+	if _danh_cheo():
+		return CHEO_TEN.find(cheo) * 5 + don
 	if don == 3:
 		return HANG_HAT + THE[huong]
 	return THE[huong] * 3 + don
@@ -969,11 +1012,14 @@ func _ap_sat(dn: Dictionary, delta: float) -> void:
 func _dat_khung(k: int) -> void:
 	khung = k
 	var hang := _hang_don()
-	_khung_danh(hang, k)
+	_khung_danh(hang, k, _danh_cheo())
 	_khung_vet(hang, k)
 
 
 func _khung_vet(hang: int, k: int) -> void:
+	if _danh_cheo():
+		vet.visible = false
+		return
 	var dn: Dictionary = cb.DON[hang]
 	vet.visible = dn.vet[k]
 	if vet.visible:
@@ -982,8 +1028,12 @@ func _khung_vet(hang: int, k: int) -> void:
 		vet.position.z = 0.04 if dn.truoc else -0.04
 
 
-func _khung_danh(hang: int, cot: int) -> void:
-	hinh_danh.frame = hang * cb.COT + cot
+func _khung_danh(hang: int, cot: int, dung_cheo := false) -> void:
+	if dung_cheo != tam_cheo:
+		var t: Dictionary = cb_cheo if dung_cheo else cb
+		_gan_tam(ten_combo + ("_cheo" if dung_cheo else ""), t.COT, t.HANG)
+		tam_cheo = dung_cheo
+	hinh_danh.frame = hang * hinh_danh.hframes + cot
 	hinh_danh.flip_h = hinh.flip_h
 	vl_danh.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 
@@ -1125,7 +1175,7 @@ func _phi_quat(n: Vector3, sat: float) -> void:
 		tran.het_cham()
 		tran.hien_so(position + n + Vector3(0, 0.9, 0), "Phản công!", VANG, 1.3)
 	dung = 0.03
-	tran.phi_quat(position + h * clampf(xa, 2.6, 5.2), h, huong, sat)
+	tran.phi_quat(position + h * clampf(xa, 2.6, 5.2), h, cheo if _danh_cheo() else huong, sat)
 
 
 ## Thủy trượng đánh xa: J một cầu nước, JJ vung trượng hất ba cầu hình quạt, JJJ nện trượng thì nước nổ tung dưới chân quái,
@@ -1150,7 +1200,7 @@ func _phep_truong(n: Vector3, bo: bool, hat: bool) -> void:
 	var toi := (position + n * maxf(xa, 2.5) - goc)
 	toi.y = 0.0
 	var h := toi.normalized()
-	var kieu := {"anh": "thuy_truong_jj_cau", "cot": 4, "hang": 2, "so": 8, "toc": 19.0, "tam_xa": 8.5, "ban_kinh": 0.8, "cao": 1.15,
+	var kieu := {"anh": "thuy_truong_jj_cau", "cot": 4, "hang": 2, "so": 8, "toc": 19.0, "tam_xa": 8.5, "ban_kinh": 0.8, "cao": 1.6 if _danh_cheo() and cheo == "cheo_len" else 1.15,
 		"day": 6.0, "mau": Color(0.45, 0.85, 1.3), "hat": hat}
 	if la_phan:
 		tran.rung(0.3)
@@ -1422,7 +1472,7 @@ func _de_bong(giay: float, tan_dau: float, mau_bong := Color(0.35, 0.7, 1.0), lu
 	b.material_override.set_shader_parameter("lui", lui)      # lướt lên phía bắc: bóng để lại ở gần máy quay hơn, đẩy ra sau cho khỏi che người
 	tran.add_child(b)
 	b.scale = hinh_danh.scale
-	b.position = position + Vector3(0, hinh_danh.position.y, -0.06)
+	b.position = position + Vector3(0, hinh_danh.position.y, hinh_danh.position.z - 0.06)
 	var tw := b.create_tween()
 	tw.tween_method(DUNG_HINH.chinh.bind(b.material_override, "tan"), tan_dau, 1.0, giay)
 	tw.tween_callback(b.queue_free)
@@ -1551,8 +1601,43 @@ func _mat(duoc: bool) -> String:
 	return cheo if duoc and cheo != "" else huong
 
 
+## Đặt cỡ và chỗ đứng theo hướng đang quay, để quay hướng nào người cũng to như nhau và chân chạm đất.
+func _chinh_huong(gan := false) -> void:
+	var b: Dictionary = CO_HUONG.BANG.get(bo_hinh, {})
+	var co_di: float = CO_DI.get(bo_hinh, co_nguoi)
+	var ten := String(hinh.animation)
+	var v: Array = b.get(ten.substr(ten.find("_") + 1), [1.0, 0.0, 0.0, 0.0])
+	var kieu := maxi(KIEU.find(ten.get_slice("_", 0)), 0)
+	hinh.scale = Vector3(0.88, 1.05, 1.0) * co_di * v[0]
+	hinh.position.y = 1.41 * co_di * v[0]
+	hinh.position.z = v[1 + kieu] * HA * co_di
+	# Chiêu 1-5 tự nhấc người lên và canh hiệu ứng theo cỡ vẽ gốc: chỉ đặt lúc gắn tấm, rồi để chiêu lo
+	if trang_thai == KY_NANG:
+		if not gan:
+			return
+		v = [1.0, 0.0, 0.0, 0.0]
+	else:
+		v = b.get(cheo if tam_cheo else huong, [1.0, 0.0, 0.0, 0.0])
+	hinh_danh.scale = Vector3(0.88, 1.05, 1.0) * co_nguoi * v[0]
+	hinh_danh.position.y = goc_danh * v[0]
+	hinh_danh.position.z = (v[1] if tam_cheo else 0.0) * HA * co_nguoi
+	vet.scale = hinh_danh.scale
+	vet.position.y = 1.716 * co_nguoi * v[0]
+	if cuoi:
+		hinh_ngua.position.z = CO_HUONG.NGUA[_mat(ngua_cheo)] * 0.85 * HA
+
+
 ## Quay mặt khi ra đòn. Nhân vật chỉ có đòn góc ngang thì luôn quay ngang về phía đánh.
-func _quay_danh(d: Vector2) -> void:
+func _quay_danh(d: Vector2, duoc_cheo := true) -> void:
+	if duoc_cheo and not cb_cheo.is_empty():
+		var x := absf(d.x)
+		var y := absf(d.y)
+		if minf(x, y) > maxf(x, y) * (CHEO_THOI if cheo != "" else CHEO_TOI):
+			huong = "trai"
+			cheo = "cheo_len" if d.y < 0.0 else "cheo_xuong"
+			hinh.flip_h = d.x > 0.0
+			gio_thang = 0.0
+			return
 	if not chi_ngang:
 		_quay(d)
 		return

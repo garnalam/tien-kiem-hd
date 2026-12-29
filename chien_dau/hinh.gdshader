@@ -86,6 +86,9 @@ void fragment() {
 	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 
+	// phần dưới chân (mũi giáo, lưỡi rìu chỉ xuống) nhận nắng như ở ngay trên mặt đất, khỏi bị nền che thành xanh tối
+	LIGHT_VERTEX = (VIEW_MATRIX * vec4(cho.x, max(cho.y, 0.15), cho.z, 1.0)).xyz;
+
 	vec3 v = VERTEX * lui;
 	float y = (INV_VIEW_MATRIX * vec4(v, 1.0)).y;
 	float cao = CAMERA_POSITION_WORLD.y;

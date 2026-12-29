@@ -33,7 +33,9 @@ var hinh: Sprite3D
 
 
 func _ready() -> void:
-	var doc := absf(huong.z) > absf(huong.x) * 1.2
+	# Bay chéo: lấy hình bay ngang nghiêng theo đúng đường bay trên màn hình (máy quay cúi 33 độ nên chiều sâu thu còn 0,545)
+	var xien: bool = preload("res://chien_dau/cong_tac.gd").DANH_8_HUONG and minf(absf(huong.x), absf(huong.z)) > maxf(absf(huong.x), absf(huong.z)) * 0.4
+	var doc := not xien and absf(huong.z) > absf(huong.x) * 1.2
 	var ten := anh
 	if doc:
 		ten += "_xuong" if huong.z > 0.0 else "_len"
@@ -42,6 +44,8 @@ func _ready() -> void:
 	if not doc:
 		hinh.flip_h = huong.x < 0.0
 	hinh.scale *= co
+	if xien:
+		hinh.basis = Basis.from_scale(hinh.scale) * Basis(Vector3.BACK, -signf(huong.x) * atan2(huong.z * 0.545, absf(huong.x)))
 	hinh.position.y = cao
 	hinh.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(hinh)
