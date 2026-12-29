@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://qhpmnryejhg6"
+path="res://.godot/imported/bui_la_nho.obj-20a52a5a7414ee779d8904a7ef9ad2f4.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bui_la_nho.obj-20a52a5a7414ee779d8904a7ef9ad2f4.mesh"]
+
+source_file="res://canh/moc/vach_day_leo/bui_la_nho.obj"
+dest_files=["res://.godot/imported/bui_la_nho.obj-20a52a5a7414ee779d8904a7ef9ad2f4.mesh", "res://.godot/imported/bui_la_nho.obj-20a52a5a7414ee779d8904a7ef9ad2f4.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

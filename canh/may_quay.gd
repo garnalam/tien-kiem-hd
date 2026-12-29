@@ -13,6 +13,8 @@ extends Camera3D
 ## Trong khung này (x0, z0, rộng, sâu) thì lùi ra thêm `lui_them` lần, để thấy trọn công trình cao (nhà trên cây).
 @export var vung_lui := Rect2()
 @export var lui_them := 1.25
+## Map có vách cao ở bắc, vực ở nam: (z0, z1, dời z khi người ở z0, dời z khi ở z1). Người càng gần vách thì máy ngó lên bắc, gần vực thì ngó xuống nam. Để 0 = không dời.
+@export var ngo_z := Vector4.ZERO
 const MUC_NHIN := [["Gần", 0.75], ["Vừa", 1.0], ["Xa", 1.4]]
 var lech: Vector3
 var ngo := Vector3.ZERO
@@ -74,7 +76,10 @@ func _process(delta: float) -> void:
 	var p := muc_tieu.get_global_transform_interpolated().origin
 	ngo = ngo.lerp(muc_tieu.velocity.limit_length(7.0) * ngo_truoc, 1.0 - exp(-3.0 * delta))
 	ngo_chieu_nay = ngo_chieu_nay.lerp(ngo_chieu, 1.0 - exp(-3.0 * delta))
-	position = position.lerp(p + ngo + ngo_chieu_nay + lech * ti_le, 1.0 - exp(-muot * delta))
+	var doi := Vector3.ZERO
+	if ngo_z.x != ngo_z.y:
+		doi.z = lerpf(ngo_z.z, ngo_z.w, smoothstep(ngo_z.x, ngo_z.y, p.z))
+	position = position.lerp(p + ngo + ngo_chieu_nay + doi + lech * ti_le, 1.0 - exp(-muot * delta))
 	if vat_lieu:
 		vat_lieu.set_shader_parameter("nhan_vat", p)
 	for v in vat_lieu_phu:

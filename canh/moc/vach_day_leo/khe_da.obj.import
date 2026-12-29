@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dui6xtvk7h8yk"
+path="res://.godot/imported/khe_da.obj-25953294325c67dfa111525ff55c9eb7.mesh"
+
+[deps]
+
+files=["res://.godot/imported/khe_da.obj-25953294325c67dfa111525ff55c9eb7.mesh"]
+
+source_file="res://canh/moc/vach_day_leo/khe_da.obj"
+dest_files=["res://.godot/imported/khe_da.obj-25953294325c67dfa111525ff55c9eb7.mesh", "res://.godot/imported/khe_da.obj-25953294325c67dfa111525ff55c9eb7.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -103,6 +103,9 @@ const LOAI := {
 	# Tuyết Lĩnh (tools/quai_tuyet_linh.py): chim ưng đậu yên ở chỗ của nó (trên tuyết, trên tổ hay tảng đá: tran.cho_dau), người vào vùng thì cất cánh, bay lượn cách đất (`bay` mét), tới lượt thì vút cao, sà xuống quắp một cái rồi bay vượt qua đầu người.
 	"chim_ung": {anh = "chim_ung", cot = 38, so_hang = 1, chan = 34, hang = 0, dung = [0, 1, 2, 3, 4, 5, 6, 7], di = [0, 1, 2, 3, 4, 5, 6, 7], chay = [0, 1, 2, 3, 4, 5, 6, 7], da = [8, 9], danh = [10, 11, 12, 13, 14, 15], trung = 2, dau = 17,
 		nga = [18, 19, 20, 21, 22, 23, 24, 25], mau = 72.0, toc = 4.2, sat = 14.0, tam = 3.4, cao = 3.4, bong = 1.3, than = 0.5, xa_nha = 14.0, kieng = true, thay = 14.0, bay = 0.95, dap = [26, 27, 28, 29, 30, 31, 32, 33], yen = [34, 35, 36, 37]},
+	# Vách Dây Leo (tools/quai_vach_day_leo.py): thằn lằn vỏ cây bám vách leo lên, người tới gần thì phóc qua mép vực.
+	"moc_tich": {anh = "moc_tich", cot = 29, so_hang = 1, chan = 35, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14, 15], danh = [15, 16, 17, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 95.0, toc = 3.5, sat = 15.0, tam = 2.3, cao = 3.5, bong = 2.3, than = 0.65, xa_nha = 15.0, chui = true},
 }
 const CHAY_TRON := 2.6   # cướp thua chạy bấy nhiêu giây rồi khuất trong bụi cát
 const THAY := 6.5      # khoảng cách phát hiện

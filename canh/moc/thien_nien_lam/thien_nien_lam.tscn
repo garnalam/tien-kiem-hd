@@ -7079,7 +7079,8 @@ position = Vector3(-44.6, 0, -3)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường sang Vách Dây Leo chưa mở."
+toi = "res://canh/moc/vach_day_leo/vach_day_leo.tscn"
+cong_den = "Dong"
 vao = Vector3(4.4, 0, 0)
 huong_vao = "phai"
 
