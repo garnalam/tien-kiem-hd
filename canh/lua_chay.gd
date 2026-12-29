@@ -6,6 +6,7 @@ extends Node3D
 @export var co_khoi := false
 @export var nang_den := 1.2
 @export var tam_den := 5.0
+@export var lua_dam := false          # nền sáng (tuyết): lửa cam đậm thay vì cộng sáng, khỏi cháy trắng
 
 var den: OmniLight3D
 var t := randf() * 10.0
@@ -41,7 +42,7 @@ func _hat(so: int, song: float, toc: Vector2, rong: float, kich: float, g: Gradi
 	q.size = Vector2(kich, kich) * co
 	var vl := StandardMaterial3D.new()
 	vl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	vl.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if cong else BaseMaterial3D.BLEND_MODE_MIX
+	vl.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if cong and not lua_dam else BaseMaterial3D.BLEND_MODE_MIX
 	vl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	vl.vertex_color_use_as_albedo = true
 	vl.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED

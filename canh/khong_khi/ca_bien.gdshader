@@ -6,6 +6,7 @@ uniform sampler2D anh : source_color, filter_nearest;
 uniform vec3 mau_nuoc : source_color = vec3(0.07, 0.42, 0.55);
 uniform float uon = 0.10;
 uniform float song = 4.0;
+uniform vec2 day = vec2(2.0, 0.9);      // đẩy về phía mắt = độ sâu * x + y; nơi có lá sen nổi thì y nhỏ để lá che được cá
 // 0 = cá thường, 1 = cá đuối vỗ cánh, 2 = cá chuồn nhìn từ trên
 uniform int kieu = 0;
 varying float sau_;
@@ -35,7 +36,7 @@ void vertex() {
 	// nằm dưới mặt nước thật, chỉ đẩy độ sâu vẽ về phía mắt để lớp nước đục không che mất; bờ kè, cầu, thuyền vẫn che được
 	POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	if (sau_ > 0.0) {
-		vec4 gan = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0) + vec4(0.0, 0.0, sau_ * 2.0 + 0.9, 0.0));
+		vec4 gan = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0) + vec4(0.0, 0.0, sau_ * day.x + day.y, 0.0));
 		POSITION.z = gan.z / gan.w * POSITION.w;
 	}
 }

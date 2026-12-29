@@ -541,8 +541,9 @@ co_buom = false
 
 [node name="ChienDau" type="Node3D" parent="." node_paths=PackedStringArray("nguoi", "may_quay")]
 script = ExtResource("cd")
-tha_rieng = PackedVector3Array(24, 0, -18.4, 36.4, 0, -18.6, 13.4, 0, -21.8, 28.4, 0, -10.4, -33, 0, 15, -25, 0, 13, -36, 0, 21, -27, 0, 23, -19, 0, 20, -11, 0, -21, -26, 0, -15.5, 1, 0, 24, -19.5, 0, -22.5, -17.5, 0, -19.5, -7.5, 0, 30, -3.5, 0, 31.5, -30.5, 0, 18.5)
-tha_loai = PackedStringArray("yeu_moc", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc_nho", "quy", "quy", "quy", "quy", "quy", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc_nho", "quy", "quy", "quy", "quy", "quy")
+tha_rieng = PackedVector3Array(-27.1, 0, 17.6, -36.1, 0, 16.1, -18.1, 0, 19.6, -33.1, 0, 24.6, -23.6, 0, 24.1, -31.1, 0, 11.1, -22.6, 0, 12.6, -31.6, 0, 19.1, -22.6, 0, 18.1, -27.6, 0, 22.6, -17.6, 0, -20.4, -10.6, 0, -18.4, -23.6, 0, -16.9, -21.1, 0, -24.4, -19.1, 0, -15.4, -14.6, 0, -24.4, 24.9, 0, -17.4)
+tha_loai = PackedStringArray("quy", "quy", "quy", "quy", "quy", "quy", "quy", "quy", "quy", "quy", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc_nho", "yeu_moc")
+vung_quai = PackedFloat32Array(-28, 18, 11, 8.5, 0, -18, -20, 8.5, 5.5, 0, 24, -17, 13, 8.5, 0)
 hoi_sinh = 16.0
 nguoi = NodePath("../NhanVat")
 may_quay = NodePath("../MayQuay")
@@ -7056,7 +7057,8 @@ position = Vector3(0.2, 0, -41)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường vào Thiên Niên Lâm chưa mở."
+toi = "res://canh/moc/thien_nien_lam/thien_nien_lam.tscn"
+cong_den = "Dong"
 vao = Vector3(0, 0, 4.0)
 huong_vao = "xuong"
 

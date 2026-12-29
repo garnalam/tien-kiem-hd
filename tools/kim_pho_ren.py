@@ -356,7 +356,7 @@ for ten, a_, cho, them in NGUOI:
 # ---- cong ----
 CONG = [('Dong', 28.6, sum(DUONG_D) / 2, (1.6, 5.6), 0, f'toi = "res://canh/kim/dai_tuyen_nguoi/dai_tuyen_nguoi.tscn"{NL}cong_den = "Tay"{NL}vao = Vector3(-3, 0, 0){NL}huong_vao = "trai"'),
         ('Bac', X_CONG, ZB + 1.1, (3.2, 1.2), 0, f'toi = "res://canh/kim/vo_duong/vo_duong.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, 3){NL}huong_vao = "xuong"'),
-        ('Tay', GT[0] + .6 * sa, GT[1] + .6 * ca, (2.8, 1.6), GT[2], 'khoa = "Chưa mở: Băng Hồ"')]
+        ('Tay', GT[0] + .6 * sa, GT[1] + .6 * ca, (2.8, 1.6), GT[2], f'toi = "res://canh/kim/bang_ho/bang_ho.tscn"{NL}cong_den = "Dong"{NL}vao = Vector3(3.2, 0, 1.4){NL}huong_vao = "phai"')]
 N_.append('[node name="Cong" type="Node3D" parent="."]')
 for t_, x_, z_, (w, d), q_, them in CONG:
     SR.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 3, {d})')

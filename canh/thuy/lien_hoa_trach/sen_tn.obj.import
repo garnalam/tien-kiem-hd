@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d12o30bwa5s0q"
+path="res://.godot/imported/sen_tn.obj-b27950bf5ff438cbd81d011822885fb3.mesh"
+
+[deps]
+
+files=["res://.godot/imported/sen_tn.obj-b27950bf5ff438cbd81d011822885fb3.mesh"]
+
+source_file="res://canh/thuy/lien_hoa_trach/sen_tn.obj"
+dest_files=["res://.godot/imported/sen_tn.obj-b27950bf5ff438cbd81d011822885fb3.mesh", "res://.godot/imported/sen_tn.obj-b27950bf5ff438cbd81d011822885fb3.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

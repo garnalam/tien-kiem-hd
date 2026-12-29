@@ -15,6 +15,10 @@ func _initialize() -> void:
 	await create_timer(1.5).timeout
 	var nv: Node3D = current_scene.get_node("NhanVat")
 	var ds: Array = current_scene.get_node("ChienDau").get_children().filter(func(q): return "loai" in q and q.loai == "quy")
+	for q in current_scene.get_node("ChienDau").get_children():      # mỗi lượt chỉ một con vào đánh: con khác ở yên, khỏi giành lượt áp sát của nó
+		if "loai" in q:
+			if q in ds: q.vung = PackedFloat32Array([999, 999, 1, 1, 0])
+			else: q.queue_free()
 	Engine.time_scale = 2.0
 	var a := OS.get_cmdline_user_args()
 	var doi := int(a[0]) if a.size() else 0      # lệch kiểu đánh
@@ -22,6 +26,7 @@ func _initialize() -> void:
 	var n := 0
 	for i in ds.size():
 		var q = ds[i]
+		q.vung = PackedFloat32Array()          # bài này chỉ thử cú nhảy: bỏ vùng để người đứng đâu nó cũng đuổi
 		var g := Vector3(q.nha.x, 0, q.nha.z)
 		var h := Vector3(0.45, 0, 0.9).normalized() * (1.0 if i % 2 == 0 else -1.0)      # thẳng góc với khe
 		var nguoi_ := g + h * 4.5

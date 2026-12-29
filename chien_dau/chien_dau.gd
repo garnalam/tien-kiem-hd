@@ -12,6 +12,10 @@ var moi_vao := true          # đang thả lứa quái đầu lúc vào map
 @export var tha_rieng: PackedVector3Array = []
 ## Loài thả ở từng chỗ trong tha_rieng (khóa của quai.gd LOAI); thiếu thì là "ma".
 @export var tha_loai: PackedStringArray = []
+@export var cho_dau: PackedVector3Array = []      # chỗ chim đậu trên cao (tổ, tảng đá): x, cao hơn mặt đất bao nhiêu, z
+## Các vùng quái, mỗi vùng 5 số: x, z, bán kính x, bán kính z, góc nghiêng (độ). Quái đứng trong vùng nào thì thuộc vùng đó:
+## người bước vào mới đánh, người ra thì về chỗ. Số liệu ở tools/vung_quai.py, tự gắn vào cảnh khi dựng map.
+@export var vung_quai: PackedFloat32Array = []
 ## Vùng mà loài có `kieng` không dám bước vào (vòng cát cháy): Vector4(x, z, bán kính x, bán kính z).
 @export var vung_kieng: Array[Vector4] = []
 ## Chỗ có đồ để loài có `luc` cúi lục (xe hàng gãy).
@@ -37,6 +41,12 @@ var luc_rung := 0.0
 var bang: Control
 var quai_dang_danh: Node3D   # con vừa trúng đòn, HUD hiện thanh máu của nó
 var gio_danh := 0.0
+const DOT_DON := 0.4         # cả đàn đánh theo đợt: 2-3 con ra đòn trong bấy nhiêu giây rồi cả bọn nghỉ một nhịp, để người còn kịp né
+var cho_don := 0.0           # bao lâu nữa thì tới đợt sau
+var them_don := 0            # đợt này còn mấy con được ra đòn
+var het_dot := 0.0
+var bon: Array = []          # xem bon_danh()
+var bon_khung := -1
 var t_rung := 0.0
 
 
@@ -72,13 +82,43 @@ func _ready() -> void:
 			_tha(q[0], q[1])
 
 
+## Viền vô hình ở mép nước sâu, tay vịn cầu (nhóm "ranh_nuoc"): cản chân người chứ không cản tầm nhìn, tia nước.
+func mep_nuoc() -> Array[RID]:
+	var ds: Array[RID] = []
+	for n in get_tree().get_nodes_in_group("ranh_nuoc"):
+		ds.append((n as CollisionObject3D).get_rid())
+	return ds
+
+
 func _tha(loai: String, cho: Vector3) -> void:
 	var q := QUAI.new()
 	q.loai = loai
 	q.tran = self
 	q.nguoi = nguoi
-	q.position = cho if (QUAI.LOAI[loai].has("chui") or QUAI.LOAI[loai].has("gia_cay") or QUAI.LOAI[loai].has("loi")) else _cho_trong(cho)   # loài chui từ khe nứt thì nằm đúng chỗ khe
+	q.vung = _vung_cua(cho)
+	q.position = cho if (QUAI.LOAI[loai].has("chui") or QUAI.LOAI[loai].has("gia_cay") or QUAI.LOAI[loai].has("loi") or cao_cho_dau(cho) > 0.0) else _cho_trong(cho)   # loài chui từ khe nứt thì nằm đúng chỗ khe
 	add_child(q)
+
+
+## Chỗ này là tổ hay tảng đá cho chim đậu thì cao hơn mặt đất bao nhiêu; không phải thì 0.
+func cao_cho_dau(p: Vector3) -> float:
+	for d in cho_dau:
+		if Vector2(p.x - d.x, p.z - d.z).length() < 0.3:
+			return d.y
+	return 0.0
+
+
+## Vùng quái chứa chỗ này (không nằm hẳn trong vùng nào thì lấy vùng gần nhất); map không chia vùng thì trả về mảng trống.
+func _vung_cua(p: Vector3) -> PackedFloat32Array:
+	var gan := PackedFloat32Array()
+	var it := INF
+	for i in range(0, vung_quai.size() - 4, 5):
+		var v := vung_quai.slice(i, i + 5)
+		var d := (Vector2(p.x - v[0], p.z - v[1]).rotated(-deg_to_rad(v[4])) / Vector2(v[2], v[3])).length()
+		if d < it:
+			it = d
+			gan = v
+	return gan
 
 
 ## Tìm chỗ không vướng nhà cửa cây cối.
@@ -97,6 +137,38 @@ func _cho_trong(p: Vector3) -> Vector3:
 	return p
 
 
+## Mấy con đang đánh nhau với người lúc này (tính một lần mỗi nhịp).
+func bon_danh() -> Array:
+	var k := Engine.get_physics_frames()
+	if k != bon_khung:
+		bon_khung = k
+		bon = get_tree().get_nodes_in_group("quai").filter(func(q: Node) -> bool: return q.trang_thai >= QUAI.DUOI and q.trang_thai <= QUAI.VUOT and q.trang_thai != QUAI.CHET and not q.is_queued_for_deletion())
+	return bon.filter(func(q: Variant) -> bool: return is_instance_valid(q))
+
+
+## Quái xin ra đòn: cả đàn thì đánh theo từng đợt 2-3 con. Đánh một mình hoặc trùm thì tùy ý.
+func xin_don(q: Node3D) -> bool:
+	var ds := bon_danh()
+	if ds.size() <= 1 or q.so.has("trum"):
+		return true
+	if ds.filter(func(b: Node3D) -> bool: return b != q and b.trang_thai == QUAI.DANH).size() >= q.suat():
+		return false
+	if cho_don <= 0.0:                                  # mở một đợt mới
+		var xa_: bool = q.so.has("nem")
+		cho_don = 2.0 if xa_ else 2.2 if q.so.has("lao") else 1.6
+		them_don = 2 if xa_ else 0 if q.so.has("lao") else 1
+		het_dot = cho_don - DOT_DON
+		return true
+	if them_don > 0 and cho_don > het_dot:              # kịp vào cùng đợt
+		them_don -= 1
+		return true
+	return false
+
+
+func _physics_process(delta: float) -> void:
+	cho_don -= delta * nhip_quai()
+
+
 func quai_chet(q: Node3D) -> void:
 	if bang and bang.has_method("ha_quai"):
 		bang.ha_quai(q)
@@ -107,7 +179,7 @@ func quai_chet(q: Node3D) -> void:
 	else:
 		no(q.position + Vector3(0, 1, -0.2), 1.3)
 		rung(0.2)
-	await get_tree().create_timer(hoi_sinh, false, true).timeout
+	await get_tree().create_timer(float(q.so.get("hoi", hoi_sinh)), false, true).timeout
 	await get_tree().physics_frame
 	_tha(loai, cho)
 

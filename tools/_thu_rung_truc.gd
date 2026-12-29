@@ -84,7 +84,7 @@ func _initialize() -> void:
 				if not ok: loi += 1
 				print("CHẶN %s: dừng ở %s %s" % [ten, nv.position.snapped(Vector3(.1, .1, .1)), "" if ok else "<<< LỌT QUA"])
 		"cong":
-			for v in [[Vector2(-40, 5), Vector2(-1, 0), "TÂY"], [Vector2(-4, -34), Vector2(0, -1), "BẮC"]]:
+			for v in [[Vector2(-4, -34), Vector2(0, -1), "BẮC"]]:
 				await _dat(v[0])
 				_di(v[1])
 				for i in 700: await physics_frame

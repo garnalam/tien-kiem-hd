@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dfmgak1l2d34p"
+path="res://.godot/imported/tang_1.obj-68092a0775da13fda4b2a5abad06bbfb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tang_1.obj-68092a0775da13fda4b2a5abad06bbfb.mesh"]
+
+source_file="res://canh/kim/tuyet_linh/tang_1.obj"
+dest_files=["res://.godot/imported/tang_1.obj-68092a0775da13fda4b2a5abad06bbfb.mesh", "res://.godot/imported/tang_1.obj-68092a0775da13fda4b2a5abad06bbfb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

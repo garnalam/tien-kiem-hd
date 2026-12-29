@@ -1,6 +1,6 @@
 """Bản đồ Mộc 10 - Rừng Tro, MAP CÓ QUÁI (ảnh chốt gen_ai/ban_do/moc/y_tuong/rung_tro_chot.png,
    bố cục duyệt 23/12/2026: gen_ai/ban_do/moc/rung_tro/ban_phac_bo_cuc.png).   py -X utf8 tools/moc_rung_tro.py <thu-muc-project>   ->  canh/moc/rung_tro/   (GIU_NEN=1: khỏi vẽ lại mặt đất)
-   Đông: đường đất sang Thụ Ốc. Bắc: Thiên Niên Lâm, tây: Mẫu Thụ (chưa có, khóa). Bãi yêu mộc phía đông bắc, hố khói độc phía tây nam, vườn cây non phía đông nam."""
+   Đông: đường đất sang Thụ Ốc. Bắc: Thiên Niên Lâm. Tây: Mẫu Thụ (chưa có, khóa). Bãi yêu mộc phía đông bắc, hố khói độc phía tây nam, vườn cây non phía đông nam."""
 from moc_mai import *
 import moc_chung, time
 from ban_do import _qa, _quad_dinh

@@ -20,9 +20,9 @@ const KN := preload("res://chien_dau/ky_nang.gd")
 const TEN_BAN_DO := {
 	"bai_san_ho": "Bãi San Hô", "quang_truong": "Quảng Trường", "cho_dong": "Chợ Đông", "pho_tay": "Phố Tây", "hau_uyen": "Hậu Uyển",
 	"dich_tram": "Dịch Trạm", "ngu_hanh_dien": "Ngũ Hành Điện", "thien_co_cac": "Thiên Cơ Các", "trung_chau": "Trung Châu",
-	"dai_tuyen_nguoi": "Đài Tuyển Người", "kim_dien": "Kim Điện", "pho_ren_kiem": "Phố Rèn Kiếm", "cho_tuyet": "Chợ Tuyết", "dong_tuyet": "Đồng Tuyết Trắng", "chien_truong_co": "Chiến Trường Cổ", "rung_truc_xanh": "Rừng Trúc Xanh", "kiem_trung_chan_nui": "Kiếm Trủng: Chân Núi", "lang_tho_mo": "Làng Thợ Mỏ Bạc", "vo_duong": "Võ Đường Kiếm Tông",
+	"dai_tuyen_nguoi": "Đài Tuyển Người", "kim_dien": "Kim Điện", "pho_ren_kiem": "Phố Rèn Kiếm", "cho_tuyet": "Chợ Tuyết", "dong_tuyet": "Đồng Tuyết Trắng", "doanh_trai": "Doanh Trại Thiên Cương Môn", "chien_truong_co": "Chiến Trường Cổ", "rung_truc_xanh": "Rừng Trúc Xanh", "thien_nien_lam": "Thiên Niên Lâm", "kiem_trung_chan_nui": "Kiếm Trủng: Chân Núi", "lang_tho_mo": "Làng Thợ Mỏ Bạc", "vo_duong": "Võ Đường Kiếm Tông",
 	"cong_chinh": "Cổng Chính", "dai_tuyen_moc": "Đài Tuyển Người", "hoa_vien_cung": "Hoa Viên Cung", "cho_thao_duoc": "Chợ Thảo Dược", "thu_oc": "Thụ Ốc", "rung_tro": "Rừng Tro",
-	"ben_cang": "Bến Cảng", "dai_tuyen_thuy": "Đài Tuyển Người", "pho_kenh": "Phố Kênh", "cho_noi": "Chợ Nổi", "van_thuy_cung": "Vân Thủy Cung", "van_dao": "Vân Đảo",
+	"ben_cang": "Bến Cảng", "dai_tuyen_thuy": "Đài Tuyển Người", "pho_kenh": "Phố Kênh", "cho_noi": "Chợ Nổi", "lien_hoa_trach": "Liên Hoa Trạch", "rung_ngap_man": "Rừng Ngập Mặn", "bien_lua": "Biển Lửa", "luc_chau": "Ốc đảo Lục Châu", "bang_ho": "Băng Hồ", "tuyet_linh": "Tuyết Lĩnh", "van_thuy_cung": "Vân Thủy Cung", "van_dao": "Vân Đảo",
 	"dau_truong": "Đấu Trường", "pho_da_do": "Phố Đá Đỏ", "cho_sa_mac": "Chợ Sa Mạc", "hoang_sa": "Hoàng Sa", "hoa_vuong_cung": "Hỏa Vương Cung", "phuong_hoang_son": "Phượng Hoàng Sơn", "xich_viem_giao": "Xích Viêm Giáo",
 	"dai_tuyen_tho": "Đài Tuyển Người",
 	"thach_son_phai": "Thạch Sơn Phái",
@@ -32,7 +32,7 @@ const TEN_BAN_DO := {
 ## Thư mục bản đồ (canh/<tên>/...) -> số vùng trên bản đồ thế giới (ui/ban_do/ban_do.gd).
 const VUNG_THU_MUC := {"trung_chau": 1, "thuy": 2, "moc": 3, "hoa": 4, "kim": 5, "tho": 6, "hac_vuc": 7}
 const KINH_THANH := ["quang_truong", "cho_dong", "pho_tay", "hau_uyen", "dich_tram", "ngu_hanh_dien", "thien_co_cac"]
-const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "hau_dau_dan": "Hầu Yêu Đầu Đàn", "ran_truc": "Rắn Trúc", "coc": "Thiềm Yêu", "soi": "Sói Tuyết", "quy": "Quỷ Nhỏ", "xuong_quy": "Xương Quỷ", "bong_kiem": "Bóng Kiếm Hóa Điên", "yeu_moc": "Yêu Mộc", "yeu_moc_nho": "Yêu Mộc Con", "nhong_den": "Kỳ Nhông Đen", "cua_da": "Cua Đá", "bo_cap": "Bọ Cạp Cát", "cuop": "Cướp Sa Mạc"}
+const TEN_QUAI := {"ma": "Ma Ảnh", "khi": "Hầu Yêu", "hau_dau_dan": "Hầu Yêu Đầu Đàn", "ran_truc": "Rắn Trúc", "coc": "Thiềm Yêu", "soi": "Sói Tuyết", "soi_co": "Sói Hoang", "bo_hoang": "Bò Hoang", "gau_tuyet": "Gấu Tuyết", "trum_gau": "Gấu Tuyết Bị Quỷ Nhập", "tinh_linh_bang": "Tinh Linh Băng", "chim_ung": "Chim Ưng", "quy": "Quỷ Nhỏ", "xuong_quy": "Xương Quỷ", "bong_kiem": "Bóng Kiếm Hóa Điên", "yeu_moc": "Yêu Mộc", "yeu_moc_nho": "Yêu Mộc Con", "yeu_moc_rung": "Yêu Mộc Rừng", "huou_trang": "Hươu Trắng", "nhong_den": "Kỳ Nhông Đen", "cua_da": "Cua Đá", "cua_dong": "Cua Đồng", "ech_dong": "Ếch Đồng", "yeu_ngu": "Yêu Ngư", "ca_sau": "Cá Sấu", "ca_sau_nuoc": "Cá Sấu", "cua_bun": "Cua Bùn", "lau_dao": "Kẻ Buôn Lậu", "lau_no": "Tay Nỏ Buôn Lậu", "ran_nuoc": "Rắn Nước", "thiem_yeu": "Thiềm Yêu", "thiem_vuong": "Thiềm Vương", "bo_cap": "Bọ Cạp Cát", "cuop": "Cướp Sa Mạc", "than_lan_lua": "Thằn Lằn Lửa", "bo_cap_do": "Bọ Cạp Đỏ", "bo_lua": "Bọ Lửa", "linh_cau": "Linh Cẩu", "ran_ho": "Rắn Hổ Cát", "cuop_nuoc": "Cướp Nước", "cuop_cung": "Tay Cung Cướp Nước"}
 const QUAI_CAN := 10
 
 const VANG := Color(1.0, 0.86, 0.5)

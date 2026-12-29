@@ -1949,7 +1949,10 @@ position = Vector3(-24.45, 0, -1.17)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Chưa mở: Băng Hồ"
+toi = "res://canh/kim/bang_ho/bang_ho.tscn"
+cong_den = "Dong"
+vao = Vector3(3.2, 0, 1.4)
+huong_vao = "phai"
 
 [node name="Vung" type="CollisionShape3D" parent="Cong/Tay"]
 position = Vector3(0, 1.5, 0)

@@ -2,7 +2,7 @@
    bố cục duyệt 29/12/2026: gen_ai/ban_do/moc/rung_truc_xanh/ban_phac_bo_cuc.png).
    GIU_NEN=1 py -X utf8 tools/chay_dung.py tools/moc_rung_truc.py   ->  canh/moc/rung_truc_xanh/     (GIU_NEN=1: khỏi vẽ lại mặt đất)
    Đồi trúc hai tầng: tầng trên cao 3 (bãi bia, cổ thụ), vách đá, bậc đá và lối dốc; suối tầng trên đổ thác xuống hồ rồi chảy về nam, lội qua được.
-   Đông: Chợ Thảo Dược. Bắc: Trúc Hương trấn, tây: Thiên Niên Lâm (chưa có, khóa). 19 quái: rắn trúc, Hầu Yêu, Hầu Yêu đầu đàn."""
+   Đông: Chợ Thảo Dược. Bắc: Trúc Hương trấn, tây: Thiên Niên Lâm. 19 quái: rắn trúc, Hầu Yêu, Hầu Yêu đầu đàn."""
 from moc_chung import *
 import moc_chung, time
 from ban_do import _qa, _quad_dinh

@@ -39,6 +39,10 @@ const HANG := {"len": 0, "xuong": 1, "trai": 2}
 @export var chu_ky := 0.0
 ## Lật gương động tác theo chu_ky (hình vẽ chém sang phải thì thành chém sang trái).
 @export var lat_viec := false
+## Theo chu_ky: giữa hai lần làm động tác vẫn thở (hàng đứng có hoạt cảnh); tắt thì đứng im ở khung đầu.
+@export var tho := false
+## Hình cầm vũ khí dài vẽ lệch về một bên ô (người quay phải thì thân ở bên trái ô): bù lại bấy nhiêu đơn vị cho thân đứng đúng chỗ.
+@export var lech := 0.0
 
 var hinh: Sprite3D
 var vl: ShaderMaterial
@@ -175,6 +179,13 @@ func het_noi() -> void:
 
 
 func _process(delta: float) -> void:
+	_cu_dong(delta)
+	if lech != 0.0:
+		@warning_ignore("integer_division")
+		hinh.position.x = lech if (hinh.frame / hinh.hframes == HANG["trai"]) == hinh.flip_h else -lech
+
+
+func _cu_dong(delta: float) -> void:
 	if dang_noi:
 		khung = fmod(khung + delta * 6.0, 8.0)
 		hinh.frame = HANG[huong] * hinh.hframes + int(khung)
@@ -184,7 +195,7 @@ func _process(delta: float) -> void:
 	if chu_ky > 0.0 and so_hang > 6:
 		var g := fmod(Time.get_ticks_msec() / 1000.0, chu_ky) * nhip
 		_dat_huong_dung()
-		hinh.frame = 6 * hinh.hframes + int(g) if g < 8.0 else HANG[huong] * hinh.hframes
+		hinh.frame = 6 * hinh.hframes + int(g) if g < 8.0 else HANG[huong] * hinh.hframes + (int(Time.get_ticks_msec() * 0.006) % 8 if tho else 0)
 		hinh.flip_h = lat_viec if g < 8.0 else phai
 		vl.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 		return

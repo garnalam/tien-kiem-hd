@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d0h3cyrwiiunc"
+path="res://.godot/imported/leu.obj-8c43081b009763167a945d4d89fb109b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/leu.obj-8c43081b009763167a945d4d89fb109b.mesh"]
+
+source_file="res://canh/thuy/rung_ngap_man/leu.obj"
+dest_files=["res://.godot/imported/leu.obj-8c43081b009763167a945d4d89fb109b.mesh", "res://.godot/imported/leu.obj-8c43081b009763167a945d4d89fb109b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

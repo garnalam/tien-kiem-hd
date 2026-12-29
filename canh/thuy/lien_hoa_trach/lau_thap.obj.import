@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3h82be1xcdlf"
+path="res://.godot/imported/lau_thap.obj-5137ada31a22ddf91894ec8e12da38be.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lau_thap.obj-5137ada31a22ddf91894ec8e12da38be.mesh"]
+
+source_file="res://canh/thuy/lien_hoa_trach/lau_thap.obj"
+dest_files=["res://.godot/imported/lau_thap.obj-5137ada31a22ddf91894ec8e12da38be.mesh", "res://.godot/imported/lau_thap.obj-5137ada31a22ddf91894ec8e12da38be.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

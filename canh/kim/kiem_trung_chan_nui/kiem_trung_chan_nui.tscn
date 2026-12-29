@@ -521,8 +521,9 @@ mau_hat = Color(0.8, 0.85, 1, 0.4)
 
 [node name="ChienDau" type="Node3D" parent="." node_paths=PackedStringArray("nguoi", "may_quay")]
 script = ExtResource("cd")
-tha_rieng = PackedVector3Array(-22.000, 0.000, 9.600, -30.000, 0.000, 17.400, -19.600, 0.000, 23.600, -9.000, 0.000, 14.000, -5.400, 0.000, 24.400, 4.000, 0.000, 21.000, 11.400, 0.000, 24.400, 16.400, 0.000, 15.400, 27.600, 0.000, 7.000, 29.600, 0.000, 17.800, 37.400, 0.000, 13.000, 20.000, 0.000, 23.600, 26.000, 0.000, -30.600, 31.600, 0.000, -32.400, 29.000, 0.000, -28.800, 30.900, 0.000, -27.000, 29.200, 0.000, -32.200)
+tha_rieng = PackedVector3Array(27.9, 6, -30.6, 21.9, 6, -30.6, 30.4, 6, -27.6, 30.9, 6, -32.1, 25.4, 6, -33.1, -20.6, 0, 17.4, -12.1, 0, 13.4, -30.1, 0, 17.9, -25.6, 0, 11.4, -16.1, 0, 21.9, -18.6, 0, 10.4, 23.4, 0, 15.4, 32.4, 0, 14.9, 14.4, 0, 15.4, 26.4, 0, 8.9, 19.9, 0, 21.4, 27.9, 0, 19.9)
 tha_loai = PackedStringArray("bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem", "bong_kiem")
+vung_quai = PackedFloat32Array(28, -30.5, 7, 5, 0, -21, 17, 12, 7.5, 0, 24, 15.5, 12, 7.5, 0)
 hoi_sinh = 14.0
 nguoi = NodePath("../NhanVat")
 may_quay = NodePath("../MayQuay")

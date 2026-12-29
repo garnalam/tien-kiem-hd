@@ -1093,8 +1093,9 @@ chieu_gio = -1.7
 
 [node name="ChienDau" type="Node3D" parent="." node_paths=PackedStringArray("nguoi", "may_quay")]
 script = ExtResource("cd")
-tha_rieng = PackedVector3Array(36, 0, 12, 43, 0, 10.4, 49, 0, 17, 37.6, 0, 20, 44.4, 0, 23, 33, 0, -19.6, 43.4, 0, -17.6, 28.8, 0, -31.4, 39.6, 0, -27.4, 11.5, 0, 18.5, 17, 0, 20.5, 14, 0, 14.5, 30.5, 0, 14.5, 49, 0, 24.5, 48.5, 0, -29, 37, 0, -35.5, 26.5, 0, -15.5)
-tha_loai = PackedStringArray("soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "bo_hoang", "bo_hoang", "bo_hoang", "bo_hoang", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "bo_hoang", "bo_hoang", "bo_hoang")
+tha_rieng = PackedVector3Array(37.9, 0, -24.9, 46.9, 0, -24.4, 28.9, 0, -24.4, 36.9, 0.5, -16.9, 39.9, 3.4, -32.4, 43.4, 0, -18.4, 44.9, 2.6, -29.4, 38.4, 0.5, 16.6, 46.9, 0.6, 12.6, 45.4, 0, 22.6, 31.4, 0, 16.6, 37.9, 0, 23.6, 36.4, 0, 10.6, 12.9, 0.4, 16.1, 9.4, 0.5, 21.6, 15.4, 0, 21.6, 6.9, 0.6, 17.1)
+tha_loai = PackedStringArray("bo_hoang", "bo_hoang", "bo_hoang", "bo_hoang", "bo_hoang", "bo_hoang", "bo_hoang", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co", "soi_co")
+vung_quai = PackedFloat32Array(38, -25, 11.5, 9, 0, 40, 17, 10, 8, 0, 12.5, 17, 6.5, 6.5, 0)
 hoi_sinh = 18.0
 nguoi = NodePath("../NhanVat")
 may_quay = NodePath("../MayQuay")
