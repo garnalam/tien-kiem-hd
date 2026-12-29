@@ -293,7 +293,7 @@ for ten, a_, cho, them in NGUOI:
 N_.append(f'[node name="TenBay" type="Node3D" parent="." node_paths=PackedStringArray("nguoi")]{NL}script = ExtResource("s_ten"){NL}nguoi = NodePath("../CungThu"){NL}tu = Vector3(11.3, 1.95, -0.16){NL}den = Vector3(18.62, 1.72, -0.02){NL}chu_ky = 3.4{NL}nhip = 6.0')
 # ---- cong ----
 CONG = [('Dong', 33.6, 5.0, (1.4, 4.8), 'toi = "res://canh/moc/cong_chinh/cong_chinh.tscn"\ncong_den = "Tay"', 'vao = Vector3(-3.6, 0, 0)\nhuong_vao = "trai"'), ('Tay', -33.6, 5.0, (1.4, 4.8), 'toi = "res://canh/moc/thu_oc/thu_oc.tscn"\ncong_den = "Dong"', 'vao = Vector3(3.6, 0, 0)\nhuong_vao = "phai"'),
-        ('Bac', 0, -31.2, (5.6, 1.2), 'toi = "res://canh/moc/hoa_vien_cung/hoa_vien_cung.tscn"\ncong_den = "Nam"', 'vao = Vector3(0, 0, 3.6)\nhuong_vao = "xuong"'), ('Nam', 0, 28.6, (6.0, 1.2), 'khoa = "Đường xuống Thung Lũng Hoa chưa mở."', 'vao = Vector3(0, 0, -3.6)\nhuong_vao = "len"')]
+        ('Bac', 0, -31.2, (5.6, 1.2), 'toi = "res://canh/moc/hoa_vien_cung/hoa_vien_cung.tscn"\ncong_den = "Nam"', 'vao = Vector3(0, 0, 3.6)\nhuong_vao = "xuong"'), ('Nam', 0, 28.6, (6.0, 1.2), 'toi = "res://canh/moc/thung_lung_hoa/thung_lung_hoa.tscn"\ncong_den = "Bac"', 'vao = Vector3(0, 0, -3.6)\nhuong_vao = "len"')]
 N_.append('[node name="Cong" type="Node3D" parent="."]')
 for t_, x_, z_, (w, d), kh_, them in CONG:
     SR_.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 5, {d})'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3({x_:.2f}, 0, {z_:.2f}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{kh_}{NL}{them}')
