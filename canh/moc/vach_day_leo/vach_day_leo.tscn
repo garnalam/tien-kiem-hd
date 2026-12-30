@@ -779,6 +779,7 @@ fov = 22.0
 script = ExtResource("mq")
 muc_tieu = NodePath("../NhanVat")
 vat_lieu = SubResource("mat_khoi")
+mep_x = Vector2(-37, 39)
 ngo_z = Vector4(-7, 11, -4.6, 1.6)
 vung_lui = Rect2(-47, -12, 94, 27)
 lui_them = 1.12

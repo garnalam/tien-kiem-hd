@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bjxg8vcwq3ha5"
+path="res://.godot/imported/da_be.obj-7bb039bbbec7be542852cc41acf48633.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_be.obj-7bb039bbbec7be542852cc41acf48633.mesh"]
+
+source_file="res://canh/thuy/lien_hoa_tran/da_be.obj"
+dest_files=["res://.godot/imported/da_be.obj-7bb039bbbec7be542852cc41acf48633.mesh", "res://.godot/imported/da_be.obj-7bb039bbbec7be542852cc41acf48633.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

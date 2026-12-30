@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cu3qojl3tc700"
+path="res://.godot/imported/xe_keo.obj-9677b2ec9919a187d9a97391fa0dc70b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/xe_keo.obj-9677b2ec9919a187d9a97391fa0dc70b.mesh"]
+
+source_file="res://canh/tho/rung_thong_nui/xe_keo.obj"
+dest_files=["res://.godot/imported/xe_keo.obj-9677b2ec9919a187d9a97391fa0dc70b.mesh", "res://.godot/imported/xe_keo.obj-9677b2ec9919a187d9a97391fa0dc70b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

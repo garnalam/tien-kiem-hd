@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ql2wq30eeolm"
+path="res://.godot/imported/bui_cam_n.obj-2cab4bd75cb2f5bdb629dad38594debf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bui_cam_n.obj-2cab4bd75cb2f5bdb629dad38594debf.mesh"]
+
+source_file="res://canh/tho/doi_bac_thang/bui_cam_n.obj"
+dest_files=["res://.godot/imported/bui_cam_n.obj-2cab4bd75cb2f5bdb629dad38594debf.mesh", "res://.godot/imported/bui_cam_n.obj-2cab4bd75cb2f5bdb629dad38594debf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

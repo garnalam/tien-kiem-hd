@@ -15,7 +15,9 @@ extends Camera3D
 @export var lui_them := 1.25
 ## Map có vách cao ở bắc, vực ở nam: (z0, z1, dời z khi người ở z0, dời z khi ở z1). Người càng gần vách thì máy ngó lên bắc, gần vực thì ngó xuống nam. Để 0 = không dời.
 @export var ngo_z := Vector4.ZERO
-const MUC_NHIN := [["Gần", 0.75], ["Vừa", 1.0], ["Xa", 1.4]]
+## Máy quay không ra quá x0 (tây) và x1 (đông) khi nhìn xa hết cỡ, để không lộ khoảng trống ngoài mép map; nhìn gần thì được ra thêm. Để 0 = không chặn.
+@export var mep_x := Vector2.ZERO
+const MUC_NHIN := [["Gần", 0.75], ["Vừa", 1.0], ["Xa", 1.7]]
 var lech: Vector3
 var ngo := Vector3.ZERO
 var ngo_chieu := Vector3.ZERO      # chiêu đánh xa kéo máy quay ngó theo (m)
@@ -79,7 +81,11 @@ func _process(delta: float) -> void:
 	var doi := Vector3.ZERO
 	if ngo_z.x != ngo_z.y:
 		doi.z = lerpf(ngo_z.z, ngo_z.w, smoothstep(ngo_z.x, ngo_z.y, p.z))
-	position = position.lerp(p + ngo + ngo_chieu_nay + doi + lech * ti_le, 1.0 - exp(-muot * delta))
+	var toi := p + ngo + ngo_chieu_nay + doi + lech * ti_le
+	if mep_x.x != mep_x.y:
+		var ra := (MUC_NHIN[-1][1] - ti_le) * 12.6      # nửa bề ngang khung nhìn ở chỗ nhân vật là 12,6 m mỗi lần xa
+		toi.x = clampf(toi.x, mep_x.x - ra, mep_x.y + ra)
+	position = position.lerp(toi, 1.0 - exp(-muot * delta))
 	if vat_lieu:
 		vat_lieu.set_shader_parameter("nhan_vat", p)
 	for v in vat_lieu_phu:

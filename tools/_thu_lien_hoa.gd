@@ -104,14 +104,7 @@ func _initialize() -> void:
 				if not ok: loi += 1
 				print("CHẶN %s: dừng ở %s %s" % [ten, nv.position.snapped(Vector3(.1, .1, .1)), "" if ok else "<<< LỌT QUA"])
 		"cong":
-			await _dat(Vector2(-41, -0.6))
-			_di(Vector2(-1, 0))
-			for i in 700: await physics_frame
-			_di(Vector2.ZERO)
-			for i in 200: await physics_frame
-			print("CỔNG TÂY (khóa): đứng ở %s, cảnh %s" % [nv.position.snapped(Vector3(.1, .1, .1)), current_scene.name])
-			if current_scene.name != "LienHoaTrach": loi += 1
-			for v in [[Vector2(1, 0), Vector2(41, -0.6), "ChoNoi"], [Vector2(-1, 0), Vector2.ZERO, "LienHoaTrach"]]:      # sang Chợ Nổi rồi đi ngược lại
+			for v in [[Vector2(-1, 0), Vector2(-41, -0.6), "LienHoaTran"], [Vector2(1, 0), Vector2.ZERO, "LienHoaTrach"], [Vector2(1, 0), Vector2(41, -0.6), "ChoNoi"], [Vector2(-1, 0), Vector2.ZERO, "LienHoaTrach"]]:      # sang Liên Hoa trấn rồi về, sang Chợ Nổi rồi về
 				if v[1] != Vector2.ZERO: await _dat(v[1])
 				_di(v[0])
 				var het := 1600

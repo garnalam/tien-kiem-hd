@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b5vqo7wauvdtc"
+path="res://.godot/imported/lua_xa.obj-2f73f719123885ff42479896437bf175.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lua_xa.obj-2f73f719123885ff42479896437bf175.mesh"]
+
+source_file="res://canh/tho/doi_bac_thang/lua_xa.obj"
+dest_files=["res://.godot/imported/lua_xa.obj-2f73f719123885ff42479896437bf175.mesh", "res://.godot/imported/lua_xa.obj-2f73f719123885ff42479896437bf175.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

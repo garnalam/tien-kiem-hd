@@ -112,7 +112,7 @@ BM = [(-1.0, 1.3, 8.8), (17.8, 1.2, 8.0), (-22.8, 1.2, -6.6), (2.0, 1.2, -8.4), 
 for a_, b_ in (('background_color = Color(0.16, 0.3, 0.24, 1)', 'background_color = Color(0.45, 0.58, 0.55, 1)'), ('fog_light_color = Color(0.72, 0.8, 0.84, 1)', 'fog_light_color = Color(0.72, 0.82, 0.66, 1)'), ('light_color = Color(1, 0.92, 0.78, 1)', 'light_color = Color(1, 0.92, 0.72, 1)'),
                ('dof_blur_far_distance = 41.0', 'dof_blur_far_distance = 60.0'), ('directional_shadow_max_distance = 70.0', 'directional_shadow_mode = 0' + NL + 'directional_shadow_max_distance = 74.0'), ('dof_blur_amount = 0.06', 'dof_blur_amount = 0.03'),
                ('muc_tieu = NodePath("../NhanVat")\n\n[node name="ChienDau"', 'muc_tieu = NodePath("../NhanVat")\nanh_hoa = ExtResource("t_la")\ncay_roi = PackedStringArray("tan_")\ncho_buom = PackedVector3Array(' + ', '.join(f'{v:g}' for b in BM for v in b) + ')\n\n[node name="ChienDau"'),
-               ('vat_lieu = SubResource("mat_khoi")', f'vat_lieu = SubResource("mat_khoi")\nngo_z = Vector4(-7, 11, -4.6, 1.6)\nvung_lui = {r2(-47, 47, -12, 15)}\nlui_them = 1.12')): sua(a_, b_)
+               ('vat_lieu = SubResource("mat_khoi")', f'vat_lieu = SubResource("mat_khoi")\nngo_z = Vector4(-7, 11, -4.6, 1.6)\nvung_lui = {r2(-47, 47, -12, 15)}\nlui_them = 1.12\nmep_x = Vector2(-37, 39)')): sua(a_, b_)
 for k in ('duong_xi_nho', 'bui_la_nho', 'bo_cong_anh', 'ngon_cay', 'day_vuc', 'vach_nam', 'da_ke'): c = c.replace(f'mesh = ExtResource("m_{k}")' + NL, f'mesh = ExtResource("m_{k}")' + NL + 'cast_shadow = 0' + NL)
 open(TEP, 'w', encoding='utf8', newline='\n').write(c)
 print('xong', n, 'vat; atlas', at.cur, 'ranh', len(RANH), 'tam giac', sum(len(MH[p[0]].v) // 3 for p in P))

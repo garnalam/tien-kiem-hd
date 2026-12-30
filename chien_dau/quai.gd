@@ -32,6 +32,19 @@ const LOAI := {
 		nga = [29, 30, 31, 32, 33, 34, 35, 36], mau = 72.0, toc = 4.4, sat = 13.0, tam = 1.9, cao = 2.5, bong = 1.7, xa_nha = 15.0},
 	"bo_hoang": {anh = "bo_hoang", cot = 45, so_hang = 1, chan = 48, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], phi = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22, 23, 24, 25, 26, 27],
 		danh = [28, 29, 30, 31, 32, 33, 34, 35], trung = 1, dau = 36, nga = [37, 38, 39, 40, 41, 42, 43, 44], mau = 230.0, toc = 2.3, sat = 26.0, tam = 2.5, cao = 4.6, bong = 2.8, than = 0.85, xa_nha = 13.0, nang = true, lao = true, lay = 1.0},
+	# Đồi Bậc Thang (tools/quai_bu_nhin.py): bù nhìn rơm bị quỷ nhập, đứng im giữa lúa như bù nhìn thường, người tới gần mắt mới sáng; nhảy lò cò giữ khoảng cách rồi quăng bó rơm.
+	"bu_nhin": {anh = "bu_nhin", cot = 33, so_hang = 1, chan = 35, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 60.0, toc = 2.6, sat = 11.0, tam = 0.4, cao = 3.5, bong = 1.1, bong_dam = 0.95, than = 0.45, xa_nha = 13.0, nem = 8.0, thuc = 6.4, thay = 7.6, di_ban = 4.0, dan = "bo_rom", mau_vo = Color(0.95, 0.8, 0.4)},
+	# Đồi Bậc Thang (tools/quai_doi_bac_thang.py): lợn rừng cào đất rồi lao thẳng như bò hoang nhưng nhanh và nhẹ hơn; chuột đồng to bằng con chó, chạy nhanh, máu ít, bâu lại cắn.
+	"lon_rung": {anh = "lon_rung", cot = 45, so_hang = 1, chan = 35, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], phi = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22, 23, 24, 25, 26, 27],
+		danh = [28, 29, 30, 31, 32, 33, 34, 35], trung = 1, dau = 36, nga = [37, 38, 39, 40, 41, 42, 43, 44], mau = 105.0, toc = 2.7, sat = 17.0, tam = 2.2, cao = 3.0, bong = 2.5, bong_dam = 1.35, than = 0.65, xa_nha = 13.0, lao = true, lay = 0.85},
+	"chuot_dong": {anh = "chuot_dong", cot = 37, so_hang = 1, chan = 27, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21], danh = [21, 22, 23, 24, 25, 26, 27], trung = 2, dau = 28,
+		nga = [29, 30, 31, 32, 33, 34, 35, 36], mau = 42.0, toc = 4.2, sat = 9.0, tam = 1.8, cao = 2.1, bong = 1.75, bong_dam = 1.05, bong_cao = 0.12, than = 0.45, xa_nha = 13.0},
+	# Rừng Thông Núi (tools/quai_rung_thong.py): hổ thu mình rồi vồ một cú dài (`vo` = tầm vồ), bước sang ngang là tránh được; tinh rễ thông giữ khoảng cách, cắm tay xuống đất cho rễ trồi lên dưới chân người (`dam_re`).
+	"ho_nui": {anh = "ho_nui", cot = 41, so_hang = 1, chan = 43, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22, 23], phi = [24, 25, 26, 27], danh = [28, 29, 30, 31], trung = 1, dau = 32,
+		nga = [33, 34, 35, 36, 37, 38, 39, 40], mau = 120.0, toc = 3.6, sat = 18.0, tam = 1.9, cao = 3.0, bong = 2.9, bong_dam = 1.35, than = 0.65, xa_nha = 13.0, vo = 4.8, lay = 0.62},
+	"tinh_re": {anh = "tinh_re_thong", cot = 29, so_hang = 1, chan = 43, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 17, 18, 19, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 85.0, toc = 2.3, sat = 15.0, tam = 1.8, cao = 3.9, bong = 2.2, bong_dam = 1.25, than = 0.55, xa_nha = 13.0, nem = 8.0, thay = 7.8, di_ban = 3.6, dam_re = true},
 	# Đầm Độc (tools/quai_dam_doc.py): cóc bị quỷ nhỏ nhập lè lưỡi quất; Thiềm Vương chồm lên đè cả thân xuống; rắn nước mổ nhanh, máu ít.
 	# Chiến Trường Cổ (tools/quai_xuong_quy.py): nằm thành đống xương phủ tuyết, người tới gần thì ráp lại đứng dậy; to, chậm, đánh đau.
 	"xuong_quy": {anh = "xuong_quy", cot = 32, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18], trung = 1, dau = 19,
@@ -118,6 +131,10 @@ const LAO_XA := 8.2     # bò hoang: người trong khoảng này thì lấy đ�
 const LAO_TOC := 11.5
 const LAO_LAU := 0.88   # lao thẳng bấy nhiêu giây rồi khựng lại
 
+const VO_LAU := 0.40    # hổ: từ lúc rời đất tới lúc đáp xuống người
+const VO_CAO := 1.15
+const VO_TRUNG := 1.35  # đáp xuống cách người trong khoảng này thì trúng
+
 const SA_LAU := 0.24    # chim ưng: sà từ trên cao xuống tới người mất bấy nhiêu giây
 const DAP_LAU := 0.8   # chim đáp xuống gập cánh xong mất bấy nhiêu giây (cất cánh nhanh hơn)
 const SA_TOI := 1.7     # quắp tới trong khoảng này
@@ -190,6 +207,9 @@ var khoi_thuong: Texture2D
 var cao_nhay := 0.0
 var cao := 0.0        # đang bị hất cao bao nhiêu
 var vy := 0.0
+var vo_tu := Vector3.ZERO        # hổ: nhún từ đâu, vồ tới đâu
+var vo_toi := Vector3.ZERO
+var re_dat: Node3D             # rễ tinh rễ thông vừa cho đâm lên
 var do_bay := 0.0     # chim đang lượn cách đất bao nhiêu (loài có `bay`), không tính là bị hất lên
 var dau_t := 0.0       # chim đang đậu: 0 là còn bay, DAP_LAU là đã gập cánh đậu yên
 var dau_o := 0.0       # chỗ đậu cao hơn mặt đất bao nhiêu (tổ, tảng đá)
@@ -246,6 +266,10 @@ func _ready() -> void:
 		vl.set_shader_parameter("phat", so.sang)
 	bong = nguoi.get_node("BongChan").duplicate()
 	bong.scale.x *= so.get("bong", 1.0)
+	if so.has("bong_dam"):      # bóng đậm, rõ mép: chân bám đất, không trông lơ lửng
+		bong.material_override = _chat_bong_dam()
+		bong.scale.z *= so.bong_dam
+		bong.position = Vector3(0, so.get("bong_cao", 0.02), -0.28)      # bong_cao: lội ruộng nước thì bóng nằm trên mặt nước
 	add_child(bong)
 	thanh = _tao_thanh(Color(0.08, 0.05, 0.08), 26, 4, 0)
 	thanh_mau = _tao_thanh(Color(0.9, 0.2, 0.2), 24, 2, 1)
@@ -633,6 +657,9 @@ func _physics_process(delta: float) -> void:
 				if xa < so.nem and nghi <= 0.0 and _thay_ro(v) and tran.xin_don(self):
 					da_danh = false
 					_doi(DANH)
+			elif so.has("vo") and xa < so.vo and xa > 1.2 and nghi <= 0.0 and (not dong or ap) and _thay_ro(v) and tran.xin_don(self):      # vừa tầm vồ: thu mình ngay, không cần áp sát
+				da_danh = false
+				_doi(DANH)
 			elif dong and not so.has("nem"):
 				khung = _vay_quanh(delta, v, xa)
 			elif xa > so.tam * 0.85:
@@ -646,6 +673,8 @@ func _physics_process(delta: float) -> void:
 				_doi(DANH)
 		DANH when so.has("lao"):
 			khung = _lao(delta, v, xa)
+		DANH when so.has("vo"):
+			khung = _vo_moi(delta, v, xa)
 		DANH when so.has("bay"):
 			khung = _bo_nhao(v, xa)
 		DANH:
@@ -659,6 +688,8 @@ func _physics_process(delta: float) -> void:
 				da_danh = true
 				if not _nguoi_trong_vung():                        # người vừa lùi ra khỏi vùng: đòn này bỏ
 					pass
+				elif so.has("dam_re"):
+					_dam_re()
 				elif so.has("nem") and xa >= so.tam:
 					_phong_gai(v)
 				elif xa < so.tam + 0.4 and moi_giay <= 0.0:
@@ -704,6 +735,8 @@ func _physics_process(delta: float) -> void:
 				queue_free()
 	if trang_thai != VUOT:
 		_roi(delta)
+	if so.has("vo") and trang_thai != DANH:      # đang vồ thì bị đánh trúng: rơi xuống đất
+		do_bay = move_toward(do_bay, 0.0, 6.0 * delta)
 	if so.has("bay"):
 		_luon(delta)
 		if dau_o > 0.0 and not lo_nhay and con_song() and trang_thai != VUOT:      # quanh chỗ đậu trên cao thì bay qua được tảng đá của nó
@@ -823,8 +856,8 @@ func _vay_quanh(delta: float, v: Vector3, xa: float) -> int:
 		_doi(DANH)
 		return so.dung[0]
 	if ap:
-		return _toi_cho(delta, v, xa, [so.tam * 0.9], 1.0)
-	var r := maxf(so.tam + 1.9, 3.6)
+		return _toi_cho(delta, v, xa, [so.vo * 0.8 if so.has("vo") else so.tam * 0.9], 1.0)      # hổ: đứng ở tầm vồ, không chen sát người
+	var r := maxf(so.tam + 1.9, 3.6) if not so.has("vo") else float(so.vo)
 	return _toi_cho(delta, v, xa, [r, r + 1.7, r + 3.4], 0.6)
 
 
@@ -909,6 +942,26 @@ func _thay_ro(v: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(tu, tu + v, 1, tran.mep_nuoc())).is_empty()
 
 
+
+static var _bong_dam: StandardMaterial3D
+
+static func _chat_bong_dam() -> StandardMaterial3D:
+	if _bong_dam == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(0.05, 0.06, 0.02, 0.86), Color(0.05, 0.06, 0.02, 0.72), Color(0.05, 0.06, 0.02, 0.0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(0.98, 0.5)
+		_bong_dam = StandardMaterial3D.new()
+		_bong_dam.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_bong_dam.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_bong_dam.albedo_texture = t
+	return _bong_dam
+
+
 ## Phóng một cây gai gỗ bay thẳng về chỗ người đang đứng: bước sang bên là tránh được.
 func _phong_gai(v: Vector3) -> void:
 	var g := preload("res://chien_dau/gai_bay.gd").new()
@@ -922,6 +975,18 @@ func _phong_gai(v: Vector3) -> void:
 	g.position = position + g.huong * 1.1
 	tran.add_child(g)
 	g.reset_physics_interpolation()
+
+
+## Tinh rễ thông cắm tay xuống đất: rễ trồi lên đúng chỗ người đang đứng, đất nứt báo trước.
+func _dam_re() -> void:
+	re_dat = preload("res://chien_dau/re_troi.gd").new()
+	re_dat.tran = tran
+	re_dat.nguoi = nguoi
+	re_dat.chu = self
+	re_dat.sat = so.sat
+	re_dat.position = nguoi.position
+	tran.add_child(re_dat)
+	re_dat.reset_physics_interpolation()
 
 
 ## Vừa đụng một con khác đứng chắn ngay hướng đi (ai cũng lách về cùng một bên thì qua được nhau).
@@ -1074,6 +1139,48 @@ func _lao(delta: float, v: Vector3, xa: float) -> int:
 		nghi = maxf(nghi, randf_range(1.3, 2.1) if so.has("trum") or tran.bon_danh().size() < 3 else randf_range(4.5, 6.0))      # cả đàn thì nhường con khác húc
 		_doi(DUOI)
 	return so.danh[mini(int(hat_sung * 9.0), so.danh.size() - 1)]
+
+
+## Hổ vồ: thu mình (mắt theo người, gần cuối thì khóa chỗ đáp), bật lên bay một đường cong rồi đáp cả hai chân trước xuống. Trả về khung hình.
+func _vo_moi(delta: float, v: Vector3, xa: float) -> int:
+	if dong_ho < so.lay:
+		if dong_ho < so.lay - 0.16 and xa > 0.1:
+			_nhin(v.x)
+			vo_tu = position
+			vo_toi = position + v.normalized() * clampf(xa - 0.7, 0.3, so.vo)
+			for i in 8:                                       # không vồ ra ngoài vùng
+				if _do_vung(vo_toi) <= 1.0:
+					break
+				vo_toi = vo_toi.lerp(position, 0.25)
+		vl.set_shader_parameter("nhuom", Color(1.8, 0.2, 0.1) if _dang_chop() and int((dong_ho - so.lay + CUA_NE) * 14.0) % 2 == 0 else Color.BLACK)
+		return so.da[mini(int(dong_ho / so.lay * so.da.size()), so.da.size() - 1)]
+	vl.set_shader_parameter("nhuom", Color.BLACK)
+	var u: float = (dong_ho - so.lay) / VO_LAU
+	if u < 1.0:
+		if dong_ho - delta < so.lay:
+			tran.bui(position)
+		velocity = (vo_toi - vo_tu) / VO_LAU
+		velocity.y = 0.0
+		van = velocity
+		do_bay = VO_CAO * 4.0 * u * (1.0 - u)
+		return so.phi[mini(int(u * so.phi.size()), so.phi.size() - 1)]
+	do_bay = 0.0
+	velocity = Vector3.ZERO
+	if not da_danh:
+		da_danh = true
+		tran.bui(position + (vo_toi - vo_tu).normalized() * 0.8)
+		if xa < VO_TRUNG and moi_giay <= 0.0 and _nguoi_trong_vung():
+			tran.rung(0.2)
+			nguoi.trung_don(so.sat * randf_range(0.85, 1.15), (vo_toi - vo_tu).normalized() * 11.0, self)
+	var nghi_chan: float = dong_ho - so.lay - VO_LAU
+	if nghi_chan > 0.5:                                         # đáp xuống rồi khựng một nhịp: lúc đánh trả
+		nghi = randf_range(1.0, 1.7)
+		ap_lau = 0.0
+		ap_don += 1
+		if ap_don >= DON_MOI_LUOT:
+			_nhuong_luot()
+		_doi(DUOI)
+	return so.danh[mini(int(nghi_chan / 0.12), so.danh.size() - 1)]
 
 
 ## Chim đang lượn: cao dần lên độ bay thường ngày, nhấp nhô theo nhịp cánh; trúng đòn thì hụt xuống, gục thì rơi hẳn. Lúc bổ nhào thì _bo_nhao đặt độ cao.
@@ -1386,6 +1493,10 @@ func _dang_chop() -> bool:
 func sap_trung() -> bool:
 	var v := nguoi.position - position
 	v.y = 0.0
+	if so.has("dam_re"):                        # rễ từ dưới đất: lướt lúc đất nứt sắp vỡ
+		return is_instance_valid(re_dat) and re_dat.sap_len()
+	if so.has("vo"):                            # hổ đang bay tới
+		return trang_thai == DANH and not da_danh and moi_giay <= 0.0 and dong_ho >= so.lay and v.length() < so.tam + 1.6
 	if so.has("lao"):                           # bò lao tới: lướt lúc nó đã sát bên mới tính
 		return trang_thai == DANH and not da_danh and moi_giay <= 0.0 and dong_ho >= so.lay and v.length() < so.tam + 1.9
 	return _dang_chop() and moi_giay <= 0.0 and v.length() < so.tam + 1.2

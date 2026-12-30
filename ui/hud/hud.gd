@@ -22,11 +22,11 @@ const TEN_BAN_DO := {
 	"dich_tram": "Dịch Trạm", "ngu_hanh_dien": "Ngũ Hành Điện", "thien_co_cac": "Thiên Cơ Các", "trung_chau": "Trung Châu",
 	"dai_tuyen_nguoi": "Đài Tuyển Người", "thung_lung_hoa": "Thung Lũng Hoa", "vach_day_leo": "Vách Dây Leo", "kim_dien": "Kim Điện", "pho_ren_kiem": "Phố Rèn Kiếm", "cho_tuyet": "Chợ Tuyết", "dong_tuyet": "Đồng Tuyết Trắng", "doanh_trai": "Doanh Trại Thiên Cương Môn", "chien_truong_co": "Chiến Trường Cổ", "rung_truc_xanh": "Rừng Trúc Xanh", "thien_nien_lam": "Thiên Niên Lâm", "kiem_trung_chan_nui": "Kiếm Trủng: Chân Núi", "lang_tho_mo": "Làng Thợ Mỏ Bạc", "vo_duong": "Võ Đường Kiếm Tông",
 	"cong_chinh": "Cổng Chính", "dai_tuyen_moc": "Đài Tuyển Người", "hoa_vien_cung": "Hoa Viên Cung", "cho_thao_duoc": "Chợ Thảo Dược", "thu_oc": "Thụ Ốc", "rung_tro": "Rừng Tro",
-	"ben_cang": "Bến Cảng", "dai_tuyen_thuy": "Đài Tuyển Người", "pho_kenh": "Phố Kênh", "cho_noi": "Chợ Nổi", "lien_hoa_trach": "Liên Hoa Trạch", "rung_ngap_man": "Rừng Ngập Mặn", "bien_lua": "Biển Lửa", "luc_chau": "Ốc đảo Lục Châu", "bang_ho": "Băng Hồ", "tuyet_linh": "Tuyết Lĩnh", "van_thuy_cung": "Vân Thủy Cung", "van_dao": "Vân Đảo",
+	"ben_cang": "Bến Cảng", "dai_tuyen_thuy": "Đài Tuyển Người", "pho_kenh": "Phố Kênh", "cho_noi": "Chợ Nổi", "lien_hoa_trach": "Liên Hoa Trạch", "lien_hoa_tran": "Liên Hoa trấn", "rung_ngap_man": "Rừng Ngập Mặn", "bien_lua": "Biển Lửa", "luc_chau": "Ốc đảo Lục Châu", "bang_ho": "Băng Hồ", "tuyet_linh": "Tuyết Lĩnh", "van_thuy_cung": "Vân Thủy Cung", "van_dao": "Vân Đảo",
 	"dau_truong": "Đấu Trường", "pho_da_do": "Phố Đá Đỏ", "cho_sa_mac": "Chợ Sa Mạc", "hoang_sa": "Hoàng Sa", "hoa_vuong_cung": "Hỏa Vương Cung", "phuong_hoang_son": "Phượng Hoàng Sơn", "xich_viem_giao": "Xích Viêm Giáo",
 	"dai_tuyen_tho": "Đài Tuyển Người",
 	"thach_son_phai": "Thạch Sơn Phái",
-	"cao_nguyen_gio": "Cao Nguyên Gió", "dong_co": "Đồng Cỏ Chăn Thả",
+	"cao_nguyen_gio": "Cao Nguyên Gió", "dong_co": "Đồng Cỏ Chăn Thả", "doi_bac_thang": "Đồi Bậc Thang", "rung_thong_nui": "Rừng Thông Núi",
 	"pho_bac_thang": "Phố Bậc Thang", "cho_gom": "Chợ Gốm", "hoang_tho_cung": "Hoàng Thổ Cung", "cong_do": "Cổng Đổ", "pho_ma": "Phố Ma", "te_dan": "Tế Đàn", "tien_dien": "Tiền Điện", "huyet_hoa": "Đồng Huyết Hoa", "trai_luu_day": "Trại Lưu Đày", "dam_doc": "Đầm Độc",
 }
 ## Thư mục bản đồ (canh/<tên>/...) -> số vùng trên bản đồ thế giới (ui/ban_do/ban_do.gd).

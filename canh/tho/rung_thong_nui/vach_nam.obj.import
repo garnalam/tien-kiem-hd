@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bu8jj2gnpj0gl"
+path="res://.godot/imported/vach_nam.obj-c9c77c393053c1ba59950b96e7918f2d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/vach_nam.obj-c9c77c393053c1ba59950b96e7918f2d.mesh"]
+
+source_file="res://canh/tho/rung_thong_nui/vach_nam.obj"
+dest_files=["res://.godot/imported/vach_nam.obj-c9c77c393053c1ba59950b96e7918f2d.mesh", "res://.godot/imported/vach_nam.obj-c9c77c393053c1ba59950b96e7918f2d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

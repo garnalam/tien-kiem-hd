@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://qiktn4fsxjpw"
+path="res://.godot/imported/mai_nha_tro.obj-28380ada79d0362940894c20947b6fbd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mai_nha_tro.obj-28380ada79d0362940894c20947b6fbd.mesh"]
+
+source_file="res://canh/thuy/lien_hoa_tran/mai_nha_tro.obj"
+dest_files=["res://.godot/imported/mai_nha_tro.obj-28380ada79d0362940894c20947b6fbd.mesh", "res://.godot/imported/mai_nha_tro.obj-28380ada79d0362940894c20947b6fbd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

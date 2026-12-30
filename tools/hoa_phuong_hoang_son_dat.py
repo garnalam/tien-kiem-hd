@@ -29,6 +29,7 @@ def sua(a_, b_, n_=1):
     global c
     assert a_ in c, a_; c = c.replace(a_, b_, n_)
 for k, bk in (('mat_cg', 2.6), ('mat_cay', 3.8), ('mat_vach', 3.4), ('mat_mai', 5.0)): i_ = c.index(f'id="{k}"'); j_ = c.index('ban_kinh = 1.9', i_); c = c[:j_] + f'ban_kinh = {bk}' + c[j_ + 14:]
+sua('vat_lieu = SubResource("mat_khoi")', 'vat_lieu = SubResource("mat_khoi")\nmep_x = Vector2(-30, 100)')      # góc nhìn Xa: máy quay dừng trước mép map
 RANH = []
 def R2(x0, x1, z0, z1, q=0.): RANH.append((x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2, q))
 R2(-40, -BW, ZT1 - .7, -10.2); R2(BW, XR0 + .4, ZT1 - .7, -10.2)                          # vách mặt nam của thềm

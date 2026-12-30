@@ -15,7 +15,7 @@ const VIEC := [
 	["mep_them_dong", Vector3(40, 0.1, -10), 0, 1, 1.8],
 	["vach_sau", Vector3(-30, 0.1, -20), 0, -1, 2.4],
 	["hong_nha", Vector3(-11, 0.1, -22), 0, -1, 2.4],
-	["len_rung", Vector3(18, 0.1, -24), 0, -1, 4.0],
+	["len_rung", Vector3(18, 0.1, -24), 0, -1, 2.0],
 	["ven_rung", Vector3(18, 0.1, -32), 1, 0, 1.4],
 	["xuong_bac", Vector3(0, 0.1, -13), 0, 1, 3.6],
 	["cua_hang", Vector3(-20.6, 0.1, 0), 0, -1, 1.8],
