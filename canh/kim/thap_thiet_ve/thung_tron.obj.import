@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cptd5tyj47cnh"
+path="res://.godot/imported/thung_tron.obj-59dfc96e4a0c0f0830f3e70a28b57cbf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/thung_tron.obj-59dfc96e4a0c0f0830f3e70a28b57cbf.mesh"]
+
+source_file="res://canh/kim/thap_thiet_ve/thung_tron.obj"
+dest_files=["res://.godot/imported/thung_tron.obj-59dfc96e4a0c0f0830f3e70a28b57cbf.mesh", "res://.godot/imported/thung_tron.obj-59dfc96e4a0c0f0830f3e70a28b57cbf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

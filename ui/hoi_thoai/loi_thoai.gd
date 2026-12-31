@@ -1092,11 +1092,11 @@ const NGUOI := {
 	"LinhTrong": {"ten": "Lính Trống", "cd": "linh_trong", "goc": {"loi": ["Nói to lên. Ta gõ cái này bốn mươi năm, tai chẳng còn nghe được mấy."], "chon": [["hoi", "Gõ trống cho lính tập à?", "tap"], ["hoi", "Còn đánh hiệu gì nữa?", "hieu"], TAM_BIET]},
 		"tap": {"loi": ["Một tiếng, một lần đâm. Lính mới nhìn người bên cạnh thì lúc nào cũng chậm. Nghe trống thì đều.", "Hôm ta ốm, ông Đội Trưởng hô thay. Chiều đó ông ấy khản cổ, mà hàng vẫn lệch."], "chon": [["hoi", "Còn đánh hiệu gì nữa?", "hieu"], TAM_BIET]},
 		"hieu": {"loi": ["Hai tiếng là ăn cơm. Ba tiếng dồn là lên tường.", "Tháng này ta gõ ba tiếng nhiều hơn hai tiếng."], "chon": [TAM_BIET]}},
-	"LinhGacBac": {"ten": "Lính Gác Bậc", "cd": "linh_gac_gia", "goc": {"loi": ["Lên ngắm một lát thì được. Cửa sang Thành Lũy đóng, đừng hỏi."], "chon": [["hoi", "Vậy ta hỏi Thành Lũy có gì?", "luy"], ["hoi", "Ông gác đây lâu chưa?", "lau"], TAM_BIET]},
-		"luy": {"loi": ["Đã bảo đừng hỏi. Đất ngoài đó nứt rồi, người khiêng đá lên vá ngày đêm.", "Có lệnh thì ta mở. Chưa có lệnh thì ngươi cứ đứng đây với ta cho vui."], "chon": [["hoi", "Ông gác đây lâu chưa?", "lau"], TAM_BIET]},
+	"LinhGacBac": {"ten": "Lính Gác Bậc", "cd": "linh_gac_gia", "goc": {"loi": ["Lên hết bậc là sang Thành Lũy. Có lệnh mở rồi, nhưng đi thì mang theo đồ tốt."], "chon": [["hoi", "Vậy ta hỏi Thành Lũy có gì?", "luy"], ["hoi", "Ông gác đây lâu chưa?", "lau"], TAM_BIET]},
+		"luy": {"loi": ["Có tường, có đuốc, có hai hàng lính. Trong tường thì yên, ngoài tường thì đất nứt cả rồi.", "Đi giữa đường đá, đừng rẽ vào bãi khi chưa quen tay."], "chon": [["hoi", "Ông gác đây lâu chưa?", "lau"], TAM_BIET]},
 		"lau": {"loi": ["Đủ lâu để biết bậc thứ mười một bị lỏng. Bước cẩn thận."], "chon": [TAM_BIET]}},
 	"LinhGacNam": {"ten": "Lính Gác Đường Nam", "cd": "linh_tuan", "goc": {"loi": ["Doanh Trại Thiên Cương Môn. Vào thì đi giữa đường, sân tập bên phải, bếp bên trái."], "chon": [["hoi", "Đường phía đông đi đâu?", "dong"], ["hoi", "Trại vắng thế?", "vang"], TAM_BIET]},
-		"dong": {"loi": ["Tháp Thiết Vệ. Mấy hôm nay chặn rồi, chỉ người có thẻ bài mới qua."], "chon": [["hoi", "Trại vắng thế?", "vang"], TAM_BIET]},
+		"dong": {"loi": ["Tháp Thiết Vệ, ba tầng, chỗ tập trận. Mở lại rồi, nhưng hình nhân trong đó biết đánh trả đấy."], "chon": [["hoi", "Trại vắng thế?", "vang"], TAM_BIET]},
 		"vang": {"loi": ["Nửa trại đang ở ngoài kia canh khe nứt. Tối họ về thì ngươi không chen nổi vào chỗ nồi canh đâu."], "chon": [TAM_BIET]}},
 	"LinhKho": {"ten": "Lính Kho", "cd": "linh_cu", "goc": {"loi": ["Ký sổ trước, lấy đồ sau. Không ký thì đừng đụng vào thùng nào hết."], "chon": [["hoi", "Trong kho có gì?", "kho"], ["hoi", "Sao thương dựng khắp trại?", "thuong"], TAM_BIET]},
 		"kho": {"loi": ["Cán thương, da bọc tay, dầu đèn, với bốn mươi đôi giày trái chân. Phố Rèn gửi nhầm, ta viết thư ba lần rồi."], "chon": [["hoi", "Sao thương dựng khắp trại?", "thuong"], TAM_BIET]},
@@ -1106,6 +1106,45 @@ const NGUOI := {
 		"thuoc": {"loi": ["Rễ cỏ tuyết. Đắp thì mát, uống thì đắng. Lính ở đây thà bị quỷ cắn còn hơn uống."], "chon": [TAM_BIET]}},
 	"LinhTuong0": {"ten": "Lính Gác Tường", "cd": "linh_tuan", "goc": {"loi": ["Gió trên này lạnh lắm. Xem xong thì xuống ăn bát canh đi."], "chon": [TAM_BIET]}},
 	"LinhTuong1": {"ten": "Lính Gác Tường", "cd": "linh_tuan", "goc": {"loi": ["Từ đây nhìn thẳng ra Thành Lũy. Đêm qua ngoài đó có ánh tím."], "chon": [TAM_BIET]}},
+	# ---- Tháp Thiết Vệ (Kim 15): ba tầng tập trận; Bạch Nhạn rời hàng nhảy lên một mình, một đồng đội bị thương nặng ----
+	"GiaoDauThap": {"ten": "Giáo Đầu Trong Tháp", "cd": "giao_dau", "goc": {"loi": ["Bước vào tháp này chỉ học một câu: đứng yên, giữ hàng."], "chon": [["hoi", "Hình nhân sao lại động đậy?", "rom"], ["hoi", "Tầng trên có gì?", "tren"], ["hoi", "Chỉ đứng yên mà cũng phải học?", "yen"], TAM_BIET]},
+		"rom": {"loi": ["Trước kia lính tự kéo dây cho chúng quay. Từ hôm đất nứt, dây cắt rồi chúng vẫn quay.", "Đi giữa sàn gỗ thì chúng để yên. Lại gần hàng nào thì hàng ấy dậy."], "chon": [["hoi", "Đánh chúng thế nào?", "danh"], TAM_BIET]},
+		"danh": {"loi": ["Chúng chậm, chỉ có hai cái tay gỗ quét ngang. Thấy nó xoay người thì lùi một bước rồi hãy đâm."], "chon": [["hoi", "Tầng trên có gì?", "tren"], TAM_BIET]},
+		"tren": {"loi": ["Tầng hai là hai hàng giáp cũ, bên trong không có ai. Tầng ba chỉ có một bộ, mà to gấp đôi.", "Chưa đánh nổi hình nhân rơm thì đừng lên."], "chon": [TAM_BIET]},
+		"yen": {"loi": ["Đứng yên khó hơn đâm. Ai cũng thấy chỗ hở, ai cũng muốn nhảy lên trước.", "Lần cuối có người nhảy lên, ta phải khiêng một người khác xuống."], "chon": [["hoi", "Tầng trên có gì?", "tren"], TAM_BIET]}},
+	"LinhCuaThap": {"ten": "Lính Gác Cửa Tháp", "cd": "linh_gac_gia", "goc": {"loi": ["Tháp mở lại rồi, không cần thẻ bài nữa. Trên kia nhiều thứ biết đi quá, thêm người càng tốt."], "chon": [["hoi", "Trước đây sao lại chặn?", "chan"], TAM_BIET]},
+		"chan": {"loi": ["Có một đội vào tập ban đêm, sáng ra thương treo trên giá thiếu mất hai mươi cây.", "Lên tầng hai mới thấy: áo giáp cầm hết rồi, đứng thẳng hàng hơn cả lính ta."], "chon": [TAM_BIET]}},
+	"LinhGayTay": {"ten": "Lính Từng Bị Thương", "cd": "linh_ngoi", "goc": {"loi": ["Ta ngồi đây nhìn chúng đứng hàng. Đẹp thật. Không ai lệch nửa bước."], "chon": [["hoi", "Ông bị thương ở đây à?", "thuong"], ["hoi", "Đánh hàng giáp này thế nào?", "giap"], TAM_BIET]},
+		"thuong": {"loi": ["Ngay chỗ sàn gỗ kia. Hôm đó tập trận, Bạch Nhạn thấy chỗ hở, nhảy lên một mình. Nhảy đẹp lắm.", "Nhưng chỗ Bạch Nhạn vừa đứng thành ra trống, mà bên cạnh chỗ trống là ta."], "chon": [["hoi", "Ông có giận Bạch Nhạn không?", "gian"], TAM_BIET]},
+		"gian": {"loi": ["Hồi đầu thì có. Sau này đêm nào Bạch Nhạn cũng lên đây đứng một mình, đứng đúng chỗ cũ, tới sáng.", "Ta chưa nói gì. Chắc cũng sắp nói."], "chon": [["hoi", "Đánh hàng giáp này thế nào?", "giap"], TAM_BIET]},
+		"giap": {"loi": ["Chúng đâm một nhịp rồi rút về một nhịp. Tránh nhịp đâm, vào lúc rút.", "Kéo được một bộ ra khỏi hàng thì nó cũng chỉ là đống sắt."], "chon": [TAM_BIET]}},
+	"LaoGiuThuong": {"ten": "Ông Lão Giữ Thương", "cd": "lao_giu_dien", "goc": {"loi": ["Nói khẽ thôi. Nó đứng đó chứ chưa ngủ."], "chon": [["hoi", "Bộ giáp lớn kia là gì?", "giap"], ["hoi", "Cây thương trên bệ của ai?", "thuong"], TAM_BIET]},
+		"giap": {"loi": ["Giáp của người giữ hàng đầu tiên. Người mất lâu rồi, giáp để đây cho đời sau nhìn.", "Giờ có thứ gì chui vào. Thế đứng thì đúng, mà không có hơi thở."], "chon": [["hoi", "Đánh nó thế nào?", "danh"], ["hoi", "Cây thương trên bệ của ai?", "thuong"], TAM_BIET]},
+		"danh": {"loi": ["Nó hạ người, mũi thương lóe xanh là sắp đâm. Nhanh lắm, thẳng một đường. Bước ngang ra, đừng chạy lùi.", "Nó chỉ giữ cái sàn gỗ. Ra khỏi sàn là nó về chỗ cũ."], "chon": [TAM_BIET]},
+		"thuong": {"loi": ["Cũng của người ấy. Ta lau mỗi sáng. Bốn mươi năm chưa ai nhấc xuống.", "Chưởng môn bảo khi nào có người đứng yên được qua một đêm thì hãy đưa."], "chon": [["hoi", "Bộ giáp lớn kia là gì?", "giap"], TAM_BIET]}},
+	# ---- Thành Lũy Hắc Biên (Kim 18): tường chắn đất Hắc Vực; Hàn Liệt giữ hàng ba mươi người tới sáng, Yến Sương mang ngọn thương của Thiết Hoành về ----
+	"LinhGacCongLuy": {"ten": "Đội Trưởng Giữ Cổng", "cd": "doi_truong_thuong", "goc": {"loi": ["Cổng mở, nhưng ra ngoài thì đi giữa đường đá. Rẽ vào bãi là chúng nó thấy ngươi ngay."], "chon": [["hoi", "Ngoài kia có gì?", "ngoai"], ["hoi", "Sao cổng lớn lại để mở?", "mo"], ["hoi", "Hai hàng lính này đứng đây làm gì?", "hang"], TAM_BIET]},
+		"ngoai": {"loi": ["Sát chân hào là yêu thú leo tường. Quá vết nứt tím là quỷ nhỏ. Xa hơn nữa là lính Hắc Vực, chúng ném lao.", "Thấy vạch dưới chân thì bước ngang ra. Đừng lùi, lao dài hơn ngươi tưởng."], "chon": [["hoi", "Sao cổng lớn lại để mở?", "mo"], TAM_BIET]},
+		"mo": {"loi": ["Đóng thì chúng leo tường, chỗ nào cũng phải giữ. Mở thì chúng dồn cả vào một lối này.", "Một lối thì hai mươi mũi thương giữ được."], "chon": [["hoi", "Hai hàng lính này đứng đây làm gì?", "hang"], TAM_BIET]},
+		"hang": {"loi": ["Giữ hàng. Đêm nặng nhất, Hàn Liệt giữ ba mươi người ở đúng chỗ này tới sáng, không ai lùi một bước.", "Sáng ra đếm đủ ba mươi. Từ đó không ai xin đổi ca nữa."], "chon": [TAM_BIET]}},
+	"LinhTrongTuong": {"ten": "Lính Trống Trên Tường", "cd": "linh_trong", "goc": {"loi": ["Đứng xa mặt trống ra. Ta gõ một tiếng là cả dãy tường nghe thấy."], "chon": [["hoi", "Khi nào thì gõ?", "go"], ["hoi", "Đêm trên này thế nào?", "dem"], TAM_BIET]},
+		"go": {"loi": ["Một tiếng là có con leo tới nửa tường. Hai tiếng là leo qua rồi.", "Mong ngươi không bao giờ nghe tiếng thứ hai."], "chon": [["hoi", "Đêm trên này thế nào?", "dem"], TAM_BIET]},
+		"dem": {"loi": ["Đuốc thắp nối nhau dọc tường. Dưới trại nhìn lên bảo giống con rồng vàng nằm trên núi.", "Đuốc nào tắt là biết chỗ đó có chuyện."], "chon": [TAM_BIET]}},
+	"LinhCanhThap": {"ten": "Lính Canh Tháp", "cd": "linh_cu", "goc": {"loi": ["Ta vừa đổi ca. Trên tháp nhìn được tới tận Cầu Vong Hồn."], "chon": [["hoi", "Cầu Vong Hồn ở đâu?", "cau"], ["hoi", "Lửa trên tháp để làm gì?", "lua"], TAM_BIET]},
+		"cau": {"loi": ["Cuối đường đá này, qua khỏi dãy đá đen. Sương dày lắm, ta chỉ thấy cái bóng cầu.", "Đội đi dò chưa về, nên lối đó còn chặn."], "chon": [["hoi", "Lửa trên tháp để làm gì?", "lua"], TAM_BIET]},
+		"lua": {"loi": ["Báo cho Doanh Trại. Lửa cháy đều là yên. Tắt đi rồi thắp lại ba lần là xin thêm người."], "chon": [TAM_BIET]}},
+	"LinhGacCongSau": {"ten": "Lính Gác Cổng Sau", "cd": "linh_gac_gia", "goc": {"loi": ["Lối sang Hẻm Băng Lăng. Băng sập lấp mất rồi, đợi dọn xong hẵng quay lại."], "chon": [["hoi", "Bao giờ dọn xong?", "don"], TAM_BIET]},
+		"don": {"loi": ["Dọn ban ngày thì đêm nó sập lại. Ta đứng đây chủ yếu là để khuyên người ta đừng chui."], "chon": [TAM_BIET]}},
+	"ThoRenLuy": {"ten": "Thợ Rèn Trên Lũy", "cd": "tho_ren", "goc": {"loi": ["Để mũi thương cong vào sọt bên trái, mũi gãy vào sọt bên phải. Sáng nào sọt phải cũng đầy hơn."], "chon": [["hoi", "Sao thương gãy nhiều thế?", "gay"], ["hoi", "Ngọn thương nào khó sửa nhất?", "kho"], TAM_BIET]},
+		"gay": {"loi": ["Da con leo tường cứng, mà móng nó bấu đá suốt đêm. Đâm lệch một chút là gãy mũi.", "Đâm lúc nó vừa nhảy tới, bụng hở ra, thì một nhát là đủ."], "chon": [["hoi", "Ngọn thương nào khó sửa nhất?", "kho"], TAM_BIET]},
+		"kho": {"loi": ["Của Thiết Hoành. Yến Sương mang về, cán nứt dọc cả thước.", "Ta không thay cán. Ta quấn lại. Người giữ nó bảo muốn thấy vết nứt."], "chon": [TAM_BIET]}},
+	"ThoRenLuy2": {"ten": "Thợ Phụ", "cd": "tho_ren_riu", "goc": {"loi": ["Than chở bằng xe goòng từ mỏ lên. Đẩy đầy thì nặng, đẩy vơi thì bị mắng."], "chon": [["hoi", "Cọc nhọn ngoài hào là ai làm?", "coc"], TAM_BIET]},
+		"coc": {"loi": ["Ta đẽo. Bốn trăm cây. Mỗi tuần chúng nó nhổ mất mươi cây, ta lại đẽo bù."], "chon": [TAM_BIET]}},
+	"LinhBiThuongLuy": {"ten": "Lính Bị Thương", "cd": "bi_thuong", "goc": {"loi": ["Ngồi gần lửa cho đỡ buốt. Vết cào của nó lạnh như băng."], "chon": [["hoi", "Con gì cào vậy?", "cao"], ["hoi", "Khi nào ngươi lên lại tường?", "len"], TAM_BIET]},
+		"cao": {"loi": ["Yêu thú leo tường. Nó bò bốn chân, thấp lắm, tới gần mới bật lên.", "Ta mải nhìn con trước mặt. Con thứ hai vòng bên hông."], "chon": [["hoi", "Khi nào ngươi lên lại tường?", "len"], TAM_BIET]},
+		"len": {"loi": ["Tối nay. Thầy thuốc bảo năm hôm, nhưng chỗ của ta trong hàng đang có người mới đứng thay.", "Người mới đứng tốt thì ta nằm thêm một hôm."], "chon": [TAM_BIET]}},
+	"LinhGacLoiNam": {"ten": "Lính Gác Lối Nam", "cd": "linh_tuan", "goc": {"loi": ["Từ Doanh Trại lên à? Bậc đá trước mặt là lên sân tường. Trong này an toàn, muốn nghỉ thì cứ nghỉ."], "chon": [["hoi", "Ra khỏi cổng thì sao?", "ra"], TAM_BIET]},
+		"ra": {"loi": ["Thì hết an toàn. Kiểm lại đồ rồi hẵng ra."], "chon": [TAM_BIET]}},
 	# ---- Rừng Tro (Mộc 10): khoảng một tháng sau trận cháy; gốc dính tro độc hóa yêu mộc ----
 	"NguoiCanhTro": {"ten": "Người Canh Tro", "cd": "canh_tro", "goc": {"loi": ["Đi giữa đường thôi. Tro thế kia nhưng bên dưới còn than, ta cào cả tháng chưa hết."], "chon": [["hoi", "Khói tím kia là gì?", "khoi"], ["hoi", "Sao có cây còn xanh?", "xanh"], TAM_BIET]},
 		"khoi": {"loi": ["Lửa hôm đó trộn máu quỷ. Rừng tắt rồi mà tro của nó không chịu nguội, gom vào chỗ trũng thì bốc khói.", "Trong khói có quỷ nhỏ. Nó trồi lên từ tro, đánh con này lát sau lại có con khác."], "chon": [["hoi", "Sao có cây còn xanh?", "xanh"], TAM_BIET]},
@@ -1150,6 +1189,7 @@ const NGUOI := {
 }
 
 ## Người chưa có lời riêng (ở bản đồ khác): theo tên ảnh.
+const LINH_HANG := ["Đang giữ hàng, không nói chuyện được.", "Hỏi đội trưởng ấy, người đứng ngay cửa cổng.", "Đêm qua chúng leo tới nửa tường. Nửa tường thôi.", "Tay lạnh cứng rồi, nhưng thương vẫn thẳng.", "Đứng sát vào người bên cạnh là hết run.", "Đừng đi qua giữa hàng. Vòng ra lối đá kia.", "Còn hai canh giờ nữa mới đổi ca."]
 const THEO_ANH := {
 	"di_ngai": {"ten": "Dì Ngải", "cd": "di_ngai", "goc": {"loi": ["Đau chỗ nào thì ngồi xuống ta xem."], "chon": [TAM_BIET]}},
 	"be_cuc": {"ten": "Bé Cúc", "cd": "be_cuc", "goc": {"loi": ["Muội đang giã thuốc, chờ muội một chút."], "chon": [TAM_BIET]}},
@@ -1260,6 +1300,8 @@ const THEO_ANH := {
 
 
 static func cua(npc: Node) -> Dictionary:
+	if String(npc.name).begins_with("LinhHang"):          # lính đứng hàng ở Thành Lũy Hắc Biên: mỗi người một câu, không bỏ hàng
+		return {"ten": "Lính Giữ Hàng", "cd": "linh_tuan", "goc": {"loi": [LINH_HANG[int(String(npc.name).right(3)) % LINH_HANG.size()]], "chon": [TAM_BIET]}}
 	if NGUOI.has(String(npc.name)):
 		return NGUOI[String(npc.name)]
 	var anh: Texture2D = npc.get("anh")

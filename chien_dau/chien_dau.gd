@@ -4,6 +4,8 @@ extends Node3D
 @export var nguoi: CharacterBody3D
 @export var may_quay: Camera3D
 ## Giây chờ trước khi con quái khác mọc lại.
+var nhip_ham := 0.0        # đồng hồ chung cho giáp trống đâm cùng nhịp
+var nhip_trung := -9.0     # lần gần nhất cả hàng đâm trúng người
 var moi_vao := true          # đang thả lứa quái đầu lúc vào map
 @export var hoi_sinh := 8.0
 ## Bản đồ trong thành (chợ, phố, cung điện) tắt đi: không thả quái.
@@ -167,6 +169,7 @@ func xin_don(q: Node3D) -> bool:
 
 func _physics_process(delta: float) -> void:
 	cho_don -= delta * nhip_quai()
+	nhip_ham += delta * nhip_quai()
 
 
 func quai_chet(q: Node3D) -> void:

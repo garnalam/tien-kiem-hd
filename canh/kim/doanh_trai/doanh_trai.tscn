@@ -3559,7 +3559,10 @@ position = Vector3(0.00, 6.4, -21.40)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Chưa mở: Thành Lũy Hắc Biên"
+toi = "res://canh/kim/thanh_luy_hac_bien/thanh_luy_hac_bien.tscn"
+cong_den = "Nam"
+vao = Vector3(0, 0, 2.2)
+huong_vao = "xuong"
 
 [node name="Vung" type="CollisionShape3D" parent="Cong/Bac"]
 position = Vector3(0, 1.5, 0)
@@ -3570,7 +3573,10 @@ position = Vector3(37.40, 0, 2.60)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Chưa mở: Tháp Thiết Vệ"
+toi = "res://canh/kim/thap_thiet_ve/thap_thiet_ve.tscn"
+cong_den = "Nam"
+vao = Vector3(-3.4, 0, 0)
+huong_vao = "trai"
 
 [node name="Vung" type="CollisionShape3D" parent="Cong/Dong"]
 position = Vector3(0, 1.5, 0)

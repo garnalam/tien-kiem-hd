@@ -6,6 +6,7 @@ extends Node3D
 @export var co_khoi := false
 @export var nang_den := 1.2
 @export var tam_den := 5.0
+@export var lua_cam := false          # cảnh chạng vạng: lửa cam đỏ rõ ngọn (đuốc, chậu lửa trên tường thành)
 @export var lua_dam := false          # nền sáng (tuyết): lửa cam đậm thay vì cộng sáng, khỏi cháy trắng
 
 var den: OmniLight3D
@@ -42,7 +43,7 @@ func _hat(so: int, song: float, toc: Vector2, rong: float, kich: float, g: Gradi
 	q.size = Vector2(kich, kich) * co
 	var vl := StandardMaterial3D.new()
 	vl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	vl.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if cong and not lua_dam else BaseMaterial3D.BLEND_MODE_MIX
+	vl.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if cong and not lua_dam and not lua_cam else BaseMaterial3D.BLEND_MODE_MIX
 	vl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	vl.vertex_color_use_as_albedo = true
 	vl.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
@@ -66,7 +67,7 @@ func _mau(ds: Array) -> Gradient:
 
 
 func _ready() -> void:
-	_hat(26, 0.7, Vector2(0.9, 1.5), 0.16, 0.32,
+	_hat(26, 0.7, Vector2(0.9, 1.5), 0.16, 0.32, _mau([Color(1, 0.84, 0.36, 0.0), Color(1, 0.6, 0.12, 0.95), Color(0.98, 0.32, 0.04, 0.85), Color(0.7, 0.12, 0.03, 0.0)]) if lua_cam else
 		_mau([Color(1, 0.95, 0.6, 0.0), Color(1, 0.8, 0.3, 0.9), Color(1, 0.45, 0.1, 0.7), Color(0.6, 0.15, 0.05, 0.0)]), true, 0.6)
 	_hat(8, 1.8, Vector2(1.2, 2.2), 0.2, 0.06,
 		_mau([Color(1, 0.9, 0.5, 1), Color(1, 0.55, 0.15, 0.9), Color(1, 0.3, 0.05, 0.0)]), true, 0.2)

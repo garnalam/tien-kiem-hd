@@ -11,6 +11,7 @@ var chu: Node3D            # con quái đã phóng (có thể đã chết khi ga
 var huong := Vector3.RIGHT
 var sat := 12.0
 var hinh := "gai_moc"     # ảnh trong chien_dau/, đầu hướng sang phải
+var co := Vector2(2.0, 0.67)      # cỡ ảnh ngoài map
 var mau_vo := Color(0.75, 0.85, 0.4)
 var di := 0.0
 var bong := 0.0
@@ -18,7 +19,7 @@ var bong := 0.0
 
 func _ready() -> void:
 	position.y = MatCao.cao_tai(position.x, position.z) + CAO
-	tran.mat_phang(hinh, self, huong, Vector2(2.0, 0.67), 0.55)
+	tran.mat_phang(hinh, self, huong, co, 0.55)
 
 
 func _physics_process(delta: float) -> void:
@@ -50,7 +51,7 @@ func _vo() -> void:
 
 
 func _de_bong() -> void:
-	var m: MeshInstance3D = tran.mat_phang(hinh, tran, huong, Vector2(2.0, 0.67), 0.55)
+	var m: MeshInstance3D = tran.mat_phang(hinh, tran, huong, co, 0.55)
 	m.position = position
 	var tw := m.create_tween()
 	tw.tween_method(preload("res://chien_dau/dung_hinh.gd").chinh.bind(m.material_override, "tan"), 0.6, 1.0, 0.12)

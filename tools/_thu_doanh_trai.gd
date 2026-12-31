@@ -62,6 +62,8 @@ func _cong() -> void:
 func _di() -> void:
 	change_scene_to_file(DT); await create_timer(2.0).timeout
 	var nv: Node3D = current_scene.get_node("NhanVat")
+	current_scene.get_node("Cong/Bac").free()          # cổng bắc đã mở sang Thành Lũy: bài này chỉ thử bậc đá và mặt tường
+	current_scene.get_node("Cong/Dong").free()         # cổng đông đã mở sang Tháp Thiết Vệ
 	for v: Array in VIEC:
 		nv.position = v[1]; await create_timer(0.1).timeout
 		_bam(v[2], v[3]); await create_timer(v[4]).timeout; _bam(0, 0)

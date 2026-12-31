@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dv4x0dtohqynf"
+path="res://.godot/imported/buc.obj-10c504c5330ea470e5f2ff8d45bb1116.mesh"
+
+[deps]
+
+files=["res://.godot/imported/buc.obj-10c504c5330ea470e5f2ff8d45bb1116.mesh"]
+
+source_file="res://canh/kim/thap_thiet_ve/buc.obj"
+dest_files=["res://.godot/imported/buc.obj-10c504c5330ea470e5f2ff8d45bb1116.mesh", "res://.godot/imported/buc.obj-10c504c5330ea470e5f2ff8d45bb1116.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -232,8 +232,10 @@ func _vay(d: Dictionary, thu: int, chia: int) -> void:
 			chong += float(b) / maxi(c.size(), 1)
 			lan += 1
 		var suat: int = bon[0].suat()
-		if danh > suat: _sai("vùng %d: %d con ra đòn cùng lúc" % [vi, danh])
-		if sat / lan > suat + 0.6: _sai("vùng %d: trung bình %.1f con áp sát" % [vi, sat / lan])
+		var nhip: bool = bon[0].so.has("nhip")      # giáp trống: cả hàng cố ý đâm cùng lúc, một nhịp chỉ tính một đòn; thay vào đó xét số máu mất
+		if nhip and mat > 60.0: _sai("vùng %d: đứng yên 6 giây mất tới %d máu" % [vi, mat])
+		if not nhip and danh > suat: _sai("vùng %d: %d con ra đòn cùng lúc" % [vi, danh])
+		if not nhip and sat / lan > suat + 0.6: _sai("vùng %d: trung bình %.1f con áp sát" % [vi, sat / lan])
 		if chong / lan > 0.6: _sai("vùng %d: %d%% số con đứng chồng lên nhau" % [vi, 100 * chong / lan])
 		if ai.size() < mini(bon.size(), 3) and not bon[0].so.has("neo"): _sai("vùng %d: chỉ %d con được ra đòn" % [vi, ai.size()])
 		print("  vùng %d: %s %d con, chồng %d%%, áp sát %.1f, cùng lúc %d, có lượt %d, 6 giây mất %d máu" % [vi, bon[0].loai, bon.size(), 100 * chong / lan, sat / lan, danh, ai.size(), mat])

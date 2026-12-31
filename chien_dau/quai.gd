@@ -45,6 +45,19 @@ const LOAI := {
 		nga = [33, 34, 35, 36, 37, 38, 39, 40], mau = 120.0, toc = 3.6, sat = 18.0, tam = 1.9, cao = 3.0, bong = 2.9, bong_dam = 1.35, than = 0.65, xa_nha = 13.0, vo = 4.8, lay = 0.62},
 	"tinh_re": {anh = "tinh_re_thong", cot = 29, so_hang = 1, chan = 43, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 17, 18, 19, 19], trung = 1, dau = 20,
 		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 85.0, toc = 2.3, sat = 15.0, tam = 1.8, cao = 3.9, bong = 2.2, bong_dam = 1.25, than = 0.55, xa_nha = 13.0, nem = 8.0, thay = 7.8, di_ban = 3.6, dam_re = true},
+	# Thành Lũy Hắc Biên (tools/quai_thanh_luy.py): yêu thú leo tường bò sát đất, tới tầm thì bật lên vồ rồi cào; lính Hắc Vực giữ khoảng cách, giơ lao ngắm, vạch trên đất báo trước hướng ném (`vach`).
+	"yeu_thu": {anh = "yeu_thu_leo", cot = 41, so_hang = 1, chan = 43, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22, 23], phi = [24, 25, 26, 27], danh = [28, 29, 30, 31], trung = 1, dau = 32,
+		nga = [33, 34, 35, 36, 37, 38, 39, 40], mau = 110.0, toc = 3.9, sat = 17.0, tam = 1.9, cao = 3.2, bong = 2.6, bong_dam = 1.3, than = 0.6, xa_nha = 13.0, vo = 4.4, lay = 0.58},
+	"linh_hac": {anh = "linh_hac_vuc", cot = 29, so_hang = 1, chan = 43, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [15, 16, 17, 18, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 95.0, toc = 2.7, sat = 16.0, tam = 0.4, cao = 3.3, bong = 1.5, bong_dam = 1.2, than = 0.5, xa_nha = 13.0, nem = 8.5, thay = 8.0, di_ban = 4.2, dan = "lao_hac", dan_co = Vector2(2.7, 0.675), vach = true, mau_vo = Color(0.72, 0.5, 1.0)},
+	# Tháp Thiết Vệ (tools/quai_thap.py): đứng im như đồ tập, người bước vào vùng mới sáng mắt. Hình nhân nhảy lò cò, xoay người quất tay; giáp trống cả hàng cùng đâm một nhịp (`nhip`);
+	# Thiết Vệ Giáp hạ người kéo thương nửa giây rồi vút đi đâm thẳng (`lao_toc`, `lao_lau`, `khung` riêng nên nhanh gần gấp đôi bò), vạch báo trước, còn nửa máu thì đâm liền hai mạch (`hai_mach`).
+	"hinh_nhan": {anh = "hinh_nhan", cot = 33, so_hang = 1, chan = 35, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 12, 13], danh = [13, 14, 15, 16, 17, 18, 19], trung = 2, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 60.0, toc = 2.3, sat = 11.0, tam = 1.8, cao = 3.1, bong = 1.2, than = 0.45, xa_nha = 13.0},
+	"giap_trong": {anh = "giap_trong", cot = 33, so_hang = 1, chan = 35, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 12], danh = [13, 14, 15, 16, 17, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 90.0, toc = 2.5, sat = 17.0, tam = 2.3, cao = 3.1, bong = 1.4, bong_dam = 1.2, than = 0.45, xa_nha = 13.0, nhip = true},
+	"thiet_ve": {anh = "thiet_ve", cot = 35, so_hang = 1, chan = 61, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], phi = [16, 17], da = [12, 13, 14, 15], danh = [18, 19, 18, 19, 20, 21], trung = 1, dau = 22,
+		nga = [23, 24, 25, 26, 27, 28, 29, 30], gia_cay = [31, 32, 33, 34], mau = 900.0, toc = 3.6, sat = 28.0, tam = 3.4, cao = 5.6, bong = 3.0, bong_dam = 1.3, than = 0.9, xa_nha = 15.0, nang = true, trum = true, lao = true, lay = 0.55, lao_toc = 21.0, lao_lau = 0.48, khung = 0.55, vach = true, vach_co = Vector2(11.0, 1.9), hai_mach = true, hieu = "res://chien_dau/don_thiet_ve.gd", hoi = 90.0},
 	# Đầm Độc (tools/quai_dam_doc.py): cóc bị quỷ nhỏ nhập lè lưỡi quất; Thiềm Vương chồm lên đè cả thân xuống; rắn nước mổ nhanh, máu ít.
 	# Chiến Trường Cổ (tools/quai_xuong_quy.py): nằm thành đống xương phủ tuyết, người tới gần thì ráp lại đứng dậy; to, chậm, đánh đau.
 	"xuong_quy": {anh = "xuong_quy", cot = 32, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18], trung = 1, dau = 19,
@@ -124,6 +137,9 @@ const CHAY_TRON := 2.6   # cướp thua chạy bấy nhiêu giây rồi khuất 
 const THAY := 6.5      # khoảng cách phát hiện
 const BO := 11.0       # xa quá thì thôi đuổi
 const THAY_VUNG := 9.5 # quái có vùng: người đã vào vùng và cách chừng này thì lao ra
+const KHOA_VACH := 0.24 # lính ném lao: bấy nhiêu giây trước lúc ném thì thôi ngắm theo người, bước sang ngang là tránh được
+const DAI_VACH := 8.0
+const NHIP_DAM := 2.3    # giáp trống: cả hàng cứ bấy nhiêu giây đâm một lần, cùng lúc
 const LAY_DA := 0.55   # thời gian giơ tay trước khi đánh
 const CUA_NE := 0.35   # chớp đỏ bấy nhiêu giây cuối, lướt lúc này là né hoàn hảo
 
@@ -179,6 +195,9 @@ var day := Vector3.ZERO
 var van := Vector3.ZERO
 var dung := 0.0
 var huong_lao := Vector3.RIGHT
+var mach_hai := false
+var hieu: Node3D                 # hiệu ứng đòn riêng của trùm (loài có `hieu`)
+var vach_dat: MeshInstance3D      # vạch báo trước đường lao (lính Hắc Vực)
 var hat_sung := -1.0    # bò hoang: đã trúng (hoặc hết đà), đang hất sừng / khựng lại được bao lâu; âm = đang lao
 var so_vong := 0.0      # đứng ngoài vòng kiêng được bao lâu
 var huong_tron := Vector3.RIGHT
@@ -271,6 +290,11 @@ func _ready() -> void:
 		bong.scale.z *= so.bong_dam
 		bong.position = Vector3(0, so.get("bong_cao", 0.02), -0.28)      # bong_cao: lội ruộng nước thì bóng nằm trên mặt nước
 	add_child(bong)
+	if so.has("hieu"):
+		hieu = load(so.hieu).new()
+		hieu.chu = self
+		hieu.tran = tran
+		add_child(hieu)
 	thanh = _tao_thanh(Color(0.08, 0.05, 0.08), 26, 4, 0)
 	thanh_mau = _tao_thanh(Color(0.9, 0.2, 0.2), 24, 2, 1)
 	_ve_thanh()
@@ -660,6 +684,15 @@ func _physics_process(delta: float) -> void:
 			elif so.has("vo") and xa < so.vo and xa > 1.2 and nghi <= 0.0 and (not dong or ap) and _thay_ro(v) and tran.xin_don(self):      # vừa tầm vồ: thu mình ngay, không cần áp sát
 				da_danh = false
 				_doi(DANH)
+			elif so.has("nhip"):                            # giữ hàng: chờ đúng nhịp rồi cả hàng cùng đâm, ngoài nhịp thì áp lại gần
+				if fposmod(tran.nhip_ham, NHIP_DAM) < 0.1 and xa < so.tam + 1.6:
+					da_danh = false
+					_doi(DANH)
+				elif dong:
+					khung = _toi_cho(delta, v, xa, [so.tam * 0.85, so.tam * 0.85 + 1.2, so.tam + 1.8], 0.8)
+				elif xa > so.tam * 0.85:
+					velocity = v.normalized() * so.toc
+					khung = so.di[int(tho * 4.6) % so.di.size()]
 			elif dong and not so.has("nem"):
 				khung = _vay_quanh(delta, v, xa)
 			elif xa > so.tam * 0.85:
@@ -678,6 +711,8 @@ func _physics_process(delta: float) -> void:
 		DANH when so.has("bay"):
 			khung = _bo_nhao(v, xa)
 		DANH:
+			if so.has("vach") and (dong_ho < LAY_DA - KHOA_VACH or huong_lao == Vector3.ZERO) and xa > 0.1:      # ngắm theo người, gần lúc ném thì khóa hướng
+				huong_lao = v.normalized()
 			var i := 0
 			if dong_ho >= LAY_DA:
 				i = 1 + int((dong_ho - LAY_DA) / 0.08)
@@ -692,7 +727,11 @@ func _physics_process(delta: float) -> void:
 					_dam_re()
 				elif so.has("nem") and xa >= so.tam:
 					_phong_gai(v)
+				elif so.has("nhip") and tran.nhip_ham - tran.nhip_trung < 1.0:      # cả hàng đâm một nhịp chỉ tính một đòn
+					pass
 				elif xa < so.tam + 0.4 and moi_giay <= 0.0:
+					if so.has("nhip"):
+						tran.nhip_trung = tran.nhip_ham
 					nguoi.trung_don(so.sat * randf_range(0.85, 1.15), v.normalized() * 10.0, self)
 			if i >= so.danh.size():
 				nghi = randf_range(1.5, 2.3) if so.has("nem") else randf_range(0.8, 1.5)
@@ -733,6 +772,8 @@ func _physics_process(delta: float) -> void:
 			bong.visible = dong_ho < 0.4 + nam
 			if dong_ho > 0.8 + nam:
 				queue_free()
+	if so.has("vach"):
+		_ve_vach()
 	if trang_thai != VUOT:
 		_roi(delta)
 	if so.has("vo") and trang_thai != DANH:      # đang vồ thì bị đánh trúng: rơi xuống đất
@@ -968,13 +1009,30 @@ func _phong_gai(v: Vector3) -> void:
 	g.tran = tran
 	g.nguoi = nguoi
 	g.chu = self
-	g.huong = v.normalized()
+	g.huong = huong_lao if so.has("vach") else v.normalized()
 	g.sat = so.sat
 	g.hinh = so.get("dan", g.hinh)
+	g.co = so.get("dan_co", g.co)
 	g.mau_vo = so.get("mau_vo", g.mau_vo)
 	g.position = position + g.huong * 1.1
 	tran.add_child(g)
 	g.reset_physics_interpolation()
+
+
+## Vạch báo trước đường lao bay: hiện lúc giơ lao, khóa hướng rồi thì sáng hẳn lên; ném xong, trúng đòn hay gục thì tắt.
+func _ve_vach() -> void:
+	var lay: float = so.get("lay", LAY_DA)
+	var co_: Vector2 = so.get("vach_co", Vector2(DAI_VACH, 0.78))
+	var hien: bool = trang_thai == DANH and not da_danh and dong_ho < lay + 0.08 and huong_lao != Vector3.ZERO
+	if vach_dat == null:
+		if not hien:
+			return
+		vach_dat = tran.mat_phang("vach_lao", self, Vector3.RIGHT, co_, 0.0)
+	vach_dat.visible = hien
+	if hien:
+		vach_dat.global_basis = Basis(Vector3.UP, atan2(-huong_lao.z, huong_lao.x))
+		vach_dat.global_position = global_position + huong_lao * (co_.x * 0.5 + 0.6) + Vector3(0, 0.05, 0)
+		vach_dat.material_override.set_shader_parameter("tan", 0.0 if dong_ho > lay - KHOA_VACH else 0.35)
 
 
 ## Tinh rễ thông cắm tay xuống đất: rễ trồi lên đúng chỗ người đang đứng, đất nứt báo trước.
@@ -1107,24 +1165,35 @@ func _lao(delta: float, v: Vector3, xa: float) -> int:
 			huong_lao = v.normalized()
 			_nhin(v.x)
 		vl.set_shader_parameter("nhuom", Color(1.8, 0.2, 0.1) if _dang_chop() and int((dong_ho - lay + CUA_NE) * 14.0) % 2 == 0 else Color.BLACK)
+		if hieu:
+			return hieu.lay_da(dong_ho)
 		if int(dong_ho / 0.25) != int((dong_ho - delta) / 0.25):
 			tran.bui(position + huong_lao * 0.9)
 		return so.da[int(dong_ho * 9.0) % so.da.size()]
 	vl.set_shader_parameter("nhuom", Color.BLACK)
 	if hat_sung < 0.0:
 		var truoc := dong_ho - lay
-		velocity = huong_lao * LAO_TOC
+		velocity = huong_lao * so.get("lao_toc", LAO_TOC)
 		van = velocity
-		if int(truoc / 0.1) != int((truoc - delta) / 0.1):
+		if hieu:
+			if truoc - delta < 0.0:
+				hieu.phong()
+			hieu.lao(delta)
+		elif int(truoc / 0.1) != int((truoc - delta) / 0.1):
 			tran.bui(position - huong_lao * 1.2)
-		if not da_danh and moi_giay <= 0.0 and xa < so.tam and v.dot(huong_lao) > -0.6 and _nguoi_trong_vung():
+		var ngang: bool = not so.has("vach") or absf(v.cross(huong_lao).y) < so.vach_co.y * 0.5 + 0.1      # đâm thương: đứng ngoài vạch thì không trúng
+		if not da_danh and moi_giay <= 0.0 and xa < so.tam and ngang and v.dot(huong_lao) > -0.6 and _nguoi_trong_vung():
 			da_danh = true
 			hat_sung = 0.0
 			tran.rung(0.3)
+			if hieu:
+				hieu.trung(nguoi.position)
 			nguoi.trung_don(so.sat * randf_range(0.85, 1.15), huong_lao * 17.0, self)
-		elif truoc > LAO_LAU or _do_vung(position + huong_lao * 1.2) > 1.0:      # hết đà, hoặc tới mép vùng thì hãm lại
+		elif truoc > so.get("lao_lau", LAO_LAU) or _do_vung(position + huong_lao * 1.2) > 1.0:      # hết đà, hoặc tới mép vùng thì hãm lại
 			da_danh = true
 			hat_sung = 0.45
+			if hieu:
+				hieu.het()
 		elif truoc > 0.12 and get_slide_collision_count() > 0 and get_slide_collision(0).get_normal().dot(huong_lao) < -0.55:
 			da_danh = true                                     # đâm đầu vào đá: choáng một lúc
 			hat_sung = 0.0
@@ -1133,12 +1202,20 @@ func _lao(delta: float, v: Vector3, xa: float) -> int:
 			tran.rung(0.35)
 			tran.bui(position + huong_lao * 1.4)
 		return so.phi[int(truoc * 15.0) % so.phi.size()]
+	if so.has("khung") and hat_sung in [0.0, 0.45]:      # lao nhanh thì phải hãm gấp, không trượt lố qua người
+		van = huong_lao * 2.0
+		hat_sung = 0.0
 	hat_sung += delta
-	velocity = huong_lao * LAO_TOC * maxf(0.0, 0.45 - hat_sung) * 0.9
-	if hat_sung > 0.95:
-		nghi = maxf(nghi, randf_range(1.3, 2.1) if so.has("trum") or tran.bon_danh().size() < 3 else randf_range(4.5, 6.0))      # cả đàn thì nhường con khác húc
+	velocity = huong_lao * (4.0 if so.has("khung") else LAO_TOC) * maxf(0.0, 0.45 - hat_sung) * 0.9
+	var khung_lai: float = so.get("khung", 0.95)      # khựng lại bao lâu
+	if hat_sung > khung_lai:
+		nghi = maxf(nghi, randf_range(0.7, 1.2) if so.has("khung") else randf_range(1.3, 2.1) if so.has("trum") or tran.bon_danh().size() < 3 else randf_range(4.5, 6.0))      # cả đàn thì nhường con khác húc
+		if so.has("hai_mach"):                                  # còn nửa máu: vừa đâm xong đâm luôn mạch nữa
+			mach_hai = not mach_hai and mau < so.mau * 0.5
+			if mach_hai:
+				nghi = 0.0
 		_doi(DUOI)
-	return so.danh[mini(int(hat_sung * 9.0), so.danh.size() - 1)]
+	return so.danh[mini(int(hat_sung * 8.55 / khung_lai), so.danh.size() - 1)]
 
 
 ## Hổ vồ: thu mình (mắt theo người, gần cuối thì khóa chỗ đáp), bật lên bay một đường cong rồi đáp cả hai chân trước xuống. Trả về khung hình.

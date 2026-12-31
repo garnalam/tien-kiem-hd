@@ -84,7 +84,7 @@ for ten, a_, x, z, them, y in NGUOI:
     if y == 0: N_.append(f'[node name="C{ten}" type="CollisionShape3D" parent="ChanNguoi"]{NL}position = Vector3({x:.2f}, 1, {z:.2f}){NL}shape = SubResource("hop_nguoi")')
 # ---- cổng ----
 CONG = [('Nam', 0, 0, 31.8, (9.0, 1.6), f'toi = "res://canh/kim/dong_tuyet/dong_tuyet.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, -3.6){NL}huong_vao = "len"'),
-        ('Bac', 0, HW, -21.4, (7.0, 1.4), 'khoa = "Chưa mở: Thành Lũy Hắc Biên"'), ('Dong', 37.4, 0, 2.6, (1.6, 5.6), 'khoa = "Chưa mở: Tháp Thiết Vệ"')]
+        ('Bac', 0, HW, -21.4, (7.0, 1.4), f'toi = "res://canh/kim/thanh_luy_hac_bien/thanh_luy_hac_bien.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, 2.2){NL}huong_vao = "xuong"'), ('Dong', 37.4, 0, 2.6, (1.6, 5.6), f'toi = "res://canh/kim/thap_thiet_ve/thap_thiet_ve.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(-3.4, 0, 0){NL}huong_vao = "trai"')]
 N_.append('[node name="Cong" type="Node3D" parent="."]')
 for t_, x_, y_, z_, (w, d), them in CONG:
     SR.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 3, {d})'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3({x_:.2f}, {y_:g}, {z_:.2f}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{them}'); N_.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t_}"]{NL}position = Vector3(0, 1.5, 0){NL}shape = SubResource("hop_cong_{t_}")')
