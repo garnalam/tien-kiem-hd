@@ -7,6 +7,8 @@ extends MultiMeshInstance3D
 @export var nhan_vat: NodePath = ^"../NhanVat"
 ## Gió thổi về đâu: 1 = sang đông, -1 = sang tây.
 @export var chieu := -1.0
+## Bề rộng mép vải so với bề dài 2.1 (cờ đuôi nheo hẹp, cờ trận rộng hơn).
+@export var rong := 0.80
 var nv: Node3D
 var chat := ShaderMaterial.new()
 
@@ -17,6 +19,7 @@ func _ready() -> void:
 	chat.shader = preload("res://canh/khong_khi/co_vai.gdshader")
 	chat.set_shader_parameter("anh", anh)
 	chat.set_shader_parameter("chieu", chieu)
+	chat.set_shader_parameter("rong", rong)
 	material_override = chat
 	var q := PlaneMesh.new()
 	q.size = Vector2(1, 1)

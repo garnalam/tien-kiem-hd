@@ -20,6 +20,8 @@ var moi_vao := true          # đang thả lứa quái đầu lúc vào map
 @export var vung_quai: PackedFloat32Array = []
 ## Vùng mà loài có `kieng` không dám bước vào (vòng cát cháy): Vector4(x, z, bán kính x, bán kính z).
 @export var vung_kieng: Array[Vector4] = []
+## Vật to giữa sân mà quái phải đi vòng (trụ trấn): Vector4(x, z, bán kính x, bán kính z), tính cả chỗ cho thân quái lọt qua.
+@export var vat_giua: Array[Vector4] = []
 ## Chỗ có đồ để loài có `luc` cúi lục (xe hàng gãy).
 @export var cho_luc := Vector3.ZERO
 
@@ -92,7 +94,35 @@ func mep_nuoc() -> Array[RID]:
 	return ds
 
 
+var da_ha := {}            # loài đã bị hạ kể từ lần trùm chết gần nhất
+var cho_goi := {}          # trùm còn chờ (loài có `doi`): loài -> chỗ đứng
+
+
+## Trùm có `doi` chỉ xuất hiện khi mọi loài trong đó đã bị hạ.
+func _con_cho(loai: String) -> bool:
+	for l in QUAI.LOAI[loai].get("doi", []):
+		if not da_ha.has(l):
+			return true
+	return false
+
+
+func _goi_trum() -> void:
+	for loai in cho_goi.keys():
+		if not _con_cho(loai):
+			var cho: Vector3 = cho_goi[loai]
+			cho_goi.erase(loai)
+			ChuyenCanh.bao(QUAI.LOAI[loai].get("loi_ra", ""))
+			await get_tree().create_timer(1.6, false, true).timeout
+			rung(0.5)
+			no(cho + Vector3(0, 1.6, 0), 2.2)
+			song_dat(cho, 1.6)
+			_tha(loai, cho)
+
+
 func _tha(loai: String, cho: Vector3) -> void:
+	if _con_cho(loai):
+		cho_goi[loai] = cho
+		return
 	var q := QUAI.new()
 	q.loai = loai
 	q.tran = self
@@ -182,9 +212,34 @@ func quai_chet(q: Node3D) -> void:
 	else:
 		no(q.position + Vector3(0, 1, -0.2), 1.3)
 		rung(0.2)
+	if q.so.has("doi"):                       # trùm phải gọi lại từ đầu, không tự mọc
+		da_ha.clear()
+		cho_goi[loai] = cho
+		return
+	da_ha[loai] = true
+	_goi_trum()
 	await get_tree().create_timer(float(q.so.get("hoi", hoi_sinh)), false, true).timeout
 	await get_tree().physics_frame
 	_tha(loai, cho)
+
+
+## Hướng đi từ `tu` theo quãng `v`: thẳng nếu thông, vướng vật giữa sân thì men theo mép vật.
+func huong_vong(tu: Vector3, v: Vector3) -> Vector3:
+	for k in vat_giua:
+		var r := Vector2(k.z, k.w)
+		var a := (Vector2(tu.x, tu.z) - Vector2(k.x, k.y)) / r
+		var b := (Vector2(tu.x + v.x, tu.z + v.z) - Vector2(k.x, k.y)) / r
+		if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, a, b).length() > 0.86:
+			continue
+		var ben := 1.0 if a.cross(b) >= 0.0 else -1.0
+		var h := a.orthogonal() * -ben
+		if a.length() > 1.0:                                    # còn xa: nhắm vào tiếp tuyến
+			h = (-a).rotated(-ben * asin(1.0 / a.length()))
+		else:
+			h = h.normalized() + a.normalized() * (1.0 - a.length()) * 4.0
+		h *= r
+		return Vector3(h.x, 0, h.y).normalized()
+	return v.normalized()
 
 
 func trong_vong(p: Vector3, noi := 1.0) -> bool:
@@ -388,10 +443,10 @@ func hut_khi(cho: Vector3) -> void:
 
 
 ## Chút bụi dưới chân lúc bật đi.
-func bui(cho: Vector3) -> void:
+func bui(cho: Vector3, mau := Color(0.85, 0.8, 0.7), dam := 0.75) -> void:
 	var s := DUNG_HINH.tao("song", 6, 1, false)
-	s.material_override.set_shader_parameter("bong", 0.75)
-	s.material_override.set_shader_parameter("bong_mau", Color(0.85, 0.8, 0.7))
+	s.material_override.set_shader_parameter("bong", dam)
+	s.material_override.set_shader_parameter("bong_mau", mau)
 	s.scale *= 0.55
 	s.position = cho + Vector3(0, 0.05 + 16 * 0.04375 * 0.55, 0.05)
 	s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

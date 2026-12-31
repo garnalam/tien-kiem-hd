@@ -92,3 +92,5 @@ N_.append(f'[node name="DoHoaNhe" type="Node" parent="."]{NL}script = ExtResourc
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1); nd_ = c.index('[node '); c = c[:nd_] + (NL + NL).join(SR) + NL + NL + c[nd_:]; c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL
 exec(khuc(LM, 'for a_, b_ in ((\'background_color', 'open(OUT'), globals())
 open(OUT + 'doanh_trai.tscn', 'w', encoding='utf8', newline='\n').write(c); print('xong', n, 'vat,', len(RANH), 'ranh,', len(NGUOI), 'nguoi, atlas', at.cur)
+# ---- mặt trước Tháp Thiết Vệ ở phía đông, dời cổng Dong tới cửa tháp ----
+import runpy; runpy.run_path(os.path.join(here, 'kim_doanh_trai_thap.py'), run_name='__main__')

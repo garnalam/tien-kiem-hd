@@ -18,6 +18,7 @@ void fragment() {
 	vec2 p = floor(xz * 16.0) / 16.0;
 	float n = _nhieu(vec2(p.x * 0.42 - TIME * 1.9 * chieu, p.y * 2.7));
 	float m = _nhieu(vec2(p.x * 0.07 - TIME * 0.34 * chieu, p.y * 0.17 + 4.0));
+	if (texture(anh, UV).a < 0.5) discard;      // khe nứt khoét thủng nền
 	vec3 c = texture(anh, uv).rgb;
 	c = min(c * (1.0 + 0.20 * smoothstep(0.62, 0.82, n) * smoothstep(0.50, 0.74, m)), vec3(1.0));
 	ALBEDO = c * mix(1.0, may(floor(xz * 24.0) / 24.0, TIME), 0.55);   // trời sa mạc ít mây, bóng mây nhạt

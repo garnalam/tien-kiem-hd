@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b26hairetira2"
+path="res://.godot/imported/mep_lon.obj-35e9851109e941be3b5b359b896b2879.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mep_lon.obj-35e9851109e941be3b5b359b896b2879.mesh"]
+
+source_file="res://canh/kim/kiem_trung_dinh/mep_lon.obj"
+dest_files=["res://.godot/imported/mep_lon.obj-35e9851109e941be3b5b359b896b2879.mesh", "res://.godot/imported/mep_lon.obj-35e9851109e941be3b5b359b896b2879.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

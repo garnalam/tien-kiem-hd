@@ -1,5 +1,5 @@
 extends "res://tools/_thu_cong_do.gd"
-## Đi thử Hoàng Sa: lối vào, vòng cháy, khe thông, leo đụn từ phía đông, trèo sườn dốc phía tây (phải tuột xuống), ao, xe, xương, các mép (tắt quái).
+## Đi thử Hoàng Sa (cổng tây, cổng đông thử trong _thu_luc_chau.gd, _thu_con_cat_hat.gd): lối vào, vòng cháy, khe thông, leo đụn từ phía đông, trèo sườn dốc phía tây (phải tuột xuống), ao, xe, xương, các mép (tắt quái).
 ## Godot --path . --rendering-driver vulkan --script tools/_thu_hoang_sa.gd -- <thu_muc_anh> [bước đầu] [bước cuối]
 const TD := [
 	["duong_nam", Vector3(-9, 0.1, 35), 0, -1, 3],
@@ -10,8 +10,6 @@ const TD := [
 	["treo_suon_tay", Vector3(-3, 0.1, -16), 1, 0, 3.4],
 	["treo_dun_nam_tay", Vector3(-2, 0.1, 20), 1, 0, 3.4],
 	["leo_dun_nam_dong", Vector3(20, 0.1, 21), -1, 0, 3],
-	["cong_tay", Vector3(-46, 0.1, -1), -1, 0, 2.6],
-	["cong_dong", Vector3(46, 0.1, -11.6), 1, 0, 2.6],
 	["ao", Vector3(-43, 0.1, -13), -1, 0, 2.6],
 	["xe", Vector3(-39.6, 0.1, 20), 0, -1, 2.4],
 	["xuong", Vector3(26, 0.1, 16), 0, -1, 2.4],

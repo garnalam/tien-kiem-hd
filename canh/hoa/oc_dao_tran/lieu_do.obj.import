@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b4kdcqugkpg5b"
+path="res://.godot/imported/lieu_do.obj-54ca260305380beb681469b3a15ebfac.mesh"
+
+[deps]
+
+files=["res://.godot/imported/lieu_do.obj-54ca260305380beb681469b3a15ebfac.mesh"]
+
+source_file="res://canh/hoa/oc_dao_tran/lieu_do.obj"
+dest_files=["res://.godot/imported/lieu_do.obj-54ca260305380beb681469b3a15ebfac.mesh", "res://.godot/imported/lieu_do.obj-54ca260305380beb681469b3a15ebfac.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

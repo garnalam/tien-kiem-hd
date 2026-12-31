@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://canh/hoa/oc_dao_tran/ho_duong.obj" id="tr_ho_duong"]
+[ext_resource type="ArrayMesh" path="res://canh/hoa/oc_dao_tran/ho_duong_g.obj" id="tr_ho_duong_g"]
+[ext_resource type="ArrayMesh" path="res://canh/hoa/oc_dao_tran/lau_n.obj" id="tr_lau_n"]
+[ext_resource type="ArrayMesh" path="res://canh/hoa/oc_dao_tran/lieu_do.obj" id="tr_lieu_do"]
+[ext_resource type="Texture2D" path="res://canh/hoa/oc_dao_tran/bang_mau.png" id="tr_anh"]
 [ext_resource type="Texture2D" path="res://canh/hoa/luc_chau/nen.png" id="nen"]
 [ext_resource type="Shader" path="res://canh/khong_khi/nen_ke.gdshader" id="sh_nen"]
 [ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
@@ -100,6 +105,12 @@
 [ext_resource type="ArrayMesh" path="res://canh/thuy/sinh_vat/ca_chep.obj" id="mb_ca_chep"]
 [ext_resource type="Texture2D" path="res://canh/thuy/sinh_vat/chuon.png" id="t_chuon"]
 [ext_resource type="ArrayMesh" path="res://canh/thuy/sinh_vat/chuon.obj" id="mb_chuon"]
+
+[sub_resource type="ShaderMaterial" id="mat_tran"]
+shader = ExtResource("sh_vat")
+shader_parameter/anh = ExtResource("tr_anh")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 3.4
 
 [sub_resource type="ShaderMaterial" id="mat_nen"]
 shader = ExtResource("sh_nen")
@@ -700,7 +711,7 @@ fov = 22.0
 script = ExtResource("mq")
 muc_tieu = NodePath("../NhanVat")
 vat_lieu = SubResource("mat_khoi")
-vat_lieu_phu = [SubResource("mat_lc"), SubResource("mat_cay"), SubResource("mat_vach"), SubResource("mat_mai")]
+vat_lieu_phu = [SubResource("mat_lc"), SubResource("mat_cay"), SubResource("mat_vach"), SubResource("mat_mai"), SubResource("mat_tran")]
 
 [node name="KhongKhi" parent="." node_paths=PackedStringArray("muc_tieu") instance=ExtResource("kk")]
 muc_tieu = NodePath("../NhanVat")
@@ -4794,6 +4805,83 @@ vung = Array[Vector4]([Vector4(-20, 9, -4, 10)])
 script = ExtResource("s_dan")
 chu = "Ốc đảo Lục Châu. Nước ngầm đi cả trăm dặm dưới cát, tới đây mới trồi lên. Cả trấn sống nhờ cái hồ này."
 
+[node name="LoiNam" type="Node3D" parent="."]
+
+[node name="Tran_ho_duong_g_0" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(-14.6, 0, 39.4)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_ho_duong_g")
+
+[node name="Tran_ho_duong_1" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(-20.4, 0, 41.6)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_ho_duong")
+
+[node name="Tran_ho_duong_g_2" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(16.4, 0, 39.6)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_ho_duong_g")
+
+[node name="Tran_ho_duong_3" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(22.4, 0, 42.0)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_ho_duong")
+
+[node name="Tran_lieu_do_4" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(-9.6, 0, 37.6)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lieu_do")
+
+[node name="Tran_lieu_do_5" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(-12.8, 0, 36.0)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lieu_do")
+
+[node name="Tran_lieu_do_6" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(11.8, 0, 37.4)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lieu_do")
+
+[node name="Tran_lieu_do_7" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(15.4, 0, 35.8)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lieu_do")
+
+[node name="Tran_lau_n_8" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(6.4, 0, 28.4)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
+[node name="Tran_lau_n_9" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(6.5, 0, 31.0)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
+[node name="Tran_lau_n_10" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(6.4, 0, 34.6)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
+[node name="Tran_lau_n_11" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(6.5, 0, 37.0)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
+[node name="Tran_lau_n_12" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(6.4, 0, 40.0)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
+[node name="Tran_lau_n_13" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(-5.0, 0, 35.4)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
+[node name="Tran_lau_n_14" type="MeshInstance3D" parent="LoiNam"]
+position = Vector3(-4.9, 0, 39.0)
+material_override = SubResource("mat_tran")
+mesh = ExtResource("tr_lau_n")
+
 [node name="Cong" type="Node3D" parent="."]
 
 [node name="Dong" type="Area3D" parent="Cong"]
@@ -4815,7 +4903,8 @@ position = Vector3(0, 0, 37.4)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường xuống Ốc Đảo trấn chưa mở."
+toi = "res://canh/hoa/oc_dao_tran/oc_dao_tran.tscn"
+cong_den = "Bac"
 vao = Vector3(0, 0, -4.4)
 huong_vao = "len"
 

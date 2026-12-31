@@ -104,7 +104,7 @@ func _initialize() -> void:
 				if not ok: loi += 1
 				print("CHẶN %s: dừng ở %s %s" % [ten, nv.position.snapped(Vector3(.1, .1, .1)), "" if ok else "<<< LỌT QUA"])
 		"cong":
-			for k in [[Vector2(0, 33), Vector2(0, 1), "NAM"], [Vector2(-4, -35.4), Vector2(0, -1), "BẮC"]]:
+			for k in [[Vector2(-4, -35.4), Vector2(0, -1), "BẮC"]]:      # cổng nam đã mở sang Ốc Đảo trấn: thử trong _thu_oc_dao_tran.gd
 				await _dat(k[0])
 				_di(k[1])
 				for i in 500: await physics_frame

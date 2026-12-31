@@ -118,7 +118,7 @@ KIENG = (1, -19, 18.4, 9.4); TH = [(x, z, k) for k, ds in QUAI.items() for x, z 
 sua('script = ExtResource("cd")\n', 'script = ExtResource("cd")\ntha_rieng = PackedVector3Array(' + ', '.join(f'{x:g}, 0, {z:g}' for x, z, _ in TH) + ')\ntha_loai = PackedStringArray(' + ', '.join(f'"{t}"' for *_, t in TH) + f')\nhoi_sinh = 14.0\nvung_kieng = {V4([KIENG])}\ncho_luc = Vector3({LEU[0]}, 0, {LEU[1]})\n')
 # ---- cổng ----
 N_.append('[node name="Cong" type="Node3D" parent="."]')
-for t_, x_, z_, w, d, kh in (('Dong', 45., -5., 1.2, 8.6, f'toi = "res://canh/hoa/hoang_sa/hoang_sa.tscn"{NL}cong_den = "Tay"{NL}vao = Vector3(-4.4, 0, 0){NL}huong_vao = "trai"'), ('Nam', 0., 37.4, 6., 1.4, f'khoa = "Đường xuống Ốc Đảo trấn chưa mở."{NL}vao = Vector3(0, 0, -4.4){NL}huong_vao = "len"'), ('Bac', -5.4, -39.4, 9.4, 1.4, f'khoa = "Lối lên Đèo Bắc bị cát vùi, chưa đi được."{NL}vao = Vector3(0, 0, 4.4){NL}huong_vao = "xuong"')):
+for t_, x_, z_, w, d, kh in (('Dong', 45., -5., 1.2, 8.6, f'toi = "res://canh/hoa/hoang_sa/hoang_sa.tscn"{NL}cong_den = "Tay"{NL}vao = Vector3(-4.4, 0, 0){NL}huong_vao = "trai"'), ('Nam', 0., 37.4, 6., 1.4, f'toi = "res://canh/hoa/oc_dao_tran/oc_dao_tran.tscn"\ncong_den = "Bac"{NL}vao = Vector3(0, 0, -4.4){NL}huong_vao = "len"'), ('Bac', -5.4, -39.4, 9.4, 1.4, f'khoa = "Lối lên Đèo Bắc bị cát vùi, chưa đi được."{NL}vao = Vector3(0, 0, 4.4){NL}huong_vao = "xuong"')):
     SR_.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 40, {d})'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3({x_:g}, 0, {z_:g}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{kh}'); N_.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t_}"]{NL}position = Vector3(0, 0.5, 0){NL}shape = SubResource("hop_cong_{t_}")')
 N_.append(f'[node name="DoHoaNhe" type="Node" parent="."]{NL}script = ExtResource("s_nhe")')
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1); i_ = c.index('[node '); c = c[:i_] + (NL + NL).join(SR_) + NL + NL + c[i_:]; c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL
@@ -129,3 +129,4 @@ for k in ('co_kho', 'co_kho_n', 'da_nho_b', 'lau_n', 'lau_n2'): c = c.replace(f'
 open(TEP, 'w', encoding='utf8', newline='\n').write(c)
 from collections import Counter
 print('xong', n, 'vat; lau', len(LAU_), 'bui', len(BUI__), 'atlas', at.cur, at.im.size, 'tam giac', sum(len(MH[p[0]].v) // 3 for p in P), sorted(((v * len(MH[k].v) // 3000, k, v) for k, v in Counter(p[0] for p in P).items()), reverse=True)[:8]); moc('het')
+import subprocess, sys; subprocess.run([sys.executable, '-X', 'utf8', os.path.join(here, 'hoa_luc_chau_loi_nam.py')], check=True)      # cây của Ốc Đảo trấn ở đầu nam

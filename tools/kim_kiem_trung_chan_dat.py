@@ -71,9 +71,9 @@ for i, (x, z, y, k) in enumerate(DEN_): den(f'DenDa{i}', x, y + YD[k] - .5, z + 
 den('DenCuaSo', XCS, 2.6, ZN + 2.0, '1.0, 0.72, 0.38', 3.4, 10.0); den('DenCua', XC, 2.6, ZN + 1.8, '1.0, 0.66, 0.34', 3.0, 9.0)
 N_.append(f'[node name="LoiDan" type="Node" parent="."]{NL}script = ExtResource("s_dan"){NL}chu = "Kiếm Trủng, chân núi. Máu quỷ đã ngấm vào đá, bóng kiếm trong mộ hóa điên."')
 sua('script = ExtResource("cd")\n', f'script = ExtResource("cd")\ntha_rieng = {v3q([(x, 0, z) for x, z in MA])}\ntha_loai = PackedStringArray({", ".join([chr(34) + "bong_kiem" + chr(34)] * len(MA))})\nhoi_sinh = 14.0\n')
-# ---- cổng: đông về Chiến Trường Cổ, bậc trên lên Đỉnh chưa mở ----
+# ---- cổng: đông về Chiến Trường Cổ, bậc trên lên Đảo Đá Cao Nhất ----
 N_.append('[node name="Cong" type="Node3D" parent="."]')
-for t_, x_, z_, w, d, kh in (('Dong', 44.3, -6.4, 1.2, 9.4, f'toi = "res://canh/kim/chien_truong_co/chien_truong_co.tscn"{NL}cong_den = "TayBac"{NL}vao = Vector3(-4.4, 0, 0){NL}huong_vao = "trai"'), ('Bac', 0, -34.6, 6.2, 1.0, f'khoa = "Đường lên Đỉnh Kiếm Trủng chưa mở."{NL}vao = Vector3(0, 0, 4.6){NL}huong_vao = "xuong"')):
+for t_, x_, z_, w, d, kh in (('Dong', 44.3, -6.4, 1.2, 9.4, f'toi = "res://canh/kim/chien_truong_co/chien_truong_co.tscn"{NL}cong_den = "TayBac"{NL}vao = Vector3(-4.4, 0, 0){NL}huong_vao = "trai"'), ('Bac', 0, -34.6, 6.2, 1.0, f'toi = "res://canh/kim/kiem_trung_dinh/kiem_trung_dinh.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, 4.6){NL}huong_vao = "xuong"')):
     SR_.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 40, {d})'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3({x_:g}, 0, {z_:g}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{kh}'); N_.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t_}"]{NL}position = Vector3(0, 0.5, 0){NL}shape = SubResource("hop_cong_{t_}")')
 N_.append(f'[node name="DoHoaNhe" type="Node" parent="."]{NL}script = ExtResource("s_nhe")')
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1); i_ = c.index('[node '); c = c[:i_] + (NL + NL).join(SR_) + NL + NL + c[i_:]; c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL

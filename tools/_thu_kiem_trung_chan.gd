@@ -85,14 +85,7 @@ func _initialize() -> void:
 				if not ok: loi += 1
 				print("CHẶN %s: dừng ở %s %s" % [ten, nv.position.snapped(Vector3(.1, .1, .1)), "" if ok else "<<< LỌT QUA"])
 		"cong":
-			await _dat(Vector2(0, -30))
-			_di(Vector2(0, -1))
-			for i in 900: await physics_frame
-			_di(Vector2.ZERO)
-			for i in 240: await physics_frame
-			print("CỔNG BẮC (khóa): đứng ở %s, cảnh %s" % [nv.position.snapped(Vector3(.1, .1, .1)), current_scene.name])
-			if current_scene.name != "KiemTrungChanNui" or nv.position.z < -38.0: loi += 1
-			for v in [[Vector2(1, 0), Vector2(41, -6.4), "ChienTruongCo"], [Vector2(0, -1), Vector2.ZERO, "KiemTrungChanNui"]]:      # sang đông rồi đi ngược lại
+			for v in [[Vector2(0, -1), Vector2(0, -30), "KiemTrungDinh"], [Vector2(0, 1), Vector2(0, 38), "KiemTrungChanNui"], [Vector2(1, 0), Vector2(41, -6.4), "ChienTruongCo"], [Vector2(0, -1), Vector2.ZERO, "KiemTrungChanNui"]]:      # lên Đảo Đá Cao Nhất rồi xuống, sang đông rồi đi ngược lại
 				if v[1] != Vector2.ZERO: await _dat(v[1])
 				else: await _dat(Vector2(-34.7, -11))
 				_di(v[0])
@@ -121,7 +114,7 @@ func _initialize() -> void:
 					tr.collision_mask = 1
 					var tia := PhysicsRayQueryParameters3D.create(Vector3(n.x, 1.0 + n.y, n.z), Vector3(t.x, 1.0 + n.y, t.y), 1)
 					tr.position = Vector3(t.x, 1.0 + n.y, t.y)
-					if nv.get_world_3d().direct_space_state.intersect_ray(tia).is_empty() and nv.get_world_3d().direct_space_state.intersect_point(tr).is_empty() and absf(MatCao.cao_tai(t.x, t.y) - n.y) < 0.3:
+					if q._do_vung(Vector3(t.x, 0, t.y)) < 0.9 and nv.get_world_3d().direct_space_state.intersect_ray(tia).is_empty() and nv.get_world_3d().direct_space_state.intersect_point(tr).is_empty() and absf(MatCao.cao_tai(t.x, t.y) - n.y) < 0.3:
 						cho = t
 						break
 				await _dat(cho)

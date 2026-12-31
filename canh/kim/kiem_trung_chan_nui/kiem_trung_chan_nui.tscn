@@ -2992,7 +2992,8 @@ position = Vector3(0, 0, -34.6)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường lên Đỉnh Kiếm Trủng chưa mở."
+toi = "res://canh/kim/kiem_trung_dinh/kiem_trung_dinh.tscn"
+cong_den = "Nam"
 vao = Vector3(0, 0, 4.6)
 huong_vao = "xuong"
 

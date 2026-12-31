@@ -70,3 +70,5 @@ def tang(t):
     open(TEP, 'w', encoding='utf8', newline='\n').write(c); print('tang', t, n, 'vat,', len(RANH), 'ranh,', len(NGUOI), 'nguoi')
 for t_ in (1, 2, 3): tang(t_)
 print('atlas', at.cur, 'tam giac', sum(len(m.v) // 3 for m in MH.values()))
+# ---- cửa nam tầng một mở ra sân tuyết ở Doanh Trại ----
+import runpy; runpy.run_path(os.path.join(here, 'kim_thap_cua.py'), run_name='__main__')

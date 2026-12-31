@@ -27,6 +27,16 @@ const LOAI := {
 		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 80.0, toc = 3.0, sat = 15.0, tam = 2.3, cao = 3.4, bong = 2.4, than = 0.65, xa_nha = 13.0, loi = true, vui = true},
 	"cuop": {anh = "cuop", cot = 37, so_hang = 1, chan = 34, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22], danh = [23, 24, 25, 26, 27], trung = 1, dau = 28,
 		luc = [29, 30, 31, 32, 33, 34, 35, 36], mau = 65.0, toc = 3.7, sat = 12.0, tam = 1.9, cao = 3.3, xa_nha = 16.0, chay_tron = true, kieng = true},
+	# Cồn Cát Hát (tools/quai_con_cat_hat.py): sâu cát vùi mình trong hốc cát phía nam; đại bàng đậu quanh tháp đổ; đầu lĩnh cướp giữ bếp lửa, thua thì cũng bỏ chạy như đàn em.
+	"sau_cat": {anh = "sau_cat", cot = 29, so_hang = 1, chan = 39, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 105.0, toc = 2.6, sat = 17.0, tam = 2.6, cao = 3.6, bong = 2.6, than = 0.7, xa_nha = 13.0, loi = true, vui = true},
+	# Phế Tích Cổ Quốc (tools/quai_phe_tich_co_quoc.py): hồn lính cổ nằm thành đống cát úp mũ sắt, người bước vào mới dựng dậy; đâm giáo xa, thua thì tan lại thành cát.
+	"hon_linh_co": {anh = "hon_linh_co", cot = 33, so_hang = 1, chan = 37, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 1, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 112.0, toc = 2.6, sat = 19.0, tam = 2.9, cao = 3.7, bong = 1.6, than = 0.5, xa_nha = 13.0, mau_vo = Color(1.0, 0.8, 0.48)},
+	"dai_bang": {anh = "dai_bang", cot = 38, so_hang = 1, chan = 43, hang = 0, dung = [0, 1, 2, 3, 4, 5, 6, 7], di = [0, 1, 2, 3, 4, 5, 6, 7], chay = [0, 1, 2, 3, 4, 5, 6, 7], da = [8, 9], danh = [10, 11, 12, 13, 14, 15], trung = 2, dau = 17,
+		nga = [18, 19, 20, 21, 22, 23, 24, 25], mau = 88.0, toc = 4.3, sat = 16.0, tam = 3.6, cao = 4.2, bong = 1.7, than = 0.55, xa_nha = 14.0, kieng = true, thay = 12.0, bay = 0.95, dap = [26, 27, 28, 29, 30, 31, 32, 33], yen = [34, 35, 36, 37]},
+	"dau_linh_cuop": {anh = "dau_linh_cuop", cot = 37, so_hang = 1, chan = 48, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21, 22], danh = [23, 24, 25, 26, 27], trung = 1, dau = 28,
+		mau = 560.0, toc = 3.4, sat = 27.0, tam = 2.8, cao = 4.5, bong = 1.8, than = 0.6, xa_nha = 13.0, nang = true, trum = true, chay_tron = true, hoi = 90.0},
 	# Đồng Cỏ Chăn Thả (tools/quai_dong_co.py): sói rình đàn bò; bò hoang cào đất lấy đà rồi lao thẳng một mạch, người bước sang bên là trượt.
 	"soi_co": {anh = "soi_dong_co", cot = 37, so_hang = 1, chan = 36, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [12, 13, 14, 15, 16, 17, 18, 19], da = [20, 21], danh = [21, 22, 23, 24, 25, 26, 27], trung = 2, dau = 28,
 		nga = [29, 30, 31, 32, 33, 34, 35, 36], mau = 72.0, toc = 4.4, sat = 13.0, tam = 1.9, cao = 2.5, bong = 1.7, xa_nha = 15.0},
@@ -65,6 +75,18 @@ const LOAI := {
 	# Kiếm Trủng: Chân Núi (tools/quai_bong_kiem.py): bóng kiếm vàng hóa điên, quỳ chống kiếm, người tới gần thì đứng dậy; tự sáng trong đêm, thua thì tan thành bụi vàng.
 	"bong_kiem": {anh = "bong_kiem", cot = 32, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18], trung = 2, dau = 19,
 		nga = [20, 21, 22, 23, 24, 25, 26, 27], gia_cay = [28, 29, 30, 31], mau = 80.0, toc = 3.1, sat = 14.0, tam = 2.3, cao = 4.0, bong = 1.5, than = 0.5, xa_nha = 15.0, sang = 0.6},
+	# Đảo Đá Cao Nhất (tools/quai_kiem_trung_dinh.py): bốn người thầy cũ, mỗi người một đảo; hạ đủ bốn thì cái bóng mới xuống sân (doi).
+	"thay_gay": {anh = "thay_gay", cot = 33, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 2, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 300.0, toc = 2.7, sat = 25.0, tam = 2.6, cao = 4.9, bong = 1.9, than = 0.6, xa_nha = 12.0, sang = 0.6, nang = true, hoi = 90.0},
+	"thay_manh": {anh = "thay_manh", cot = 33, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 2, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 260.0, toc = 3.5, sat = 19.0, tam = 3.0, cao = 4.9, bong = 1.9, than = 0.6, xa_nha = 12.0, sang = 0.6, nang = true, hoi = 90.0},
+	"thay_song": {anh = "thay_song", cot = 33, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 2, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 280.0, toc = 3.2, sat = 21.0, tam = 2.7, cao = 4.9, bong = 1.9, than = 0.6, xa_nha = 12.0, sang = 0.6, nang = true, hoi = 90.0},
+	"thay_lua": {anh = "thay_lua", cot = 33, so_hang = 1, chan = 56, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 2, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 260.0, toc = 3.1, sat = 20.0, tam = 3.1, cao = 4.9, bong = 1.9, than = 0.6, xa_nha = 12.0, sang = 0.6, nang = true, hoi = 90.0},
+	"trum_bong": {anh = "trum_bong", cot = 33, so_hang = 1, chan = 82, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14], danh = [14, 15, 16, 17, 18, 19], trung = 2, dau = 20,
+		nga = [21, 22, 23, 24, 25, 26, 27, 28], gia_cay = [29, 30, 31, 32], mau = 980.0, toc = 3.3, sat = 30.0, tam = 3.6, cao = 6.8, bong = 3.0, than = 0.85, xa_nha = 18.0, thuc = 24.0, sang = 0.5, nang = true, trum = true,
+		doi = ["thay_gay", "thay_manh", "thay_song", "thay_lua"], loi_ra = "Bốn người thầy đã buông kiếm. Cái bóng bước xuống sân."},
 	"thiem_yeu": {anh = "thiem_yeu", cot = 29, so_hang = 1, chan = 28, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13], danh = [14, 15, 16, 17, 18, 19], trung = 1, dau = 20,
 		nga = [21, 22, 23, 24, 25, 26, 27, 28], mau = 90.0, toc = 2.4, sat = 15.0, tam = 2.6, cao = 2.4, bong = 1.8, than = 0.6, xa_nha = 12.0},
 	"thiem_vuong": {anh = "thiem_vuong", cot = 29, so_hang = 1, chan = 64, hang = 0, dung = [0, 1, 2, 3], di = [4, 5, 6, 7, 8, 9, 10, 11], chay = [4, 5, 6, 7, 8, 9, 10, 11], da = [12, 13, 14, 15, 16, 17], danh = [17, 18, 19], trung = 1, dau = 20,
@@ -480,7 +502,7 @@ func _troi_len(delta: float) -> void:
 
 func _toe_nuoc(manh: float) -> void:
 	if so.has("vui"):                       # vùi dưới cát thì tung bụi, không phải nước
-		tran.bui(position + Vector3(randf_range(-0.9, 0.9), 0, 0.15))
+		tran.bui(position + Vector3(randf_range(-0.9, 0.9), 0, 0.15), Color(0.95, 0.76, 0.49), 0.95)
 		return
 	var l := tran.get_parent().get_node_or_null("LoiNuoc")
 	if l:
@@ -598,7 +620,7 @@ func _physics_process(delta: float) -> void:
 				if _dung_ban(toi):
 					lach = 0.35
 				lach -= delta
-				velocity = toi.normalized().rotated(Vector3.UP, 1.1 if lach > 0.0 else 0.0) * so.toc * (0.9 if dang_ve else 0.5)
+				velocity = tran.huong_vong(position, toi).rotated(Vector3.UP, 1.1 if lach > 0.0 else 0.0) * so.toc * (0.9 if dang_ve else 0.5)
 				_nhin(toi.x)
 				dau_t = 0.0
 				if dang_ve and so.has("chay"):
@@ -696,7 +718,7 @@ func _physics_process(delta: float) -> void:
 			elif dong and not so.has("nem"):
 				khung = _vay_quanh(delta, v, xa)
 			elif xa > so.tam * 0.85:
-				velocity = v.normalized() * so.toc
+				velocity = tran.huong_vong(position, v) * so.toc
 				if so.has("chay"):
 					khung = so.chay[int(tho * 3.4) % so.chay.size()]
 				else:

@@ -19,17 +19,27 @@ const ANH_BUOM := preload("res://canh/khong_khi/buom.png")
 @export var cho_buom: PackedVector3Array
 const CHO_BUOM := [Vector3(9.4, 1.3, 6), Vector3(-9.4, 1.2, 6), Vector3(16.8, 1.3, 6), Vector3(-13, 1.3, -3.4), Vector3(12.5, 1.2, -3.2)]
 
+## Map có cát, tuyết xen đường lát: tự in dấu chân ở chỗ đất mềm (canh/dau_chan_tuyet.gd).
+const CO_CAT := ["phe_tich_co_quoc", "cho_sa_mac", "oc_dao_tran", "pho_da_do", "dau_truong"]
+const CO_TUYET := ["doanh_trai", "cho_tuyet", "lang_tho_mo", "dai_tuyen_nguoi", "pho_ren_kiem", "vo_duong", "kim_dien", "kiem_trung_dinh"]
+
 var bat := true
 var t := 0.0
 var buom: Array[Sprite3D] = []
 var den: Array[Node] = []
 @onready var hoa: GPUParticles3D = $HoaRoi
 @onready var sang: GPUParticles3D = $HatSang
-@onready var bui: GPUParticles3D = $BuiChan
+var bui: MultiMeshInstance3D      # bụi tung theo bước chạy, vó ngựa (canh/bui_chay.gd)
 
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	bui = MultiMeshInstance3D.new()
+	bui.name = "BuiChay"
+	bui.set_script(preload("res://canh/bui_chay.gd"))
+	bui.nv = muc_tieu
+	add_child(bui)
+	_dau_chan()
 	den = get_parent().find_children("Den", "OmniLight3D", true, false)
 	if mau_hat.a > 0.0:
 		var q: QuadMesh = sang.draw_pass_1.duplicate()
@@ -77,13 +87,33 @@ func _ready() -> void:
 		buom.append(s)
 
 
+func _dau_chan() -> void:
+	var ten := get_parent().scene_file_path.get_file().get_basename()
+	var v := bui.material_override as ShaderMaterial
+	var anh := v.get_shader_parameter("dat") as Texture2D
+	if anh == null or not (ten in CO_CAT or ten in CO_TUYET):
+		return
+	var nho := anh.get_image()
+	if nho.is_compressed():
+		nho.decompress()
+	nho.resize(maxi(nho.get_width() / 4, 1), maxi(nho.get_height() / 4, 1), Image.INTERPOLATE_NEAREST)
+	var d := MultiMeshInstance3D.new()
+	d.name = "DauChan"
+	d.set_script(preload("res://canh/dau_chan_tuyet.gd"))
+	d.nhan_vat = NodePath("")
+	if ten in CO_CAT:
+		d.mau = Color(0.70, 0.49, 0.30)
+	d.anh_dat = nho
+	d.vung = v.get_shader_parameter("vung")
+	add_child(d)
+	d.nv = muc_tieu
+
+
 func _process(delta: float) -> void:
 	t += delta
 	var p := muc_tieu.position
 	(hoa.process_material as ShaderMaterial).set_shader_parameter("tam", p)
 	sang.position = p + Vector3(0, 1.8, -1)
-	bui.position = p + Vector3(0, 0.1, 0)
-	bui.emitting = bat and muc_tieu.get_real_velocity().length() > 4.5
 	for i in buom.size():
 		var k := t * 0.8 + i * 2.1
 		buom[i].position = cho_buom[i] + Vector3(sin(k) * 1.4 + sin(k * 2.7) * 0.4, sin(k * 3.1) * 0.3, cos(k * 0.8) * 1.0)
@@ -95,5 +125,6 @@ func _process(delta: float) -> void:
 func doi() -> void:
 	bat = not bat
 	visible = bat
+	bui.bat = bat
 	hoa.emitting = bat
 	sang.emitting = bat

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://daaol0cunl81p"
+path="res://.godot/imported/con_cat_3.obj-9089620ea0964b6681cb7856013f1c9f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/con_cat_3.obj-9089620ea0964b6681cb7856013f1c9f.mesh"]
+
+source_file="res://canh/hoa/oc_dao_tran/con_cat_3.obj"
+dest_files=["res://.godot/imported/con_cat_3.obj-9089620ea0964b6681cb7856013f1c9f.mesh", "res://.godot/imported/con_cat_3.obj-9089620ea0964b6681cb7856013f1c9f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

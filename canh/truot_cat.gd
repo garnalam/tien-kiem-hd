@@ -36,4 +36,4 @@ func _day(n: CharacterBody3D, delta: float) -> void:
 	n.move_and_collide(-len_ * (toc + maxf(0.0, n.velocity.dot(len_))) * delta)
 	n.position.y = MatCao.cao_tai(n.position.x, n.position.z)
 	if tran and dem % 11 == 0:
-		tran.bui(n.position + Vector3(randf_range(-0.3, 0.3), 0, 0.1))
+		tran.bui(n.position + Vector3(randf_range(-0.3, 0.3), 0, 0.1), Color(0.93, 0.76, 0.52), 0.8)

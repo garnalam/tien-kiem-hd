@@ -10,7 +10,6 @@
 [ext_resource type="Shader" path="res://canh/vat_the.gdshader" id="sh_vat"]
 [ext_resource type="Texture2D" path="res://canh/mo_hinh/bang_mau.png" id="bang_mau"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/buc.obj" id="m_buc"]
-[ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/cua_nam.obj" id="m_cua_nam"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/cuon_thung.obj" id="m_cuon_thung"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/den_da.obj" id="m_den_da"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/gia_thuong.obj" id="m_gia_thuong"]
@@ -19,10 +18,15 @@
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/thung_tron.obj" id="m_thung_tron"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/tuong_bac.obj" id="m_tuong_bac"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/tuong_dong.obj" id="m_tuong_dong"]
-[ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/tuong_nam.obj" id="m_tuong_nam"]
 [ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/tuong_tay.obj" id="m_tuong_tay"]
 [ext_resource type="Texture2D" path="res://canh/kim/thap_thiet_ve/bang_mau.png" id="tex_mat_tl"]
 [ext_resource type="Texture2D" path="res://canh/kim/thap_thiet_ve/bang_mau.png" id="tex_mat_lon"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/thap_thiet_ve/cua_dat.obj" id="m_cua_dat"]
+[ext_resource type="Texture2D" path="res://canh/kim/thap_thiet_ve/bang_mau_cua.png" id="tex_mat_cua"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/doanh_trai/rao_81.obj" id="dt_rao_81"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/doanh_trai/bui_tuyet.obj" id="dt_bui_tuyet"]
+[ext_resource type="ArrayMesh" path="res://canh/kim/doanh_trai/da_nho.obj" id="dt_da_nho"]
+[ext_resource type="Texture2D" path="res://canh/kim/doanh_trai/bang_mau.png" id="tex_mat_dt"]
 
 [ext_resource type="Script" path="res://canh/nguoi_cho.gd" id="s_nguoi"]
 [ext_resource type="Script" path="res://canh/cong_canh.gd" id="s_cong"]
@@ -105,6 +109,18 @@ shader_parameter/ban_kinh = 1.9
 [sub_resource type="ShaderMaterial" id="mat_lon"]
 shader = ExtResource("sh_vat")
 shader_parameter/anh = ExtResource("tex_mat_lon")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 2.6
+
+[sub_resource type="ShaderMaterial" id="mat_cua"]
+shader = ExtResource("sh_vat")
+shader_parameter/anh = ExtResource("tex_mat_cua")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 2.6
+
+[sub_resource type="ShaderMaterial" id="mat_dt"]
+shader = ExtResource("sh_vat")
+shader_parameter/anh = ExtResource("tex_mat_dt")
 shader_parameter/nhan_vat = Vector3(0, 0, 0)
 shader_parameter/ban_kinh = 2.6
 
@@ -226,12 +242,12 @@ position = Vector3(0, 0, -2.75)
 mesh = SubResource("mesh_nen")
 
 [node name="NhanVat" parent="." instance=ExtResource("nv")]
-position = Vector3(0, 0, 16.4)
+position = Vector3(0, 0, 13.4)
 gioi_han_min = Vector2(-24.2, -16.8)
 gioi_han_max = Vector2(24.2, 19.6)
 
 [node name="MayQuay" type="Camera3D" parent="." node_paths=PackedStringArray("muc_tieu")]
-position = Vector3(0, 20.4, 46.599999999999994)
+position = Vector3(0, 20.4, 43.6)
 rotation_degrees = Vector3(-33, 0, 0)
 current = true
 fov = 22.0
@@ -239,7 +255,7 @@ script = ExtResource("mq")
 mep_x = Vector2(-11, 11)
 muc_tieu = NodePath("../NhanVat")
 vat_lieu = SubResource("mat_khoi")
-vat_lieu_phu = [SubResource("mat_tl"), SubResource("mat_lon")]
+vat_lieu_phu = [SubResource("mat_tl"), SubResource("mat_lon"), SubResource("mat_cua"), SubResource("mat_dt")]
 
 [node name="KhongKhi" parent="." node_paths=PackedStringArray("muc_tieu") instance=ExtResource("kk")]
 muc_tieu = NodePath("../NhanVat")
@@ -271,20 +287,6 @@ position = Vector3(0.00, 0.00, 0.00)
 [node name="Hinh" type="MeshInstance3D" parent="VatThe/tuong_dong_001"]
 material_override = SubResource("mat_lon")
 mesh = ExtResource("m_tuong_dong")
-
-[node name="tuong_nam_002" type="StaticBody3D" parent="VatThe"]
-position = Vector3(0.00, 0.00, 0.00)
-
-[node name="Hinh" type="MeshInstance3D" parent="VatThe/tuong_nam_002"]
-material_override = SubResource("mat_lon")
-mesh = ExtResource("m_tuong_nam")
-
-[node name="cua_nam_003" type="StaticBody3D" parent="VatThe"]
-position = Vector3(0.00, 0.00, 0.00)
-
-[node name="Hinh" type="MeshInstance3D" parent="VatThe/cua_nam_003"]
-material_override = SubResource("mat_lon")
-mesh = ExtResource("m_cua_nam")
 
 [node name="tuong_bac_004" type="StaticBody3D" parent="VatThe"]
 position = Vector3(0.00, 0.00, 0.00)
@@ -611,7 +613,7 @@ distance_fade_begin = 90.0
 distance_fade_length = 8.0
 
 [node name="DenCua0" type="OmniLight3D" parent="."]
-position = Vector3(-4.10, 3.90, 14.60)
+position = Vector3(-4.10, 3.90, 17.10)
 light_color = Color(1, 0.74, 0.42, 1)
 light_energy = 2.2
 omni_range = 7.0
@@ -638,7 +640,7 @@ distance_fade_begin = 90.0
 distance_fade_length = 8.0
 
 [node name="DenCua1" type="OmniLight3D" parent="."]
-position = Vector3(4.10, 3.90, 14.60)
+position = Vector3(4.10, 3.90, 17.10)
 light_color = Color(1, 0.74, 0.42, 1)
 light_energy = 2.2
 omni_range = 7.0
@@ -739,16 +741,77 @@ shape = SubResource("hop_nguoi")
 script = ExtResource("s_dan")
 chu = "Tháp Thiết Vệ, tầng một. Hình nhân đứng hai bên, đi giữa sàn gỗ thì yên."
 
+[node name="CuaDat" type="MeshInstance3D" parent="."]
+material_override = SubResource("mat_cua")
+mesh = ExtResource("m_cua_dat")
+
+[node name="DenSanTay" type="OmniLight3D" parent="."]
+position = Vector3(-6.20, 2.70, 20.00)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.4
+omni_range = 5.5
+
+[node name="DenSanDong" type="OmniLight3D" parent="."]
+position = Vector3(6.20, 2.70, 20.00)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.4
+omni_range = 5.5
+
+[node name="NgoaiSan0" type="MeshInstance3D" parent="."]
+position = Vector3(-4.75, 0, 26.50)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_rao_81")
+
+[node name="NgoaiSan1" type="MeshInstance3D" parent="."]
+position = Vector3(3.35, 0, 26.50)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_rao_81")
+
+[node name="NgoaiSan2" type="MeshInstance3D" parent="."]
+position = Vector3(-12.85, 0, 26.50)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_rao_81")
+
+[node name="NgoaiSan3" type="MeshInstance3D" parent="."]
+position = Vector3(8.60, 0, 21.60)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_bui_tuyet")
+
+[node name="NgoaiSan4" type="MeshInstance3D" parent="."]
+position = Vector3(11.60, 0, 19.80)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_da_nho")
+
+[node name="NgoaiSan5" type="MeshInstance3D" parent="."]
+position = Vector3(9.40, 0, 26.00)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_da_nho")
+
+[node name="NgoaiSan6" type="MeshInstance3D" parent="."]
+position = Vector3(14.80, 0, 23.80)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_bui_tuyet")
+
+[node name="NgoaiSan7" type="MeshInstance3D" parent="."]
+position = Vector3(19.00, 0, 20.60)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_da_nho")
+
+[node name="NgoaiSan8" type="MeshInstance3D" parent="."]
+position = Vector3(20.60, 0, 25.40)
+material_override = SubResource("mat_dt")
+mesh = ExtResource("dt_bui_tuyet")
+
 [node name="Cong" type="Node3D" parent="."]
 
 [node name="Nam" type="Area3D" parent="Cong"]
-position = Vector3(0.00, 0.00, 19.00)
+position = Vector3(0.00, 0.00, 17.60)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
 toi = "res://canh/kim/doanh_trai/doanh_trai.tscn"
 cong_den = "Dong"
-vao = Vector3(0, 0, -3)
+vao = Vector3(0, 0, -4.2)
 huong_vao = "len"
 
 [node name="Vung" type="CollisionShape3D" parent="Cong/Nam"]

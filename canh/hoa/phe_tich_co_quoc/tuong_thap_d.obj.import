@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://crsbkkwl8e1q5"
+path="res://.godot/imported/tuong_thap_d.obj-6943a9d036d94fe3054e04fb83a365fa.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tuong_thap_d.obj-6943a9d036d94fe3054e04fb83a365fa.mesh"]
+
+source_file="res://canh/hoa/phe_tich_co_quoc/tuong_thap_d.obj"
+dest_files=["res://.godot/imported/tuong_thap_d.obj-6943a9d036d94fe3054e04fb83a365fa.mesh", "res://.godot/imported/tuong_thap_d.obj-6943a9d036d94fe3054e04fb83a365fa.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
