@@ -19,14 +19,14 @@ func _physics_process(_d: float) -> bool:
 	if nv == null or nv.tran == null: return false
 	t += 1
 	if t == 5:
-		nv._nap_hinh("hoa_dai_dao"); nv.huong = H[i]; nv.hinh.flip_h = i == 3; nv.mau = 100.0; nv.trang_thai = nv.THUONG; nv.don = 0; nv.gio_noi = 0.0; nv.noi_luc = 100.0
+		nv._nap_hinh("hoa_dai_dao"); nv.huong = H[i]; nv.hinh.flip_h = i == 3; nv.mau = nv.mau_toi_da; nv.trang_thai = nv.THUONG; nv.don = 0; nv.gio_noi = 0.0; nv.noi_luc = 100.0
 		for x: Node in get_nodes_in_group("quai"): x.queue_free()
 	if t == 8:
 		ds = []
 		for k in 2:
 			var q: Node3D = preload("res://chien_dau/quai.gd").new()
 			q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv)
-			nv.tran.add_child(q); q.mau = 5000.0; ds.append(q)
+			nv.tran.add_child(q); q.mau = 50000.0; ds.append(q)
 	if t > 8:
 		nv.bat_tu = 1.0; nv.noi_luc = 100.0
 		ds[0].position = nv.position + V[i] * 1.8; ds[1].position = nv.position + V[i] * 5.0
@@ -34,7 +34,7 @@ func _physics_process(_d: float) -> bool:
 		for x: Node in nv.tran.get_children():
 			if x is Sprite3D and x.texture and "hoa_dai_dao_" in x.texture.resource_path:
 				s += " %s(%.1f,%.1f)h%d" % ["NUT" if "nut" in x.texture.resource_path else "COT", x.position.x - nv.position.x, x.position.z - nv.position.z, x.frame]
-		var m := "don %d khung %d tt %d mat " % [nv.don, nv.khung, nv.trang_thai] + str(ds.map(func(q): return roundi(5000.0 - q.mau)))
+		var m := "don %d khung %d tt %d mat " % [nv.don, nv.khung, nv.trang_thai] + str(ds.map(func(q): return roundi(50000.0 - q.mau)))
 		if m != cu and nv.trang_thai != nv.THUONG or s != "" and t % 8 == 0: print("  t", t, " ", m, s)
 		cu = m
 	for b in [20, 42, 66]:

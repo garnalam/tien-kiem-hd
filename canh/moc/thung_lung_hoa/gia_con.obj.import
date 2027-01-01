@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cs3xpvuhc7qah"
+path="res://.godot/imported/gia_con.obj-0286b82ad4dfd0e74e70a1a8504c9d3d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/gia_con.obj-0286b82ad4dfd0e74e70a1a8504c9d3d.mesh"]
+
+source_file="res://canh/moc/thung_lung_hoa/gia_con.obj"
+dest_files=["res://.godot/imported/gia_con.obj-0286b82ad4dfd0e74e70a1a8504c9d3d.mesh", "res://.godot/imported/gia_con.obj-0286b82ad4dfd0e74e70a1a8504c9d3d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

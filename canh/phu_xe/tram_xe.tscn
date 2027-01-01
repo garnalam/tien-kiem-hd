@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://canh/phu_xe/tram_xe.gd" id="1"]
+[ext_resource type="Script" path="res://canh/phu_xe/phu_xe.gd" id="2"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/phu_xe.png" id="3"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/phu_xe_khoi.png" id="4"]
+
+[node name="TramXe" type="Node3D"]
+script = ExtResource("1")
+
+[node name="PhuXe" type="Node3D" parent="."]
+script = ExtResource("2")
+anh = ExtResource("3")
+khoi = ExtResource("4")
+rieng = 0.35
+nhip = 8.0
+xa_them = 0.7

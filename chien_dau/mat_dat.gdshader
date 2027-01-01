@@ -2,6 +2,8 @@ shader_type spatial;
 // Hình nằm trên mặt đất, nhìn đúng góc máy: mặt gương, bóng soi dưới nước, trời sao, vòng thái cực, bóng đổ của cá.
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 
+#include "res://chien_dau/san.gdshaderinc"
+
 uniform sampler2D anh : source_color, filter_nearest;
 uniform vec4 vung = vec4(0.0, 0.0, 1.0, 1.0);   // phần của tấm hình: x, y, rộng, cao (0..1)
 uniform float mo = 1.0;
@@ -41,4 +43,6 @@ void fragment() {
 	m = mix(m, vec3(0.0014, 0.006, 0.021), toi);
 	ALBEDO = mix(m, vec3(1.0), sang);
 	ALPHA = a * mo;
+	vec4 sau = PROJECTION_MATRIX * vec4(noi_len_san(VERTEX, -99.0, 0.04, INV_VIEW_MATRIX, CAMERA_POSITION_WORLD.y), 1.0);
+	DEPTH = sau.z / sau.w;
 }

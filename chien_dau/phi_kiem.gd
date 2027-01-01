@@ -20,6 +20,7 @@ var ban_kinh_xoay := 1.35
 var toc_xoay := 5.5        # rad/giây
 var toc := 17.0
 var tam_xa := 12.0
+var san := 0.0             # mặt sàn người đứng
 var cuoi := false          # thanh cuối: trúng thì đánh ngã
 var t := 0.0
 var bay := false
@@ -60,7 +61,8 @@ func _xoay_vong(delta: float) -> void:
 	var tam := nguoi.position if is_instance_valid(nguoi) else position
 	var cu := position
 	position = tam + Vector3(cos(g), 0, sin(g)) * ban_kinh_xoay
-	position.y = 1.15 + 0.12 * sin(g * 2.0 + so_thu)
+	san = tam.y if is_instance_valid(nguoi) else san
+	position.y = san + 1.15 + 0.12 * sin(g * 2.0 + so_thu)
 	if delta > 0.0:
 		_chia(position - cu)
 	else:
@@ -97,7 +99,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		van.y = 0.0
 	position += van * delta
-	position.y = clampf(position.y, 0.5, 1.8)
+	var san_dich: float = dich.position.y if dich else san
+	position.y = clampf(position.y, minf(san, san_dich) + 0.5, maxf(san, san_dich) + 1.8)
 	di += toc * delta
 	_chia(van)
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):

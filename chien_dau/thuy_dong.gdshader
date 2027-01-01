@@ -4,6 +4,8 @@ shader_type spatial;
 // Vân nước chien_dau/thuy_dong.png (tools/ve_dong_nuoc.py) trôi về phía đầu rồng, hai mép gợn sóng có viền tối.
 render_mode cull_disabled, specular_disabled;
 
+#include "res://chien_dau/san.gdshaderinc"
+
 uniform sampler2D anh : source_color, filter_nearest, repeat_enable;
 uniform float troi = 0.0;   // vân trôi bao nhiêu pixel
 uniform float tan = 0.0;    // 1 = tan hết
@@ -31,4 +33,6 @@ void fragment() {
 	ROUGHNESS = 1.0;
 	ALBEDO = c * (1.0 - phat);
 	EMISSION = c * phat;
+	vec4 sau = PROJECTION_MATRIX * vec4(noi_len_san(VERTEX, -99.0, 0.04, INV_VIEW_MATRIX, CAMERA_POSITION_WORLD.y), 1.0);
+	DEPTH = sau.z / sau.w;
 }

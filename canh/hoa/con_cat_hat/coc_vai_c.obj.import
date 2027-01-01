@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d3xohor1lhg54"
+path="res://.godot/imported/coc_vai_c.obj-86e18e0e62b5c64cea3e294d06550554.mesh"
+
+[deps]
+
+files=["res://.godot/imported/coc_vai_c.obj-86e18e0e62b5c64cea3e294d06550554.mesh"]
+
+source_file="res://canh/hoa/con_cat_hat/coc_vai_c.obj"
+dest_files=["res://.godot/imported/coc_vai_c.obj-86e18e0e62b5c64cea3e294d06550554.mesh", "res://.godot/imported/coc_vai_c.obj-86e18e0e62b5c64cea3e294d06550554.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

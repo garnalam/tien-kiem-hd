@@ -1,11 +1,14 @@
 extends Control
 ## Hộp thoại NPC (bản phác gen_ai/dau_vao/ui/hoi_thoai_1.png). Đồ vẽ PixelLab ở ui/hoi_thoai/, vẽ x2.
-## Đến gần người trong chợ: hiện biển "E  Nói chuyện" trên đầu; bấm E (hoặc bấm chuột vào người) để nói chuyện.
+## Đến gần người trong chợ: hiện biển "E  Nói chuyện" trên đầu; bấm E hoặc Enter (hoặc bấm chuột vào người) để nói chuyện.
 ## Trong hộp thoại: E / Space / Enter / chuột trái sang trang (đang chạy chữ thì hiện hết ngay);
 ## lựa chọn: W/S hoặc mũi tên, 1-4, rê chuột; Esc đóng.
 
 const D := "res://ui/hoi_thoai/"
 const LOI := preload("res://ui/hoi_thoai/loi_thoai.gd")
+const HN := preload("res://ui/than_mat/hoi_nhoc.gd")      # Hội Nhóc: thêm câu cho các bé con; câu "hn:<k>" do nó xử lý
+const NV := preload("res://ui/nhiem_vu/nhiem_vu.gd")    # nhiệm vụ chính của nhân vật; câu "nv:<k>" do nó xử lý
+const DX := preload("res://ui/hoi_thoai/di_xe.gd")        # đi xe sang vùng khác; câu "xe:<k>"
 const KHUNG := Vector2(32, 506)            # góc khung trên màn hình 1280x720 (khung 608x104 vẽ x2)
 const CHU_X := 400.0                       # chữ thoại bắt đầu sau chân dung
 const RONG_CHU := 760.0
@@ -33,6 +36,9 @@ var gio := 0.0
 var cd: Texture2D
 ## Chân dung bè ngang (đeo đàn, cầm giáo) lùi sang trái để không đè lên tên.
 var cd_lui := 0.0
+var ten_noi := ""                          # người đang nói ở trang này (hai người nói qua lại trong một đoạn)
+var cd_goc: Texture2D                      # chân dung của người mình bắt chuyện
+static var _cd_nv := {}
 
 
 func _ready() -> void:
@@ -70,10 +76,14 @@ func noi(ai: Node3D) -> void:
 	if ai.has_method("bam_e"):      # vật bấm E để dùng (khánh đá), không phải người
 		ai.bam_e(nguoi)
 		return
+	mo_thoai(ai, NV.loi(ai, HN.loi(ai, DX.loi(ai, LOI.cua(ai.get_meta("hn_goc", ai))))))      # bé đang trốn thì lấy lời của bé thật
+
+
+## Mở hộp thoại với lời cho sẵn {ten, cd, goc: đoạn thoại, ...}.
+func mo_thoai(ai: Node3D, dl: Dictionary) -> void:
 	npc = ai
-	du_lieu = LOI.cua(ai)
-	cd = load(D + "cd_" + str(du_lieu.cd) + ".png")
-	cd_lui = 28.0 if cd and cd.get_image().get_used_rect().end.x >= 156 else 0.0
+	du_lieu = dl
+	cd_goc = HN.chan_dung(ai, _anh_cd(str(dl.cd)))
 	mo = true
 	if nguoi:
 		nguoi.set_meta("dang_noi", true)
@@ -93,14 +103,67 @@ func dong() -> void:
 
 
 func _sang_doan(k: String) -> void:
-	if k == "" or not du_lieu.has(k):
+	if k.begins_with("@"):               # việc phải làm chứ không phải đoạn thoại (Phu Xe: "@di_xa", "@ve")
+		var ai := npc
+		dong()
+		if ai and ai.has_method("lam"):
+			ai.lam(k, hud)
+		return
+	var xu_ly: GDScript = {"hn:": HN, "nv:": NV, "xe:": DX}.get(k.left(3))
+	if xu_ly:
+		var d: Dictionary = xu_ly.doan(k.substr(3), npc)
+		if d.is_empty():
+			dong()
+			return
+		doan = d
+	elif k == "" or not du_lieu.has(k):
 		dong()
 		return
-	doan = du_lieu[k]
+	else:
+		doan = du_lieu[k]
 	trang = 0
 	chu_hien = 0.0
 	chon = 0
 	chon_hien = 0.0
+	_doi_vai()
+
+
+## Trang là chữ (người mình bắt chuyện nói) hoặc [tên, chữ] (người khác nói, thường là nhân vật chính).
+func _cau() -> String:
+	var t: Variant = doan.loi[trang]
+	return str(t[1]) if t is Array else str(t)
+
+
+func _doi_vai() -> void:
+	var t: Variant = doan.loi[trang]
+	ten_noi = str(t[0]) if t is Array else str(du_lieu.ten)
+	var c := cd_goc
+	if t is Array and ten_noi != str(du_lieu.ten):
+		var k: String = NV.vai().get(ten_noi, "")
+		c = _anh_cd(k) if k != "" else null
+	if c != cd:
+		cd = c
+		cd_lui = 28.0 if cd and cd.get_image().get_used_rect().end.x >= 156 else 0.0
+
+
+## Chân dung theo khoá; "@<bộ hình>" = cắt nửa người từ hình nhân vật chơi được (chưa có chân dung vẽ riêng), phóng gấp ba.
+func _anh_cd(k: String) -> Texture2D:
+	if not k.begins_with("@"):
+		return load(D + "cd_" + k + ".png")
+	if not _cd_nv.has(k):
+		var a: Image = load("res://nhan_vat/%s_di_chuyen.png" % k.substr(1)).get_image()
+		if a.is_compressed():
+			a.decompress()
+		a.convert(Image.FORMAT_RGBA8)
+		var o := a.get_height() / 9
+		var than := a.get_region(Rect2i(0, o, o, o))      # khung đầu của hàng đứng nhìn xuống
+		var dau_y := than.get_region(Rect2i(o / 2 - 8, 0, 16, o)).get_used_rect().position.y      # đỉnh đầu, không tính vũ khí nhô cao hơn đầu
+		var m := than.get_region(Rect2i(o / 2 - 26, maxi(dau_y - 2, 0), 53, 46))
+		m.resize(159, 138, Image.INTERPOLATE_NEAREST)
+		var ra := Image.create(160, 140, false, Image.FORMAT_RGBA8)
+		ra.blit_rect(m, Rect2i(0, 0, 159, 138), Vector2i(0, 2))
+		_cd_nv[k] = ImageTexture.create_from_image(ra)
+	return _cd_nv[k]
 
 
 func _trang_cuoi() -> bool:
@@ -108,7 +171,7 @@ func _trang_cuoi() -> bool:
 
 
 func _het_chu() -> bool:
-	return chu_hien >= String(doan.loi[trang]).length()
+	return chu_hien >= _cau().length()
 
 
 func _bam_tiep() -> void:
@@ -117,10 +180,11 @@ func _bam_tiep() -> void:
 	elif not _trang_cuoi():
 		trang += 1
 		chu_hien = 0.0
+		_doi_vai()
 	elif doan.chon.size() > 0:
 		_tra_loi(chon)
 	else:
-		dong()
+		_sang_doan(str(doan.get("sau", "")))      # "" = đóng
 
 
 func _tra_loi(i: int) -> void:
@@ -173,7 +237,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		var k: int = e.physical_keycode
 		if not mo:
-			if k == KEY_E and bien_hien > 0.3 and gan_nhat and not get_tree().paused:
+			if k in [KEY_E, KEY_ENTER, KEY_KP_ENTER] and bien_hien > 0.3 and gan_nhat and not get_tree().paused and not nguoi.has_meta("dang_noi") and not nguoi.has_meta("giu_e"):      # phím E đang dành cho việc khác (cõng người), đang xem cảnh dựng sẵn, đang đếm vào trận thì thôi
 				noi(gan_nhat)
 				get_viewport().set_input_as_handled()
 			return
@@ -263,9 +327,9 @@ func _draw() -> void:
 		draw_texture_rect_region(cd, Rect2(0, 0, 160, 140 + nhun), Rect2(0, 0, 160, 140 + nhun), mau)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	# tên trên biển đỏ của khung
-	_chu(KHUNG + lech + Vector2(270, 41), str(du_lieu.ten), 24, Color(VANG, e), 236, HORIZONTAL_ALIGNMENT_CENTER, true)
+	_chu(KHUNG + lech + Vector2(270, 41), ten_noi, 24, Color(VANG, e), 236, HORIZONTAL_ALIGNMENT_CENTER, true)
 	# chữ thoại chạy dần
-	var loi := String(doan.loi[trang])
+	var loi := _cau()
 	var f := get_theme_default_font()
 	var so := mini(int(chu_hien), loi.length())
 	draw_multiline_string(f, Vector2(CHU_X, 590) + lech, loi.substr(0, so), HORIZONTAL_ALIGNMENT_LEFT, RONG_CHU, 24, 3,

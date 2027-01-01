@@ -335,6 +335,7 @@ fov = 22.0
 script = ExtResource("mq")
 muc_tieu = NodePath("../NhanVat")
 vat_lieu = SubResource("mat_khoi")
+mep_x = Vector2(-31, 100)
 vat_lieu_phu = [SubResource("mat_cc"), SubResource("mat_san"), SubResource("mat_cay"), SubResource("mat_cg"), SubResource("mat_vach")]
 
 [node name="KhongKhi" parent="." node_paths=PackedStringArray("muc_tieu") instance=ExtResource("kk")]

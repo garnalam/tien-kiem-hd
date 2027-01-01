@@ -47,7 +47,7 @@ func _chay() -> void:
 	await _doi(0.35)
 	await _anh("quy_chet")
 	nv.position = Vector3(-26, 0, 9)
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	await _doi(0.9)
 	await _anh("soi_duoi")
 	await _doi(0.9)
@@ -58,7 +58,7 @@ func _chay() -> void:
 	for i in 3:
 		await _doi(0.3)
 		await _anh("soi_nga_%d" % i)
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(-14, 0, 22)
 	await _doi(0.5)
 	await _anh("tho")

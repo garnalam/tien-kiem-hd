@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://canh/vat_the.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://canh/phu_xe/xe.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/anh = ExtResource("2")
+shader_parameter/nhan_vat = Vector3(0, 0, 0)
+shader_parameter/ban_kinh = 1.9

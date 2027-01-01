@@ -88,10 +88,10 @@ func _dat_goc() -> void:
 		cat = Vector4(ben, 0, 0, ben * goc.x + (d.x - lui) * NX)
 	elif mat == "xuong":
 		dau = goc + Vector3(d.x * NX, (d.y + mui) * NY, 0.1)
-		cat = Vector4(0, -1.0, SAU, -(d.y + lui) * NY + SAU * goc.z)
+		cat = Vector4(0, -1.0, SAU, -(d.y + lui) * NY - goc.y + SAU * goc.z)
 	else:
 		dau = goc + Vector3(d.x * NX, (d.y - mui) * NY, -0.1)
-		cat = Vector4(0, 1.0, -SAU, (d.y - lui) * NY - SAU * goc.z)
+		cat = Vector4(0, 1.0, -SAU, (d.y - lui) * NY + goc.y - SAU * goc.z)
 	hinh.flip_h = mat == "trai" and huong.x < 0.0
 	hinh.material_override.set_shader_parameter("cat", cat)
 
@@ -101,7 +101,7 @@ func _no() -> void:
 	if nguoi.trang_thai != nguoi.CHEM:
 		queue_free()
 		return
-	goc = Vector3(nguoi.position.x, 0, nguoi.position.z)
+	goc = nguoi.position
 	_dat_goc()
 	var k := mini(int(t / NHIP_NO), 2)
 	hinh.frame = L.so + k
@@ -130,7 +130,7 @@ func _no() -> void:
 ## Nhân vật vừa vung tay: búp hoa thành sóng bay đi.
 func phong(h: Vector3, s: float, hat_tung: bool, phan: bool) -> void:
 	cho_no = false
-	goc = Vector3(nguoi.position.x, 0, nguoi.position.z)
+	goc = nguoi.position
 	huong = Vector3(h.x, 0, h.z).normalized()
 	sat = s
 	hat = hat_tung

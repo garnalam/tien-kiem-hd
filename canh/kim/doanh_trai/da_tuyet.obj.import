@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cc2rtm2vl2hub"
+path="res://.godot/imported/da_tuyet.obj-03a4318e7a9db393fa06ee57f733a732.mesh"
+
+[deps]
+
+files=["res://.godot/imported/da_tuyet.obj-03a4318e7a9db393fa06ee57f733a732.mesh"]
+
+source_file="res://canh/kim/doanh_trai/da_tuyet.obj"
+dest_files=["res://.godot/imported/da_tuyet.obj-03a4318e7a9db393fa06ee57f733a732.mesh", "res://.godot/imported/da_tuyet.obj-03a4318e7a9db393fa06ee57f733a732.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

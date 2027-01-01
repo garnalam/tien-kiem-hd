@@ -2,9 +2,11 @@ extends Control
 ## Bản đồ thế giới (Lệnh 5): nền giấy cổ PixelLab (ui/ban_do/nen.png 688x384, phương án A) vẽ x2 đầy màn hình,
 ## trôi nhẹ theo chuột. Rê chuột vào vùng: vùng sáng lên, viền vàng, bảng giới thiệu bên trái.
 ## Dấu "Bạn đang ở đây" nhấp nháy ở vùng đang đứng (hud.vung). M mở / đóng, Esc đóng. Mở thì game tạm dừng.
+## Chế độ đi xa (nói chuyện với Phu Xe, canh/phu_xe/): bấm vào vùng để đi; phím mũi tên / 1-7 chọn vùng, Enter đi, Esc thôi.
 ## Đồ khung dùng lại bộ đồ đã có: biển tên (hoi_thoai, tui_do), khung chú thích, nút đóng (tui_do).
 
 const D := "res://ui/ban_do/"
+const BEN := preload("res://canh/phu_xe/ben.gd")
 const CO := Vector2(688, 384)
 const VANG := Color(1.0, 0.9, 0.62)
 ## [tên nước, hệ, màu chữ, chỗ đặt biển tên (toạ độ ảnh 688x384), mô tả, cấp]
@@ -37,6 +39,8 @@ var sang := 0.0
 var troi := Vector2(-48, -24)               # chỗ đặt ảnh (ảnh x2 rộng hơn màn hình 96x48)
 var chuot := Vector2(640, 360)
 var dong_tro := false
+var di_xa := false                          # đang chọn nơi đến với Phu Xe
+var phim := 0                               # vùng chọn bằng phím (0 = theo chuột)
 var da_re := false                         # chưa rê chuột từ lúc mở: bảng nói về vùng đang đứng
 
 
@@ -89,8 +93,40 @@ func mo_ra() -> void:
 	hien = 0.0
 	chon = 0
 	da_re = false
+	phim = 0
+	di_xa = false
 	get_tree().paused = true
 	ChuyenCanh.chu.visible = false       # câu giới thiệu map đang hiện thì cất đi, khỏi đè lên bản đồ
+
+
+## Mở để chọn nơi đến (Phu Xe gọi).
+func mo_di_xa() -> void:
+	mo_ra()
+	di_xa = true
+
+
+## Lên đường sang vùng đang chọn.
+func _di() -> void:
+	if chon == 0 or chon == _vung_dung() or hien < 0.6 or ChuyenCanh.dang:
+		return
+	var v := chon
+	dong()
+	BEN.di(v)
+
+
+## Phím mũi tên: sang vùng nằm gần nhất theo hướng đó.
+func _doi_vung(huong: Vector2) -> void:
+	var tu := chon if chon > 0 else _vung_dung()
+	var tot := 1e9
+	for k: int in TAM:
+		var d: Vector2 = TAM[k] - TAM[tu]
+		var doc := d.dot(huong)
+		if k == tu or doc < 20.0:
+			continue
+		var diem := doc + absf(d.dot(huong.orthogonal())) * 1.5
+		if diem < tot:
+			tot = diem
+			phim = k
 
 
 func dong() -> void:
@@ -124,6 +160,8 @@ func _process(delta: float) -> void:
 	var moi := 0
 	if da_re and not _tren_bang(chuot):
 		moi = _vung_tai(o)
+	if phim > 0:
+		moi = phim
 	if moi != chon:
 		if moi > 0:
 			chon_cu = moi
@@ -176,14 +214,28 @@ func _input(e: InputEvent) -> void:
 			return
 		if e.physical_keycode in [KEY_M, KEY_ESCAPE]:
 			dong()
+		elif di_xa:
+			match e.physical_keycode:
+				KEY_UP, KEY_W: _doi_vung(Vector2.UP)
+				KEY_DOWN, KEY_S: _doi_vung(Vector2.DOWN)
+				KEY_LEFT, KEY_A: _doi_vung(Vector2.LEFT)
+				KEY_RIGHT, KEY_D: _doi_vung(Vector2.RIGHT)
+				KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7: phim = e.physical_keycode - KEY_0
+				KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_E: _di()
 		get_viewport().set_input_as_handled()
 	elif mo and e is InputEventMouseMotion:
+		phim = 0
 		chuot = e.position.clamp(Vector2.ZERO, Vector2(1280, 720))
 		da_re = true
 		dong_tro = _o_dong().has_point(e.position)
 	elif mo and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		if _o_dong().has_point(e.position):
 			dong()
+		elif di_xa:
+			chuot = e.position
+			phim = 0
+			chon = 0 if _tren_bang(e.position) else _vung_tai(((e.position - troi) / 2.0).floor())
+			_di()
 		get_viewport().set_input_as_handled()
 
 
@@ -203,6 +255,8 @@ func _draw() -> void:
 	draw_set_transform(Vector2(mx, 92 + sin(gio * 0.8) * 4.0), 0, Vector2(2, 2))
 	draw_texture(tx.may, Vector2.ZERO, Color(1, 1, 1, 0.55))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+	if di_xa:
+		_ve_duong_di()
 	_ve_dang_o()
 	var i := 0
 	for k: int in VUNG:
@@ -211,7 +265,7 @@ func _draw() -> void:
 	# tiêu đề
 	var t := Rect2(20, 14 - (1.0 - e) * 30.0, 320, 58)      # góc trên trái: không che tên Vân Thủy Quốc
 	_hop_x2(hop.bien_lon, t, Color.WHITE)
-	_chu(t.position + Vector2(0, 39), "Ngũ Hành Đại Lục", 24, VANG, t.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	_chu(t.position + Vector2(0, 39), "Chọn nơi muốn đến" if di_xa else "Ngũ Hành Đại Lục", 24, VANG, t.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 	# nút đóng
 	var d := _o_dong()
 	var phong := 1.1 if dong_tro else 1.0
@@ -219,7 +273,7 @@ func _draw() -> void:
 	draw_texture(tx.dong, -tx.dong.get_size() / 2.0)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	_ve_bang()
-	_chu(Vector2(30, 92), "Rê chuột: xem vùng   ·   M / Esc: đóng", 12, Color(0.3, 0.18, 0.1, 0.9 * e), 300, HORIZONTAL_ALIGNMENT_LEFT, false)
+	_chu(Vector2(30, 92), "Bấm vào vùng để đi   ·   Esc: thôi" if di_xa else "Rê chuột: xem vùng   ·   M / Esc: đóng", 12, Color(0.3, 0.18, 0.1, 0.9 * e), 300, HORIZONTAL_ALIGNMENT_LEFT, false)
 
 
 func _hop_x2(h: StyleBoxTexture, r: Rect2, mau: Color) -> void:
@@ -273,6 +327,21 @@ func _ve_dang_o() -> void:
 	_chu(r.position + Vector2(0, 26), ten, 24, Color(VANG, hien), w, HORIZONTAL_ALIGNMENT_CENTER)
 
 
+## Đường xe chạy từ vùng đang đứng tới vùng đang chọn: các chấm vàng nối nhau chạy về nơi đến.
+func _ve_duong_di() -> void:
+	if chon == 0 or chon == _vung_dung():
+		return
+	var a := _man(CHO_DUNG[_vung_dung()])
+	var b := _man(CHO_DUNG[chon])
+	var so := int(a.distance_to(b) / 22.0)
+	for i in so:
+		var t := (i + fmod(gio * 1.6, 1.0)) / so
+		var p := a.lerp(b, t).round()
+		var mo_dan := minf(minf(t, 1.0 - t) * 8.0, 1.0) * sang * hien
+		draw_circle(p, 6.0, Color(0.28, 0.1, 0.05, mo_dan))
+		draw_circle(p, 4.0, Color(1.0, 0.85, 0.35, mo_dan))
+
+
 ## Bảng giới thiệu vùng (góc dưới trái): vùng đang rê chuột, không thì vùng đang đứng.
 func _ve_bang() -> void:
 	var k := chon if chon > 0 else _vung_dung()
@@ -292,8 +361,8 @@ func _ve_bang() -> void:
 	if k == _vung_dung():
 		noi = "Đang ở: " + (hud.ten_ban_do() if hud else "")
 	else:
-		noi = "Chưa mở đường tới"
-		mau = Color(1.0, 0.6, 0.45)
+		noi = ("Bấm để đi: " if di_xa else "Đi xe tới: ") + str(BEN.BEN[k][0])
+		mau = Color(1.0, 0.9, 0.5)
 	_chu(Vector2(x + 24, o.end.y - 19), noi, 12, mau, o.size.x - 104)
 
 

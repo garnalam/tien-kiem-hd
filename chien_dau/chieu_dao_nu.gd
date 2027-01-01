@@ -4,6 +4,7 @@ extends "res://chien_dau/chieu_dao_chung.gd"
 ## quật hai lần rồi cắm xuống; cờ đứng lại khoảng 5 giây, trong vòng cờ địch cháy và chậm chân, cô đánh mạnh hơn. 3 Niết Bàn: khoác áo lông phượng 8 giây, đi đánh bình thường;
 ## gục lúc còn áo thì hóa tro rồi tái sinh, sóng lửa hất cả bầy. 4 Ráng Đỏ: bốn lưỡi đao mây bay xa. 5 Lạc Nhật: vũng hoàng hôn trải dưới chân, một nhát lướt qua, im lặng, rồi vết chém bùng lửa.
 
+const TB := preload("res://trang_bi/trang_bi.gd")
 const KHUNG := preload("res://chien_dau/hoa_dai_dao_nu_kn.gd").CHIEU
 const HU := [preload("res://chien_dau/dao_nu_hu1.gd"), preload("res://chien_dau/dao_nu_hu2.gd"), preload("res://chien_dau/dao_nu_hu3.gd"),
 	preload("res://chien_dau/dao_nu_hu4.gd"), preload("res://chien_dau/dao_nu_hu5.gd")]
@@ -236,7 +237,7 @@ func _co_lua(m: Array, delta: float) -> void:
 		if co_trung:
 			_dung_hinh(0.03)
 	if t >= m[7] and _mot_lan("cam"):      # cắm cờ: cột lửa dựng lên, đẩy mọi kẻ địch trượt ra khỏi vòng
-		cho_co = _cho_nguoi() if _trong_chieu() else goc + (_o(CAM_O * s_co, CAM_O * s_co * s_ng) - goc)
+		cho_co = _cho_nguoi() if _trong_chieu() else _o(_toi_ra(CAM_O).x, _toi_ra(CAM_O).y)
 		_den(cho_co + Vector3(0, 1.6, 0.4), 6.0, 9.0, 0.6)
 		for q: Node3D in _quai():
 			var xa_ := _cach(q, cho_co)
@@ -275,7 +276,7 @@ func _co_lua(m: Array, delta: float) -> void:
 func _tiep_suc(nhan: float) -> void:
 	if is_equal_approx(nhan, giu_sat) or not is_instance_valid(nguoi):
 		return
-	nguoi.sat_thuong *= nhan / giu_sat
+	nguoi.he_sat *= nhan / giu_sat
 	giu_sat = nhan
 
 
@@ -522,7 +523,7 @@ func _ve_ao() -> void:
 	var ps := nen_.pixel_size
 	ao.position = nen_.position + Vector3(co[f * 2] * ps * nen_.scale.x * (-1.0 if nen_.flip_h else 1.0), -co[f * 2 + 1] * ps * nen_.scale.y, 0.03 if h == "len" else -0.03)
 	var toc := _gan_hinh("toc", "kn_dnu_ao", 1, 1, 0.0)
-	toc.visible = h == "len" and not (pha == 4 and t > t_ao + 0.25)
+	toc.visible = h == "len" and not (pha == 4 and t > t_ao + 0.25) and not (thuong and TB.dang_mac("hoa_dai_dao_nu").mu != "mu0")      # đội mũ khác thì lớp tóc của hình gốc không khớp
 	if not toc.visible:
 		return
 	var tep := "res://nhan_vat/hoa_dai_dao_nu_di_chuyen" if thuong else "res://chien_dau/" + String(nguoi.ten_dang)
@@ -628,7 +629,7 @@ func _lac_nhat(m: Array) -> void:
 		return
 	if _mot_lan("bung"):      # vết chém bùng lửa
 		tran.rung(0.6)
-		_den((_o(3.1 * s_co, 3.1 * s_co * s_ng) if mat == "trai" else _o(3.7 * s_co, 3.7 * s_co * s_ng)) + Vector3(0, 1.4, 0.5), 8.0, 11.0, 0.7)
+		_den(_o(_toi_ra(3.1 if mat == "trai" else 3.7).x, _toi_ra(3.1 if mat == "trai" else 3.7).y) + Vector3(0, 1.4, 0.5), 8.0, 11.0, 0.7)
 	for j in giu5.size():
 		var e: Array = giu5[j]
 		if not is_instance_valid(e[0]) or not e[0].con_song() or da.has([5, j]):

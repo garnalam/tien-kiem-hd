@@ -30,6 +30,7 @@ ext('Shader', 'res://canh/khong_khi/vet_gio.gdshader', 'sh_vet'); la_ho_duong(OU
 def sua(a_, b_, n_=1):
     global c
     assert a_ in c, a_; c = c.replace(a_, b_, n_)
+sua('vat_lieu = SubResource("mat_khoi")', 'vat_lieu = SubResource("mat_khoi")\nmep_x = Vector2(-31, 100)')      # góc nhìn Xa: máy quay dừng trước mép map
 sua('res://canh/khong_khi/nen.gdshader', 'res://canh/khong_khi/nen_ke.gdshader')
 for k, bk in (('mat_cg', 2.6), ('mat_cay', 3.8), ('mat_vach', 3.4)): i_ = c.index(f'id="{k}"'); j_ = c.index('ban_kinh = 1.9', i_); c = c[:j_] + f'ban_kinh = {bk}' + c[j_ + 14:]
 RANH = []

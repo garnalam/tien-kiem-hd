@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://0uqlq3p3xred"
+path="res://.godot/imported/tuong_ngoai.obj-3615ef2e895404af9f0dbaed96038d14.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tuong_ngoai.obj-3615ef2e895404af9f0dbaed96038d14.mesh"]
+
+source_file="res://canh/kim/thanh_luy_hac_bien/tuong_ngoai.obj"
+dest_files=["res://.godot/imported/tuong_ngoai.obj-3615ef2e895404af9f0dbaed96038d14.mesh", "res://.godot/imported/tuong_ngoai.obj-3615ef2e895404af9f0dbaed96038d14.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

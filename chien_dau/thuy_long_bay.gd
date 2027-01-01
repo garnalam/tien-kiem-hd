@@ -65,7 +65,7 @@ func _ready() -> void:
 			dau_truong = goc + Vector3(0.66, 1.4, -0.8)
 		_:
 			dau_truong = goc + Vector3(signf(huong.x) * 1.21, 0.83, 0)
-	cao_bay = 2.1
+	cao_bay = goc.y + 2.1
 	# Sóng trườn vuông góc với hướng bay như nhìn trên màn hình
 	var tren_man := Vector2(huong.dot(cam_ngang), huong.dot(cam_doc)).normalized()
 	ben = (cam_ngang * -tren_man.y + cam_doc * tren_man.x).normalized()
@@ -119,7 +119,7 @@ func _physics_process(delta: float) -> void:
 func _duong(d: float) -> Vector3:
 	var p := dau_truong + huong * d
 	var nhao := smoothstep(tam_xa - NHAO, tam_xa, d)
-	p.y = lerpf(lerpf(dau_truong.y, cao_bay, smoothstep(0.0, 2.5, d)), 0.2, nhao * nhao)
+	p.y = lerpf(lerpf(dau_truong.y, cao_bay, smoothstep(0.0, 2.5, d)), goc.y + 0.2, nhao * nhao)
 	var bien := BIEN * (1.0 + 0.18 * sin(1.7 * t)) * smoothstep(0.0, 2.0, d) * (1.0 - nhao)
 	return p + ben * (bien * sin(TAU / SONG_DAI * d + pha))
 

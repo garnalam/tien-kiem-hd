@@ -50,8 +50,8 @@ func _bo_cap() -> void:
 		await _doi(0.3)
 		await _anh("cap_danh_%d" % k)
 	print("đánh: ", _tt([y]), " máu người ", nv.mau)
-	y.trung_don(20, Vector3(3, 0, 0), true)
-	nv.mau = 100
+	y.trung_don(200, Vector3(3, 0, 0), true)
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(-23, 0, 3)
 	await _doi(10.0)
 	print("bỏ đi 10 giây: ", _tt(_quai("bo_cap")))
@@ -71,13 +71,13 @@ func _cuop() -> void:
 		await _doi(0.5)
 		await _anh("cuop_luc_%d" % k)
 	var y: Node3D = _quai("cuop")[2]
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = y.position + Vector3(4.6, 0, 0)
 	for k in 6:
 		await _doi(0.28)
 		await _anh("cuop_danh_%d" % k)
 	print("đánh: ", _tt(_quai("cuop")), " máu người ", nv.mau)
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(-26, 0, 2)
 	for k in 5:
 		await _doi(1.0)
@@ -89,7 +89,7 @@ func _cuop() -> void:
 	await _doi(3.0)
 	print("về: ", _tt(_quai("cuop")))
 	y = _quai("cuop")[1]
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = y.position + Vector3(2.6, 0, 1.0)
 	await _doi(0.3)
 	y.trung_don(9999, Vector3(-2, 0, 0), true)

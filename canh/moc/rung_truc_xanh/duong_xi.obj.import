@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b2p8g6sjvgmom"
+path="res://.godot/imported/duong_xi.obj-3cd273b69917017628e5218cb4e07bd6.mesh"
+
+[deps]
+
+files=["res://.godot/imported/duong_xi.obj-3cd273b69917017628e5218cb4e07bd6.mesh"]
+
+source_file="res://canh/moc/rung_truc_xanh/duong_xi.obj"
+dest_files=["res://.godot/imported/duong_xi.obj-3cd273b69917017628e5218cb4e07bd6.mesh", "res://.godot/imported/duong_xi.obj-3cd273b69917017628e5218cb4e07bd6.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -41,14 +41,14 @@ func _mot(loai: String, ten: String, lech: Vector3, n: int) -> Node3D:
 	for q in cd.get_children().filter(func(q): return "loai" in q and q != y):
 		q.queue_free()
 	print(loai, " đầu: ", _tt([y]))
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = y.position + lech
 	for k in n:
 		await _doi(0.2)
 		if k % 2 == 1:
 			await _anh("%s_%d" % [ten, k])
 		print("  ", _tt([y]), " người %.0f" % nv.mau)
-	y.trung_don(20, Vector3(2, 0, 0), true)
+	y.trung_don(200, Vector3(2, 0, 0), true)
 	await _doi(0.12)
 	await _anh(ten + "_dau")
 	return y
@@ -78,7 +78,7 @@ func _thiem() -> void:
 func _ran() -> void:
 	print("tất cả: ", cd.get_children().filter(func(q): return "loai" in q).map(func(q): return "%s (%.1f,%.1f)" % [q.loai, q.position.x, q.position.z]))
 	var y := await _mot("ran_nuoc", "ran", Vector3(3.6, 0, 0.3), 10)
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(-17, 0.3, -0.6)             # đứng giữa cầu tây
 	await _doi(5.0)
 	print("người giữa cầu: ", _tt([y]), " người %.0f" % nv.mau)

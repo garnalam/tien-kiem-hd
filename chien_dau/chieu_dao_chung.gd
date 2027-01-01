@@ -40,23 +40,43 @@ func _nham(muot: float) -> void:
 			continue
 		tong_ += p
 		n += 1
+	if co_dich:      # đang nhắm con nào thì đánh đúng vào con đó
+		tong_ = moc_
+		n = 1
 	var s := 1.0
 	var ng := clampf(huong.z / maxf(absf(huong.x), 0.01) if mat == "trai" else huong.x / maxf(absf(huong.z), 0.01), -0.45, 0.45)
+	var g: float = (giua_bay[so] * ti)
 	if n > 0:
 		var c := tong_ / n
-		s = clampf(c.x / giua_bay[so], co_duong[so].x, co_duong[so].y)
-		ng = clampf(c.y / maxf(giua_bay[so] * s, 1.0), -0.45, 0.45)
+		s = clampf(c.x, 0.05, 9.5) / g if co_dich and co_duong[so].x < co_duong[so].y else clampf(c.x / g, co_duong[so].x, co_duong[so].y)
+		ng = clampf(c.y / maxf(g * s, 0.4), -1.05, 1.05)
 	ke = ng
 	trong = _trong_truoc(12.0)
 	ke = 0.0
-	s = minf(s, maxf(trong - 0.2, 0.15) / xa_nhat[so])
+	var con: float = maxf(trong - 0.2, 0.15)      # gặp tường thì co lại
+	if g * s + maxf((xa_nhat[so] * ti) - g, 0.0) * _co_sau(s) > con or (xa_nhat[so] * ti) * s > con and (xa_nhat[so] * ti) <= g:
+		s = minf(s, con / maxf((xa_nhat[so] * ti), g))
 	s_co = lerpf(s_co, s, muot)
 	s_ng = lerpf(s_ng, ng, muot)
 
 
 ## Chỗ cách chỗ ra chiêu d m trên ảnh động duyệt thì trong game dời thêm bao nhiêu (m tới, m ngang).
 func _dich(d_: float) -> Vector2:
-	return Vector2(d_ * (s_co - 1.0), d_ * s_co * s_ng) if d_ > 0.0 else Vector2.ZERO
+	if d_ <= 0.0:
+		return Vector2.ZERO
+	var r := _toi_ra(d_)
+	return Vector2(r.x - d_, r.y)
+
+
+## Chỗ đó thật ra nằm ở đâu (m tới, m ngang): từ người tới con quái thì co giãn theo chỗ nó đứng, qua khỏi nó thì vẫn dài như cũ.
+func _toi_ra(d_: float) -> Vector2:
+	var g: float = (giua_bay[so] * ti)
+	var x := minf(d_, g) * s_co + maxf(d_ - g, 0.0) * _co_sau(s_co)
+	return Vector2(x, x * s_ng)
+
+
+func _co_sau(s: float) -> float:
+	return clampf(s, co_duong[so].x, co_duong[so].y)
 
 
 ## (m tới, m ngang) -> điểm duyệt trên mặt đất.
@@ -106,7 +126,7 @@ func _dat_hinh(b: PackedInt32Array, v: PackedInt32Array, a: PackedInt32Array, tx
 		if m & 2 and not trong_c:
 			continue
 		var neo := m >> 2
-		var dj := doi if neo == 0 else _dd(_dich((neo - 1) / 10.0 - 10.0))
+		var dj := doi if neo == 0 else _dd(_dich(((neo - 1) / 10.0 - 10.0) * ti))
 		var id := v[o] * 5
 		var s := _lop_moi(n)
 		n += 1
@@ -142,7 +162,7 @@ func _process(_delta: float) -> void:
 	if theo.is_empty() or not is_instance_valid(nguoi) or not _trong_chieu() or nguoi.dung > 0.0:
 		return
 	var p: Vector3 = nguoi.get_global_transform_interpolated().origin
-	p.y = 0.0
+	p.y = goc.y
 	for e: Array in theo:
 		e[0].global_position = p + e[1]
 

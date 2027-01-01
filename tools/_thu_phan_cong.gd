@@ -16,7 +16,7 @@ func _initialize() -> void:
 	change_scene_to_file("res://canh/trung_chau/quang_truong/quang_truong.tscn")
 func _xep() -> void:
 	for k in 3:
-		ds[k].mau = 5000.0
+		ds[k].mau = 50000.0
 		ds[k].position = nv.position + V[i % 3] * (3.0 + 1.5 * k)
 func _physics_process(_d: float) -> bool:
 	var c := current_scene
@@ -25,7 +25,7 @@ func _physics_process(_d: float) -> bool:
 	if nv == null or nv.tran == null: return false
 	t += 1
 	if t == 5:
-		nv._nap_hinh(NV[i / 3]); nv.huong = H[i % 3]; nv.mau = 100.0
+		nv._nap_hinh(NV[i / 3]); nv.huong = H[i % 3]; nv.mau = nv.mau_toi_da
 		for x: Node in get_nodes_in_group("quai"): x.queue_free()
 	if t == 8:
 		ds = []
@@ -44,8 +44,8 @@ func _physics_process(_d: float) -> bool:
 	for b in [200, 216, 236]:
 		if t == b: phim(KEY_J, true)
 		if t == b + 1: phim(KEY_J, false)
-	if t in [130, 225, 254, 330]: print("  ", t, " mau mat: ", ds.map(func(q): return roundi(5000.0 - q.mau)))
-	if t == 420: nv.bat_tu = 0.0; nv.mau = 1.0; nv.trung_don(50.0, Vector3(1, 0, 0))
+	if t in [130, 225, 254, 330]: print("  ", t, " mau mat: ", ds.map(func(q): return roundi(50000.0 - q.mau)))
+	if t == 420: nv.bat_tu = 0.0; nv.mau = 1.0; nv.trung_don(500.0, Vector3(1, 0, 0))
 	if t > 10 and nv.hinh_danh.visible:
 		var s := "%d:%d" % [nv.hinh_danh.frame / nv.hinh_danh.hframes, nv.hinh_danh.frame % nv.hinh_danh.hframes]
 		if hang.is_empty() or hang[-1] != s: hang.append(s)
@@ -57,6 +57,6 @@ func _physics_process(_d: float) -> bool:
 	if t > 470:
 		print("KQ ", NV[i / 3], " ", H[i % 3], " ", " ".join(hang)); hang = []; t = 0; i += 1
 		for q in ds: q.queue_free()
-		if nv.trang_thai == nv.CHET: nv.mau = 100.0; nv._doi(nv.THUONG)
+		if nv.trang_thai == nv.CHET: nv.mau = nv.mau_toi_da; nv._doi(nv.THUONG)
 		return i >= NV.size() * 3
 	return false

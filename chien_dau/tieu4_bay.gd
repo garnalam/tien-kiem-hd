@@ -16,6 +16,7 @@ const PX := 0.04375          # một pixel hình theo chiều đứng (m)
 
 var kieu := "j"
 var bo := "tieu4"           # bộ hình phi tiêu: tieu4 (nữ, vàng) / tieu4_nam (sắt đen viền đỏ)
+var cay := ""                # đang cầm phi tiêu khác cây môn phái: trang_bi/<người>/bay_<bậc>.png (3 hàng: trơn, vòng lửa nhỏ, lưỡi cưa lửa)
 var ti_le := 1.0             # cỡ theo người ném
 var huong := Vector3.LEFT    # hướng bay trên mặt đất
 var xa := 7.0                # bay ra bao xa (m)
@@ -49,21 +50,22 @@ var cu := Vector3.ZERO
 var vong: Sprite3D           # K: vòng lửa quanh chỗ xoáy (PixelLab)
 var vong_co := Vector3.ONE
 var da_phut := false
+var ve: Node3D               # bộ vẽ mực và tia mài (ve_tieu.gd) khi đang dùng bộ chiêu mới; null: quầng lửa cũ
 
 
 func _ready() -> void:
-	goc = Vector3(position.x, 0, position.z)
+	goc = position
 	dich = goc + huong * xa
 	position = goc
 	cu = goc
 	match kieu:
 		"banh":
-			hinh = _hinh(bo + "_banh")
-			hinh_tran = _hinh(bo + "_tran")
+			hinh = _hinh("_banh")
+			hinh_tran = _hinh("_tran")
 			hinh.visible = false
 			cao = 24 * PX * ti_le    # lưỡi cưa lăn sát đất (tâm cao 24 px như ảnh duyệt)
 		_:
-			hinh = _hinh(bo + "_xoay")
+			hinh = _hinh("_tran" if ve else "_xoay")
 	den = OmniLight3D.new()
 	den.light_color = MAU
 	den.light_energy = 1.4
@@ -73,7 +75,13 @@ func _ready() -> void:
 
 
 func _hinh(ten: String) -> Sprite3D:
-	var s := DUNG_HINH.tao(ten, 16, 1, false)
+	var s := DUNG_HINH.tao(bo + ten, 16, 1, false)
+	if cay != "":
+		s.texture = load(cay)
+		s.vframes = 3
+		s.set_meta("hang", ["_tran", "_xoay", "_banh"].find(ten) * 16)
+		s.frame = s.get_meta("hang")
+		s.material_override.set_shader_parameter("anh", s.texture)
 	s.material_override.set_shader_parameter("phat", 1.1)
 	s.scale *= ti_le
 	add_child(s)
@@ -92,9 +100,9 @@ func _physics_process(delta: float) -> void:
 	var t_ve := t - gio_di - gio_xoay
 	# Hình xoay: lưỡi cưa theo nhịp hiệu ứng (20 khung/giây), phi tiêu thường xoay nhanh hơn
 	var k := int(t * (20.0 if kieu == "banh" else 34.0)) % 16
-	hinh.frame = k
+	hinh.frame = k + int(hinh.get_meta("hang", 0))
 	if hinh_tran:
-		hinh_tran.frame = k
+		hinh_tran.frame = k + int(hinh_tran.get_meta("hang", 0))
 	if t < gio_di:
 		var u := t / gio_di
 		position = goc.lerp(dich, 1.0 - (1.0 - u) * (1.0 - u))
@@ -118,7 +126,7 @@ func _physics_process(delta: float) -> void:
 			da_phut = true
 			_phut_lua()
 		var u := minf(t_ve / gio_ve, 1.0)
-		var ve := Vector3(nguoi.position.x, 0, nguoi.position.z)
+		var ve := nguoi.position
 		position = dich.lerp(ve, u * u)
 		if kieu == "dat":
 			_dat_cao(lerpf(0.85, 1.0, u))
@@ -146,24 +154,33 @@ func _physics_process(delta: float) -> void:
 			if di_lua >= 0.45:
 				di_lua = 0.0
 				_lua_dat(position + Vector3(randf_range(-0.1, 0.1), 0, 0.02))
+	if is_instance_valid(ve) and not (da_toi and t_ve < 0.0):
+		ve.theo(get_instance_id(), position + Vector3(0, hinh.position.y, 0.05), 6.0, 0.14, 0.62 * ti_le, 0.7)
 	cu = position
 
 
 ## Tới chỗ xa nhất: JJJ cắm xuống đất bùng lửa; K bùng lửa vòng quanh chỗ xoáy.
 func _toi() -> void:
 	if kieu == "dat":
-		_bung(dich + Vector3(0, 0.9, 0.05), 1.0)
-		tran.song_dat(dich, 1.2)
+		if is_instance_valid(ve):
+			var g0 := randf() * TAU
+			ve.xoay(dich + Vector3(0, hinh.position.y, 0.05), gio_xoay, 0.6)
+			ve.cung(dich + Vector3(0, 0.1, 0), 3, true, 0.35, 1.9, func(k: float) -> Array: return [lerpf(0.7, 1.9, sqrt(k)), g0 - k * 3.0, 1.5, 8.0 * (1.0 - k * 0.8)])
+			ve.toe(dich + Vector3(0, 0.6, 0.1), 22, 3.0, 7.0)
+			ve.vong(dich, 2.0, 0.35)
+		else:
+			_bung(dich + Vector3(0, 0.9, 0.05), 1.0)
+			tran.song_dat(dich, 1.2)
 		tran.rung(0.25)
-		for i in 6:
-			var g := TAU * i / 6.0 + 0.3
+		for i in 3 if is_instance_valid(ve) else 6:
+			var g := TAU * i / (3.0 if is_instance_valid(ve) else 6.0) + 0.3
 			_lua_dat(dich + Vector3(cos(g) * 1.3, 0, sin(g) * 0.9))
 		for q: Node3D in get_tree().get_nodes_in_group("quai"):
 			var v := q.position - dich
 			v.y = 0.0
 			if q.con_song() and v.length() < 2.0:
 				var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
-				if q.trung_don(sat * randf_range(0.9, 1.15), h * 9.0, true):
+				if _danh(q, sat * randf_range(0.9, 1.15), h * 9.0, true):
 					nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 	elif kieu == "banh":
 		for i in 4:
@@ -173,7 +190,7 @@ func _toi() -> void:
 		vong = DUNG_HINH.tao("hoa_tieu_k_vong", 4, 4, false)
 		vong.material_override.set_shader_parameter("phat", 1.2)
 		vong.offset = Vector2(105 * 0.5 - 53.0, 56.0 - 78 * 0.5)
-		vong.position = Vector3(dich.x, 0.02, dich.z - 0.02)
+		vong.position = Vector3(dich.x, dich.y + 0.02, dich.z - 0.02)
 		vong.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		vong_co = vong.scale * 1.3
 		vong.scale = vong_co * Vector3(0.2, 0.2, 1.0)
@@ -226,12 +243,12 @@ func _trung(da: Dictionary, luong: float, h: Vector3) -> void:
 		if da.has(q) or not q.con_song() or v.length() > ban_kinh + 0.35:
 			continue
 		da[q] = true
-		if q.trung_don(luong * randf_range(0.9, 1.15), h * 6.0, nga or hat):
+		if _danh(q, luong * randf_range(0.9, 1.15), h * 6.0, nga or hat):
 			nguoi.hoi_noi_luc(nguoi.noi_luc_chem)
 			if hat:
 				q.hat_tung(8.5)
 			tran.rung(0.12)
-		tran.no(position + Vector3(0, cao - 0.3, 0), 0.5, MAU.lightened(0.15))
+		_chop(q, position + Vector3(0, cao - 0.3, 0), 0.5)
 
 
 ## Xoáy tại chỗ: cứa mọi con đứng sát.
@@ -243,9 +260,23 @@ func _cua() -> void:
 		if not q.con_song() or v.length() > r:
 			continue
 		var h: Vector3 = v.normalized() if v.length() > 0.2 else huong
-		if q.trung_don(sat * nhan_xoay * randf_range(0.9, 1.15), h * 2.5, false):
+		if _danh(q, sat * nhan_xoay * randf_range(0.9, 1.15), h * 2.5, false):
 			nguoi.hoi_noi_luc(nguoi.noi_luc_chem * 0.5)
-			tran.no(q.position + Vector3(0, 0.9, -0.2), 0.4, MAU.lightened(0.15))
+			_chop(q, q.position + Vector3(0, 0.9, -0.2), 0.4)
+
+
+func _danh(q: Node3D, luong: float, luc: Vector3, nang: bool) -> bool:
+	tran.no_an = is_instance_valid(ve)      # có nhát cứa mực riêng rồi, tắt chớp chung
+	var dinh: bool = q.trung_don(luong, luc, nang)
+	tran.no_an = false
+	return dinh
+
+
+func _chop(q: Node3D, p: Vector3, co: float) -> void:
+	if is_instance_valid(ve):
+		ve.trung(q.position + Vector3(0, 0.95 + q.cao, 0.3))
+	else:
+		tran.no(p, co, MAU.lightened(0.15))
 
 
 ## Chớp bùng lửa (tieu4_bung.png, 9 khung).
@@ -265,7 +296,7 @@ func _bung(cho: Vector3, co: float) -> void:
 func _lua_dat(cho: Vector3) -> void:
 	var s := DUNG_HINH.tao("tieu4_dat", 16, 1, false)
 	s.material_override.set_shader_parameter("phat", 1.1)
-	s.position = Vector3(cho.x, 15 * PX, cho.z)
+	s.position = MatCao.san(cho) + Vector3(0, 15 * PX, 0)
 	s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	tran.add_child(s)
 	var tw := s.create_tween()

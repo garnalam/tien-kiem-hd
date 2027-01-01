@@ -87,6 +87,9 @@ func _tinh_dich() -> Vector2:
 			continue
 		tong_ += p
 		n += 1
+	if co_dich:      # đang nhắm con nào thì giữa thế trận rơi đúng vào con đó
+		tong_ = moc_
+		n = 1
 	var c := Vector2(minf(giua0.x, 5.0), 0.0)
 	if n > 0:
 		c = tong_ / n
@@ -95,15 +98,21 @@ func _tinh_dich() -> Vector2:
 	else:
 		c.y = clampf(huong.x / maxf(absf(huong.z), 0.01), -0.6, 0.6) * c.x
 	var v := c - giua0
-	v.x = clampf(v.x, -toi0 * 0.65, 3.2)
-	v.x = maxf(minf(v.x, _trong_truoc(12.0) - 0.2 - xa0), -toi0 - 0.6)
-	v.y = clampf(v.y, -3.2, 3.2)
+	v.x = clampf(v.x, -giua0.x, 9.5 - giua0.x if co_dich else 3.2)
+	v.x = minf(v.x, maxf(_trong_truoc(12.0) - 0.2 - xa0, -toi0 - 0.6))
+	v.y = clampf(v.y, -9.0 if co_dich else -3.2, 9.0 if co_dich else 3.2)
 	return v
+
+
+## Chỗ cách chỗ ra chiêu s mét thì dời bao nhiêu. Cô lùi lại được một ít; quái còn đứng gần hơn nữa thì quãng từ cô tới nó ngắn lại.
+func _doi_o(s: float) -> Vector2:
+	var con := minf(D.x + toi0 * 0.65, 0.0)
+	return Vector2(D.x - con + con * clampf(s / maxf(giua0.x - 1.8, 1.0), 0.0, 1.0), D.y)
 
 
 ## Cô dời dần theo thế trận: tới nhát đầu là dời đủ.
 func _doi_nguoi() -> Vector2:
-	return Vector2.ZERO if so == 1 else _dd(D * _em(t / maxf(hu.MOC[mat][0], 0.1)))
+	return Vector2.ZERO if so == 1 else _dd(_doi_o(_di_goc(t)) * _em(t / maxf(hu.MOC[mat][0], 0.1)))
 
 
 func _giua_tran() -> Vector3:
@@ -180,7 +189,7 @@ func _chay(delta: float) -> void:
 func _ve_nhip(k: int) -> void:
 	var n := 0
 	if k >= 0:
-		var doi := _doi_nguoi()
+		var vao_ := 1.0 if so == 1 else _em(t / maxf(hu.MOC[mat][0], 0.1))
 		for j in range(p_buoc[k], p_buoc[k + 1]):
 			var o := j * 6
 			var id := p_ve[o] * 5
@@ -197,6 +206,7 @@ func _ve_nhip(k: int) -> void:
 			vl.render_priority = -40 + n      # vẽ đúng thứ tự trước sau của ảnh động
 			vl.set_shader_parameter("tan", 1.0 - p_ve[o + 4] / 100.0)
 			var dk := float(p_ve[o + 3])
+			var doi := Vector2.ZERO if so == 1 else _dd(_doi_o(p_ve[o + 1] / MX if mat == "trai" else dk / MZ * hy) * vao_)
 			s.global_position = _the_gioi(p_ve[o + 1] + doi.x, dk + doi.y, (dk - p_ve[o + 2]) / MY, false)
 			s.visible = true
 			n += 1
@@ -215,7 +225,7 @@ func _vai(j: int, g: float) -> Array:
 	var u := f - k
 	k *= 5
 	k2 *= 5
-	var dj := _dd(D)
+	var dj := _dd(_doi_o(a[k] / MX if mat == "trai" else a[k + 1] / MZ * hy))
 	return [_the_gioi(lerpf(a[k], a[k2], u) + dj.x, lerpf(a[k + 1], a[k2 + 1], u) + dj.y, 0.0, false), lerpf(a[k + 2], a[k2 + 2], u) / MY, lerpf(a[k + 3], a[k2 + 3], u), a[k + 4]]
 
 
@@ -309,6 +319,8 @@ func _tha_vai(v: Dictionary) -> void:
 
 func _danh_quai() -> void:
 	var ds: Array = hu.DANH[mat]
+	if so == 3:      # chiêu trừ theo phần máu: không bạo kích kẻo chết trước lúc búng
+		loai = "chuan"
 	for i in ds.size():
 		var e: Array = ds[i]
 		if t < e[0]:
@@ -332,7 +344,7 @@ func _bung() -> void:
 			continue
 		var q: Node3D = v.q
 		var tan: bool = q.mau * 0.5 <= q.so.mau * TAN_BUI
-		if not q.trung_don(q.mau if tan else q.mau * 0.5, Vector3.ZERO, true):
+		if not q.trung_don(q.mau if tan else q.mau * 0.5, Vector3.ZERO, true, "chuan"):
 			continue
 		if q.mau <= 0.0 and not q.so.has("anh"):      # loài mới chưa có hình tan thành bụi riêng: gục theo cách của nó
 			q.hinh.visible = false

@@ -357,7 +357,8 @@ SR_.append(f'[sub_resource type="ShaderMaterial" id="m_quang"]{NL}shader = ExtRe
 # ---- ranh va cham ----
 R_ = lambda x0, x1, z0, z1: RANH.append((x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2, 0.))
 R_(XG0 - .3, XG1 + .3, ZG0 - .5, ZG0 + 1.3); R_(XG0 - .3, XG0 + .7, ZG0, ZG1); R_(XG1 - .7, XG1 + .3, ZG0, ZG1); R_(XG0 - .3, -20.0, ZG1 - .3, ZG1 + .12); R_(-16.0, XG1 + .3, ZG1 - .3, ZG1 + .12); R_(-21.5, -14.5, -22.2, -19.95)
-for x in (-20.2, -15.8): R_(x - .2, x + .2, ZG1, -15.0)
+for x, r_ in ((-20.2, .2), (-15.8, .12)): R_(x - r_, x + r_, ZG1, -15.0)
+RANH[:] = [(w, .35, x_, z_, q_) if abs(x_ + 14.5) < .05 and abs(z_ + 12.75) < .1 else (w, d, x_, z_, q_) for w, d, x_, z_, q_ in RANH]      # lan can dong cua san go: tuong mong lai cho nguoi lot xuong tu dai nen canh bac them
 for x, z, r_, _ in CAY: R_(x - r_ * .95, x + r_ * .95, z - r_ * .95, z + r_ * .95)
 R_(-42, 14, -36.9, -36.2); R_(-4.4, 4.4, 35.2, 36.0); R_(-42.2, -41.2, -37, -23)
 N_.append('[node name="Ranh" type="StaticBody3D" parent="."]')

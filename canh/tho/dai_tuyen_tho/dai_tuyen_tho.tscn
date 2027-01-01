@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://canh/phu_xe/tram_xe.tscn" id="tram_xe"]
 [ext_resource type="Texture2D" path="res://canh/tho/dai_tuyen_tho/nen.png" id="nen"]
 [ext_resource type="Shader" path="res://canh/khong_khi/nen.gdshader" id="sh_nen"]
 [ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
@@ -3972,6 +3973,11 @@ nhip = 6.0
 [node name="LoiDan" type="Node" parent="."]
 script = ExtResource("s_dan")
 chu = "Đài Tuyển Người, dưới chân Trường Thành Nam. Người ở đây hay nói: tường còn thì nhà còn."
+
+[node name="TramXe" parent="." instance=ExtResource("tram_xe")]
+position = Vector3(8.0, 0, 17.4)
+kieu = "xe"
+ben_phai = true
 
 [node name="Cong" type="Node3D" parent="."]
 

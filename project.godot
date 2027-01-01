@@ -27,6 +27,10 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+export/convert_text_resources_to_binary=false
+
 [gui]
 
 theme/custom="res://ui/phong_chu/giao_dien.tres"
@@ -43,3 +47,14 @@ common/physics_interpolation=true
 rendering_device/driver.windows="vulkan"
 rendering_device/fallback_to_d3d12=false
 lights_and_shadows/directional_shadow/size=2048
+
+[shader_globals]
+
+san_canh={
+"type": "sampler2D",
+"value": ""
+}
+san_vung={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}

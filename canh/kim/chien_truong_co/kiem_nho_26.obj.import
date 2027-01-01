@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://p7wcunjar5ue"
+path="res://.godot/imported/kiem_nho_26.obj-30e155ecefbcbcf4445e97c62ae088fc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/kiem_nho_26.obj-30e155ecefbcbcf4445e97c62ae088fc.mesh"]
+
+source_file="res://canh/kim/chien_truong_co/kiem_nho_26.obj"
+dest_files=["res://.godot/imported/kiem_nho_26.obj-30e155ecefbcbcf4445e97c62ae088fc.mesh", "res://.godot/imported/kiem_nho_26.obj-30e155ecefbcbcf4445e97c62ae088fc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

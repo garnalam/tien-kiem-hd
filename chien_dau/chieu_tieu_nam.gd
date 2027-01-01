@@ -44,6 +44,7 @@ func _init() -> void:
 	cham = CHAM
 	tam_hu = TAM_HU
 	mau_sang = LUA
+	gan_sat = []
 
 
 func _vao(_cach_dich: float) -> void:
@@ -164,6 +165,9 @@ func _cho_con(i: int) -> Vector2:
 
 
 func _giua_bay(mac: Vector2, gh: Vector2, ngang: float) -> Vector2:
+	if _co_dich():      # đang nhắm con nào thì tâm chiêu là con đó
+		var v := _toi_ngang(_pd(dich.position))
+		return _c(clampf(v.x, 0.05, maxf(gh.y, 9.5)), v.y)
 	var tong_ := Vector2.ZERO
 	var n := 0
 	for q: Node3D in _quai():
@@ -942,8 +946,8 @@ func _phan_than(delta: float) -> void:
 	if t >= m.gap + 0.02 and _mot_lan("no"):
 		_den(_w(ct, 1.4) + Vector3(0, 0, 0.5), 8.0, 11.0, 0.9)
 		for q: Node3D in _quai():
-			var x := (_pd(q.position) - ct) / Vector2(4.7 * MX, 5.4 * MZ)
-			if x.length() > 1.0:
+			var co_ := Vector2(4.7 * MX, 5.4 * MZ)
+			if ((_pd(q.position) - ct) / co_).length() > 1.0 and ((_pd(_ao(q)) - ct) / co_).length() > 1.0:
 				continue
 			var e := _chem(q, 1.6, Vector3.ZERO, 99.0 if bay.size() % 2 == 1 else 0.05)
 			if not e.is_empty():
@@ -995,7 +999,7 @@ func _khau_ky(delta: float) -> void:
 	if g >= m.ho + 0.2 and _mot_lan("so"):
 		tam_tran = _giua_bay(tam_tran, {"trai": Vector2(5.5, 11.0), "xuong": Vector2(6.5, 9.2), "len": Vector2(7.5, 12.5)}[mat], 2.6)
 		var x := _toi_ngang(tam_tran)
-		tam_tran = _c(minf(x.x, maxf(_trong_truoc(14.0), 3.0)), x.y)
+		tam_tran = _c(minf(x.x, maxf(_trong_truoc(14.0), minf(x.x, 3.0))), x.y)
 		for q: Node3D in _ds_quanh(Vector2.ZERO, 14.0):
 			hoang.append([q, q.position])
 	var sk := _toi_ngang(tam_tran).x / _toi_ngang(Vector2(BG.XA5[mat][0], BG.XA5[mat][1])).x

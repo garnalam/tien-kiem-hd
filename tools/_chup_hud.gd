@@ -35,9 +35,9 @@ func _process(delta: float) -> bool:
 		if _mot_lan("danh%d" % i, 2.5 + i * 0.9):
 			var ds := current_scene.get_tree().get_nodes_in_group("quai")
 			if not ds.is_empty():
-				ds[0].trung_don(14.0, Vector3(2, 0, 0))
+				ds[0].trung_don(140.0, Vector3(2, 0, 0))
 	if _mot_lan("dau", 4.5):
-		n.mau = 22.0
+		n.mau = 220.0
 	if _mot_lan("hoi", 7.0):
 		n.mau = n.mau_toi_da
 	if gio >= dem * 0.1 + 0.6:

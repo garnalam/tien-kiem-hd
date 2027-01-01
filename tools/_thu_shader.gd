@@ -5,6 +5,6 @@ func _initialize() -> void:
 	print("tot: ", s.get_shader_uniform_list().map(func(x): return x.name))
 	print("mo: ", load("res://chien_dau/hinh_mo.gdshader").get_shader_uniform_list().map(func(x): return x.name))
 	print("dat: ", load("res://chien_dau/mat_dat.gdshader").get_shader_uniform_list().map(func(x): return x.name))
-	var h := Shader.new(); h.code = s.code.replace("vec3 v = VERTEX * lui;", "vec3 v = VERTEX * luii;")
+	var h := Shader.new(); h.code = s.code.replace("ALPHA = c.a;", "ALPHA = cc.a;"); assert(h.code != s.code)
 	print("hong: ", h.get_shader_uniform_list().map(func(x): return x.name))
 	quit()

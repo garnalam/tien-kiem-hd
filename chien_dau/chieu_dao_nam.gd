@@ -53,6 +53,7 @@ func _init() -> void:
 	theo_sat = true
 	cham = CHAM
 	nghi = NGHI
+	gan_sat = []
 	dai_tong = [3.0, 3.0, 3.0, 3.0, 3.0]
 	mau_sang = LUA
 	giua_bay = GIUA
@@ -198,7 +199,7 @@ func _rong_thuc(m: Array) -> void:
 			var dj := _dd(_dich(_di_goc(minf(t, m[3 + i * 2]))))
 			dau = _the_gioi(r[k * 3 + 1] + dj.x, r[k * 3 + 2] + dj.y, 0.0, false)
 		for q: Node3D in _quai():
-			if da.has([i, q]) or not (_cach(q, dau) < 1.9 or (quet and _cach(q, p) < 2.2)):
+			if da.has([i, q]) or not (_cach(q, dau) < 1.9 or (quet and (_cach(q, p) < 2.2 or _cach(q, goc) < 1.8))):
 				continue
 			da[[i, q]] = true
 			var ngang := (q.position - p) - h * (q.position - p).dot(h)
@@ -235,8 +236,7 @@ func _thiet_ky(m: Array) -> void:
 		var truoc := 0.5 if i < 13 else -0.5      # nhát thứ 9 trở đi: ngựa đã vòng lại
 		var j := 0
 		for q: Node3D in _quai():
-			var w := q.position - p
-			w.y = 0.0
+			var w := (_ao(q) - p) * Vector3(1, 0, 1)
 			var doc := w.dot(h)
 			var ng := w - h * doc
 			if absf(doc - truoc) > 2.7 or ng.length() > 2.7:
@@ -427,10 +427,10 @@ func _vao_don(i: int, d_: Vector2) -> void:
 	nguoi.cho_bam = ""
 	nguoi._ngam(d_, 6.0)
 	huong = nguoi.ngam
-	dich = nguoi.dich
+	dich = nguoi.dich if is_instance_valid(nguoi.dich) else null
 	keo_3 = 1.0
 	if is_instance_valid(dich) and dich.con_song():      # lướt tới cho vừa tầm đao
-		keo_3 = clampf((_cach(dich, _cho_nguoi()) - 1.5) / LUOT_3[i], 0.15, 3.2)
+		keo_3 = clampf((_cach(dich, _cho_nguoi()) - 1.5) / (LUOT_3[i] * ti), 0.15, 3.2)
 
 
 func _chem_3(d_: Vector2, muon: bool, delta: float) -> void:

@@ -28,9 +28,9 @@ func _physics_process(_d: float) -> bool:
 		hang = {}; xau = 0.0
 	if t == 8:
 		q = preload("res://chien_dau/quai.gd").new()
-		q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = 9000.0
+		q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = 90000.0
 	if t > 8: q.position = p0 + v * 4.0; q.nghi = 5.0
-	nv.noi_luc_toi_da = 999.0; nv.noi_luc = 999.0; nv.mau = 100.0
+	nv.noi_luc_toi_da = 999.0; nv.noi_luc = 999.0; nv.mau = nv.mau_toi_da
 	if t in [15, 45, 75]: bam(KEY_J)
 	if t == 190: nv.hoi_chieu = 0.0; bam(KEY_K)
 	if t > 16 and nv.hinh_danh.visible:

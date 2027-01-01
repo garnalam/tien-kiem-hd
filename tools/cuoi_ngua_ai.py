@@ -13,9 +13,9 @@ from concurrent.futures import ThreadPoolExecutor
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VAO, RA = G + '/gen_ai/cuoi_ngua/ghep/', G + '/gen_ai/cuoi_ngua/ai/'
 def khoa_pixellab():
-    """Khoa PixelLab: mac dinh PIXELLAB_SECRET. Dat PIXELLAB_KHOA=2 khi chay lenh thi dung khoa phu PIXELLAB_SECRET_2.
+    """Khoa PixelLab: mac dinh PIXELLAB_SECRET. Dat PIXELLAB_KHOA=2 (hoac 3) khi chay lenh thi dung khoa phu PIXELLAB_SECRET_2 (hoac _3).
        Khoa vua dat ma chuong trinh chua mo lai: doc thang bien nguoi dung cua Windows. Khong bao gio in khoa ra."""
-    ten = 'PIXELLAB_SECRET_2' if os.environ.get('PIXELLAB_KHOA') == '2' else 'PIXELLAB_SECRET'
+    so = os.environ.get('PIXELLAB_KHOA', ''); ten = 'PIXELLAB_SECRET_' + so if so in ('2', '3') else 'PIXELLAB_SECRET'
     k = os.environ.get(ten)
     if not k and os.name == 'nt':
         import winreg

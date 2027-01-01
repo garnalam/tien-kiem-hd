@@ -19,14 +19,14 @@ func _physics_process(_d: float) -> bool:
 	if nv == null or nv.tran == null: return false
 	t += 1
 	if t == 5:
-		nv._nap_hinh("thuy_quat_nam"); nv.huong = H[i]; nv.hinh.flip_h = i == 3; nv.mau = 100.0; nv.trang_thai = nv.THUONG; nv.don = 0; nv.gio_noi = 0.0
+		nv._nap_hinh("thuy_quat_nam"); nv.huong = H[i]; nv.hinh.flip_h = i == 3; nv.mau = nv.mau_toi_da; nv.trang_thai = nv.THUONG; nv.don = 0; nv.gio_noi = 0.0
 		for x: Node in get_nodes_in_group("quai"): x.queue_free()
 	if t == 8:
 		ds = []
 		for k in 2:
 			var q: Node3D = preload("res://chien_dau/quai.gd").new()
 			q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv)
-			nv.tran.add_child(q); q.mau = 5000.0; ds.append(q)
+			nv.tran.add_child(q); q.mau = 50000.0; ds.append(q)
 	if t > 8:
 		nv.bat_tu = 1.0
 		ds[0].position = nv.position + V[i] * 3.6; ds[1].position = nv.position - V[i] * 2.4
@@ -35,7 +35,7 @@ func _physics_process(_d: float) -> bool:
 		for x: Node in nv.tran.get_children():
 			if x.get_script() and x.get_script().resource_path.ends_with("quat_bay.gd"):
 				s += " QUAT(%.1f cao %.1f sau %.1f) h%d" % [x.position.x - nv.position.x, x.position.y, x.position.z - nv.position.z, x.hinh.frame]
-		var m := "don %d khung %d tt %d mat " % [nv.don, nv.khung, nv.trang_thai] + str(ds.map(func(q): return roundi(5000.0 - q.mau)))
+		var m := "don %d khung %d tt %d mat " % [nv.don, nv.khung, nv.trang_thai] + str(ds.map(func(q): return roundi(50000.0 - q.mau)))
 		if m != cu and nv.trang_thai != nv.THUONG or s != "" and t % 4 == 0: print("  t", t, " ", m, s)
 		cu = m
 	for b in [20, 40, 64, 70] + ([88, 96] if i == 4 else []):

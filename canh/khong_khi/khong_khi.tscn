@@ -48,30 +48,6 @@ billboard_keep_scale = true
 material = SubResource("m_sang")
 size = Vector2(0.08, 0.08)
 
-[sub_resource type="ParticleProcessMaterial" id="p_bui"]
-emission_shape = 1
-emission_sphere_radius = 0.15
-direction = Vector3(0, 1, 0)
-spread = 70.0
-initial_velocity_min = 0.3
-initial_velocity_max = 0.7
-gravity = Vector3(0, -0.6, 0)
-scale_min = 0.5
-scale_max = 1.2
-color_ramp = SubResource("gt_sang")
-
-[sub_resource type="StandardMaterial3D" id="m_bui"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.86, 0.82, 0.7, 0.6)
-billboard_mode = 1
-billboard_keep_scale = true
-
-[sub_resource type="QuadMesh" id="q_bui"]
-material = SubResource("m_bui")
-size = Vector2(0.17, 0.17)
-
 [sub_resource type="ShaderMaterial" id="m_tia"]
 shader = ExtResource("5")
 
@@ -99,15 +75,6 @@ preprocess = 6.0
 visibility_aabb = AABB(-60, -5, -60, 120, 30, 120)
 process_material = SubResource("p_sang")
 draw_pass_1 = SubResource("q_sang")
-
-[node name="BuiChan" type="GPUParticles3D" parent="."]
-cast_shadow = 0
-emitting = false
-amount = 12
-lifetime = 0.55
-visibility_aabb = AABB(-60, -5, -60, 120, 30, 120)
-process_material = SubResource("p_bui")
-draw_pass_1 = SubResource("q_bui")
 
 [node name="TiaNang0" type="MeshInstance3D" parent="."]
 position = Vector3(-15, 5.5, -3.5)

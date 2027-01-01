@@ -695,7 +695,7 @@ size = Vector3(3.22, 8, 0.90)
 size = Vector3(2.62, 8, 0.90)
 
 [sub_resource type="BoxShape3D" id="ranh_138"]
-size = Vector3(4.62, 8, 0.90)
+size = Vector3(4.62, 8, 0.35)
 
 [sub_resource type="BoxShape3D" id="ranh_139"]
 size = Vector3(0.52, 8, 0.90)
@@ -803,7 +803,7 @@ size = Vector3(7.00, 8, 2.25)
 size = Vector3(0.40, 8, 1.80)
 
 [sub_resource type="BoxShape3D" id="ranh_174"]
-size = Vector3(0.40, 8, 1.80)
+size = Vector3(0.24, 8, 1.80)
 
 [sub_resource type="BoxShape3D" id="ranh_175"]
 size = Vector3(4.75, 8, 4.75)

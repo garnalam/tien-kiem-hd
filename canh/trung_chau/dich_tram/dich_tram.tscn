@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://canh/phu_xe/tram_xe.tscn" id="tram_xe"]
 [ext_resource type="Texture2D" path="res://canh/trung_chau/dich_tram/nen.png" id="nen"]
 [ext_resource type="Shader" path="res://canh/khong_khi/nen.gdshader" id="sh_nen"]
 [ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
@@ -1129,6 +1130,10 @@ khoi = ExtResource("k_tre_con")
 co = 0.8
 toc = 1.9
 
+[node name="TramXe" parent="." instance=ExtResource("tram_xe")]
+position = Vector3(-5.0, 0, -4.5)
+kieu = "khong"
+
 [node name="Cong" type="Node3D" parent="."]
 
 [node name="Bac" type="Area3D" parent="Cong"]
@@ -1164,7 +1169,7 @@ shape = SubResource("hop_cong_Nam")
 [node name="Ben" type="Node3D" parent="."]
 
 [node name="quang_truong" type="Node3D" parent="Ben"]
-position = Vector3(0, 0, -44)
+position = Vector3(0, 0, -68)
 script = ExtResource("s_ben")
 canh = "res://canh/trung_chau/quang_truong/quang_truong.tscn"
 nua = Vector2(24, 24)

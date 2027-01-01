@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cjv1gjvygn5ux"
+path="res://.godot/imported/leu_phai.obj-0edaf48939e36a8ba628988f57871fa0.mesh"
+
+[deps]
+
+files=["res://.godot/imported/leu_phai.obj-0edaf48939e36a8ba628988f57871fa0.mesh"]
+
+source_file="res://canh/hoa/con_cat_hat/leu_phai.obj"
+dest_files=["res://.godot/imported/leu_phai.obj-0edaf48939e36a8ba628988f57871fa0.mesh", "res://.godot/imported/leu_phai.obj-0edaf48939e36a8ba628988f57871fa0.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

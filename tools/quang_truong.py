@@ -96,9 +96,10 @@ HV['den_da'] = [(.8, .8, 0, 0)]
 P.append(('vung_dia_cung', DC[0], 0, DC[1], 0))               # chan loi xuong Dia cung (sau nay thanh cua chuyen canh)
 mesh['vung_dia_cung'] = RES + 'trong.obj'; HV['vung_dia_cung'] = [(4.6, 4.6, 0, 0)]
 open(OUT + 'trong.obj', 'w', newline='\n').write('v 0 0 0\nv 0 0 0\nv 0 0 0\nf 1 2 3\n')
-n = viet_canh(G, 'QuangTruong', RES + 'nen.png', W0, D0, spawn=(0, 7), gioi_min=(-21.5, round(ZB + DZ + .6, 2)), gioi_max=(21.5, 15),
+n = viet_canh(G, 'QuangTruong', RES + 'nen.png', W0, D0, spawn=(0, 7), gioi_min=(-21.5, round(ZB + DZ + .6, 2)), gioi_max=(21.5, 19),
               quai=False, cam_z=37.2, vat=P, mesh=mesh,
               vat_lieu={'mat_qt': (RES + 'bang_mau.png', MOI), 'mat_tc': ('res://canh/trung_chau/bang_mau.png', TC)},
               hop_va_cham=HV, den=('cot_den_2',), out=OUT + 'quang_truong.tscn')
 print(n, 'vat the')
+import quang_truong_dai; quang_truong_dai.them(G)                     # noi dai san ve phia nam (28/12)
 import noi_ban_do; noi_ban_do.them('quang_truong', OUT + 'quang_truong.tscn')   # cong chuyen canh (13/12)

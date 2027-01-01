@@ -4,6 +4,7 @@ extends Node3D
 ## Chạy theo đồng hồ chung với canh/nguoi_cho.gd: chu_ky và nhip phải giống người bắn.
 
 const DUNG_HINH := preload("res://chien_dau/dung_hinh.gd")
+const NGUOI := preload("res://canh/nguoi_cho.gd")
 
 ## Đầu trượng lúc chĩa ra (trái, phải) và chỗ cầu vỡ.
 @export var trai := Vector3.ZERO
@@ -28,6 +29,8 @@ var goc: Array[Vector3] = []
 var vo: Sprite3D
 var giot: CPUParticles3D
 var da_vo := true
+var nguoi: Array = []      # người bắn
+var da_tim := false
 
 
 func _ready() -> void:
@@ -70,6 +73,16 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not da_tim:
+		da_tim = true
+		for g in goc:
+			nguoi.append(NGUOI.gan_cho(get_parent(), position + g))
+	if nguoi.any(NGUOI.dang_nghi):
+		for s in cau:
+			s.visible = false
+		vo.visible = false
+		da_vo = true
+		return
 	var t := fmod(Time.get_ticks_msec() / 1000.0, chu_ky)
 	var t_tu := khung_tu / nhip
 	var t_tha := khung_tha / nhip

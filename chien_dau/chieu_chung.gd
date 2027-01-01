@@ -16,6 +16,7 @@ var cham: Array             # khung đòn chạm từng chiêu, theo hướng
 var nghi: Array             # sau khi chạm bao lâu thì được cắt sang đòn khác / đi tiếp
 var dai_tong: Array         # sau khi chạm hiệu ứng còn chạy tối đa bao lâu
 
+var gan_sat: Array = []     # từng chiêu: đòn rơi đẹp nhất cách người bao xa (m); quái đứng gần hơn thì tính trúng như đứng ở đó. Bỏ trống = tính đúng chỗ
 var mau_sang := VANG       # màu ánh sáng và bóng lướt của bộ chiêu
 
 var tran: Node3D
@@ -24,7 +25,8 @@ var so := 0                 # 0..4
 var mat := "trai"
 var huong := Vector3.LEFT
 var dich: Node3D
-var sat := 12.0
+var sat := 120.0
+var loai := ""             # loại sát thương: "vat_li", "phep", hoặc "chuan" (không bạo kích, không bị quái giảm)
 
 var khung := 0
 var van := Vector3.ZERO
@@ -61,12 +63,26 @@ func _ready() -> void:
 	tc = moc[cham[so][mat]]
 	ben = signf(huong.x) if mat == "trai" and absf(huong.x) > 0.001 else 1.0
 	d = Vector2(huong.x / NX, -huong.z * SAU / NY).normalized()
-	goc = Vector3(nguoi.position.x, 0, nguoi.position.z)
+	goc = nguoi.position      # y: mặt sàn đang đứng (đất, đài, bậc)
+	child_entered_tree.connect(_bao_san)
 	goc2 = goc
 	var cach := -1.0
 	if is_instance_valid(dich) and dich.con_song():
-		cach = Vector2(dich.position.x - goc.x, dich.position.z - goc.z).length()
+		cach = maxf(0.05, Vector2(dich.position.x - goc.x, dich.position.z - goc.z).length())      # chồng lên người vẫn là có địch
 	_vao(cach)
+
+
+var san_da_bao := INF      # mặt sàn đã báo cho các hình
+
+
+## Mặt sàn của chiêu: chỗ ra chiêu hoặc chỗ người đang đứng, lấy chỗ cao hơn. Phần hình chìm dưới đó vẫn vẽ đè lên sàn;
+## chỗ khác cao hơn nữa (đánh từ dưới lên đài) thì shader tự dò từng điểm, xem san.gdshaderinc.
+func _mat_san() -> float:
+	return maxf(goc.y, nguoi.position.y)
+
+
+func _bao_san(x: Node) -> void:
+	DUNG_HINH.nen(x, _mat_san())
 
 
 ## Bộ chiêu tự tính quãng lướt, chỗ đánh; cach: cách địch đang nhắm bao xa (-1 = không có địch).
@@ -84,6 +100,28 @@ func do_don(_ai: Node3D) -> void:
 	pass
 
 
+## Con quái đang nhắm còn sống không: còn thì vùng chính của chiêu phải rơi đúng vào nó.
+func _co_dich() -> bool:
+	return is_instance_valid(dich) and dich.con_song()
+
+
+## Dời chiêu vào đúng con quái mà vùng đánh giữ nguyên dáng. x: chỗ này cách người bao xa trong thế đánh gốc; g: vùng chính gốc rơi ở đâu;
+## m: con quái đứng cách bao xa; r: quanh vùng chính bấy nhiêu mét thì dời nguyên khối, gần người hơn nữa thì dời ít dần.
+static func _dat_lai(x: float, g: float, m: float, r := 2.5) -> float:
+	return x + (m - g) * clampf(x / maxf(g - r, 0.3), 0.0, 1.0)
+
+
+## Tới lúc ra tay thì nhắm lại: con quái đã nhích đi thì xoay theo nó (vẫn trong phía đang quay). Trả về nó cách bao xa, -1: không còn địch.
+func _nham_lai() -> float:
+	if not _co_dich() or not is_instance_valid(nguoi):
+		return -1.0
+	var w := (dich.position - _cho_nguoi()) * Vector3(1, 0, 1)
+	if w.length() > 0.4 and w.normalized().dot(huong) > 0.7 and (absf(w.x) >= absf(w.z) * 0.9 if mat == "trai" else absf(w.z) >= absf(w.x) * 0.9):
+		huong = w.normalized()
+		d = Vector2(huong.x / NX, -huong.z * SAU / NY).normalized()
+	return maxf(0.05, w.length())
+
+
 func _trong_chieu() -> bool:
 	return is_instance_valid(nguoi) and nguoi.trang_thai == nguoi.KY_NANG and nguoi.chieu_nay == self
 
@@ -99,6 +137,11 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	t += delta
+	var y := _mat_san()
+	if y != san_da_bao:      # bước lên đài, xuống đài giữa chiêu
+		san_da_bao = y
+		for x in get_children():
+			DUNG_HINH.nen(x, y)
 	while khung < gio.size() - 1 and t >= moc[khung + 1]:
 		khung += 1
 	xong = t >= tong
@@ -163,7 +206,7 @@ func _cat(s: Sprite3D, p: Vector3, tu: float, nguoc := false) -> void:
 
 
 func _cho_nguoi() -> Vector3:
-	return Vector3(nguoi.position.x, 0, nguoi.position.z)
+	return nguoi.position
 
 
 func _mot_lan(viec: String) -> bool:
@@ -177,11 +220,15 @@ func _di(quang_moi: float, quang_cu: float, delta: float) -> void:
 	van = huong * (quang_moi - quang_cu) / delta
 
 
+var bong_dam := false      # tàn ảnh rõ dáng người (phái Kiếm)
+var bong_muc := false      # tàn ảnh đen viền cam (phái Đao)
+
+
 func _bong_luot(delta: float, nhip := 0.045, giay := 0.3, sau := false) -> void:      # sau: bóng luôn nằm sau lưng người
 	t_bong -= delta
 	if t_bong <= 0.0 and _trong_chieu():
 		t_bong = nhip
-		nguoi._de_bong(giay, 0.1, mau_sang, 1.3 if sau or van.z < -3.0 else 1.0)
+		nguoi._de_bong(giay, 0.1, mau_sang, 1.3 if sau or van.z < -3.0 else 1.0, bong_dam, bong_muc)
 
 
 func _den(p: Vector3, sang: float, rong: float, giay: float) -> void:
@@ -196,13 +243,50 @@ func _den(p: Vector3, sang: float, rong: float, giay: float) -> void:
 	tw.tween_callback(l.queue_free)
 
 
+static var so_ghi = null      # máy thử (tools/_thu_tam_chieu.gd) ghi tâm từng đòn vào đây: [chiêu, giờ, tâm, bán kính, sức đòn]
+
+
+func _ghi_tam(p: Vector3, rong: float, nhan: float) -> void:
+	if so_ghi != null:
+		so_ghi.append([so, t, p, rong, nhan])
+
+
 ## Gây sát thương một con. nang: đánh ngã, hat: hất tung.
 func _trung(q: Node3D, nhan: float, luc: Vector3, nang := false, hat := 0.0) -> bool:
-	if not q.trung_don(sat * nhan * randf_range(0.92, 1.08), luc, nang):
+	if not q.trung_don(sat * nhan * randf_range(0.92, 1.08), luc, nang, loai):
 		return false
 	if hat > 0.0:
 		q.hat_tung(hat)
 	return true
+
+
+## Chỗ tính trúng của con quái. Đòn rơi trước mặt vài mét mà quái áp sát người (ở phía trước, hay chồng lên người) thì đẩy chỗ tính ra tới tầm đòn.
+func _ao(q: Node3D) -> Vector3:
+	var tam_don: float = gan_sat[so] if so < gan_sat.size() else 0.0
+	if tam_don <= 0.0 or not is_instance_valid(nguoi):
+		return q.position
+	var w := (q.position - goc) * Vector3(1, 0, 1)
+	for g: Vector3 in [w, (q.position - nguoi.position) * Vector3(1, 0, 1)]:      # tính từ chỗ ra chiêu, hay từ chỗ người đang đứng
+		if g.length() < 0.8 or (g.length() < tam_don and g.normalized().dot(huong) > 0.3):
+			return q.position + huong * maxf(0.0, tam_don - w.dot(huong))
+	return q.position
+
+
+## Từ chỗ đòn rơi p tới con quái (trên mặt đất), lấy chỗ thật hay chỗ tính trúng, chỗ nào gần đòn hơn.
+func _lech_don(q: Node3D, p: Vector3) -> Vector3:
+	var a := (q.position - p) * Vector3(1, 0, 1)
+	var b := (_ao(q) - p) * Vector3(1, 0, 1)
+	return b if b.length() < a.length() else a
+
+
+## Con quái có nằm trên đường thẳng trước mặt, từ tu_ tới den mét, rộng mỗi bên rong mét không.
+func _tren_duong(q: Node3D, tu_: float, den: float, rong: float) -> bool:
+	for p: Vector3 in [q.position, _ao(q)]:
+		var w := (p - goc) * Vector3(1, 0, 1)
+		var doc := w.dot(huong)
+		if doc >= tu_ and doc <= den and (w - huong * doc).length() <= rong:
+			return true
+	return false
 
 
 func _quai() -> Array:

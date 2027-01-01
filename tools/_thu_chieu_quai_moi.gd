@@ -49,7 +49,7 @@ func _physics_process(_d: float) -> bool:
 			if is_instance_valid(q):
 				if q.trang_thai >= QUAI.NAP:
 					q.trang_thai = QUAI.DUOI; q.hinh.visible = true; q.collision_layer = 4; q.collision_mask = 5; q.cao = 0.0
-				if so != 4: q.mau = 5000.0
+				if so != 4: q.mau = 50000.0
 	if t == 9: bam([KEY_1, KEY_2, KEY_3, KEY_4, KEY_5][so])
 	if t == 14 and nv.trang_thai != nv.KY_NANG: print("KHÔNG RA CHIÊU ", bo, " ", so + 1, " tt ", nv.trang_thai)
 	if t > [420, 420, 620, 560, 880][so]:
@@ -63,6 +63,6 @@ func _physics_process(_d: float) -> bool:
 				if q.collision_mask != 5: loi.append("mặt nạ")
 				if q.hinh.hframes != int(q.so.get("cot", 12)): loi.append("sai tấm")
 				if not loi.is_empty(): xau += 1; print("XẤU ", bo, " ", so + 1, " ", q.loai, " ", loi)
-		print("ca ", bo, " ", so + 1, " quái ", ds.map(func(q): return [q.loai, roundi(5000 - q.mau)] if is_instance_valid(q) else ["gục"]))
+		print("ca ", bo, " ", so + 1, " quái ", ds.map(func(q): return [q.loai, roundi(50000 - q.mau)] if is_instance_valid(q) else ["gục"]))
 		t = 0; i += 1
 	return false

@@ -5,7 +5,6 @@ extends Control
 ## Phím: W/S hoặc lên/xuống đổi hệ, A/D hoặc trái/phải đổi phái, Tab đổi nam/nữ, Enter chọn. Chuột bấm được mọi thứ.
 ## Đồ: nền + ấn + thẻ do PixelLab vẽ (tools/ui_chon_nv.py), khung/nút từ bộ khung ui/bo_khung.
 
-const CANH_DAU := "res://canh/trung_chau/quang_truong/quang_truong.tscn"
 const HE := [
 	{ten = "Kim", an = "an_kim", mau = Color(1.0, 0.85, 0.35), phai = [
 		{ten = "Thương Khách", vk = "Trường Thương", nam = "kim_giao", nu = "kim_giao_nu", chi = [3, 3, 2, 3],
@@ -49,6 +48,7 @@ var hop := {}
 var nen: TextureRect
 var vl_nen: ShaderMaterial
 var hinh: AnimatedSprite2D
+var co_nv := 3.0                    # cỡ hiện của người đang chọn (3 x CO_NGUOI)
 var the_hinh: Array[AnimatedSprite2D] = []
 var hat: CPUParticles2D
 var man_den: ColorRect
@@ -278,7 +278,9 @@ func _nap_danh(bo: String) -> void:
 	# trong game hình đòn phóng theo CO_NGUOI, hình đi theo CO_DI: giữ đúng tỉ lệ đó
 	var cn: float = NV.CO_NGUOI.get(bo, 1.0)
 	var cd: float = NV.CO_DI.get(bo, cn)
-	danh.scale = Vector2(3, 3) * cn / cd
+	co_nv = 3.0 * cd      # cỡ hiện của người đang chọn: ai cũng cao như nhau, đúng như trong game
+	hinh.scale = Vector2(co_nv, co_nv)
+	danh.scale = Vector2(3, 3) * cn
 	vet.scale = danh.scale
 
 
@@ -353,14 +355,16 @@ func _doi_nv(loe := true) -> void:
 	for j in 2:
 		var p: Dictionary = HE[he].phai[j]
 		var s := the_hinh[j]
-		s.sprite_frames = _khung(p.nu if nu else p.nam)
+		var bo: String = p.nu if nu else p.nam
+		s.sprite_frames = _khung(bo)
+		s.scale = Vector2(1.25, 1.25) * NV.CO_DI.get(bo, NV.CO_NGUOI.get(bo, 1.0))
 		s.play("dung_xuong")
 		s.frame = j * 2
 	if loe:
 		doi = 1.0
-		hinh.scale = Vector2(3.4, 2.6)
+		hinh.scale = Vector2(3.4, 2.6) * co_nv / 3.0
 		var tw := create_tween()
-		tw.tween_property(hinh, "scale", Vector2(3, 3), 0.35).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(hinh, "scale", Vector2(co_nv, co_nv), 0.35).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 		hat.restart()
 	for i in 4:
 		chi_hien[i] = 0.0
@@ -641,4 +645,4 @@ func _vao_game() -> void:
 	tw.tween_interval(0.5)
 	tw.tween_property(man_den, "color:a", 1.0, 0.7)
 	await tw.finished
-	get_tree().change_scene_to_file(CANH_DAU)
+	ChuyenCanh.ve_que()

@@ -394,6 +394,7 @@ fov = 22.0
 script = ExtResource("mq")
 muc_tieu = NodePath("../NhanVat")
 vat_lieu = SubResource("mat_khoi")
+mep_x = Vector2(-30, 100)
 vat_lieu_phu = [SubResource("mat_cc"), SubResource("mat_san"), SubResource("mat_cay"), SubResource("mat_cg"), SubResource("mat_vach"), SubResource("mat_mai")]
 
 [node name="KhongKhi" parent="." node_paths=PackedStringArray("muc_tieu") instance=ExtResource("kk")]
@@ -1547,7 +1548,8 @@ position = Vector3(34.5, 0, -32.2)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường lên Biển Lửa chưa mở."
+toi = "res://canh/hoa/bien_lua/bien_lua.tscn"
+cong_den = "Tay"
 vao = Vector3(0, 0, 3.4)
 huong_vao = "xuong"
 

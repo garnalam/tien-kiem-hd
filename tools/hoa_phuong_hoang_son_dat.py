@@ -29,6 +29,7 @@ def sua(a_, b_, n_=1):
     global c
     assert a_ in c, a_; c = c.replace(a_, b_, n_)
 for k, bk in (('mat_cg', 2.6), ('mat_cay', 3.8), ('mat_vach', 3.4), ('mat_mai', 5.0)): i_ = c.index(f'id="{k}"'); j_ = c.index('ban_kinh = 1.9', i_); c = c[:j_] + f'ban_kinh = {bk}' + c[j_ + 14:]
+sua('vat_lieu = SubResource("mat_khoi")', 'vat_lieu = SubResource("mat_khoi")\nmep_x = Vector2(-30, 100)')      # góc nhìn Xa: máy quay dừng trước mép map
 RANH = []
 def R2(x0, x1, z0, z1, q=0.): RANH.append((x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2, q))
 R2(-40, -BW, ZT1 - .7, -10.2); R2(BW, XR0 + .4, ZT1 - .7, -10.2)                          # vách mặt nam của thềm
@@ -70,7 +71,7 @@ for ten, a_, cho, them in NGUOI:
 N_.append(f'[node name="LoiDan" type="Node" parent="."]{NL}script = ExtResource("s_dan"){NL}chu = "Phượng Hoàng Sơn. Ở đây không ai hỏi ngươi từ đâu tới, chỉ hỏi có dám đi qua lửa không."')
 # ---- cổng ----
 N_.append('[node name="Cong" type="Node3D" parent="."]')
-for t_, x_, z_, y_, w, d, kh, them in (('Tay', -43.4, 18.4, 0, 1.0, 7.0, 'toi = "res://canh/hoa/pho_da_do/pho_da_do.tscn"\ncong_den = "Dong"', 'vao = Vector3(4.0, 0, 0)\nhuong_vao = "phai"'), ('BienLua', 34.5, -32.2, 0, 7.0, 1.6, 'khoa = "Đường lên Biển Lửa chưa mở."', 'vao = Vector3(0, 0, 3.4)\nhuong_vao = "xuong"')):
+for t_, x_, z_, y_, w, d, kh, them in (('Tay', -43.4, 18.4, 0, 1.0, 7.0, 'toi = "res://canh/hoa/pho_da_do/pho_da_do.tscn"\ncong_den = "Dong"', 'vao = Vector3(4.0, 0, 0)\nhuong_vao = "phai"'), ('BienLua', 34.5, -32.2, 0, 7.0, 1.6, 'toi = "res://canh/hoa/bien_lua/bien_lua.tscn"\ncong_den = "Tay"', 'vao = Vector3(0, 0, 3.4)\nhuong_vao = "xuong"')):
     SR_.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 16, {d})'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3({x_:g}, {y_:g}, {z_:g}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{kh}{NL}{them}'); N_.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t_}"]{NL}position = Vector3(0, 0.5, 0){NL}shape = SubResource("hop_cong_{t_}")')
 N_.append(f'[node name="DoHoaNhe" type="Node" parent="."]{NL}script = ExtResource("s_nhe")')
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1); i_ = c.index('[node '); c = c[:i_] + (NL + NL).join(SR_) + NL + NL + c[i_:]; c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL

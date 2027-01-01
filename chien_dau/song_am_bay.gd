@@ -33,7 +33,9 @@ var hinh: Sprite3D
 
 
 func _ready() -> void:
-	var doc := absf(huong.z) > absf(huong.x) * 1.2
+	# Bay chéo: lấy hình bay ngang nghiêng theo đúng đường bay trên màn hình (máy quay cúi 33 độ nên chiều sâu thu còn 0,545)
+	var xien: bool = preload("res://chien_dau/cong_tac.gd").DANH_8_HUONG and minf(absf(huong.x), absf(huong.z)) > maxf(absf(huong.x), absf(huong.z)) * 0.4
+	var doc := not xien and absf(huong.z) > absf(huong.x) * 1.2
 	var ten := anh
 	if doc:
 		ten += "_xuong" if huong.z > 0.0 else "_len"
@@ -42,6 +44,8 @@ func _ready() -> void:
 	if not doc:
 		hinh.flip_h = huong.x < 0.0
 	hinh.scale *= co
+	if xien:
+		hinh.basis = Basis.from_scale(hinh.scale) * Basis(Vector3.BACK, -signf(huong.x) * atan2(huong.z * 0.545, absf(huong.x)))
 	hinh.position.y = cao
 	hinh.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(hinh)
@@ -61,6 +65,10 @@ func _physics_process(delta: float) -> void:
 	for q: Node3D in get_tree().get_nodes_in_group("quai"):
 		var v := q.position - position
 		v.y = 0.0
+		if di <= toc * delta * 1.5 and is_instance_valid(nguoi):      # vừa rời tay: con đứng lọt giữa người và chỗ bắn cũng trúng
+			var toi := (position - nguoi.position) * Vector3(1, 0, 1)
+			var w: Vector3 = (q.position - nguoi.position) * Vector3(1, 0, 1)
+			v = w - toi * clampf(w.dot(toi) / maxf(toi.length_squared(), 0.01), 0.0, 1.0)
 		if da_trung.has(q) or not q.con_song() or v.length() > ban_kinh + 0.35:
 			continue
 		da_trung[q] = true

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://0mvm43hfurmp"
+path="res://.godot/imported/co_phai.obj-d8c90a22480b5215ce494c7b511409bf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/co_phai.obj-d8c90a22480b5215ce494c7b511409bf.mesh"]
+
+source_file="res://canh/kim/bang_ho/co_phai.obj"
+dest_files=["res://.godot/imported/co_phai.obj-d8c90a22480b5215ce494c7b511409bf.mesh", "res://.godot/imported/co_phai.obj-d8c90a22480b5215ce494c7b511409bf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

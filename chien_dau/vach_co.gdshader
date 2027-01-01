@@ -2,6 +2,8 @@ shader_type spatial;
 // Vách sáng nối các quân cờ (cot = 0) và cột sáng phụt lên từ giao điểm (cot = 1). UV.x: mét dọc vách / 0..1 ngang cột, UV.y: 0 chân, 1 ngọn.
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
+#include "res://chien_dau/san.gdshaderinc"
+
 uniform float cot = 0.0;
 uniform float cao_px = 46.0;
 uniform float rong_px = 16.0;
@@ -54,4 +56,6 @@ void fragment() {
 	}
 	ALBEDO = c * (1.0 + loe);
 	ALPHA = mo;
+	vec4 sau = PROJECTION_MATRIX * vec4(noi_len_san(VERTEX, -99.0, 0.04, INV_VIEW_MATRIX, CAMERA_POSITION_WORLD.y), 1.0);
+	DEPTH = sau.z / sau.w;
 }

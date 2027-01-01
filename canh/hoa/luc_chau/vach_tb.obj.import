@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cjim7yh4q1tcq"
+path="res://.godot/imported/vach_tb.obj-72714c726000cd5e8be8ac20d9724cba.mesh"
+
+[deps]
+
+files=["res://.godot/imported/vach_tb.obj-72714c726000cd5e8be8ac20d9724cba.mesh"]
+
+source_file="res://canh/hoa/luc_chau/vach_tb.obj"
+dest_files=["res://.godot/imported/vach_tb.obj-72714c726000cd5e8be8ac20d9724cba.mesh", "res://.godot/imported/vach_tb.obj-72714c726000cd5e8be8ac20d9724cba.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

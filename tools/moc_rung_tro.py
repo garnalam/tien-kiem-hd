@@ -1,6 +1,6 @@
 """Bản đồ Mộc 10 - Rừng Tro, MAP CÓ QUÁI (ảnh chốt gen_ai/ban_do/moc/y_tuong/rung_tro_chot.png,
    bố cục duyệt 23/12/2026: gen_ai/ban_do/moc/rung_tro/ban_phac_bo_cuc.png).   py -X utf8 tools/moc_rung_tro.py <thu-muc-project>   ->  canh/moc/rung_tro/   (GIU_NEN=1: khỏi vẽ lại mặt đất)
-   Đông: đường đất sang Thụ Ốc. Bắc: Thiên Niên Lâm, tây: Mẫu Thụ (chưa có, khóa). Bãi yêu mộc phía đông bắc, hố khói độc phía tây nam, vườn cây non phía đông nam."""
+   Đông: đường đất sang Thụ Ốc. Bắc: Thiên Niên Lâm. Tây: Mẫu Thụ (chưa có, khóa). Bãi yêu mộc phía đông bắc, hố khói độc phía tây nam, vườn cây non phía đông nam."""
 from moc_mai import *
 import moc_chung, time
 from ban_do import _qa, _quad_dinh
@@ -20,7 +20,7 @@ KHO = [(-10, -26, 0), (-38, -18, 1), (-20, -11, 2), (8.6, -31, 1), (3, 28, 2), (
 DO = [((-43, 29), (-20, 35), 1.7), ((-4, 36), (12, 33.4), 1.25), ((-46, 17), (-43, 27), 1.15)]
 SONG = [(-50, -21.6, -1, .84), (-56.4, 29.6, -1, .6), (51.6, -7.6, 1, .84), (58.4, 32.6, 1, .6)]          # cây còn sống: x, z, phía vươn, cỡ
 VR = (16.8, 14.4, 40.6, 29.4); VD = (18.6, 16.4, 38.8, 27.4); CON = [(20.8 + 3.2 * i, 18.6 + 3.4 * j) for j in range(3) for i in range(6)]
-YEU = [(24, -18.4)]; YEUN = [(36.4, -18.6), (13.4, -23.4 + 1.6), (28.4, -9.2 - 1.2)]; QUY = [(-33, 15), (-25, 13), (-36, 21), (-27, 23), (-19, 20)]
+YEU = [(24, -18.4)]; YEUN = [(36.4, -18.6), (13.4, -23.4 + 1.6), (28.4, -9.2 - 1.2)] + [(-11, -21), (-26, -15.5), (1, 24)]; QUY = [(-33, 15), (-25, 13), (-36, 21), (-27, 23), (-19, 20)] + [(-19.5, -22.5), (-17.5, -19.5), (-7.5, 30), (-3.5, 31.5), (-30.5, 18.5)]   # thêm 28/12/2026 (user: quái các map hơi ít)
 CT, BT, HT_ = (42, 8), (6.6, -5.6), (25, 15.4)
 def gan_d(X, Z, ds):
     d = np.full(np.shape(X), 99.)

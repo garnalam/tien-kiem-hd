@@ -73,19 +73,21 @@ func _init() -> void:
 	nghi = NGHI
 	dai_tong = DAI_TONG
 	mau_sang = NGOC
+	gan_sat = []
 
 
+## Có địch thì vùng chính rơi đúng vào nó, đứng gần cỡ nào cũng vậy.
 func _vao(cach: float) -> void:
 	var co := cach > 0.0
 	match so:
-		0: xa = clampf(cach + 1.6, 6.4 if mat == "trai" else 7.4, TH[mat][5]) if co else float(TH[mat][5])
+		0: xa = minf(cach, 10.0) if co else float(TH[mat][5])
 		1:
 			var cuoi: float = LC[mat][2][4][0]
-			ti = clampf(cach / cuoi, 0.66, 1.0) if co else (1.0 if mat == "trai" else 0.86)
+			ti = minf(cach / cuoi, 1.0) if co else (1.0 if mat == "trai" else 0.86)
 			xa = cuoi * ti
-		2: xa = clampf(cach, 4.8, 9.0) if co else float(TL[mat][1])
-		3: xa = clampf(cach, 4.6 if mat == "trai" else 6.2, 10.0) if co else float(LL[mat][5])
-		4: xa = clampf(cach, {"trai": 6.6, "xuong": 7.0, "len": 11.5}[mat], VT[mat][4]) if co else float(VT[mat][4])
+		2: xa = minf(cach, 10.0) if co else float(TL[mat][1])
+		3: xa = minf(cach, 10.0) if co else float(LL[mat][5])
+		4: xa = minf(cach, 11.0) if co else float(VT[mat][4])
 	cho = goc + huong * xa
 
 
@@ -115,7 +117,7 @@ func _tay(g: Vector3, p: Vector2, z: float) -> Vector3:
 
 
 func _tren_man(g: Vector3, q: Vector3) -> Vector2:
-	return Vector2((q.x - g.x) * ben * MX, (q.z - g.z) * MZ - q.y * MY)
+	return Vector2((q.x - g.x) * ben * MX, (q.z - g.z) * MZ - (q.y - g.y) * MY)
 
 
 ## Trước mặt người (hướng lên thì ở sau lưng người, xa máy quay hơn).
@@ -149,8 +151,7 @@ func _vong_ten(u: float, p: Vector3, co: float) -> void:      # vòng bút lông
 func _vung_it(tam: Vector3, rong: float, nhan: float, may: int, dot: String) -> bool:
 	var trung := false
 	for q: Node3D in _quai():
-		var w := q.position - tam
-		w.y = 0.0
+		var w := _lech_don(q, tam)
 		if w.length() > rong or da.get([dot, q], 0) >= may:
 			continue
 		da[[dot, q]] = da.get([dot, q], 0) + 1
@@ -189,6 +190,9 @@ func _truy_hon(delta: float) -> void:
 	if _mot_lan("buong"):
 		tran.rung(0.2)
 		_den(_tay(goc2, mui, 0.4), 2.5, 4.5, 0.25)
+		if _co_dich():
+			xa = maxf(0.05, _nham_lai() + (goc2 - goc).dot(huong))
+			cho = goc + huong * xa
 	_vong_ten(u, _tay(goc2, mui + Vector2(22, 0) if mat == "trai" else mui + Vector2(0, 42 if mat == "xuong" else -20), 0.12 if mat == "trai" else -0.12), 1.0)
 	var d0: float = b[3]
 	var chay := maxf(0.10, (xa - DA_VOT - d0) / V_SOI)
@@ -219,8 +223,7 @@ func _truy_hon(delta: float) -> void:
 	# sói lướt qua con nào thì để lại một nét bút gió trên con đó
 	if w < dap:
 		for q2: Node3D in _quai():
-			var v := q2.position - goc
-			v.y = 0.0
+			var v := (_ao(q2) - goc) * Vector3(1, 0, 1)
 			var doc := v.dot(huong)
 			if da.has(["soi", q2]) or doc < 0.3 or doc > o + 0.3 or (v - huong * doc).length() > 1.3:
 				continue
@@ -247,10 +250,18 @@ func _truy_hon(delta: float) -> void:
 
 # ---------------------------------------------------------------- 2. Liên Châu Tiễn: năm mũi nhanh kết năm viên ngọc, mũi cuối kéo sợi lụa xâu qua làm ngọc nở hoa
 
+func _xa_ngoc(i: int) -> float:
+	var m: float = LC[mat][2][i][0]
+	if i == 4:
+		return xa
+	var quanh := maxf(0.4, xa + (LC[mat][2][4][0] - m) * 0.33 * (1.0 if i % 2 else -1.0))      # địch đứng gần: chuỗi ngọc quây hai bên nó chứ không dồn một đống
+	return lerpf(m * ti, quanh, clampf((0.66 - ti) / 0.25, 0.0, 1.0))
+
+
 func _cho_ngoc(i: int) -> Vector3:
 	var c: Array = LC[mat][2][i]
 	var l: float = c[1]
-	var p := goc + huong * float(c[0]) * ti + Vector3(lech.x * ben * NX, LC[mat][1] / MY, 0)
+	var p := goc + huong * _xa_ngoc(i) + Vector3(lech.x * ben * NX, LC[mat][1] / MY, 0)
 	return p + (Vector3(0, -l / MY, 0) if mat == "trai" else Vector3(l / MX, 0, 0))
 
 
@@ -264,11 +275,11 @@ func _lien_chau() -> void:
 	var nho := (50.0 if mat != "xuong" else 110.0) / _tren_man(goc2, goc2 + huong).length()      # mũi cuối hiện ra ngay trước cung
 	if mat == "len":
 		d0 = 2.4
-	var toi_ngoc := func(i: int) -> float: return maxf(0.01, float(b[2][i][0]) * ti - d0 - nho) / V_CUOI
+	var toi_ngoc := func(i: int) -> float: return maxf(0.01, _xa_ngoc(i) - d0 - nho) / V_CUOI
 	for i in 5:
-		var m: float = b[2][i][0] * ti
+		var m := _xa_ngoc(i)
 		var p1 := _cho_ngoc(i)
-		var dat := Vector3(p1.x, 0, p1.z)
+		var dat := Vector3(p1.x, goc.y, p1.z)
 		var w: float = t - moc[1 + 6 * i]
 		var bay := maxf(0.05, (m - d0) / V_TEN)
 		if w < 0.0:
@@ -342,6 +353,8 @@ func _truc_lam(delta: float) -> void:
 		return
 	if _mot_lan("buong"):
 		tran.rung(0.2)
+		if _co_dich():
+			xa = _nham_lai() + (goc2 - goc).dot(huong)
 	var tam := goc + huong * xa
 	var tu := _tay(goc2, b[0], _sat())
 	for i in 6:
@@ -412,6 +425,8 @@ func _linh_loc() -> void:
 	if _mot_lan("buong"):
 		tran.rung(0.2)
 		goc = goc2
+		if _co_dich():
+			xa = _nham_lai()
 		cho = goc + huong * xa
 	var tam := cho + Vector3(lech.x * ben * NX, 0, 0)
 	if u < H_BAY:
@@ -464,7 +479,7 @@ func _huou(u: float, b: Array, tam: Vector3) -> void:
 		return
 	var luon := H_DAP - H_BAY - 0.05
 	var p := minf(1.0, w / luon)
-	var xa_: float = minf(b[3], xa - 0.8)
+	var xa_: float = maxf(minf(b[3], xa - 0.8), 1.2)
 	var k := 34
 	if w < 0.11:
 		k = mini(3, int(w / 0.11 * 4.0))
@@ -536,6 +551,8 @@ func _van_tien() -> void:
 		return
 	if _mot_lan("goi"):
 		goc = goc2
+		if _co_dich():
+			xa = _nham_lai()
 		cho = goc + huong * xa
 		_tinh_duong()
 		tran.rung(0.2)
@@ -587,7 +604,7 @@ func _van_tien() -> void:
 func _duoi_mua(q: Node3D) -> Vector3:
 	var c := q.position - cho
 	c.y = 0.0
-	return c - huong * clampf(c.dot(huong), 1.5 - xa, 0.0)
+	return c - huong * clampf(c.dot(huong), minf(1.5 - xa, 0.0), 0.0)
 
 
 func _nhin(v: Vector3) -> void:      # máy quay ngó theo dòng tên

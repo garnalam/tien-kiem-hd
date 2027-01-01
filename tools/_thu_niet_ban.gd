@@ -37,7 +37,7 @@ func _quai(L: Array) -> void:
 	ds = []
 	for k in L.size():
 		var q: Node3D = preload("res://chien_dau/quai.gd").new()
-		q.loai = ["coc", "ma", "khi"][k % 3]; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = 5000.0; q.position = nv.position + L[k]; ds.append(q)
+		q.loai = ["coc", "ma", "khi"][k % 3]; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = 50000.0; q.position = nv.position + L[k]; ds.append(q)
 func _physics_process(_d: float) -> bool:
 	if current_scene == null: return false
 	nv = current_scene.get_node_or_null("NhanVat")
@@ -71,17 +71,17 @@ func _physics_process(_d: float) -> bool:
 		250: bam(KEY_J)
 		275: nv.trang_thai = nv.THUONG; nv.hoi_kn["hoa_dai_dao_nu"][0] = 0.0; nv.noi_luc = 100.0; bam(KEY_1)
 		280: print("áo + chiêu 1: tt ", nv.trang_thai, " (8) sát thương x", nv.sat_thuong / st)
-		330: nv.bat_tu = 0.0; nv.nhay = 0.0; nv.chieu_nay.mien = false; print("đánh 500: ", nv.trung_don(500.0, Vector3(3, 0, 0)), " tt ", nv.trang_thai, " (8) máu ", nv.mau, " sát thương x", nv.sat_thuong / st); _quai([Vector3(-1.8, 0, 0), Vector3(1.6, 0, 0.6), Vector3(0.3, 0, -1.7), Vector3(-3.2, 0, 0.8), Vector3(2.8, 0, -0.9)])
-		360: print("đánh lúc hóa tro: ", nv.trung_don(500.0, Vector3(3, 0, 0)), " (false) tt ", nv.trang_thai)
-		520: print("tái sinh xong: tt ", nv.trang_thai, " (0) máu ", nv.mau, " (40) mất máu ", ds.map(func(q): return roundi(5000 - q.mau)), " cao ", ds.map(func(q): return q.cao), " xa ", ds.map(func(q): return snappedf((q.position - nv.position).length(), 0.1)), " hộ mệnh ", nv.ho_menh, " còn chiêu ", _c())
-		530: nv.mau = 100.0; nv.noi_luc = 100.0; nv.hoi_kn["hoa_dai_dao_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; bam(KEY_3)
+		330: nv.bat_tu = 0.0; nv.nhay = 0.0; nv.chieu_nay.mien = false; print("đánh 500: ", nv.trung_don(5000.0, Vector3(3, 0, 0)), " tt ", nv.trang_thai, " (8) máu ", nv.mau, " sát thương x", nv.sat_thuong / st); _quai([Vector3(-1.8, 0, 0), Vector3(1.6, 0, 0.6), Vector3(0.3, 0, -1.7), Vector3(-3.2, 0, 0.8), Vector3(2.8, 0, -0.9)])
+		360: print("đánh lúc hóa tro: ", nv.trung_don(5000.0, Vector3(3, 0, 0)), " (false) tt ", nv.trang_thai)
+		520: print("tái sinh xong: tt ", nv.trang_thai, " (0) máu ", nv.mau, " (40) mất máu ", ds.map(func(q): return roundi(50000 - q.mau)), " cao ", ds.map(func(q): return q.cao), " xa ", ds.map(func(q): return snappedf((q.position - nv.position).length(), 0.1)), " hộ mệnh ", nv.ho_menh, " còn chiêu ", _c())
+		530: nv.mau = nv.mau_toi_da; nv.noi_luc = 100.0; nv.hoi_kn["hoa_dai_dao_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; bam(KEY_3)
 		620: nv.trang_thai = nv.THUONG
 		1060: print("hết 8 giây: áo ", _c(), " sát thương x", nv.sat_thuong / st, " (1) hộ mệnh ", nv.ho_menh); nv.bat_tu = 0.0; nv.nhay = 0.0; nv.hoi_kn["hoa_dai_dao_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; nv.noi_luc = 100.0; nv.huong = "trai"; nv.hinh.flip_h = false; _quai([Vector3(-2.2, 0, 0)]); bam(KEY_2)
-		1225: print("cờ đứng: tt ", nv.trang_thai, " sát thương x", nv.sat_thuong / st, " (1.25) mất máu ", ds.map(func(q): return roundi(5000 - q.mau)), " cách cờ ", snappedf((ds[0].position - _c().cho_co).length(), 0.1)); ds[0].position = _c().cho_co + Vector3(-1.5, 0, 0.5); bam(KEY_J)
+		1225: print("cờ đứng: tt ", nv.trang_thai, " sát thương x", nv.sat_thuong / st, " (1.25) mất máu ", ds.map(func(q): return roundi(50000 - q.mau)), " cách cờ ", snappedf((ds[0].position - _c().cho_co).length(), 0.1)); ds[0].position = _c().cho_co + Vector3(-1.5, 0, 0.5); bam(KEY_J)
 		1240: bam(KEY_J)
 		1285: cau = roundi(5000 - ds[0].mau); print("địch trong vòng: mất máu ", cau, " chậm ", ds[0].get("cham"))
 		1345: print("1 giây sau: mất thêm ", roundi(5000 - ds[0].mau) - cau)
 		1560: print("cờ tàn: còn ", _c(), " sát thương x", nv.sat_thuong / st, " (1)"); bam(KEY_5)
-		1600: nv.bat_tu = 0.0; nv.nhay = 0.0; nv.chieu_nay.mien = false; nv.hoi_kn["hoa_dai_dao_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; nv.trung_don(500.0, Vector3(3, 0, 0)); print("không áo mà gục: tt ", nv.trang_thai, " (5) bóng đen ", nv.vl_danh.get_shader_parameter("nguoc"), ds[0].vl.get_shader_parameter("nguoc"))
+		1600: nv.bat_tu = 0.0; nv.nhay = 0.0; nv.chieu_nay.mien = false; nv.hoi_kn["hoa_dai_dao_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; nv.trung_don(5000.0, Vector3(3, 0, 0)); print("không áo mà gục: tt ", nv.trang_thai, " (5) bóng đen ", nv.vl_danh.get_shader_parameter("nguoc"), ds[0].vl.get_shader_parameter("nguoc"))
 		1612: print("quái hết đen: ", ds[0].vl.get_shader_parameter("nguoc")); return true
 	return false

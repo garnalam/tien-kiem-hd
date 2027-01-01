@@ -393,7 +393,7 @@ NGUOI = [('CuocDat', 'trong_cay', (4.6, 0, -2.6), RG(.6, 7.0)), ('TuoiCay', 'tuo
          ('TuoiCayDong', 'tuoi_cay', (31.8, 0, 10.6), 'rieng = 0.6\nhuong_dung = "trai"\nnhip = 6.0'), ('DapDat', 'trong_cay', (11.8, 0, 16.4), RG(.6, 7.0)), ('GoiRe', 'hai_thuoc', (25.2, 0, 23.0), RG(.4, 6.0)), ('DayXe', 'ban_nam', (2.4, 0, 12.4 - .6 + .8), RG(.3, 7.0)),
          ('CungThuTrai', 'cung_thu', (-20.2, 0, 11.0), 'huong_dung = "phai"\nnhip = 6.0\nchu_ky = 3.4'), ('VotTen', 'ban_nam_ngoi', (-23.6, .16, 14.7), RG(.3, 7.0)), ('BeNgoi', 'tre_con_ngoi', (-19.2, .16, 22.5), RG(.5, 9.0, '\nco = 0.8')),
          ('TanBinh', 'thi_sinh_nu', (-8.4, 0, -3.8), 'rieng = 0.0\nhuong_dung = "len"'), ('GacThang', 'linh_gac', (-16.6, 0, -2.6), RG(.3, 6.0)), ('BaGiuNha', 'ba_gia', (-24.8, H1, -8.9), RG(.3, 6.0)), ('CanhGac', 'thi_sinh_nam', (-3.6, H2, -15.0), RG(.2, 7.0)),
-         ('BeTrenGoc', 'tre_con', (15.2, H3 + .04, -20.4), RG(.4, 8.0, '\nco = 0.78')), ('ChepTen', 'thu_sinh', (21.4, 0, 22.0), 'rieng = 0.0\nhuong_dung = "len"'),
+         ('BeTrenGoc', 'be_tren_goc', (15.2, H3 + .04, -20.4), RG(.4, 8.0, '\nco = 0.78')), ('ChepTen', 'thu_sinh', (21.4, 0, 22.0), 'rieng = 0.0\nhuong_dung = "len"'),
          ('KheoVan', 'phu_ganh', [(32.6, 3.4, 2, 'trai'), (14.0, 3.4, 0, ''), (-2.0, 3.6, 4, 'len'), (-17.0, 1.2, 5, 'len'), (-2.0, 5.0, 0, ''), (14.0, 5.0, 3, 'xuong')], 'toc = 1.2'),
          ('BeChayTrai', 'tre_con', [(-14.6, 7.8, 1, 'xuong'), (-26.6, 7.8, 2, 'phai'), (-28.8, 1.8, 0, ''), (-11.0, .6, 2, 'trai'), (-4.4, 8.4, 1, 'xuong')], 'toc = 2.3\nco = 0.78')]
 def v3(ds): return 'PackedVector3Array(' + ', '.join(f'{x:g}, 0, {z:g}' for x, z in ds) + ')'

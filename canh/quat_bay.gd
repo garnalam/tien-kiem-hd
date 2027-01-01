@@ -14,7 +14,10 @@ extends Node3D
 @export var rong := 2.0
 @export var bong := 0.7
 
+const NGUOI := preload("res://canh/nguoi_cho.gd")
 const DOT := 16
+var nguoi: Node3D          # người ném
+var da_tim := false
 var quat: MeshInstance3D
 var vet: MeshInstance3D
 var im := ImmediateMesh.new()
@@ -48,7 +51,10 @@ func _process(_delta: float) -> void:
 	var g := fmod(Time.get_ticks_msec() / 1000.0, chu_ky) * nhip
 	var u := (g - tha) / (bat - tha)
 	im.clear_surfaces()
-	quat.visible = u > 0.0 and u < 1.0
+	if not da_tim:
+		da_tim = true
+		nguoi = NGUOI.gan_cho(get_parent(), position)
+	quat.visible = u > 0.0 and u < 1.0 and not NGUOI.dang_nghi(nguoi)
 	if not quat.visible:
 		return
 	quat.position = cho(u)

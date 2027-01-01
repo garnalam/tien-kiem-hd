@@ -157,7 +157,7 @@ func _nam(ten: String, anh: Texture2D, o: Rect2, p: Vector3, rong: float, sau: f
 		add_child(m)
 		dat[ten] = m
 	m.visible = absf(rong) > 0.05
-	m.global_transform = Transform3D(Basis(Vector3(rong if absf(rong) > 0.05 else 0.05, 0, 0), Vector3.UP, Vector3(0, 0, maxf(sau, 0.05))), Vector3(p.x, tang, p.z))
+	m.global_transform = Transform3D(Basis(Vector3(rong if absf(rong) > 0.05 else 0.05, 0, 0), Vector3.UP, Vector3(0, 0, maxf(sau, 0.05))), Vector3(p.x, goc.y + tang, p.z))
 	var vl: ShaderMaterial = m.material_override
 	var co := anh.get_size()
 	vl.set_shader_parameter("anh", anh)
@@ -258,9 +258,9 @@ func _nham_giua(muot: float) -> void:
 			continue
 		tong_ += p
 		n += 1
-	var c := tong_ / n if n > 0 else Vector2(_giua_goc(), 0.0)
-	c.x = minf(clampf(c.x, 0.9, _giua_goc() + 2.0), maxf(trong - 0.3, 0.3))
-	c.y = clampf(c.y, -2.8, 2.8)
+	var c := moc_ if co_dich else tong_ / n if n > 0 else Vector2(_giua_goc(), 0.0)      # đang nhắm con nào thì đánh đúng vào con đó
+	c.x = minf(clampf(c.x, 0.05, 9.5 if co_dich else _giua_goc() + 2.0), maxf(trong - 0.3, 0.3))
+	c.y = clampf(c.y, -9.0 if co_dich else -2.8, 9.0 if co_dich else 2.8)
 	giua = giua.lerp(c, muot)
 
 
@@ -301,8 +301,11 @@ func _chon_1() -> void:
 	var ds: Array = []
 	for q: Node3D in _quai():
 		var p := _do(q)
-		if p.x > -0.8 and p.x < 7.0 and absf(p.y) < 3.2:
+		if q == dich or p.x > -0.8 and p.x < 7.0 and absf(p.y) < 3.2:
 			ds.append(q)
+	if _co_dich() and ds.size() > 3:      # luôn có con đang nhắm và hai con gần nó nhất
+		ds.sort_custom(func(a: Node3D, b: Node3D) -> bool: return _xa(a, dich.position) < _xa(b, dich.position))
+		ds.resize(3)
 	ds.sort_custom(func(a: Node3D, b: Node3D) -> bool: return _do(a).x < _do(b).x)
 	if ds.size() == 1:
 		muc = [ds[0], ds[0], ds[0]]
@@ -704,7 +707,7 @@ func _doi_sen(s: float) -> float:
 
 func _nham_sen(muot: float) -> void:
 	if is_instance_valid(dich) and dich.con_song():
-		keo = lerpf(keo, clampf(_do(dich).x - _di_goc(hu.MOC[mat][0]), -1.8, 2.6), muot)
+		keo = lerpf(keo, clampf(_do(dich).x, 0.05, 9.0) - _di_goc(hu.MOC[mat][0]), muot)
 
 
 func _sinh_lien(m: Array) -> void:

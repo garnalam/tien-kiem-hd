@@ -45,8 +45,8 @@ func _physics_process(_d: float) -> bool:
 	if t == 470: print("chạy nhanh ", snappedf(nv.van.length(), 0.1), " (gốc ", nv.toc_do_chay, " / ", nv.toc_do_di, ")")
 	if t == 480: phim(KEY_RIGHT, false); phim(KEY_D, false)
 	if t > 500 and t < 760 and t % 20 == 0 and is_instance_valid(nv.buff):
-		var m: float = nv.mau; nv.bat_tu = 0.0; nv.mau = 100.0; don_ += 1
-		if not nv.trung_don(5.0, Vector3(2, 0, 0), ds[0]): ne += 1
+		var m: float = nv.mau; nv.bat_tu = 0.0; nv.mau = nv.mau_toi_da; don_ += 1
+		if not nv.trung_don(50.0, Vector3(2, 0, 0), ds[0]): ne += 1
 	if f and t >= 200 and t < 520:
 		var L := []
 		if nv.hinh_danh.visible: L.append(_ve2(nv.hinh_danh, "nguoi"))
@@ -60,14 +60,14 @@ func _physics_process(_d: float) -> bool:
 		f.store_line(JSON.stringify({i = 0, t = t, n = [nv.position.x, nv.position.z], L = L}))
 	if t == 860:
 		_tt("hết giờ"); print("đòn tới ", don_, " né ", ne)
-		nv.mau = 100.0; nv.noi_luc = 100.0; nv.hoi_kn["tho_riu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; nv.trang_thai = nv.THUONG; bam(KEY_2)
+		nv.mau = nv.mau_toi_da; nv.noi_luc = 100.0; nv.hoi_kn["tho_riu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; nv.trang_thai = nv.THUONG; bam(KEY_2)
 	if t == 930: _tt("buff lần 2"); bam(KEY_F2)
 	if t == 936: _tt("đổi nhân vật"); nv._nap_hinh("tho_riu"); nv.noi_luc = 100.0; nv.hoi_kn["tho_riu"] = [0.0, 0.0, 0.0, 0.0, 0.0]; nv.trang_thai = nv.THUONG
 	if t == 940: bam(KEY_2)
 	if t == 1000: _tt("buff lần 3"); bam(KEY_1)
 	if t == 1010: _tt("ra chiêu 1 lúc có buff")
 	if t == 1230: nv.noi_luc = 100.0; bam(KEY_5)
-	if t == 1250: nv.buff = null; nv.bat_tu = 0.0; nv.trung_don(900.0, Vector3(2, 0, 0)); print("gục giữa chiêu: ", nv.trang_thai)
+	if t == 1250: nv.buff = null; nv.bat_tu = 0.0; nv.trung_don(9000.0, Vector3(2, 0, 0)); print("gục giữa chiêu: ", nv.trang_thai)
 	if t == 1260: _tt("đã gục")
 	if t == 1500: _tt("sống lại"); return true
 	return false

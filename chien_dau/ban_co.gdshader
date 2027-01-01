@@ -3,6 +3,8 @@ shader_type spatial;
 // Kèm vòng nối 8 quân, dải xoáy âm dương và bóng quân Âm Dương. Vẽ theo lưới điểm ảnh của game.
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
+#include "res://chien_dau/san.gdshaderinc"
+
 uniform vec2 o_px = vec2(23.2, 12.6);   // một ô cờ rộng, cao mấy điểm ảnh
 uniform float nua = 6.4;                // nửa cạnh tấm, tính bằng ô
 uniform float xa = 0.0;                 // đường kẻ đã loang ra bao nhiêu ô
@@ -77,4 +79,6 @@ void fragment() {
 	}
 	ALBEDO = c.rgb;
 	ALPHA = c.a * mo;
+	vec4 sau = PROJECTION_MATRIX * vec4(noi_len_san(VERTEX, -99.0, 0.04, INV_VIEW_MATRIX, CAMERA_POSITION_WORLD.y), 1.0);
+	DEPTH = sau.z / sau.w;
 }

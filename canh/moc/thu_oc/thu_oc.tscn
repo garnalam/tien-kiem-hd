@@ -116,7 +116,9 @@
 [ext_resource type="Texture2D" path="res://canh/nguoi/thi_sinh_nam.png" id="n_thi_sinh_nam"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/thi_sinh_nam_khoi.png" id="k_thi_sinh_nam"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/tre_con.png" id="n_tre_con"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/be_tren_goc.png" id="n_be_tren_goc"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/tre_con_khoi.png" id="k_tre_con"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/be_tren_goc_khoi.png" id="k_be_tren_goc"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/thu_sinh.png" id="n_thu_sinh"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/thu_sinh_khoi.png" id="k_thu_sinh"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/phu_ganh.png" id="n_phu_ganh"]
@@ -5304,8 +5306,8 @@ nhip = 7.0
 [node name="BeTrenGoc" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")
 position = Vector3(15.2, 3.04, -20.4)
-anh = ExtResource("n_tre_con")
-khoi = ExtResource("k_tre_con")
+anh = ExtResource("n_be_tren_goc")
+khoi = ExtResource("k_be_tren_goc")
 rieng = 0.4
 huong_dung = "xuong"
 nhip = 8.0

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cyucb5bsjgrhg"
+path="res://.godot/imported/bui_tuyet_0.obj-278653fb47b013c206e6e5dfe2328475.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bui_tuyet_0.obj-278653fb47b013c206e6e5dfe2328475.mesh"]
+
+source_file="res://canh/kim/kiem_trung_chan_nui/bui_tuyet_0.obj"
+dest_files=["res://.godot/imported/bui_tuyet_0.obj-278653fb47b013c206e6e5dfe2328475.mesh", "res://.godot/imported/bui_tuyet_0.obj-278653fb47b013c206e6e5dfe2328475.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -22,27 +22,27 @@ func _physics_process(_d: float) -> bool:
 	if t == 12: bam(KEY_2)
 	if t == 45: _tt("vừa mặc giáp")
 	if t < 110: return false
-	if t == 110: _tt("xong chiêu"); mau_q = ds[0].mau; nv.mau = 50.0
+	if t == 110: _tt("xong chiêu"); mau_q = ds[0].mau; nv.mau = 500.0
 	match ca:
 		0:      # đánh thường, bị đánh, hết giờ lúc bấm J liên tục
 			if t % 3 == 0 and (t < 400 or t > 560): bam(KEY_J)
 			if nv.trang_thai == nv.CHEM: tt_["%s don %d" % [nv.ten_combo, nv.don]] = tt_.get("%s don %d" % [nv.ten_combo, nv.don], 0) + 1
 			if t == 400: print("  sau J liên tục: quái mất ", roundi(mau_q - ds[0].mau), " máu cô ", snappedf(nv.mau, 0.1), " khung mỗi đòn ", tt_)
 			if t == 470:
-				nv.bat_tu = 0.0; nv.mau = 100.0; var p: Vector3 = nv.position; var tt: int = nv.trang_thai; nv.trung_don(20.0, Vector3(9, 0, 0), ds[0]); print("  trúng 20: máu ", nv.mau, " (90) tt ", tt, " -> ", nv.trang_thai, " đẩy ", nv.day)
+				nv.bat_tu = 0.0; nv.mau = nv.mau_toi_da; var p: Vector3 = nv.position; var tt: int = nv.trang_thai; nv.trung_don(200.0, Vector3(9, 0, 0), ds[0]); print("  trúng 20: máu ", nv.mau, " (90) tt ", tt, " -> ", nv.trang_thai, " đẩy ", nv.day)
 			if t == 760: _tt("quá giờ"); return true
 		1:      # K, lướt, ra chiêu 1 rồi 5 lúc có giáp
 			if t == 115: phim(KEY_K, true)
 			if t == 150: phim(KEY_K, false); _tt("K")
 			if t == 250: _tt("sau K"); bam(KEY_L)
 			if t == 253: _tt("lướt")
-			if t == 300: mau_q = ds[0].mau; nv.mau = 50.0; nv.noi_luc = 100.0; bam(KEY_1)
+			if t == 300: mau_q = ds[0].mau; nv.mau = 500.0; nv.noi_luc = 100.0; bam(KEY_1)
 			if t == 340: _tt("chiêu 1 lúc có giáp")
 			if t == 460: _tt("sau chiêu 1"); print("  quái mất ", roundi(mau_q - ds[0].mau)); nv.noi_luc = 100.0; bam(KEY_5)
 			if t == 640: _tt("hết giờ giữa chiêu 5")
 			if t == 900: _tt("cuối"); return true
 		2:      # gục lúc có giáp
-			if t == 120: nv.bat_tu = 0.0; nv.trung_don(500.0, Vector3(3, 0, 0), ds[0]); _tt("gục")
+			if t == 120: nv.bat_tu = 0.0; nv.trung_don(5000.0, Vector3(3, 0, 0), ds[0]); _tt("gục")
 			if t == 125: _tt("gục 5 nhịp")
 			if t == 330: _tt("sống lại"); bam(KEY_J)
 			if t == 340: _tt("J"); return true

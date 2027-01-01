@@ -8,7 +8,7 @@ const KHUNG := Vector2(1168, 624)
 const LE := 20.0                     # khung ăn vào mỗi bên
 const CHECH := -52.0                 # góc máy quay chụp
 const VANG := Color(1.0, 0.9, 0.62)
-const LOI := preload("res://ui/hoi_thoai/loi_thoai.gd")
+const HN := preload("res://ui/than_mat/hoi_nhoc.gd")
 
 var hud: Node
 var nguoi: Node3D
@@ -245,7 +245,7 @@ func _ve_tren() -> void:
 		tren.draw_circle(p, 3.0, Color(1.0, 0.97, 0.88))
 		if p.distance_to(chuot) < gan:
 			gan = p.distance_to(chuot)
-			ten_tro = str(LOI.cua(n).get("ten", ""))
+			ten_tro = HN._ten(n)
 			cho_tro = p
 	# cổng: mũi tên + tên map
 	var c0 := cho_tren_ban_do(nguoi.global_position)

@@ -98,13 +98,13 @@ N_.append(f'[node name="LoiDan" type="Node" parent="."]{NL}script = ExtResource(
 # ---- thỏ ----
 for i, (x, z) in enumerate(((13., -20.6), (-14., 26.), (40.6, -16.4))): N_.append(f'[node name="Tho{i}" type="Node3D" parent="."]{NL}position = Vector3({x:g}, 0, {z:g}){NL}script = ExtResource("s_tho"){NL}anh = ExtResource("t_tho"){NL}hat = {i * 5 + 2}')
 # ---- quái ----
-SOI = [(-34.5, 13.4), (-26.2, 12.2), (-30.4, 18.4), (-37.2, 19.4), (-23.6, 20.2)]
+SOI = [(-34.5, 13.4), (-26.2, 12.2), (-30.4, 18.4), (-37.2, 19.4), (-23.6, 20.2)] + [(24, -17), (31, -21.5), (33.5, -14.5), (19, 25), (28, 26)]   # thêm 28/12/2026 (user: quái các map hơi ít)
 def giua(k_, u): ps = np.array(k_['nhanh'][0][1]); p = ps[int(round(u * (len(ps) - 1)))]; return k_['c'][0] + p[0], k_['c'][1] + p[1]
-QUY = [giua(KHE[0], .38), giua(KHE[0], .66), giua(KHE[1], .42), giua(KHE[1], .66), giua(KHE[2], .52)]
-sua('script = ExtResource("cd")\n', f'script = ExtResource("cd")\ntha_rieng = {v3q([(x, 0, z) for x, z in SOI + QUY])}\ntha_loai = PackedStringArray({", ".join(["%s" % chr(34) + t + chr(34) for t in ["soi"] * 5 + ["quy"] * 5])})\nhoi_sinh = 14.0\n')
+QUY = [giua(KHE[0], .38), giua(KHE[0], .66), giua(KHE[1], .42), giua(KHE[1], .66), giua(KHE[2], .52), giua(KHE[0], .14), giua(KHE[0], .9), giua(KHE[1], .14), giua(KHE[2], .2), giua(KHE[2], .84)]
+sua('script = ExtResource("cd")\n', f'script = ExtResource("cd")\ntha_rieng = {v3q([(x, 0, z) for x, z in SOI + QUY])}\ntha_loai = PackedStringArray({", ".join(["%s" % chr(34) + t + chr(34) for t in ["soi"] * len(SOI) + ["quy"] * len(QUY)])})\nhoi_sinh = 14.0\n')
 # ---- cổng ----
 N_.append('[node name="Cong" type="Node3D" parent="."]')
-for t_, x_, z_, w, d, kh in (('Bac', 0., -32.4, 5.6, 1.6, f'toi = "res://canh/kim/dai_tuyen_nguoi/dai_tuyen_nguoi.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, 4.4){NL}huong_vao = "xuong"'), ('Tay', -52.0, -16., 1.4, 6.4, f'khoa = "Đường lên Tuyết Lĩnh chưa mở."{NL}vao = Vector3(3.6, 0, 0){NL}huong_vao = "phai"'), ('Nam', 0., 40.2, 7.6, 1.4, f'khoa = "Đường xuống Doanh Trại chưa mở."{NL}vao = Vector3(0, 0, -3.6){NL}huong_vao = "len"')):
+for t_, x_, z_, w, d, kh in (('Bac', 0., -32.4, 5.6, 1.6, f'toi = "res://canh/kim/dai_tuyen_nguoi/dai_tuyen_nguoi.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, 4.4){NL}huong_vao = "xuong"'), ('Tay', -52.0, -16., 1.4, 6.4, f'toi = "res://canh/kim/tuyet_linh/tuyet_linh.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(3.6, 0, 0){NL}huong_vao = "phai"'), ('Nam', 0., 40.2, 7.6, 1.4, f'toi = "res://canh/kim/doanh_trai/doanh_trai.tscn"{NL}cong_den = "Nam"{NL}vao = Vector3(0, 0, -3.6){NL}huong_vao = "len"')):
     SR_.append(f'[sub_resource type="BoxShape3D" id="hop_cong_{t_}"]{NL}size = Vector3({w}, 40, {d})'); N_.append(f'[node name="{t_}" type="Area3D" parent="Cong"]{NL}position = Vector3({x_:g}, 0, {z_:g}){NL}collision_layer = 0{NL}collision_mask = 2{NL}script = ExtResource("s_cong"){NL}{kh}'); N_.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t_}"]{NL}position = Vector3(0, 0.5, 0){NL}shape = SubResource("hop_cong_{t_}")')
 N_.append(f'[node name="DoHoaNhe" type="Node" parent="."]{NL}script = ExtResource("s_nhe")')
 c = c.replace('[sub_resource', NL.join(ER) + NL + NL + '[sub_resource', 1); i_ = c.index('[node '); c = c[:i_] + (NL + NL).join(SR_) + NL + NL + c[i_:]; c = c.rstrip() + NL + NL + (NL + NL).join(N_) + NL

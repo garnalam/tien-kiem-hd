@@ -10,8 +10,8 @@ const GIO_DI := 0.24
 const GIO_VE := 0.26
 const NHIP := 0.03
 # chỗ tay (điểm ảnh tính từ chân, ngang dương = phía trước / bên phải): lúc rời tay, lúc bắt lại
-const TAY := {"trai": Vector2(46, 26), "xuong": Vector2(44, 18), "len": Vector2(50, 64)}
-const BAT := {"trai": Vector2(42, 22), "xuong": Vector2(30, 12), "len": Vector2(48, 60)}
+const TAY := {"trai": Vector2(46, 26), "xuong": Vector2(44, 18), "len": Vector2(50, 64), "cheo_xuong": Vector2(37, 27), "cheo_len": Vector2(22, 47)}
+const BAT := {"trai": Vector2(42, 22), "xuong": Vector2(30, 12), "len": Vector2(48, 60), "cheo_xuong": Vector2(37, 17), "cheo_len": Vector2(19, 57)}
 const CAO := 24.0
 
 var tran: Node3D
@@ -42,7 +42,7 @@ func _ready() -> void:
 	den.omni_range = 3.5
 	add_child(den)
 	var dn: Dictionary = nguoi._don_nay()
-	for i in range(dn.trung, int(nguoi.cb.QUAT_BAY)):
+	for i in range(dn.trung, nguoi.khung_bat()):
 		tong += dn.gio[i]
 	_dat(_tay(TAY))
 
@@ -50,8 +50,8 @@ func _ready() -> void:
 ## Chỗ bàn tay trong không gian (y = độ cao tâm quạt).
 func _tay(bang: Dictionary) -> Vector3:
 	var p: Vector2 = bang[mat]
-	var x := p.x * 0.0366667 * co * (signf(huong.x) if mat == "trai" else 1.0)
-	return Vector3(nguoi.position.x + x, p.y * 0.04375 * co, nguoi.position.z + (-0.06 if mat == "len" else 0.06))
+	var x := p.x * 0.0366667 * co * (signf(huong.x) if mat == "trai" or mat.begins_with("cheo") else 1.0)
+	return Vector3(nguoi.position.x + x, nguoi.position.y + p.y * 0.04375 * co, nguoi.position.z + (-0.06 if mat in ["len", "cheo_len"] else 0.06))
 
 
 func _dat(p: Vector3) -> void:
@@ -61,7 +61,7 @@ func _dat(p: Vector3) -> void:
 
 func _physics_process(delta: float) -> void:
 	t += delta
-	var xoay := Vector3(dich.x, CAO * 0.04375 * co, dich.z)
+	var xoay := Vector3(dich.x, dich.y + CAO * 0.04375 * co, dich.z)
 	if huy < 0.0 and (nguoi.trang_thai != nguoi.CHEM or nguoi.don != 2):
 		huy = 0.0
 	if huy >= 0.0:
@@ -71,11 +71,11 @@ func _physics_process(delta: float) -> void:
 		if huy >= 0.1:
 			queue_free()
 		return
-	if nguoi.khung >= int(nguoi.cb.QUAT_BAY):
+	if nguoi.khung >= nguoi.khung_bat():
 		queue_free()       # đã nằm trong tay
 		return
 	var con: float = -nguoi.dong_ho
-	for i in range(nguoi.khung, int(nguoi.cb.QUAT_BAY)):
+	for i in range(nguoi.khung, nguoi.khung_bat()):
 		con += nguoi._don_nay().gio[i]
 	var e := tong - con
 	if e < GIO_DI:

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bsmnajns6cqvl"
+path="res://.godot/imported/den_vua.obj-d5a3363f3768c0085ff2ad98fa27e742.mesh"
+
+[deps]
+
+files=["res://.godot/imported/den_vua.obj-d5a3363f3768c0085ff2ad98fa27e742.mesh"]
+
+source_file="res://canh/kim/kiem_trung_chan_nui/den_vua.obj"
+dest_files=["res://.godot/imported/den_vua.obj-d5a3363f3768c0085ff2ad98fa27e742.mesh", "res://.godot/imported/den_vua.obj-d5a3363f3768c0085ff2ad98fa27e742.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

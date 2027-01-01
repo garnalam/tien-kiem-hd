@@ -14,6 +14,7 @@ const HUONG := {"len": Vector3(0, 0, -1), "xuong": Vector3(0, 0, 1), "trai": Vec
 const NGUOC := {"len": "xuong", "xuong": "len", "trai": "phai", "phai": "trai"}
 
 var nghi := 0.3
+var chan := ""            # nhiệm vụ đang giữ người chơi ở lại (ui/nhiem_vu/viec_nv.gd): dòng chữ báo, "" = đi được
 var da_trong := false     # nhân vật đã ở trong vùng cổng (chỉ kích khi vừa bước vào)
 
 
@@ -84,7 +85,7 @@ func _dat_mui_ten() -> void:
 
 func _mo_chu(a: float) -> void:
 	chu.visible = a > 0.01
-	chu.modulate = Color(0.80, 0.78, 0.84, a) if khoa != "" else Color(1.0, 0.90, 0.62, a)
+	chu.modulate = Color(0.80, 0.78, 0.84, a) if khoa != "" or chan != "" else Color(1.0, 0.90, 0.62, a)
 	chu.outline_modulate = Color(0.12, 0.05, 0.05, a)
 
 
@@ -92,6 +93,7 @@ func _process(_delta: float) -> void:
 	if mui == null:
 		return
 	var nhip := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.0042)
+	mui.frame = mui.frame % 2 + (2 if khoa != "" or chan != "" else 0)
 	mui.global_position = cho_mui + (Vector3(0, -ra.z, 0) if ra.z != 0.0 else ra) * 0.22 * nhip
 	var nv: Node3D = get_tree().current_scene.get_node_or_null("NhanVat") if get_tree().current_scene else null
 	if nv:
@@ -110,6 +112,8 @@ func _physics_process(delta: float) -> void:
 	if trong and not da_trong and not ChuyenCanh.dang:
 		if khoa != "":
 			ChuyenCanh.bao(khoa)
+		elif chan != "":
+			ChuyenCanh.bao(chan, 3.0)
 		else:
 			ChuyenCanh.di_toi(toi, cong_den)
 	da_trong = trong

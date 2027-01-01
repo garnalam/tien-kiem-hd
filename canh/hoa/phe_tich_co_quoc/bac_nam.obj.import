@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cqe3r2n2e7it2"
+path="res://.godot/imported/bac_nam.obj-9b7bb740516462f77af9fdaaf754bc7d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bac_nam.obj-9b7bb740516462f77af9fdaaf754bc7d.mesh"]
+
+source_file="res://canh/hoa/phe_tich_co_quoc/bac_nam.obj"
+dest_files=["res://.godot/imported/bac_nam.obj-9b7bb740516462f77af9fdaaf754bc7d.mesh", "res://.godot/imported/bac_nam.obj-9b7bb740516462f77af9fdaaf754bc7d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

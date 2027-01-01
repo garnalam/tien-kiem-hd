@@ -95,8 +95,8 @@
 [ext_resource type="Texture2D" path="res://canh/nguoi/ba_gia_khoi.png" id="k_BaGia"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/thu_sinh.png" id="n_KhachTro"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/thu_sinh_khoi.png" id="k_KhachTro"]
-[ext_resource type="Texture2D" path="res://canh/nguoi/tre_con.png" id="n_TreCon"]
-[ext_resource type="Texture2D" path="res://canh/nguoi/tre_con_khoi.png" id="k_TreCon"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/be_den_mo.png" id="n_be_den_mo"]
+[ext_resource type="Texture2D" path="res://canh/nguoi/be_den_mo_khoi.png" id="k_be_den_mo"]
 
 [ext_resource type="Texture2D" path="res://canh/nguoi/linh_gac_gia.png" id="n_LinhGacGia"]
 [ext_resource type="Texture2D" path="res://canh/nguoi/linh_gac_gia_khoi.png" id="k_LinhGacGia"]
@@ -2820,11 +2820,12 @@ toc = 1.0
 script = ExtResource("s_nguoi")
 duong = PackedVector3Array(3.6, 0, 10.6, -1.8, 0, 7.4, -2.6, 0, 14.4, 3.4, 0, 13.6)
 dung_tai = PackedFloat32Array(6, 0, 4, 5)
-nhin_tai = PackedStringArray("phai", "", "trai", "len")
-anh = ExtResource("n_TreCon")
-khoi = ExtResource("k_TreCon")
+nhin_tai = PackedStringArray("phai", "", "rieng", "len")
+anh = ExtResource("n_be_den_mo")
+khoi = ExtResource("k_be_den_mo")
 co = 0.8
 toc = 1.8
+nhip = 6.0
 
 [node name="LinhGacGia" type="Node3D" parent="."]
 script = ExtResource("s_nguoi")

@@ -39,6 +39,10 @@ const HANG := {"len": 0, "xuong": 1, "trai": 2}
 @export var chu_ky := 0.0
 ## Lật gương động tác theo chu_ky (hình vẽ chém sang phải thì thành chém sang trái).
 @export var lat_viec := false
+## Theo chu_ky: giữa hai lần làm động tác vẫn thở (hàng đứng có hoạt cảnh); tắt thì đứng im ở khung đầu.
+@export var tho := false
+## Hình cầm vũ khí dài vẽ lệch về một bên ô (người quay phải thì thân ở bên trái ô): bù lại bấy nhiêu đơn vị cho thân đứng đúng chỗ.
+@export var lech := 0.0
 
 var hinh: Sprite3D
 var vl: ShaderMaterial
@@ -53,6 +57,23 @@ var phai := false
 var nhin := ""          # hướng của việc đang làm ở điểm dừng
 var liec := 0.0         # còn bao lâu thì liếc đi chỗ khác / quay lại việc
 var dang_noi := false   # đang nói chuyện với nhân vật chính: đứng yên, quay mặt về phía họ
+
+
+## Người có sẵn trong bản đồ đứng gần chỗ `p` nhất (không quá `xa` mét): cầu nước, quạt bay, mũi tên hỏi xem ai đang ném mình đi.
+static func gan_cho(cha: Node, p: Vector3, xa := 4.0) -> Node3D:
+	var ra: Node3D = null
+	for n in cha.get_children():
+		if n is Node3D and "huong_dung" in n:
+			var d := Vector2(n.position.x - p.x, n.position.z - p.z).length()
+			if d < xa:
+				xa = d
+				ra = n
+	return ra
+
+
+## Người ném đang vắng (nhiệm vụ cất đi) hoặc đang dở nói chuyện: đồ ném của người ấy cũng phải thôi.
+static func dang_nghi(n: Node3D) -> bool:
+	return is_instance_valid(n) and (not n.visible or n.dang_noi)
 
 
 func _ready() -> void:
@@ -104,7 +125,7 @@ func _tranh() -> Vector3:
 	for n: Node3D in ai:
 		if n == self:
 			continue
-		var c := position - n.position
+		var c := global_position - n.global_position      # Phu Xe nằm trong nút TramXe nên phải tính theo thế giới
 		c.y = 0.0
 		var l := c.length()
 		if l < 1.3 and l > 0.001:
@@ -175,6 +196,13 @@ func het_noi() -> void:
 
 
 func _process(delta: float) -> void:
+	_cu_dong(delta)
+	if lech != 0.0:
+		@warning_ignore("integer_division")
+		hinh.position.x = lech if (hinh.frame / hinh.hframes == HANG["trai"]) == hinh.flip_h else -lech
+
+
+func _cu_dong(delta: float) -> void:
 	if dang_noi:
 		khung = fmod(khung + delta * 6.0, 8.0)
 		hinh.frame = HANG[huong] * hinh.hframes + int(khung)
@@ -184,7 +212,7 @@ func _process(delta: float) -> void:
 	if chu_ky > 0.0 and so_hang > 6:
 		var g := fmod(Time.get_ticks_msec() / 1000.0, chu_ky) * nhip
 		_dat_huong_dung()
-		hinh.frame = 6 * hinh.hframes + int(g) if g < 8.0 else HANG[huong] * hinh.hframes
+		hinh.frame = 6 * hinh.hframes + int(g) if g < 8.0 else HANG[huong] * hinh.hframes + (int(Time.get_ticks_msec() * 0.006) % 8 if tho else 0)
 		hinh.flip_h = lat_viec if g < 8.0 else phai
 		vl.set_shader_parameter("lat", -1.0 if hinh.flip_h else 1.0)
 		return

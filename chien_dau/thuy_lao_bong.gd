@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 		hinh.frame = 14 + mini(int(u * 3.0), 2)
 		if is_instance_valid(q):
 			q.treo = 0.0
-		position.y = lerpf(cao_dau, 0.7, u * u)
+		position.y = lerpf(cao_dau, MatCao.cao_tai(position.x, position.z) + 0.7, u * u)
 	nhip -= delta
 	if nhip <= 0.0 and t > 0.3 and t < GIU and is_instance_valid(q) and q.con_song():
 		nhip = 0.3

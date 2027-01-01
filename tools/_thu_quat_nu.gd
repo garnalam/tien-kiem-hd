@@ -18,17 +18,17 @@ func _physics_process(_d: float) -> bool:
 	if nv == null or nv.tran == null: return false
 	t += 1
 	if t == 5:
-		nv._nap_hinh("thuy_quat"); nv.huong = H[i]; nv.mau = 100.0
+		nv._nap_hinh("thuy_quat"); nv.huong = H[i]; nv.mau = nv.mau_toi_da
 		for x: Node in get_nodes_in_group("quai"): x.queue_free()
 	if t == 8:
 		ds = []
 		for k in 2:
 			var q: Node3D = preload("res://chien_dau/quai.gd").new()
 			q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv)
-			nv.tran.add_child(q); q.mau = 5000.0; ds.append(q)
+			nv.tran.add_child(q); q.mau = 50000.0; ds.append(q)
 	if t > 8:
 		nv.bat_tu = 1.0
-		if t in [20, 45, 75, 110]: print("   t", t, " truoc/sau mat: ", ds.map(func(q): return roundi(5000.0 - q.mau)), " don ", nv.don, " khung ", nv.khung)
+		if t in [20, 45, 75, 110]: print("   t", t, " truoc/sau mat: ", ds.map(func(q): return roundi(50000.0 - q.mau)), " don ", nv.don, " khung ", nv.khung)
 		if t < 76:
 			ds[0].position = nv.position + V[i] * 1.8; ds[1].position = nv.position - V[i] * 2.4
 	for b in [20, 40, 64, 70]:

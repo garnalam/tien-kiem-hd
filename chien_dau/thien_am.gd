@@ -57,7 +57,7 @@ func _cho_treo(d: Vector3) -> Vector3:
 	v.y = 0.0
 	if v.length() < 0.1:
 		v = Vector3.BACK if mat == "xuong" else Vector3.LEFT
-	return Vector3(nguoi.position.x, 0, nguoi.position.z) + v.normalized() * clampf(v.length(), GAN_XUONG if mat == "xuong" else GAN, 10.0)
+	return nguoi.position + v.normalized() * clampf(v.length(), GAN_XUONG if mat == "xuong" else GAN, 10.0)
 
 
 ## Đánh xuống: đàn treo thấp dần theo khoảng cách để luôn nằm dưới chân người trên màn hình, không che sau lưng;
@@ -128,7 +128,7 @@ func _giang_day(x: float, z: float) -> void:
 	s.position = position + Vector3(x, 0.02, z)
 	tran.add_child(s)
 	# phần dây cao hơn thân đàn (nghiêng theo thân) thì giấu đi
-	var tren := (cao - x * 9.6) * NY + z * SAU
+	var tren := position.y + (cao - x * 9.6) * NY + z * SAU
 	s.material_override.set_shader_parameter("cat", Vector4(0, -1, 0, -tren))
 	tia.append([s, 0.0])
 	_ve_mot_tia(s, 0.0)
@@ -149,7 +149,7 @@ func _ve_mot_tia(s: Sprite3D, tuoi: float) -> void:
 	var chua := 0.0      # dây rơi dần xuống: phần dưới chưa hiện
 	if tuoi < 0.06:
 		chua = 139.0 - 140.0 * (0.45 if tuoi < 0.03 else 0.8)
-	s.material_override.set_shader_parameter("cat2", Vector4(0, 1, 0, chua * NY if chua > 0.0 else -99.0))
+	s.material_override.set_shader_parameter("cat2", Vector4(0, 1, 0, position.y + chua * NY if chua > 0.0 else -99.0))
 	s.frame = maxi(int((tuoi - 0.06) * 22.0), 0)
 
 
@@ -165,14 +165,14 @@ func _lui(s: Sprite3D) -> void:
 
 ## Đánh xuống: đàn treo xa người, con đứng giữa người và đàn (đàn bay qua đầu nó) cũng trúng.
 func _tren_duong(q: Node3D) -> bool:
-	if mat != "xuong":
-		return false
 	var d := position - nguoi.position
 	var v := q.position - nguoi.position
 	d.y = 0.0
 	v.y = 0.0
 	var doc := v.dot(d.normalized())
-	return doc > 0.0 and doc < d.length() and (v - d.normalized() * doc).length() < 1.6
+	if mat != "xuong":            # hướng khác thì chỉ con đang áp sát người
+		return v.length() < 0.7 or (v.length() < 1.6 and doc > 0.5 * v.length())
+	return (doc > 0.0 or v.length() < 0.7) and doc < d.length() and (v - d.normalized() * doc).length() < 1.6
 
 
 func _exit_tree() -> void:

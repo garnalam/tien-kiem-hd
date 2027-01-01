@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://daho1ll12tg0s"
+path="res://.godot/imported/san_nha.obj-cb3cbe70b16690aa3bf9a809b01bbed3.mesh"
+
+[deps]
+
+files=["res://.godot/imported/san_nha.obj-cb3cbe70b16690aa3bf9a809b01bbed3.mesh"]
+
+source_file="res://canh/thuy/lien_hoa_trach/san_nha.obj"
+dest_files=["res://.godot/imported/san_nha.obj-cb3cbe70b16690aa3bf9a809b01bbed3.mesh", "res://.godot/imported/san_nha.obj-cb3cbe70b16690aa3bf9a809b01bbed3.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

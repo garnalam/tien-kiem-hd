@@ -17,6 +17,16 @@ func _ready() -> void:
 	w = im.get_width()
 	h = im.get_height()
 	du = im.get_data()
+	_hen_ve()
+
+
+## Cho tấm hình độ cao của chiêu biết cồn cát, sườn đồi ở đâu; chỗ chỉ lõm xuống thì khỏi, chiêu nằm trên mặt đất phẳng.
+func vung() -> Rect2:
+	return Rect2(goc, rong) if he > 0.0 else Rect2()
+
+
+func dat_doc() -> bool:
+	return true
 
 
 func lay(x: float, z: float) -> float:

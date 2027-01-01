@@ -48,6 +48,10 @@ func _hop(cha: Node3D, co: Vector3, cho: Vector3, mau: Color) -> void:
 
 
 func _process(_delta: float) -> void:
+	if nguoi and not nguoi.visible:      # nhiệm vụ cất người bắn đi: cất cả tên
+		for x in ten:
+			x.visible = false
+		return
 	var g := Time.get_ticks_msec() / 1000.0 - khung_tha / nhip
 	var lan := floori(g / chu_ky)
 	var u := g - lan * chu_ky

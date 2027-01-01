@@ -95,14 +95,14 @@ func _nham(muot: float) -> void:
 	var x: Array = hu.XA[mat]
 	if so == 2:
 		if co_dich:
-			keo = lerpf(keo, clampf(_do(dich).x - x[1] - x[0], 0.7 - x[0], 1.5), muot)
+			keo = lerpf(keo, clampf(_do(dich).x - x[1] - x[0], -x[0] - x[1], 9.0 - x[0] - x[1]), muot)
 	elif so == 3:
 		var d_: float = x[3]
 		if co_dich:
-			d_ = clampf(_do(dich).x, 1.9, x[3] + 2.0)
+			d_ = clampf(_do(dich).x, 0.3, 9.0)
 		keo = lerpf(keo, d_ - x[3], muot)
 		var du := {"trai": 0.0, "xuong": 1.3, "len": 1.4}[mat] as float if co_dich else 0.0      # nhìn dọc: ảnh động để bầy xa cho khỏi che, trong game đứng sát hơn
-		keo_anh = clampf(keo + du, x[0] + 2.0 - x[1], 1.5)
+		keo_anh = clampf(keo + du, x[0] - x[1], maxf(1.5, keo))
 		keo_bay = keo_anh - du
 		var thua := maxf(0.0, _di_goc(99.0) + keo_anh - trong)
 		keo_anh = maxf(keo_anh - thua, x[0] - x[1])
@@ -191,6 +191,8 @@ func _bat(tu: float, den: float, rong: float, pha := 1) -> Array:
 	var moi: Array = []
 	for q: Node3D in _quai():
 		var p := _do(q)
+		if p.x < tu and p.x > minf(-0.6, tu - 1.0) and absf(p.y) < 0.9:      # áp sát người: vẫn hất đi được
+			p.x = tu + 0.01
 		if p.x < tu or p.x > den or absf(p.y) > rong or bay.any(func(e: Dictionary) -> bool: return e.q == q):
 			continue
 		moi.append({"q": q, "d": p.x, "l": p.y, "pha": pha, "xong": false})

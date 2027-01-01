@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bpxx4io8nquhq"
+path="res://.godot/imported/tan_duoc_to42_2.obj-06f0d46fa1ee7479875ad60ab7a1cfcd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tan_duoc_to42_2.obj-06f0d46fa1ee7479875ad60ab7a1cfcd.mesh"]
+
+source_file="res://canh/thuy/rung_ngap_man/tan_duoc_to42_2.obj"
+dest_files=["res://.godot/imported/tan_duoc_to42_2.obj-06f0d46fa1ee7479875ad60ab7a1cfcd.mesh", "res://.godot/imported/tan_duoc_to42_2.obj-06f0d46fa1ee7479875ad60ab7a1cfcd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -36,6 +36,7 @@ func _init() -> void:
 	nghi = NGHI
 	dai_tong = [3.0, 3.0, 3.0, 3.0, 6.0]
 	mau_sang = NGOC
+	gan_sat = []
 
 
 func _vao(_cach: float) -> void:
@@ -54,6 +55,12 @@ func _vao(_cach: float) -> void:
 		ke = clampf(huong.z / maxf(absf(huong.x), 0.01), -1.0, 1.0)
 	else:
 		ke = clampf(huong.x / maxf(absf(huong.z), 0.01), -1.0, 1.0)
+	match so:
+		0: _dat_tam(hu, 5, 0.4)
+		1: _dat_tam(hu, 2, 0.0, 0.0, true)
+		2: _dat_tam(hu, 7, 1.9, 0.0, true)
+		3: _dat_tam(hu, 2, 1.9, 0.0, true)
+		4: _dat_tam(hu, 8, 2.0, 0.0, true)
 
 
 ## Điểm duyệt (x, y trên đất) + cao bao nhiêu mét -> chỗ trong cảnh. Đánh chéo thì cả thế lệch theo hướng đánh thật.
@@ -98,6 +105,12 @@ func _chay(delta: float) -> void:
 	var fy := lerpf(ng[k * 3 + 1], ng[k2 * 3 + 1], u)
 	var fk := lerpf(ng[k * 3 + 2], ng[k2 * 3 + 2], u)
 	cao = maxf(0.0, (fk - fy) / MY)
+	var chan_toi := _toi_goc(Vector2(fx, fk))
+	if t < keo_chot:
+		_bam_dich(1.0 - exp(-10.0 * delta))
+	var dn := _keo_nguoi(chan_toi)
+	fx += dn.x
+	fk += dn.y
 	mien = cao > 0.4 or (so == 4 and t < tc + 0.3)
 	van = Vector3.ZERO
 	if _trong_chieu():
@@ -128,9 +141,12 @@ func _chay(delta: float) -> void:
 			var cx := float(v[o + 1])
 			var cy := float(v[o + 2])
 			var dk := v[o + 3]
+			var doi := _keo_hinh(k, id, cx, cy, dk, chan_toi)
+			cx += doi.x
+			cy += doi.y
 			var vl: ShaderMaterial = s.material_override
 			vl.set_shader_parameter("lui", 0.6 if dk == 9996 else 1.0)      # nổi: kéo về phía máy quay, đè lên cả quái đứng trước
-			var gk := float(hk - 3 if dk == 9999 else hk + 3 if dk == 9996 else dk)
+			var gk := float(hk - 3 if dk == 9999 else hk + 3 if dk == 9996 else dk + doi.y)
 			s.global_position = _the_gioi(cx, gk, (gk - cy) / MY)
 			vl.set_shader_parameter("tan", 1.0 - v[o + 4] / 100.0)
 			s.visible = true
@@ -148,10 +164,11 @@ func _chay(delta: float) -> void:
 		if t < e[0] or not _mot_lan("don%d" % i):
 			continue
 		var trung := false
+		var doi := _keo_o(_toi_goc(Vector2(e[1], e[2])), chan_toi) if e[0] >= keo_tu else _keo_nguoi(chan_toi)
 		if e[6] == 1:
-			trung = _doc_duong(absf(e[1] / MX if mat == "trai" else e[2] / MZ), e[3], e[4], e[5], "don%d" % i)
+			trung = _doc_duong(absf((e[1] + doi.x) / MX if mat == "trai" else (e[2] + doi.y) / MZ), e[3], e[4], e[5], "don%d" % i)
 		else:
-			trung = _vung(_the_gioi(e[1], e[2], 0.0), e[3], e[4], e[5], "don%d" % i)
+			trung = _vung(_the_gioi(e[1] + doi.x, e[2] + doi.y, 0.0), e[3], e[4], e[5], "don%d" % i)
 		if trung:
 			_dung_hinh(0.03 if e[4] < 1.0 else 0.1)      # đòn nhỏ liên tục khựng ít cho khỏi lệch nhịp
 			tran.rung(0.12 + 0.12 * e[4])
@@ -163,10 +180,7 @@ func _chay(delta: float) -> void:
 func _doc_duong(den: float, rong: float, nhan: float, hat: float, dot: String) -> bool:
 	var trung := false
 	for q: Node3D in _quai():
-		var w := q.position - goc
-		w.y = 0.0
-		var doc := w.dot(huong)
-		if doc < -0.5 or doc > den + 0.5 or (w - huong * doc).length() > rong or da.has([dot, q]):
+		if da.has([dot, q]) or not _tren_duong(q, -0.5, den + 0.5, rong):
 			continue
 		da[[dot, q]] = true
 		if _trung(q, nhan, huong * (5.0 if hat > 0.0 else 0.3), hat > 0.0, hat):

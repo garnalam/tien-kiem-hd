@@ -4,6 +4,17 @@
 
 **Vì sao chọn Thẩm Dạ:** Kiếm nam đã có đủ năm chiêu chạy được trong game, và là class duy nhất đã có [cây kỹ năng](../ky_nang/kiem_khach.md).
 
+**Đã vào game (29/12/2026):** cả tám nhiệm vụ, lên cấp 2, 3, 4, 5 đúng chỗ trong bảng dưới. Lời và số liệu ở `ui/nhiem_vu/tuyen_tham_da.gd`, bốn đoạn chơi riêng ở `ui/nhiem_vu/kich_*.gd`. Thẩm Dạ vào game ở Kiếm Trủng: Chân Núi.
+
+Đang tạm, chờ hình và bản đồ thật:
+
+- Chưa có đường từ Kiếm Trủng xuống núi: nói chuyện với Thẩm Tùng thì ông đưa xuống Đồng Tuyết Trắng.
+- Chưa có Tuyết Lĩnh và bậc thềm thành: nhiệm vụ 3 và 7 đặt ở Đồng Tuyết Trắng.
+- Thẩm Tùng mượn hình ông lão giữ điện. Ba đối thủ trên đài, lính Hắc Vực và Đồng Vũ lúc đánh nhau dùng hình ghép từ hình người có sẵn (`tools/nv_doi_thu.gd`).
+- Giáp, mão, gói bánh chỉ có trong lời thoại, chưa thành đồ trong túi.
+
+Từ Kinh Thành sang vùng Kim thì đi xe của Cô Bán Vé ở Dịch Trạm (`ui/hoi_thoai/di_xe.gd`).
+
 ## 1. Cả chặng trong một bảng
 
 | # | Nhiệm vụ | Ở đâu | Người chơi làm gì | Lên cấp |
@@ -171,6 +182,8 @@ Yến Sương chưa kịp ngẩng lên thì lưỡi hái bổ xuống giữa hai
 >
 > **Tiếng trong đám đông:** "Bà ta bỏ chạy kìa!"
 
+Từ lúc lính Hắc Vực xông vào, **mọi người trong sân hoảng loạn**, vừa chạy tán loạn vừa kêu; lính gác đứng chỉ đường ra. Cả nhiệm vụ này mọi cổng đều đóng, người chơi không bỏ sang bản đồ khác được.
+
 **Phần một:** hạ **sáu người Hắc Vực** đang xông vào khán đài. **Lên cấp 4.**
 
 **Phần hai:** Đồng Vũ. Hắn đánh không đỡ, không né, trúng đòn vẫn bước tới.
@@ -189,7 +202,7 @@ Yến Sương chưa kịp ngẩng lên thì lưỡi hái bổ xuống giữa hai
 
 *Bậc thềm trước thành. Dạy: làm hai việc cùng lúc.*
 
-Đất nứt. Lần đầu tiên trong đời, Thẩm Dạ thấy yêu thú. Đưa **năm người dân** ra cổng trong lúc chặn **Hầu Yêu** và **Thiềm Yêu** chui lên từ khe nứt. Người dân tự chạy, người chơi chỉ lo đừng để yêu thú tới gần họ.
+Đất nứt. Lần đầu tiên trong đời, Thẩm Dạ thấy yêu thú. Đưa **năm người dân** ra cổng trong lúc chặn **Hầu Yêu** và **Thiềm Yêu** chui lên từ khe nứt. Lại gần ai thì người ấy bám theo sau lưng, dẫn về tới cổng thì họ tự chạy vào. Yêu thú chỉ đánh người chơi, không bắt phải giết hết. Chưa đưa đủ năm người thì cổng thành không cho qua.
 
 Ở cuối bậc thềm, **Thiết Hoành** đứng một mình trước bốn kẻ địch, không lùi bước nào. Người chơi không tới kịp. Khi tới nơi, bốn kẻ kia đã nằm đó, và ông **vẫn đứng**, hai tay chống cây thương sắt. Ông không còn thở nữa.
 

@@ -132,6 +132,7 @@ func _init() -> void:
 	cham = CHAM
 	nghi = NGHI
 	dai_tong = DAI_TONG
+	gan_sat = []
 
 
 func _vao(cach: float) -> void:
@@ -302,7 +303,7 @@ func _tim_dich() -> Node3D:
 
 
 func _nguc(q: Node3D) -> Vector3:
-	return Vector3(q.position.x, q.so.cao * 0.4 + q.cao, q.position.z + 0.1)
+	return q.position + Vector3(0, q.so.cao * 0.4 + q.cao, 0.1)
 
 
 ## Hướng trên màn hình (điểm ảnh) của một véc-tơ trong cảnh.
@@ -313,7 +314,7 @@ func _man(w: Vector3) -> Vector2:
 func _no(i: int, b: Dictionary) -> void:
 	b.no = t
 	var to := i == 4
-	var dat := Vector3(b.den.x, 0, b.den.z)
+	var dat := Vector3(b.den.x, goc.y, b.den.z)
 	var trung := false
 	for q: Node3D in _quai():
 		var w := q.position - dat
@@ -340,9 +341,9 @@ func _vao_rong(cach: float) -> void:
 		rong_h = dong.normalized()
 		cach = dong.length()
 	var xuong := maxf(rong_h.z, 0.0)   # lao về phía máy quay: ra xa người hơn, nhảy thấp hơn để không che mặt, che đàn
-	xa_nen = clampf(cach, 5.5, 8.5) if cach > 0.0 else 6.5
-	var x0 := 1.7 + 0.3 * xuong
+	xa_nen = clampf(cach, 0.1, 9.5) if cach > 0.0 else 6.5
 	var x1 := xa_nen - 1.9
+	var x0 := minf(1.7 + 0.3 * xuong, x1 - 1.9)      # quái đứng gần: rồng chui lên từ sau lưng người, phóng qua đầu rồi bổ xuống nó
 	var dinh := lerpf(3.7, clampf(x1 * 0.65 + 0.35, 1.8, 3.0), xuong)
 	var luon := 1.45 - 0.75 * xuong
 	duong.bake_interval = 0.05
@@ -379,6 +380,9 @@ func _vao_rong(cach: float) -> void:
 
 ## Tâm đám quái đông nhất phía trước mặt, tính từ chân người (ZERO = không có con nào).
 func _cho_dong() -> Vector3:
+	if _co_dich():                     # đang nhắm con nào thì rơi đúng vào con đó
+		var v := (dich.position - goc) * Vector3(1, 0, 1)
+		return v if v.length() > 0.05 else huong * 0.05
 	var ds := []
 	for q: Node3D in _quai():
 		var w := (q.position - goc) * Vector3(1, 0, 1)
@@ -425,7 +429,7 @@ func _ve_dot(ten: String, tam: String, dau: int, s: float, lop: float) -> Vector
 	var ngang := clampi(roundi((rad_to_deg(v.angle()) + 90.0) / 15.0), 0, 12)
 	var xoay := clampi(roundi((rad_to_deg(atan2(-rong_h.z, absf(rong_h.x))) + 90.0) / 22.5), 0, 8)
 	var h := _lop(ten, tam, dau * 117 + xoay * 13 + ngang, c + Vector3(0, 0, lop), Vector2(-1.0 if rong_h.x < -0.01 else 1.0, 0), 1.0, 0.28)
-	h.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.0))
+	h.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y))
 	return c
 
 
@@ -485,14 +489,14 @@ func _huc(s: float, dau: Vector3) -> void:
 	if t < moc[K_GOI]:
 		return
 	for q: Node3D in _quai():
-		var w := q.position - goc
+		var w := _ao(q) - goc
 		var doc := w.dot(rong_h)
 		var le := w.dot(ngang)
 		if da.has(q) or doc < 0.3 or doc > xa_dau + 0.9 or absf(le) > 1.25:
 			continue
 		da[q] = true
 		var toi := (goc + rong_h * xa_nen - q.position) * Vector3(1, 0, 1)      # húc về phía chỗ sắp nện để cú cuối ăn cả đám
-		_trung(q, 1.0, toi.normalized() * minf(toi.length() * 2.6, 9.0) + ngang * signf(le) * 0.6, false, 8.0 - 4.0 * thap)
+		_trung(q, 1.0, toi.normalized() * (minf(toi.length() * 2.6, 9.0) if toi.length() < 3.5 else minf(sqrt(70.0 * (toi.length() - 1.2)), 17.0)) + ngang * signf(le) * 0.6, false, 8.0 - 4.0 * thap)
 		q.troi_chan(1.2)               # choáng, không đánh lén được lúc đang gảy
 		tran.rung(0.25)
 		_dung_hinh(0.035)
@@ -504,7 +508,7 @@ func _nen() -> void:
 	var thap := maxf(rong_h.z, 0.0)
 	for q: Node3D in _quai():
 		var w := (q.position - cho_nen) * Vector3(1, 0, 1)
-		if w.length() < R_NEN:
+		if w.length() < R_NEN or (da.has(q) and w.length() < R_NEN + 3.0):      # rồng húc trúng rồi thì cú nện cũng ăn
 			trung = _trung(q, 3.0, (w.normalized() if w.length() > 0.2 else rong_h) * 9.0, true, 9.0 - 3.5 * thap) or trung
 	tran.rung(0.85)
 	tran.vong_chan_tho(cho_nen)
@@ -558,7 +562,7 @@ func _ve_gai(i: int) -> void:
 	len -= pow(clampf((u - 0.85) / 0.4, 0.0, 1.0), 2.0)
 	var cao := 72 * 0.4 * NY
 	var h := _lop("gai%d" % i, "kn_dan_gai", b.k, b.p + Vector3(0, cao - 2.0 * (1.0 - len), 0), Vector2(b.ben, 0), 1.0, 0.25)
-	h.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.0))
+	h.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y))
 
 
 ## r: đá bật lên từ vòng tròn bán kính mấy mét (rộng thì không văng ngang mặt người đứng giữa).
@@ -576,8 +580,8 @@ func _ve_vun(delta: float) -> void:
 			continue
 		b.v.y -= 22.0 * delta
 		b.p += b.v * delta
-		if b.p.y < 0.15 and b.v.y < 0.0:
-			b.p.y = 0.15
+		if b.p.y < goc.y + 0.15 and b.v.y < 0.0:
+			b.p.y = goc.y + 0.15
 			b.v = Vector3(b.v.x * 0.5, -b.v.y * 0.3, b.v.z * 0.5)
 		if b.has("tam"):
 			_mo(_lop(b.ten, b.tam, b.k, b.p, Vector2(1 if int(u * 16.0 + b.k) % 2 else -1, 0), 1.0, 0.35), (0.75 - u) / 0.25)
@@ -710,7 +714,7 @@ func _ve_quy(w: float, dam: float, con: float, kieu: int) -> void:
 		lac.x = NX * (1.0 if int(t * 40.0) % 2 else -1.0)
 	var p := goc_quy + lac + Vector3((11.0 - 10.0) * ben_quy * NX, cao - 5.6 * (1.0 - len), -LUI)
 	var h := _lop("quy", "kn_dan_long_quy", ["trai", "xuong", "len"].find(mat_quy) * 7 + k, p, Vector2(ben_quy, 0), 1.0, 0.3)
-	h.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.0))
+	h.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y))
 
 
 ## Hình nằm trên mặt đất: lui lớn để shader ép độ sâu đúng xuống nền, không che người và quái đứng phía sau.
@@ -745,7 +749,7 @@ func _ve_khien(i: int, p: Vector3, a: float, phat: float) -> void:
 		add_child(b)
 		hinh[bong] = b
 	hinh[bong].visible = true
-	hinh[bong].global_position = Vector3(p.x, nguoi.get_node("BongChan").position.y, p.z)
+	hinh[bong].global_position = Vector3(p.x, goc.y + nguoi.get_node("BongChan").position.y, p.z)
 	if moi:
 		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 		s.reset_physics_interpolation()
@@ -880,7 +884,7 @@ func _vo_khien(i: int, p: Vector3) -> void:
 	_tat("khien%d" % i)
 	_tat("bk%d" % i)
 	_tat("vetk%d" % i)
-	_vang_da(p * Vector3(1, 0, 1), 3, 4.0)
+	_vang_da(MatCao.san(p), 3, 4.0)
 
 
 func _vo_het() -> void:
@@ -898,7 +902,7 @@ func _vao_co() -> void:
 	if dong != Vector3.ZERO:
 		h = dong.normalized()
 		cach = dong.length()
-	cach = clampf(cach, 4.8, 5.4) if mat == "xuong" else clampf(cach, 5.3, 7.5)      # đủ xa để quân cờ không rơi trúng mặt người, đủ gần để cả bàn nằm trong màn hình
+	cach = minf(cach, 9.5)
 	tam_co = goc + h * cach
 	goc_quy = tam_co                   # đất nát và sóng chấn (_ve_dat) nổ quanh tâm bàn
 	ban = ShaderMaterial.new()
@@ -992,7 +996,7 @@ func _ve_quan(i: int, w: float) -> void:
 		var q := p + tu * con
 		_ve_co(ten, i, q)
 		var s := _lop("lua%d" % i, "kn_dan_lua", (int(t * 24.0) + i) % 3, q + Vector3(0, 0.45, -0.03), _man(-tu), 1.0, 1.0, -46.0)
-		s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.0))
+		s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y))
 		return
 	if _mot_lan("cham%d" % i):
 		_quan_cham(i, p)
@@ -1017,7 +1021,7 @@ func _ve_co(ten: String, i: int, p: Vector3) -> void:
 		b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(b)
 		hinh["b" + ten] = b
-	hinh["b" + ten].global_position = Vector3(p.x, nguoi.get_node("BongChan").position.y, p.z)
+	hinh["b" + ten].global_position = Vector3(p.x, goc.y + nguoi.get_node("BongChan").position.y, p.z)
 
 
 func _quan_cham(i: int, p: Vector3) -> void:
@@ -1057,7 +1061,7 @@ func _nhot_quai(delta: float, w: float) -> void:
 	for q: Node3D in _quai():
 		var x := (q.position - tam_co) * Vector3(1, 0, 1)
 		if not nhot.has(q):
-			if not _giu_duoc(q) or x.length() > (HUT if dau else 3.2):
+			if not _giu_duoc(q) or (_lech_don(q, tam_co).length() if dau else x.length()) > (HUT if dau else 3.2):
 				continue
 			nhot[q] = q.collision_mask
 			q.collision_mask &= ~4      # bị gom sát nhau thì đừng đẩy văng nhau
@@ -1412,7 +1416,7 @@ func _bong_hv(p: Vector3, co: float) -> void:
 		b.reset_physics_interpolation()
 	hinh["bhv"].visible = co > 0.05
 	hinh["bhv"].scale = Vector3(4.6 * maxf(co, 0.05), 1, 3.0 * maxf(co, 0.05))
-	hinh["bhv"].global_position = Vector3(p.x, nguoi.get_node("BongChan").position.y, p.z)
+	hinh["bhv"].global_position = Vector3(p.x, goc.y + nguoi.get_node("BongChan").position.y, p.z)
 
 
 ## Hình đi theo người: nội suy cùng nhịp với người cho khỏi rung; vừa lật hình thì bỏ nội suy một nhịp.
@@ -1466,7 +1470,7 @@ func _ran_cuoi(p: Vector3, len: float, delta: float) -> void:
 		vuon = 1.0 - smoothstep(0.0, 1.0, (u - 0.34) / 0.32)
 	if u >= 0.21 and not mo_xong:
 		mo_xong = true
-		_can(mo_dich * Vector3(1, 0, 1))
+		_can(MatCao.san(mo_dich))
 	var dau := nghi_ + (mo_dich - nghi_) * vuon
 	var nhin_ := Vector3(signf(ben_), -0.12, 0.2 * h.z).lerp((mo_dich - nghi_).normalized() + Vector3(0, -0.5, 0), clampf(vuon * 1.3, 0.0, 1.0)).normalized()
 	var b1 := goc_co + Vector3(-ben_ * 0.9, 1.5 + 1.8 * maxf(vuon, 0.0), -0.5)
@@ -1551,7 +1555,7 @@ func _ve_ran(p: Vector3, ha: int, lun: Vector3, con: float) -> void:
 		var cho_ := p + Vector3(w.x, w.y + (z - w.z) * SAU, z + i * 0.004) + lun
 		var lat := v.x < -0.01
 		var s := _theo("xa%d" % i, "kn_dan_xa_dau" if dau else "kn_dan_xa_than", (ha if dau else co) * 117 + xoay * 13 + ngang, cho_, lat, 0.25)
-		s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.0) if lun.y < 0.0 else Vector4.ZERO)
+		s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y) if lun.y < 0.0 else Vector4.ZERO)
 		_mo(s, con)
 
 
@@ -1560,6 +1564,7 @@ func _nhay_xuong() -> void:
 	t_xuong = t
 	goc = _cho_nguoi()
 	huong = _huong_hv()
+	dich = nguoi.dich if is_instance_valid(nguoi.dich) else null
 	xa_cu = xa_pts
 	van = Vector3.ZERO
 	var nhin_ := huong
@@ -1575,15 +1580,15 @@ func _nhay_xuong() -> void:
 	for g: float in [0.0, 0.8, -0.8, 1.6, -1.6, 3.14]:      # tường chắn thì chọn phía thoáng hơn
 		var n := h.rotated(Vector3.UP, g)
 		var can := 4.7 + 0.9 * maxf(n.z, 0.0)
-		var xa_ := clampf(dong.length(), can, 6.4) if g == 0.0 and dong != Vector3.ZERO else can
+		var xa_ := minf(dong.length(), 9.0) if g == 0.0 and dong != Vector3.ZERO else can
 		var tia := PhysicsRayQueryParameters3D.create(goc + Vector3(0, 0.6, 0), goc + Vector3(0, 0.6, 0) + n * (xa_ + 1.2), 1)
 		var cham_ := nguoi.get_world_3d().direct_space_state.intersect_ray(tia)
 		var duoc := xa_ if cham_.is_empty() else minf(xa_, (cham_.position - goc).length() - 1.2)
-		if duoc > tot + 0.5:
+		if duoc > tot + 0.5 or g == 0.0 and dong != Vector3.ZERO:
 			tot = duoc
-			tam_xoay = goc + n * maxf(duoc, 2.8)
+			tam_xoay = goc + n * (maxf(duoc, 0.1) if g == 0.0 and dong != Vector3.ZERO else maxf(duoc, 2.8))
 			huong = n
-		if cham_.is_empty():
+		if cham_.is_empty() or g == 0.0 and dong != Vector3.ZERO:
 			break
 	nguoi._quay(Vector2(huong.x, huong.z))
 
@@ -1666,7 +1671,7 @@ func _ve_mai(w: float) -> void:
 		var dz := maxf(cho_.z - goc.z + 0.2, 0.0)
 		cho_ += Vector3(0, -dz * SAU, -dz)
 	var s := _lop("mai", "kn_dan_hv_mai", posmod(int(vong), 16), cho_, Vector2.RIGHT, 1.0, 0.28)
-	s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, -0.9) if len < 1.0 else Vector4.ZERO)
+	s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y - 0.9) if len < 1.0 else Vector4.ZERO)
 	_bong_hv(p, 0.85 * len)
 	if w > 0.3 and v < 0.0:
 		_mo(_nam("loc", "kn_dan_loc", int(w * 24.0) % 6, p, 1.0), clampf((w - 0.3) / 0.2, 0.0, 1.0))

@@ -32,9 +32,9 @@ func _tt(ds: Array) -> String:
 func _thu(loai: String, i: int, lech: Vector3) -> void:
 	var y: Node3D = _quai(loai)[i]
 	var n: Vector3 = y.nha
-	y.trung_don(50, Vector3.ZERO, false)
+	y.trung_don(500, Vector3.ZERO, false)
 	print(loai, " đánh lúc nấp: ", _tt([y]))
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = n + lech
 	for k in 5:
 		await _doi(0.3)
@@ -44,19 +44,19 @@ func _thu(loai: String, i: int, lech: Vector3) -> void:
 		await _doi(0.3)
 		await _anh("%s_danh_%d" % [loai, k])
 	print("  đánh: ", _tt([y]), "  máu người ", nv.mau)
-	y.trung_don(20, Vector3(3, 0, 0), true)
-	nv.mau = 100
+	y.trung_don(200, Vector3(3, 0, 0), true)
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(3, 0, 26)
 	await _doi(9.0)
 	print("  bỏ đi 9 giây: ", _tt([y]))
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = n + lech
 	await _doi(2.4)
 	y.trung_don(9999, Vector3(2, 0, 0), true)
 	for k in 4:
 		await _doi(0.3)
 		await _anh("%s_nga_%d" % [loai, k])
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(3, 0, 26)
 
 

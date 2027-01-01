@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://canh/phu_xe/tram_xe.tscn" id="tram_xe"]
 [ext_resource type="Texture2D" path="res://canh/moc/cong_chinh/nen.png" id="nen"]
 [ext_resource type="Shader" path="res://canh/khong_khi/nen.gdshader" id="sh_nen"]
 [ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
@@ -4085,6 +4086,10 @@ anh = ExtResource("n_tieu_thu")
 khoi = ExtResource("k_tieu_thu")
 rieng = 0.25
 huong_dung = "xuong"
+
+[node name="TramXe" parent="." instance=ExtResource("tram_xe")]
+position = Vector3(0.1, 0, 24.3)
+kieu = "xe"
 
 [node name="Cong" type="Node3D" parent="."]
 

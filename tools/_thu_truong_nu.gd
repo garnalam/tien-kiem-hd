@@ -20,7 +20,7 @@ func tha(mau: Array, loai: Array) -> void:
 		var q: Node3D = preload("res://chien_dau/quai.gd").new()
 		q.loai = loai[k]; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = mau[k]; ds.append(q)
 		q.position = nv.position + Vector3(-3.0 - k * 1.2, 0, 0.5 - k * 0.5)
-	nv.huong = "trai"; nv.hinh.flip_h = false; nv.trang_thai = nv.THUONG; nv.noi_luc = 100.0; nv.mau = 100.0; nv.hoi_kn["thuy_truong_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]
+	nv.huong = "trai"; nv.hinh.flip_h = false; nv.trang_thai = nv.THUONG; nv.noi_luc = 100.0; nv.mau = nv.mau_toi_da; nv.hoi_kn["thuy_truong_nu"] = [0.0, 0.0, 0.0, 0.0, 0.0]
 func _physics_process(_d: float) -> bool:
 	if current_scene == null: return false
 	nv = current_scene.get_node_or_null("NhanVat")
@@ -36,10 +36,10 @@ func _physics_process(_d: float) -> bool:
 		420: print("cuối: ", sang())
 		440: tha([5000.0, 5000.0], ["ma", "coc"])
 		444: bam(KEY_5)
-		630: print("giữa lần 2: ", sang(), " nước ", nuoc()); nv.bat_tu = 0.0; nv.chieu_nay.mien = false; nv.trung_don(500.0, Vector3(3, 0, 0))
+		630: print("giữa lần 2: ", sang(), " nước ", nuoc()); nv.bat_tu = 0.0; nv.chieu_nay.mien = false; nv.trung_don(5000.0, Vector3(3, 0, 0))
 		634: print("cô gục: tt ", nv.trang_thai, " ", sang(), " nước ", nuoc())
 		900: nv.position = Vector3(nv.position); tha([5000.0, 5000.0], ["ma", "coc"]); goc = nv.position
 		904: bam(KEY_3)
 		990: print("tượng dụ: cách tượng ", ds.map(func(q): return snappedf((q.position - goc).length(), 0.1)), " cô đang ở ", (nv.position - goc).snapped(Vector3.ONE * 0.1), " máu cô ", nv.mau)
-		1065: print("tượng nổ: mất máu ", ds.map(func(q): return roundi(5000 - q.mau)), " máu cô ", nv.mau); return true
+		1065: print("tượng nổ: mất máu ", ds.map(func(q): return roundi(50000 - q.mau)), " máu cô ", nv.mau); return true
 	return false

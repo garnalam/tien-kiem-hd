@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://canh/phu_xe/tram_xe.tscn" id="tram_xe"]
 [ext_resource type="Texture2D" path="res://canh/thuy/ben_cang/nen.png" id="nen"]
 [ext_resource type="Shader" path="res://canh/khong_khi/nen_ke.gdshader" id="sh_nen"]
 [ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
@@ -3349,6 +3350,11 @@ nhip = 7.0
 [node name="LoiDan" type="Node" parent="."]
 script = ExtResource("s_dan")
 chu = "Giữa những con thuyền cập bến, có một chiếc lúc nào cũng quay sẵn mũi ra khơi."
+
+[node name="TramXe" parent="." instance=ExtResource("tram_xe")]
+position = Vector3(4.6, 0, 5.6)
+kieu = "ngua"
+ben_phai = true
 
 [node name="Cong" type="Node3D" parent="."]
 

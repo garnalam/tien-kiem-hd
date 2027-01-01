@@ -27,10 +27,81 @@ static var tat_ca: Array[MatCao] = []
 
 func _enter_tree() -> void:
 	tat_ca.append(self)
+	_hen_ve()
 
 
 func _exit_tree() -> void:
 	tat_ca.erase(self)
+	_hen_ve()
+
+
+const O_VE := 0.25                     # một ô của tấm hình độ cao rộng bấy nhiêu mét
+const SO_O := 80000.0                  # cảnh quá rộng thì ô to ra, cả hình không quá bấy nhiêu ô (vào cảnh khỏi khựng)
+const NAC := 0.35                      # trên bậc: hình vẽ là từng nấc vuông, nhô cao hơn mặt dốc trong máy tới chừng này
+static var hinh_san: ImageTexture
+static var cho_ve := false
+
+
+## Cả cảnh vào hoặc ra cùng lúc thì chỉ vẽ lại một lần.
+static func _hen_ve() -> void:
+	if not cho_ve:
+		cho_ve = true
+		ve_san.call_deferred()
+
+
+## Vẽ độ cao sàn của cả cảnh thành một tấm hình cho shader của chiêu (chien_dau/san.gdshaderinc).
+static func ve_san() -> void:
+	cho_ve = false
+	var ca := Rect2()
+	for m in tat_ca:
+		if m.cao > 0.0 or m.cau.size() > 0:
+			ca = m.vung() if ca.size == Vector2.ZERO else ca.merge(m.vung())
+	if ca.size.x <= 0.0 or ca.size.y <= 0.0:
+		RenderingServer.global_shader_parameter_set("san_vung", Vector4.ZERO)
+		return
+	var o := maxf(O_VE, sqrt(ca.get_area() / SO_O))
+	ca = ca.grow(o * 2.0)
+	var co := Vector2i((ca.size / o).ceil())
+	var so := PackedFloat32Array()       # mỗi ô hai số: cao bao nhiêu, có phải đất dốc không
+	so.resize(co.x * co.y * 2)
+	for m in tat_ca:
+		if m.cao <= 0.0 and m.cau.is_empty():
+			continue
+		var v := m.vung()
+		var a := Vector2i(((v.position - ca.position) / o).floor()).max(Vector2i.ZERO)
+		var b := Vector2i(((v.end - ca.position) / o).ceil()).min(co)      # mặt tí hon đứng lẻ có thể nằm ngoài vùng vẽ
+		for j in range(a.y, b.y):
+			for i in range(a.x, b.x):
+				var k := (j * co.x + i) * 2
+				var y := m.lay(ca.position.x + (i + 0.5) * o, ca.position.y + (j + 0.5) * o)
+				if m.dat_doc():
+					if y > 0.0:
+						so[k + 1] = 1.0
+				elif y > 0.0 and y < m.cao and not m.vom and m.cau.is_empty():
+					y = minf(y + NAC, m.cao)
+				so[k] = maxf(so[k], y)
+	hinh_san = ImageTexture.create_from_image(Image.create_from_data(co.x, co.y, false, Image.FORMAT_RGF, so.to_byte_array()))
+	RenderingServer.global_shader_parameter_set("san_canh", hinh_san)
+	RenderingServer.global_shader_parameter_set("san_vung", Vector4(ca.position.x, ca.position.y, 1.0 / (co.x * o), 1.0 / (co.y * o)))
+
+
+## Đất dốc theo ảnh (canh/mat_cao_anh.gd): cồn cát, sườn đồi không bao giờ che chiêu.
+func dat_doc() -> bool:
+	return false
+
+
+## Hình chữ nhật (x, z) phủ kín mặt này cùng các bậc của nó.
+func vung() -> Rect2:
+	var r := mat if minf(mat.size.x, mat.size.y) > 0.2 else Rect2()      # mặt tí hon chỉ để giữ chỗ cho bậc
+	for b in bac:
+		r = b if r.size == Vector2.ZERO else r.merge(b)
+	for p in da_giac:
+		var o := Rect2(p, Vector2.ZERO).grow(maxf(doc_ra, 0.01))
+		r = o if r.size == Vector2.ZERO else r.merge(o)
+	for p in cau:
+		var o := Rect2(Vector2(p.x, p.z), Vector2.ZERO).grow(cau_rong)
+		r = o if r.size == Vector2.ZERO else r.merge(o)
+	return r
 
 
 static func cao_tai(x: float, z: float) -> float:
@@ -41,6 +112,25 @@ static func cao_tai(x: float, z: float) -> float:
 		y = maxf(y, v)
 		thap = minf(thap, v)
 	return y if y > 0.0 else thap
+
+
+## Chỗ p trên mặt sàn (đài, bậc, đất): giữ x, z, lấy đúng độ cao của sàn ở đó.
+static func san(p: Vector3) -> Vector3:
+	return Vector3(p.x, cao_tai(p.x, p.z), p.z)
+
+
+## Kéo điểm p vào trong hình `dg` (đang ở trong thì giữ nguyên, ở ngoài thì về chỗ gần nhất trên mép).
+static func kep(p: Vector2, dg: PackedVector2Array) -> Vector2:
+	if Geometry2D.is_point_in_polygon(p, dg):
+		return p
+	var gan := p
+	var it := INF
+	for i in dg.size():
+		var q := Geometry2D.get_closest_point_to_segment(p, dg[i], dg[(i + 1) % dg.size()])
+		if q.distance_to(p) < it:
+			it = q.distance_to(p)
+			gan = q
+	return gan
 
 
 func lay(x: float, z: float) -> float:

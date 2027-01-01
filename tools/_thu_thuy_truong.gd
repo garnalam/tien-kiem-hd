@@ -26,9 +26,9 @@ func _physics_process(_d: float) -> bool:
 		q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv)
 		nv.tran.add_child(q); q.position = nv.position + V[h]
 	if t > 8 and is_instance_valid(q):
-		q.mau = 5000.0
+		q.mau = 50000.0
 		if t in [15, 120, 400, 560]: q.position = nv.position + V[h]
-	nv.noi_luc_toi_da = 999.0; nv.noi_luc = 999.0; nv.mau = 100.0; nv.bat_tu = 1.0
+	nv.noi_luc_toi_da = 999.0; nv.noi_luc = 999.0; nv.mau = nv.mau_toi_da; nv.bat_tu = 1.0
 	for b in [20, 34, 52, 130, 175, 560, 574]:
 		if t == b: phim(KEY_J, true)
 		if t == b + 1: phim(KEY_J, false)
@@ -39,7 +39,7 @@ func _physics_process(_d: float) -> bool:
 	if t > 10 and nv.hinh_danh.visible:
 		var s := "%d:%d" % [nv.hinh_danh.frame / nv.hinh_danh.hframes, nv.hinh_danh.frame % nv.hinh_danh.hframes]
 		if log_k.is_empty() or log_k[-1] != s: log_k.append(s)
-	if is_instance_valid(q) and t > 15 and q.get_meta("m", 5000.0) != q.mau: pass
+	if is_instance_valid(q) and t > 15 and q.get_meta("m", 50000.0) != q.mau: pass
 	for n in nv.tran.get_children():
 		if n.has_meta("da"): continue
 		n.set_meta("da", true)

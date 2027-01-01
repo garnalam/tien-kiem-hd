@@ -67,6 +67,7 @@ const SO_LA := 150
 const ROI := 0.33           # tên buông bao lâu thì rơi xuống chỗ địch
 const BAO := 0.78           # bão lá cuốn bao lâu
 
+var xa_goc := 1.0           # vùng chính trong ảnh động duyệt cách người bao xa
 var ti := 1.0               # địch đứng gần / xa thì cả thế đánh co giãn theo
 var so_ngau: Array = []     # số ngẫu nhiên cho lá, hạt, cánh hoa bay
 var day: MeshInstance3D     # các dải gió sau mũi tên
@@ -81,6 +82,7 @@ func _init() -> void:
 	nghi = NGHI
 	dai_tong = DAI_TONG
 	mau_sang = NGOC
+	gan_sat = []
 
 
 func _vao(cach: float) -> void:
@@ -92,11 +94,10 @@ func _vao(cach: float) -> void:
 		3: xa = _doc(Vector2(b[1][0], b[1][1]))
 		4: xa = _doc(Vector2(b[0][0], b[0][1]))
 	if cach > 0.0:
-		# địch sát người thì chỗ đánh vẫn giữ cách một quãng cho khỏi che mặt; _quet vẫn trúng con ở giữa đường
-		var gan: float = [0.72 if mat == "xuong" else 0.66, 0.66, 0.66, {"trai": 0.86, "xuong": 0.82, "len": 0.92}[mat], 0.85 if mat == "xuong" else 0.70][so]
-		ti = clampf(cach / xa, gan, 1.12)
+		ti = minf(cach, 10.0) / xa      # vùng chính rơi đúng vào địch, đứng gần cỡ nào cũng vậy
 	elif mat != "trai":      # không có địch: kéo gần lại cho lọt màn hình
 		ti = 0.9
+	xa_goc = xa
 	xa *= ti
 	var R := RandomNumberGenerator.new()
 	R.seed = 5 + so
@@ -122,6 +123,12 @@ func _chay(_delta: float) -> void:
 
 # ---------------------------------------------------------------- đồ nghề riêng
 
+func _ngam_lai() -> void:
+	if _co_dich():
+		xa = _nham_lai()
+		ti = xa / xa_goc
+
+
 func _doc(p: Vector2) -> float:      # điểm duyệt cách người bao xa dọc theo hướng đánh (m)
 	return p.x / MX if mat == "trai" else absf(p.y) / MZ
 
@@ -130,8 +137,8 @@ func _doc(p: Vector2) -> float:      # điểm duyệt cách người bao xa d�
 func _dat(p: Vector2) -> Vector3:
 	var x := (p.x + lech.x * 2.0) / MX
 	if mat == "trai":
-		return goc + huong * x * ti + _ngang() * (p.y / MZ)
-	return goc + huong * absf(p.y) / MZ * (ti if p.y * huong.z > 0.0 else 0.0) + _ngang() * x
+		return goc + huong * _dat_lai(x, xa_goc, xa) + _ngang() * (p.y / MZ)
+	return goc + huong * (_dat_lai(absf(p.y) / MZ, xa_goc, xa) if p.y * huong.z > 0.0 else 0.0) + _ngang() * x
 
 
 ## Điểm duyệt đang ở trên không, cao bấy nhiêu điểm.
@@ -274,11 +281,10 @@ func _quet(rong: float, nhan: float, hat: float, dot: String) -> bool:
 ## Mỗi đợt một con chỉ trúng một lần, quanh đoạn đường từ người tới chỗ xa nhất.
 func _vung_dai(tu_: float, den: float, rong: float, nhan: float, hat: float, dot: String) -> bool:
 	var trung := false
+	if so == 2:
+		_ghi_tam(goc + huong * xa, rong, nhan)
 	for q: Node3D in _quai():
-		var w := q.position - goc
-		w.y = 0.0
-		var doc := w.dot(huong)
-		if doc < tu_ or doc > den or (w - huong * doc).length() > rong or da.has([dot, q]):
+		if da.has([dot, q]) or not _tren_duong(q, tu_, den, rong):
 			continue
 		da[[dot, q]] = true
 		if _trung(q, nhan, huong * (5.0 if hat > 0.0 else 0.3), hat > 0.0, hat):
@@ -310,6 +316,7 @@ func _truy_hon() -> void:
 	if _mot_lan("buong"):
 		tran.rung(0.15)
 		goc = goc2
+		_ngam_lai()
 		cho = _dat(Vector2(b[1] * MX, 0) if mat == "trai" else Vector2(0, b[1] * MZ * signf(huong.z)))
 		var d_ := [_tay(Vector2(b[4][0][0], b[4][0][1]), _sat())]
 		for i in range(1, b[4].size()):
@@ -389,6 +396,7 @@ func _lien_chau() -> void:
 		return
 	if _mot_lan("tach"):
 		goc = goc2
+		_ngam_lai()
 		cho = _dat(b[2])
 		tran.rung(0.12)
 	var giua_ := cho + Vector3(0, 46.0 / MY, 0)
@@ -487,8 +495,9 @@ func _quyen_diep() -> void:
 	if _mot_lan("ban"):
 		goc = goc2
 		tran.rung(0.12)
-		# chỗ cắm ngay trước chân, không co giãn theo địch
-		dg["cam"] = goc + huong * (b[3].x + lech.x * 2.0) / MX if mat == "trai" else goc + huong * absf(b[3].y) / MZ + _ngang() * lech.x * 2.0 / MX
+		_ngam_lai()
+		# chỗ cắm ngay trước chân, không co giãn theo địch (địch đứng sát hơn thì cắm ngay chân nó)
+		dg["cam"] = goc + huong * minf((b[3].x + lech.x * 2.0) / MX, maxf(xa, 0.5)) if mat == "trai" else goc + huong * minf(absf(b[3].y) / MZ, maxf(xa, 0.5)) + _ngang() * lech.x * 2.0 / MX
 	var v := t - t0
 	var dat: Vector3 = dg["cam"]
 	if v < CAM + 0.02:
@@ -507,15 +516,16 @@ func _quyen_diep() -> void:
 			_dung("bui", "kn_cu_bui", k, dat + Vector3(0, -6.0 / MY, 0))
 	for i in b[4].size():
 		_la_xi(i, b[4][i], u, t0, t1)
-	var den := 13.0 * ti
+	var den := xa + 5.7      # hành lang lá dài như cũ, giữa hành lang là con quái
+	var tu_day := minf(1.0, xa - 5.0)
 	for j in 2:      # lá mọc, lá cuộn giữ địch
 		if t > (t0 + 0.28 if j == 0 else t1 + 0.45) and _mot_lan("giu%d" % j):
-			_vung_dai(1.0, den, 3.0, 0.45, 0.0, "g%d" % j)
+			_vung_dai(tu_day, den, 3.0, 0.45, 0.0, "g%d" % j)
 			tran.rung(0.15)
 	if u >= 0.03 and _mot_lan("bung"):
 		tran.rung(0.65)
 		_den(goc + huong * xa + Vector3(0, 2.0, 0.8), 4.5, 9.0, 0.5)
-		if _vung_dai(0.6, den, 3.3, 2.3, 5.0, "bung"):
+		if _vung_dai(tu_day - 0.4, den, 3.3, 2.3, 5.0, "bung"):
 			_dung_hinh(0.05)
 
 
@@ -620,6 +630,8 @@ func _dang_hoa(delta: float) -> void:
 	if u < 0.0:
 		return
 	if _mot_lan("buong"):
+		if _co_dich():      # giàn hoa cuối đổ xuống ngay con quái, nó đã nhích đi thì theo nó
+			cho = MatCao.san(dich.position)
 		dg["tu"] = _tay(b[2], _sat())
 		tran.rung(0.25)
 	_ban("lon", "kn_cu_thoal", dg["tu"], cho + Vector3(0, 46.0 / MY if mat == "len" else 0.0, 0.05), u, 0.16, 150.0, 0.5, 92.0)
@@ -643,7 +655,7 @@ func _dang_hoa(delta: float) -> void:
 		var k := 1.0 - exp(-v * 3.5)
 		var g: float = r[0] * TAU
 		var p := _be(cho, Vector2(cos(g) * (60.0 + 210.0 * r[1]) * k, 0.5 * sin(g) * (60.0 + 170.0 * r[1]) * k))
-		p.y = maxf(0.02, ((60.0 + 130.0 * r[4]) * k - 150.0 * v * v) / MY)
+		p.y = goc.y + maxf(0.02, ((60.0 + 130.0 * r[4]) * k - 150.0 * v * v) / MY)
 		_mo(_giua("canh%d" % i, "kn_cu_canh", (8 if i % 3 == 1 else 0) + int(v * 14.0 + i) % 8, _tranh(p)), (dai - v) / 0.18)
 
 
@@ -689,6 +701,9 @@ func _van_diep() -> void:
 		return
 	if _mot_lan("buong"):
 		goc = goc2
+		if _co_dich():
+			_ngam_lai()
+			cho = MatCao.san(dich.position)
 		tran.rung(0.2)
 		dg["tu"] = dau_
 		_den(dau_, 2.5, 5.0, 0.3)

@@ -116,6 +116,7 @@ func _init() -> void:
 	cham = CHAM
 	nghi = NGHI
 	dai_tong = DAI_TONG
+	gan_sat = []
 
 
 func _vao(_cach: float) -> void:
@@ -235,7 +236,7 @@ func _duong_nho(i: int, u: float) -> Vector3:
 	var g := TAU * (i + 0.35) / SO_NHO
 	var a := _cho_dan("om") + Vector3(0, 0, -0.3)      # chui ra phía sau, khỏi quét ngang mặt
 	var c := goc + Vector3(cos(g + 0.9) * 2.9 - 0.5 * ben_tu, 3.0 + sin(g + 0.9) * 1.7, -0.7)
-	c.y = maxf(c.y, 1.0)
+	c.y = maxf(c.y, goc.y + 1.0)
 	var p := a.lerp(c, u).lerp(c.lerp(g_tu, u), u)
 	p.y += sin(t * 11.0 + i * 2.0) * 0.08 * (1.0 - u)
 	return p
@@ -299,7 +300,7 @@ func _tu_lai() -> void:
 		var xa := 0.0
 		for q: Node3D in hang_dich:
 			xa += (q.position.z - goc.z) / hang_dich.size()
-		xa = clampf(xa + 1.0, 4.0, 5.6)
+		xa = clampf(xa + 1.0, 1.8, 9.0)
 		for p: Vector2 in [Vector2(2.7, 0.55), Vector2(1.3, 0.96), Vector2(-1.2, 1.05), Vector2(-2.9, 0.62)]:
 			vong_cung.append(goc + Vector3(p.x * ben_tu, 0, p.y * xa))
 	_den(g_tu + Vector3(0, 0, 0.6), 4.5, 5.0, 0.4)
@@ -325,7 +326,7 @@ func _luon(delta: float) -> void:
 		if q != dang_ghe:
 			dang_ghe = q
 			ghe_luc = t
-		muon = (q.position - b_p) * Vector3(1, 0, 1)
+		muon = (_ao(q) - b_p) * Vector3(1, 0, 1)
 		if muon.length() < 1.3 or t - ghe_luc > 0.55:
 			hang_dich.pop_front()
 		muon = muon.normalized() if muon.length() > 0.05 else b_h
@@ -340,13 +341,13 @@ func _luon(delta: float) -> void:
 		var man := Vector2(w.x / NX, (w.y - w.z * SAU) / NY)
 		if absf(man.x) < 74.0 and man.y > -6.0 and man.y < 120.0:
 			b_p.x += (signf(man.x) if absf(man.x) > 4.0 else ben_tu) * 7.0 * delta
-	b_p.y = lerpf(b_p.y, CAO + 0.16 * sin(nhip_canh * TAU / 8.0), 1.0 - exp(-4.0 * delta))
+	b_p.y = lerpf(b_p.y, goc.y + CAO + 0.16 * sin(nhip_canh * TAU / 8.0), 1.0 - exp(-4.0 * delta))
 	for i in 2:
 		_ghi_vet("lon%d" % i, b_p + Vector3(-b_h.x * 0.5, -0.25 + 0.3 * i, -0.06 - b_h.z * 0.3))
 	for i in 2:
 		_rac(b_p + Vector3(randf_range(-1.1, 1.1), randf_range(-0.5, 0.4), randf_range(-0.6, 0.6)), 0.4)
 	for q: Node3D in _quai():
-		var x := (q.position - b_p) * Vector3(1, 0, 1)
+		var x := _lech_don(q, b_p)
 		if x.length() < R_PHAN + (0.6 if mat == "xuong" else 0.0) and t >= dinh.get(q, -1.0):
 			dinh[q] = t + 0.5
 			q.lam_cham(2.6, HO_PHACH)
@@ -376,20 +377,23 @@ func _ve_buom(delta: float) -> void:
 
 func _no_hoa() -> void:
 	var ds := dinh.keys().filter(func(q: Variant) -> bool: return is_instance_valid(q) and q.con_song())
-	var tam := b_p * Vector3(1, 0, 1)
+	var tam := MatCao.san(b_p)
 	var tot := 0
 	for a: Node3D in ds:               # hoa lớn nở ở chỗ đông con dính phấn nhất
 		var gan := ds.filter(func(b: Node3D) -> bool: return ((b.position - a.position) * Vector3(1, 0, 1)).length() < R_HOA - 0.6)
 		if gan.size() > tot:
 			tot = gan.size()
-			tam = gan.reduce(func(c: Vector3, b: Node3D) -> Vector3: return c + b.position * Vector3(1, 0, 1), Vector3.ZERO) / gan.size()
+			tam = gan.reduce(func(c: Vector3, b: Node3D) -> Vector3: return c + MatCao.san(b.position), Vector3.ZERO) / gan.size()
+	if _co_dich():                     # đang nhắm con nào thì hoa lớn nở ngay dưới chân con đó
+		tam = MatCao.san(dich.position)
+	_ghi_tam(tam, R_HOA, 2.7)
 	_them_hoa(tam, 1.0)
 	for q: Node3D in _quai():
 		var x := (q.position - tam) * Vector3(1, 0, 1)
 		if x.length() < R_HOA:
 			cho_no.append({"q": q, "luc": t + 0.04 + 0.045 * x.length(), "huong": x.normalized() if x.length() > 0.2 else huong})
 		elif dinh.has(q):              # dính phấn mà đứng xa: nở riêng một đoá nhỏ dưới chân
-			_them_hoa(q.position * Vector3(1, 0, 1), 0.42)
+			_them_hoa(MatCao.san(q.position), 0.42)
 			cho_no.append({"q": q, "luc": t + 0.08, "huong": huong})
 	for h: Dictionary in hat:          # phấn nằm dưới đất bay ngược lên
 		h.nam = false
@@ -602,10 +606,12 @@ func _vao_xoay() -> void:
 		var gan := ds.filter(func(b: Node3D) -> bool: return ((b.position - a.position) * Vector3(1, 0, 1)).length() < R_HUT - 1.0)
 		if gan.size() > tot:
 			tot = gan.size()
-			tam = gan.reduce(func(c: Vector3, b: Node3D) -> Vector3: return c + b.position * Vector3(1, 0, 1), Vector3.ZERO) / gan.size()
+			tam = gan.reduce(func(c: Vector3, b: Node3D) -> Vector3: return c + MatCao.san(b.position), Vector3.ZERO) / gan.size()
+	if _co_dich():
+		tam = MatCao.san(dich.position)
 	var v := (tam - goc) * Vector3(1, 0, 1)
 	var h := v.normalized() if v.length() > 0.3 and v.normalized().dot(huong) > 0.2 else huong
-	tam_toa = goc + h * clampf(v.length(), 4.0 if mat == "xuong" else 3.4, 6.5)
+	tam_toa = goc + h * (minf(v.length(), 9.5) if _co_dich() else 4.5)
 
 
 ## Vòng bướm khép dần: từ xa bay về, rồi xoáy sát quanh đám quái. Phía có người thì ép sát lại, không quét ngang người.
@@ -934,7 +940,7 @@ func _khuong(i: int, s: float) -> Vector3:
 			break
 	var f := clampf((s - a.s) / maxf(b.s - a.s, 0.01), 0.0, 1.0)
 	var p: Vector3 = a.p.lerp(b.p, f)
-	p.y = lerpf(lerpf(a.y, b.y, f), 0.55 if mat == "len" else 1.2, smoothstep(0.0, 0.42, t - lerpf(a.luc, b.luc, f)))       # nhả ra rồi thì chùng xuống ngang thân quái
+	p.y = lerpf(lerpf(a.y, b.y, f), goc.y + (0.55 if mat == "len" else 1.2), smoothstep(0.0, 0.42, t - lerpf(a.luc, b.luc, f)))       # nhả ra rồi thì chùng xuống ngang thân quái
 	var dau := clampf((da_bay - s) / (1.7 if mat == "trai" else 3.2), 0.0, 1.0)
 	var rong := lerpf(2.0, 11.0 if mat == "trai" else 17.0, smoothstep(0.0, 1.0, dau)) * lerpf(0.3, 1.0, smoothstep(0.0, 1.4, s))
 	var rung_ := 0.7 * sin(s * 5.0 + t * 30.0 + i * 1.7)
@@ -1225,7 +1231,7 @@ func _ve_tinh() -> void:
 		var len_ := 1.0 - pow(1.0 - u, 3.0) + 0.12 * sin(PI * u)
 		var cao: float = 56.0 * NY * c.co
 		var s := _lop(c.ten, "kn_nu_tinh", c.k, c.p + Vector3(0, cao * (len_ - 0.5) - 0.06, 0), Vector2.RIGHT, c.co, 0.7)
-		s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.02))      # phần còn dưới đất thì chưa hiện
+		s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y + 0.02))      # phần còn dưới đất thì chưa hiện
 		s.material_override.set_shader_parameter("phat", 0.7 + 0.3 * (1.0 - u))
 		_mo(s, 1.0 - (t - c.tan) / 0.3)
 		if t >= c.tan and not c.has("vo"):
@@ -1240,8 +1246,8 @@ func _ve_manh(delta: float) -> void:
 		var v: float = t - m.luc
 		m.v.y -= 11.0 * delta
 		m.p += m.v * delta
-		if m.p.y < 0.08:
-			m.p.y = 0.08
+		if m.p.y < goc.y + 0.08:
+			m.p.y = goc.y + 0.08
 			m.v = Vector3(m.v.x * 0.4, absf(m.v.y) * 0.3, m.v.z * 0.4)
 		m.g += m.w * delta
 		var a := clampf((m.dai - v) / 0.25, 0.0, 1.0)
@@ -1353,8 +1359,8 @@ func _ve_hat(delta: float) -> void:
 		else:
 			h.v *= exp(-2.2 * delta)
 		h.p += h.v * delta
-		if h.p.y < 0.05:
-			h.p.y = 0.05
+		if h.p.y < goc.y + 0.05:
+			h.p.y = goc.y + 0.05
 			h.v = Vector3.ZERO
 		var con := clampf((h.dai - v) / 0.35, 0.0, 1.0)
 		if con <= 0.0:

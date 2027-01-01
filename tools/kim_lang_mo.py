@@ -395,7 +395,7 @@ NGUOI = [('ThoRen', 'tho_ren', TR_, 'rieng = 1.0'), ('ThoMo', 'tho_mo', MO_, 'ri
          ('PhuGanh', 'phu_ganh', [(12.4, 19.4, 7, 'len'), (6.6, 18.0, 0, ''), (1.6, 8.0, 0, ''), (3.4, -5.0, 0, ''), (8.0, -7.6, 6, 'len'), (3.4, -4.0, 0, ''), (2.6, 8.0, 0, ''), (1.8, 15.6, 0, ''), (6.6, 18.0, 0, '')], 'toc = 1.2'),
          ('BaGia', 'ba_gia', [(10.8, 3.4, 8, 'trai'), (11.4, 7.4, 0, ''), (21.6, 8.4, 7, 'xuong'), (14.4, 7.2, 0, '')], 'toc = 0.7'),
          ('KhachTro', 'thu_sinh', [(22.8, 20.0, 8, 'phai'), (14.6, 20.2, 0, ''), (7.4, 19.2, 0, ''), (2.6, 14.0, 6, 'len'), (7.2, 19.4, 0, '')], 'toc = 1.0'),
-         ('TreCon', 'tre_con', [(3.6, 10.6, 6, 'phai'), (-1.8, 7.4, 0, ''), (-2.6, 14.4, 4, 'trai'), (3.4, 13.6, 5, 'len')], 'co = 0.8\ntoc = 1.8'),
+         ('TreCon', 'be_den_mo', [(3.6, 10.6, 6, 'phai'), (-1.8, 7.4, 0, ''), (-2.6, 14.4, 4, 'rieng'), (3.4, 13.6, 5, 'len')], 'co = 0.8\ntoc = 1.8\nnhip = 6.0'),
          ('LinhGacGia', 'linh_gac_gia', (29.0, -5.0), 'huong_dung = "xuong"\nrieng = 0.35\nnhip = 6.0')]
 def v3(ds): return 'PackedVector3Array(' + ', '.join(f'{x:g}, 0, {z:g}' for x, z in ds) + ')'
 for ten, a_, cho, them in NGUOI:

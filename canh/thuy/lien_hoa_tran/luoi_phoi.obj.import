@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsy8u3a378ofw"
+path="res://.godot/imported/luoi_phoi.obj-897e56e0fca017b2902902af78fc20ac.mesh"
+
+[deps]
+
+files=["res://.godot/imported/luoi_phoi.obj-897e56e0fca017b2902902af78fc20ac.mesh"]
+
+source_file="res://canh/thuy/lien_hoa_tran/luoi_phoi.obj"
+dest_files=["res://.godot/imported/luoi_phoi.obj-897e56e0fca017b2902902af78fc20ac.mesh", "res://.godot/imported/luoi_phoi.obj-897e56e0fca017b2902902af78fc20ac.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -21,7 +21,7 @@ func _ve(sp: Sprite3D, ten: String) -> Dictionary:
 	var lay := func(k: String, mac): var v = m.get_shader_parameter(k); return mac if v == null else v
 	return {n = ten, a = sp.texture.resource_path, hf = sp.hframes, vf = sp.vframes, f = sp.frame, fl = sp.flip_h, o = [sp.offset.x, sp.offset.y],
 		x = [g.basis.x.x, g.basis.x.y, g.basis.x.z], y = [g.basis.y.x, g.basis.y.y, g.basis.y.z], p = [g.origin.x, g.origin.y, g.origin.z], ps = sp.pixel_size, rg = [sp.region_rect.position.x, sp.region_rect.position.y, sp.region_rect.size.x, sp.region_rect.size.y] if sp.region_enabled else [], tan = lay.call("tan", 0.0), bong = lay.call("bong", 0.0), rang = [0, 0], lui = lay.call("lui", 1.0), san = lay.call("san", 0.06), nuoc = -1.0, tr = m.shader.resource_path.ends_with("hinh_mo.gdshader"), cat = [0, 0, 0, 0]}
-func bao(s: String) -> void: print(t, " ", s, ": tt ", nv.trang_thai, " khung ", nv.chieu_nay.khung if is_instance_valid(nv.chieu_nay) else -1, " pha ", nv.chieu_nay.pha if is_instance_valid(nv.chieu_nay) and "pha" in nv.chieu_nay else -1, " hướng ", nv.huong, " chỗ ", (nv.position - p0).snapped(Vector3.ONE * 0.1), " máu ", nv.mau, " mất máu ", ds.map(func(q): return roundi(5000 - q.mau)))
+func bao(s: String) -> void: print(t, " ", s, ": tt ", nv.trang_thai, " khung ", nv.chieu_nay.khung if is_instance_valid(nv.chieu_nay) else -1, " pha ", nv.chieu_nay.pha if is_instance_valid(nv.chieu_nay) and "pha" in nv.chieu_nay else -1, " hướng ", nv.huong, " chỗ ", (nv.position - p0).snapped(Vector3.ONE * 0.1), " máu ", nv.mau, " mất máu ", ds.map(func(q): return roundi(50000 - q.mau)))
 func _physics_process(_d: float) -> bool:
 	if current_scene == null: return false
 	nv = current_scene.get_node_or_null("NhanVat")
@@ -33,7 +33,7 @@ func _physics_process(_d: float) -> bool:
 		nv.huong = "trai"; nv.hinh.flip_h = true; nv.noi_luc = 100.0
 		for k in 4:
 			var q: Node3D = preload("res://chien_dau/quai.gd").new()
-			q.loai = ["coc", "ma", "khi", "ma"][k]; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = 5000.0; ds.append(q)
+			q.loai = ["coc", "ma", "khi", "ma"][k]; q.set("tran", nv.tran); q.set("nguoi", nv); nv.tran.add_child(q); q.mau = 50000.0; ds.append(q)
 			q.position = nv.position + [Vector3(6, 0, 0), Vector3(7.2, 0, 0.6), Vector3(7.8, 0, -0.5), Vector3(8, 0, -4)][k]
 	if t > 5:
 		for k in ds.size(): ds[k].nghi = 5.0
@@ -48,7 +48,7 @@ func _physics_process(_d: float) -> bool:
 		300: phim(KEY_J, false); bao("giữ J: ba nhát rồi vòng lại")
 		350: bao("thả J"); bam(KEY_L)
 		355: bao("lướt né")
-		380: nv.bat_tu = 0.0; nv.trung_don(10.0, Vector3(3, 0, 0)); bao("trúng đòn (không bị ngắt)")
+		380: nv.bat_tu = 0.0; nv.trung_don(100.0, Vector3(3, 0, 0)); bao("trúng đòn (không bị ngắt)")
 		390: phim(KEY_W, true)
 		400: bao("chạy lên bắc"); bam(KEY_J)
 		404: phim(KEY_W, false); bao("chém lên bắc")

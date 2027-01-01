@@ -11,7 +11,7 @@ func _ready() -> void:
 	while ChuyenCanh.dang:
 		await get_tree().process_frame
 	await get_tree().create_timer(0.4).timeout
-	if not is_inside_tree():
+	if not is_inside_tree() or ChuyenCanh.gio_chu > 0.0:      # nhiệm vụ đang nhắc cách chơi: nhường, lần sau vào bản đồ mới hiện
 		return
 	da_hien[chu] = true
 	ChuyenCanh.bao(chu)

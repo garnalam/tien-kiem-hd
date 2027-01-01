@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cd6qx0p42af4d"
+path="res://.godot/imported/tan_3.obj-f810ba746787cc4b3fceecdfe9732ae9.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tan_3.obj-f810ba746787cc4b3fceecdfe9732ae9.mesh"]
+
+source_file="res://canh/hoa/oc_dao_tran/tan_3.obj"
+dest_files=["res://.godot/imported/tan_3.obj-f810ba746787cc4b3fceecdfe9732ae9.mesh", "res://.godot/imported/tan_3.obj-f810ba746787cc4b3fceecdfe9732ae9.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

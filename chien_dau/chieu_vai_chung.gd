@@ -48,6 +48,9 @@ func _tinh_dich() -> Vector2:
 			continue
 		tong_ += p
 		n += 1
+	if co_dich:      # đang nhắm con nào thì giữa thế trận rơi đúng vào con đó
+		tong_ = moc_
+		n = 1
 	var c := Vector2(giua0.x, 0.0)
 	if n > 0:
 		c = tong_ / n
@@ -56,25 +59,28 @@ func _tinh_dich() -> Vector2:
 	else:
 		c.y = clampf(huong.x / maxf(absf(huong.z), 0.01), -0.6, 0.6) * c.x
 	var v := c - giua0
-	v.x = clampf(v.x, -LUI_XA, 3.2)
-	v.y = clampf(v.y, -3.2, 3.2)
+	v.x = clampf(v.x, -giua0.x, 9.5 - giua0.x if co_dich else 3.2)
+	v.y = clampf(v.y, -9.0 if co_dich else -3.2, 9.0 if co_dich else 3.2)
 	return v
 
 
 ## Thế trận đang dời bao nhiêu (m tới, m ngang). Cô chạm tường thì cả thế trận đứng lại cùng cô.
-func _doi(g: float) -> Vector2:
-	var v := D * _em(g / vao_the[so])
-	var h := _di_goc(g)
-	v.x = clampf(v.x, sau_ - h, truoc_ - h)
+## s: chỗ đang xét cách chỗ ra chiêu bao nhiêu mét. Lấy đà lùi được tới LUI_XA; quái còn đứng gần hơn nữa thì quãng từ người tới nó ngắn lại.
+func _doi(g: float, s: float) -> Vector2:
+	var con := minf(D.x + LUI_XA, 0.0)
+	var w := clampf(s / maxf(giua0.x - 1.8, 1.0), 0.0, 1.0)
+	var v := Vector2(D.x - con + con * w, D.y) * _em(g / vao_the[so])
+	var h := _di_goc(g) + con * clampf(_di_goc(g) / maxf(giua0.x - 1.8, 1.0), 0.0, 1.0) - con * w
+	v.x = clampf(v.x, minf(sau_ - h, 0.0), maxf(truoc_ - h, minf(v.x, 0.0)))
 	return v
 
 
 func _doi_nguoi() -> Vector2:
-	return _dd(_doi(t))
+	return _dd(_doi(t, _di_goc(t)))
 
 
 func _giua_tran() -> Vector3:
-	var v := _doi(t)
+	var v := _doi(t, giua0.x)
 	return _o(giua0.x + v.x, giua0.y + v.y)
 
 
@@ -113,7 +119,6 @@ func _chay(delta: float) -> void:
 func _ve_nhip(k: int) -> void:
 	var n := 0
 	if k >= 0:
-		var doi := _doi_nguoi()
 		for j in range(p_buoc[k], p_buoc[k + 1]):
 			var o := j * 6
 			var id := p_ve[o] * 5
@@ -130,6 +135,7 @@ func _ve_nhip(k: int) -> void:
 			vl.render_priority = -40 + n      # vẽ đúng thứ tự trước sau của ảnh động
 			vl.set_shader_parameter("tan", 1.0 - p_ve[o + 4] / 100.0)
 			var dk := float(p_ve[o + 3])
+			var doi := _dd(_doi(t, p_ve[o + 1] / MX if mat == "trai" else dk / MZ * hy))
 			s.global_position = _the_gioi(p_ve[o + 1] + doi.x, dk + doi.y, (dk - p_ve[o + 2]) / MY, false)
 			s.visible = true
 			n += 1
@@ -148,7 +154,7 @@ func _vai(j: int, g: float) -> Array:
 	var u := f - k
 	k *= 5
 	k2 *= 5
-	var dj := _dd(_doi(g))
+	var dj := _dd(_doi(g, a[k] / MX if mat == "trai" else a[k + 1] / MZ * hy))
 	return [_the_gioi(lerpf(a[k], a[k2], u) + dj.x, lerpf(a[k + 1], a[k2 + 1], u) + dj.y, 0.0, false), lerpf(a[k + 2], a[k2 + 2], u) / MY, lerpf(a[k + 3], a[k2 + 3], u), a[k + 4]]
 
 

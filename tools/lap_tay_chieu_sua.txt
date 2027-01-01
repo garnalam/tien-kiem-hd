@@ -1,0 +1,394 @@
+# Chỉnh tay thế vũ khí trong 5 chiêu (tools/lap_tay_chieu.py sua). Cách ghi: xem hàm sua().
+hoa_dai_dao_nu kn5 5:5-5:9 nhu kn2 10:9
+hoa_dai_dao_nu kn5 9:5-9:9 nhu kn2 17:9
+hoa_dai_dao_nu kn4 17:0-17:1,21:8-21:9 nhu kn2 17:9
+hoa_dai_dao_nu kn4 17:2 nhu kn4 22:0
+hoa_dai_dao_nu kn4 17:3-17:5,22:1-22:6 an      # đao khuất hẳn sau tóc
+hoa_dai_dao_nu kn3 2:8-3:0 nhu kn3 2:6
+hoa_dai_dao_nu kn3 8:0-8:1,8:8-9:0 nhu kn3 8:4
+hoa_dai_dao_nu kn3 14:0-14:4,14:8-15:0 nhu kn3 14:6
+
+thuy_truong kn1 2:6-3:2 cam 79,54 3,55 t
+thuy_truong kn5 5:5-5:8 cam 83,67 7,68 t
+thuy_truong kn1 8:3-9:2 elip 41,59 41,81 t gon=.4 e=41,69,7.5,11.5 tay=41,57,6
+thuy_truong kn3 6:2-7:1 elip 39,65 38,86 t gon=.4 e=38,76,7.5,11 tay=39,62,6
+thuy_truong kn5 8:3-8:4 elip 39,68 38,90 t gon=.4 e=38,79,7.5,11.5 tay=39,66,6
+thuy_truong kn5 13:2-13:8 elip 45,72 45,93 t gon=.4 e=45,82,7.5,11.5 tay=45,70,6
+thuy_truong kn3 0:1 cam 42,82 72,45 sn xoa=63,33,76,50
+thuy_truong kn3 0:2 cam 41,86 71,38 sn xoa=66,32,74,43
+thuy_truong kn1 8:2 cam 20,55 64,40 tn
+thuy_truong kn5 13:1 cam 24,70 69,54 tn
+
+thuy_truong_nu kn5 0:2 cam 33,103 91,46 s
+thuy_truong_nu kn5 0:3 cam 42,92 96,34 t
+thuy_truong_nu kn5 0:4 co t
+thuy_truong_nu kn5 0:5-1:0 cam 79,70 10,109 t
+thuy_truong_nu kn5 1:2 cam 73,57 66,116 t
+thuy_truong_nu kn5 1:5 cam 23,69 70,88 s
+thuy_truong_nu kn5 1:6 cam 42,66 36,96 tn
+thuy_truong_nu kn5 9:4 cam 76,80 31,70 sn
+thuy_truong_nu kn5 9:5 cam 76,82 34,70 sn
+thuy_truong_nu kn5 9:6 cam 37,68 96,76 s
+thuy_truong_nu kn5 9:7 cam 40,70 109,88
+thuy_truong_nu kn5 17:1 cam 86,69 36,91 s
+thuy_truong_nu kn5 17:2 cam 68,66 74,97 tn
+thuy_truong_nu kn5 17:6 cam 35,58 42,116 t
+thuy_truong_nu kn4 5:1 cam 76,96 131,32 t
+thuy_truong_nu kn4 5:3 cam 53,94 82,30 t an=78,15,140,54
+thuy_truong_nu kn4 13:9 cam 100,86 53,12 t
+thuy_truong_nu kn4 14:1 cam 47,61 86,97 t
+thuy_truong_nu kn5 16:3-17:0 an      # trượng khuất hẳn trước người
+hoa_dai_dao_nu kn3 14:1-14:4,15:0 nhu kn3 14:6 -
+
+moc_gay_nam kn1 1:0 cam 64,76 57,96 tn
+moc_gay_nam kn1 1:1 cam 62,72 76,94 tn
+moc_gay_nam kn1 1:6,10:9 an      # gậy khuất sau người
+moc_gay_nam kn1 1:7 cam 66,76 36,81 tn
+moc_gay_nam kn1 6:0 cam 46,74 40,94 tn
+moc_gay_nam kn1 6:2 cam 83,66 13,85 s
+moc_gay_nam kn1 6:5 cam 83,80 30,69 s
+moc_gay_nam kn1 6:6 cam 52,82 76,67 tn
+moc_gay_nam kn1 10:8 cam 82,80 30,71 s
+moc_gay_nam kn1 11:0 cam 54,81 77,69 tn
+moc_gay_nam kn1 11:8 cam 82,66 12,86 s
+moc_gay_nam kn4 12:5-13:2 cam 81,99 61,30 s
+
+moc_gay kn5 2:3-2:7 cam 44,70 52,97 tn
+moc_gay kn5 2:2 cam 44,70 51,96 tn
+moc_gay kn5 2:9 cam 27,93 73,37
+moc_gay kn5 4:5-4:7 an
+moc_gay kn4 5:3 cam 52,102 68,5 t
+moc_gay kn4 5:7 cam 52,101 67,5 t
+moc_gay kn4 9:5 cam 42,52 110,101 s
+moc_gay kn1 13:5 cam 19,70 78,21 s
+moc_gay kn1 13:6 cam 21,22 81,70 s
+moc_gay kn2 11:9 nhu kn2 11:8
+
+thuy_quat kn1 1:3 nhu kn1 1:4
+
+thuy_quat kn1 1:1 tron 92,57 92,43 t
+thuy_quat kn1 1:2 tron 93,58 102,48 t
+thuy_quat kn1 2:0 tron 33,68 26,63 t det=.7
+thuy_quat kn1 2:1 tron 51,50 43,39 s
+thuy_quat kn1 8:5 tron 77,70 91,69 t det=.3
+thuy_quat kn1 8:6 elip 76,71 89,69 t det=.15 e=89,69.5,13,3.2,-7
+thuy_quat kn1 8:7 tron 69,74 82,67 t det=.4
+thuy_quat kn1 13:6 tron 76,69 86,56 s
+thuy_quat kn1 13:7 elip 74,70 80,56 s e=78.5,57.5,12.5,10 r=1
+thuy_quat kn1 14:0 elip 74,69 78,59 s det=.8 e=76,59.5,10.5,6.5 r=1
+thuy_quat kn1 14:2 tron 76,70 92,69 t det=.3
+thuy_quat kn1 14:3 tron 69,74 82,67 t det=.4
+thuy_quat kn3 2:3 tron 80,50 88,39 t det=.5
+thuy_quat kn3 2:9 tron 33,53 31,36 t det=.45
+thuy_quat kn3 3:0-3:2 tron 31,53 31,36 t det=.45
+thuy_quat kn3 3:3 tron 37,54 36,38 t det=.45
+thuy_quat kn5 0:7-1:1 tron 44,43 54,28 t det=.55
+thuy_quat kn5 1:4 tron 50,67 37,55 t det=.55
+thuy_quat kn5 3:0 tron 38,56 37,39 t det=.6
+thuy_quat kn5 3:4 tron 71,71 86,74 t det=.65
+thuy_quat kn5 7:8-7:9 tron 47,65 44,54 t
+thuy_quat kn5 8:0 tron 51,65 48,54 t
+thuy_quat kn5 8:1-8:7 tron 53,74 38,75 t det=.45
+thuy_quat kn5 13:7 tron 62,67 74,62 t
+thuy_quat kn5 13:8 tron 54,68 62,59 t det=.7
+thuy_quat kn5 13:9 tron 54,68 58,56 t det=.45
+thuy_quat kn5 14:0 elip 53,68 53,55 t det=.15 e=53,56,2.2,13
+thuy_quat kn5 14:1 tron 52,68 50,54 t det=.35
+thuy_quat kn5 17:8-17:9 tron 45,61 57,53 t
+thuy_quat kn5 18:0 tron 44,64 53,53 t
+thuy_quat kn5 18:1-18:7 tron 53,76 64,82 t det=.6
+thuy_quat kn5 24:0 tron 82,58 85,42 s det=.55
+thuy_quat kn5 24:1 elip 78,57 79,42 s det=.4 e=78.5,42,5.5,13.5,-3 r=1
+thuy_quat kn5 20:9 tron 83,33 70,15 s
+thuy_quat kn5 21:0 tron 81,38 70,24 s
+thuy_quat kn5 21:1 tron 82,42 70,29 s
+thuy_quat kn5 21:2 tron 79,41 66,27 s
+
+thuy_truong_nu kn2 2:2-2:3 cam 41,83 49,14 t
+thuy_truong_nu kn2 2:6-3:1,3:7 cam 42,103 44,32 t
+thuy_truong_nu kn2 3:9 cam 66,107 81,44 t
+thuy_truong_nu kn2 4:0-4:3 cam 65,106 81,44 t
+thuy_truong_nu kn2 4:4-4:7 cam 65,106 79,43 t
+thuy_truong_nu kn2 5:8 cam 65,106 81,43 t
+thuy_truong_nu kn2 9:2-9:3 cam 50,73 49,5 t
+thuy_truong_nu kn2 9:4-9:5 cam 43,103 42,36 t
+thuy_truong_nu kn2 9:6-10:1 cam 44,103 42,36 t
+thuy_truong_nu kn2 10:7 cam 45,102 42,36 t
+thuy_truong_nu kn2 10:9 cam 43,99 36,35 t
+thuy_truong_nu kn2 11:0-11:7 cam 49,105 42,42 t
+thuy_truong_nu kn2 12:8 cam 49,104 42,41 t
+thuy_truong_nu kn2 16:2-16:9,17:7 cam 60,98 58,29 s
+thuy_truong_nu kn2 17:0 cam 88,101 43,34 s
+thuy_truong_nu kn2 17:1 cam 95,95 40,34 s
+thuy_truong_nu kn2 17:9 cam 76,104 90,41 s
+thuy_truong_nu kn5 2:3-4:8 cam 41,108 39,34 t
+thuy_truong_nu kn5 10:2 cam 72,101 24,65 t
+thuy_truong_nu kn5 10:3 cam 60,106 31,39 t
+thuy_truong_nu kn5 10:4 cam 52,105 44,33 t
+thuy_truong_nu kn5 10:5-10:6 cam 49,104 44,32 t
+thuy_truong_nu kn5 10:8 cam 49,108 46,35 t
+thuy_truong_nu kn5 11:0-12:8 cam 49,108 45,35 t
+thuy_truong_nu kn5 18:4 cam 71,86 72,18 s
+thuy_truong_nu kn5 18:5-20:8 cam 70,104 72,35 s
+
+thuy_quat_nam kn5 4:5-5:1,11:6-12:1,18:5-18:9 an      # quạt thần khổng lồ của chiêu, giữ nguyên hình
+thuy_quat_nam kn1 9:3 an      # quạt khuất sau tay
+thuy_quat_nam kn1 2:5 cam 76,53 87,37
+thuy_quat_nam kn1 2:6 cam 82,61 99,63
+thuy_quat_nam kn1 3:0 elip 51,76 51,90 t gon=.6 e=50,84,16,8.5 tay=51,74,5
+thuy_quat_nam kn1 3:1 cam 79,71 92,85
+thuy_quat_nam kn1 3:2 cam 82,55 97,50
+thuy_quat_nam kn1 3:3 cam 64,52 79,42 s
+thuy_quat_nam kn1 3:4 cam 42,53 30,38 s
+thuy_quat_nam kn1 3:5 cam 26,62 10,51
+thuy_quat_nam kn1 3:6 cam 25,66 7,66
+thuy_quat_nam kn1 4:0 cam 32,69 25,52
+thuy_quat_nam kn1 9:1 cam 26,60 6,58
+thuy_quat_nam kn1 9:2 cam 34,56 19,44
+thuy_quat_nam kn1 9:4 cam 72,58 84,44 s
+thuy_quat_nam kn1 9:5 cam 78,61 98,63
+thuy_quat_nam kn1 9:6 cam 74,68 95,71
+thuy_quat_nam kn1 6:6 elip 34,27 34,40 t gon=.4 e=34,33.5,21,8 tay=33,47,8
+thuy_quat_nam kn1 6:7 elip 32,27 32,40 t gon=.4 e=31.5,33.5,21,8 tay=33,47,8
+thuy_quat_nam kn1 6:8 elip 29,28 29,35 t gon=.2 e=29,31,21,4.8 tay=30,44,8
+thuy_quat_nam kn1 6:9 elip 31,25 31,38 t gon=.4 e=31,31.5,21,8 tay=31,45,8
+thuy_quat_nam kn1 7:0 elip 33,26 33,33 t gon=.2 e=33.5,29.5,21,4.8 tay=34,42,8
+thuy_quat_nam kn1 7:1 elip 36,24 36,37 t gon=.4 e=36.5,30.5,21,8 tay=37,45,8
+thuy_quat_nam kn1 7:2 elip 36,24 36,37 t gon=.4 e=36.5,30.5,21,8 tay=37,45,8
+thuy_quat_nam kn1 7:6 elip 36,35 31,15 t det=.6 e=34,25,13,8,52 tay=33,43,8
+thuy_quat_nam kn1 12:6 elip 74,21 74,35 t gon=.4 e=78,28.5,18,8.5 tay=74,42,7
+thuy_quat_nam kn1 14:7,15:7 elip 77,68 83,55 t gon=.6 e=84,62.5,14.5,6.5 r=5
+thuy_quat_nam kn1 14:8,15:8 elip 77,68 83,55 t gon=.6 e=84.5,62.5,14.5,6.5 r=5
+thuy_quat_nam kn1 15:1 cam 79,67 98,68
+thuy_quat_nam kn1 15:3 cam 29,69 15,83
+thuy_quat_nam kn1 15:4 cam 28,61 11,50
+thuy_quat_nam kn1 15:5 cam 38,54 25,42 s
+thuy_quat_nam kn1 15:6 cam 64,53 77,42 s
+thuy_quat_nam kn2 12:5 elip 41,40 38,28 s gon=.6 e=35.5,34.5,11,6.5
+thuy_quat_nam kn2 12:8 elip 74,41 76,29 s gon=.6 e=79.5,34,10.5,7
+thuy_quat_nam kn2 12:9 elip 74,41 76,29 s gon=.6 e=81,34.5,10,6
+thuy_quat_nam kn2 13:0-13:1 elip 75,41 77,29 s gon=.6 e=81.5,34.5,10,6
+thuy_quat_nam kn2 13:2-13:4 elip 75,41 77,29 s gon=.6 e=82.5,35,10.5,6
+thuy_quat_nam kn2 14:0 elip 75,43 78,29 s gon=.7 e=81,33,10,8.5
+thuy_quat_nam kn2 14:1 elip 76,44 79,31 s gon=.7 e=82,35,11,9
+thuy_quat_nam kn5 9:0 elip 64,80 64,92 t det=.2 e=64,88.5,3,8 r=4
+thuy_quat_nam kn5 9:1 elip 102,50 110,42 t det=.2 e=108,44.5,8,3,-47 r=5
+thuy_quat_nam kn5 9:2 elip 60,44 63,31 t det=.2 e=62.5,36,7.5,3,-76 r=5
+thuy_quat_nam kn5 11:4 elip 90,83 101,88 t det=.2 e=98,86,7.5,3,22 r=5
+thuy_quat_nam kn5 11:5 elip 54,80 42,75 t det=.2 e=43,76,11,3,24 r=5
+thuy_quat_nam kn5 16:0 elip 94,48 94,36 t det=.2 e=94,38.5,3,8 r=5
+thuy_quat_nam kn5 16:2 elip 52,49 45,38 t det=.2 e=47.5,40.5,7.5,3,50 r=5
+thuy_quat_nam kn5 18:4 elip 62,67 52,62 t det=.6 gon=.7 e=54,64,8.5,8.5 r=4
+thuy_quat_nam kn5 2:0 elip 47,73 36,73 t det=.15 e=37,73,10,2.6 r=5
+thuy_quat_nam kn5 2:1 elip 48,60 36,60 t det=.3 gon=.8 e=36,60.5,12,6.5 r=5
+thuy_quat_nam kn5 2:2 cam 68,44 68,24 s
+thuy_quat_nam kn5 4:4 elip 53,67 49,48 t det=.35 e=50.5,52,14.5,6,81 r=5
+thuy_quat_nam kn5 5:2 elip 54,61 42,60 t e=45,60,8,20 r=5 lat=1
+thuy_quat_nam kn1 0:4 elip 30,25 30,38 t gon=.4 e=30,32.5,20.5,8.5 tay=29,46,8
+thuy_quat_nam kn1 0:5 elip 30,25 30,38 t gon=.4 e=30,32.5,20.5,8.5 tay=29,46,8
+thuy_quat_nam kn1 0:6 elip 30,25 30,38 t gon=.4 e=30,32.5,20.5,8.5 tay=29,46,8
+thuy_quat_nam kn1 0:3 elip 26,44 26,30 t gon=0.5 e=27,36.5,20,8.5 tay=24,52,8
+thuy_quat_nam kn1 0:7 elip 31,37 31,23 t gon=0.5 e=31,29.5,20,8.5 tay=31,46,8
+thuy_quat_nam kn1 0:8 elip 35,36 35,22 t gon=0.5 e=35,28.5,20,8.5 tay=34,45,8
+thuy_quat_nam kn1 0:9 elip 37,35 37,21 t gon=0.5 e=37.5,27.5,20,8.5 tay=36,42,8
+thuy_quat_nam kn1 1:0 elip 41,34 41,20 t gon=0.5 e=41,26.5,20,8.5 tay=38,43,8
+thuy_quat_nam kn1 1:1 elip 43,33 43,19 t gon=0.5 e=43,25.5,20,8.5 tay=38,44,8
+thuy_quat_nam kn1 1:2 elip 40,34 40,20 t gon=0.5 e=40,26.5,20,8.5 tay=37,43,8
+thuy_quat_nam kn1 6:5 elip 35,35 35,21 t gon=0.5 e=34.5,27,20,8.5 tay=33,44,8
+thuy_quat_nam kn1 12:7 elip 74,37 74,23 t gon=0.5 e=78,29.5,17.5,8.5 tay=74,45,8
+thuy_quat_nam kn1 12:8 elip 67,35 67,21 s gon=0.5 e=72,26.5,15,8.5 tay=67,43,8
+thuy_quat_nam kn1 12:9 elip 57,34 57,20 s gon=.5 e=69,27,8,7;39.5,28,4,5;57,20.5,11,2 r=1
+thuy_quat_nam kn1 13:0 elip 46,34 46,20 s gon=.5 e=37,27,11,8;63,28,3.5,5;55,20.5,9,2 r=1
+thuy_quat_nam kn1 13:1 elip 36,37 36,23 t gon=0.5 e=33,29,18.5,8.5 tay=33,46,8
+thuy_quat_nam kn1 13:2 elip 32,37 32,23 t gon=0.5 e=30.5,29,19,8.5 tay=31,47,8
+thuy_quat_nam kn1 13:6 elip 74,32 74,18 t gon=0.6 e=76,22,19.5,10.5 tay=74,41,8
+thuy_truong_nu kn5 8:4-9:0 nhu kn5 8:6
+thuy_truong_nu kn4 14:5-15:0 nhu kn4 14:4
+
+kim_giao mot_tay 3:9-4:9,5:4 elip 87,118 3,117.5 t gon=1 mep=trai e=50,117.5,49,4;14,117.5,13,8;33,121,9,11 r=6
+kim_giao mot_tay 2:9-2:10 co - xoa=174,100,212,128
+kim_giao mot_tay 17:11-18:11 elip 125.5,53 125.5,21 s gon=0.9 e=125.5,30,8,11;120.5,40,11,9.5;126.5,49,3,7 r=1 mep=tren
+kim_giao kn2 16:4 elip 88,57 88,25 s gon=0.9 e=88,34,8,11;83,42,11,9.5;89,51,3,7 r=1
+kim_giao kn2 19:5 elip 90,58 90,27 s gon=0.9 e=90,36,8,11;87,44,11,9.5;91,53,3,7 r=1
+kim_giao kn2 9:0 elip 106,118 98,144 t gon=.5 e=98,135,8,11;97,127,13,7.5;106,114,3.5,10,22 tay=111,110,7
+kim_giao kn2 9:1 elip 106,118 97,144 t gon=.5 e=98,135,8,11;96,130,11,10;107,114,3.5,10,22 tay=113,111,7
+kim_giao kn3 3:10 nhu kn3 3:9
+kim_giao_nu kn4 3:9 nhu kn4 3:8 - xoa=58,77,63,106
+kim_giao_nu kn4 4:0,4:1 nhu kn4 3:8
+kim_giao_nu kn4 6:1 co - xoa=100,86,112,107
+kim_giao_nu kn4 6:6 co - xoa=106,62,116,75
+kim_giao_nu kn5 7:0 co - xoa=44,112,58,126
+kim_giao_nu kn5 6:2 elip 101,101 120,131 s gon=.8 e=110,116,20,4,57;116,107,7,8
+kim_giao_nu kn4 6:2 elip 60,62 50,49 s gon=1 e=55,56,12,5,54;102,119,19,3.5,53 r=1
+kim_giao_nu kn4 7:7 co s
+hoa_dai_dao_nu kn3 14:1,15:0 nhu kn3 14:2 - xoa=79,20,96,66;75,45,79,53
+thuy_truong kn1 6:8 nhu kn1 6:5
+thuy_truong kn1 6:9 elip 26,58 26,12 t gon=1 e=22,26,11,13;26,58,3,20;16,33,5,6 tay=25,53,6
+thuy_truong kn4 6:4 co - xoa=8,7,23,28;26,7,31,17
+thuy_quat kn1 14:1 tron 77,62 86,50 t
+thuy_quat kn1 14:7 tron 82,63 95,53 t
+thuy_quat kn1 14:9 tron 82,62 95,52 t
+thuy_quat kn1 13:3 tron 91,67 103,68 t
+thuy_quat kn1 13:4 tron 86,65 99,63 t
+thuy_quat kn1 13:5 tron 83,67 92,56 s
+# côn nam: dò lại theo nét gỗ của cán (go_line), cán thật cong hơn bảng đo sẵn
+moc_gay_nam kn1 0:2 cam 20.3,29.0 105.0,48.0 t
+moc_gay_nam kn1 0:5 cam 94.6,69.7 9.0,89.5 t
+moc_gay_nam kn1 0:7 cam 94.4,65.9 16.5,93.0 t
+moc_gay_nam kn1 0:8 cam 89.2,63.7 31.0,93.5 t
+moc_gay_nam kn1 0:9 cam 79.5,61.3 44.5,97.0 t
+moc_gay_nam kn1 1:3 cam 18.0,69.6 102.5,91.0 s
+moc_gay_nam kn1 1:4 cam 18.8,71.5 99.5,87.0 s
+moc_gay_nam kn1 1:8 cam 79.2,74.5 22.0,81.0 t
+moc_gay_nam kn1 1:9 cam 94.5,69.5 9.0,89.5 t
+moc_gay_nam kn1 2:9 cam 97.4,75.6 11.5,63.0 t
+moc_gay_nam kn1 4:1 cam 64.6,97.9 20.0,41.5 t
+moc_gay_nam kn1 4:3 cam 64.8,98.9 21.5,43.0 t
+moc_gay_nam kn1 5:1 cam 24.4,73.6 93.0,36.5 t
+moc_gay_nam kn1 5:2 cam 22.6,44.0 107.5,39.5 t
+moc_gay_nam kn1 5:4 cam 22.2,44.9 107.5,38.0 t
+moc_gay_nam kn1 5:5 cam 16.7,71.2 102.5,86.5 t
+moc_gay_nam kn1 5:7 cam 20.8,67.5 93.5,91.0 t
+moc_gay_nam kn1 5:8 cam 27.2,66.4 79.0,91.5 t
+moc_gay_nam kn1 6:3 cam 95.2,71.7 10.5,82.0 s
+moc_gay_nam kn1 6:4 cam 91.9,75.8 17.0,75.5 s
+moc_gay_nam kn1 6:7 cam 39.7,79.7 94.0,73.5 t
+moc_gay_nam kn1 6:8 cam 28.1,77.5 100.0,77.5 t
+moc_gay_nam kn1 6:9 cam 16.1,71.3 101.0,86.5 t
+moc_gay_nam kn1 7:9 cam 18.6,80.2 97.0,60.0 t
+moc_gay_nam kn1 9:1 cam 33.1,92.9 91.0,44.5 t
+moc_gay_nam kn1 9:3 cam 33.5,92.2 91.0,44.5 t
+moc_gay_nam kn1 10:1 cam 89.2,73.5 37.0,16.0 s
+moc_gay_nam kn1 10:2 cam 98.3,63.0 36.0,8.0 s
+moc_gay_nam kn1 10:4 cam 93.2,47.6 7.5,36.0 s
+moc_gay_nam kn1 10:5 cam 95.5,64.7 8.5,69.5 s
+moc_gay_nam kn1 10:7 cam 89.8,78.7 16.0,76.5 s
+moc_gay_nam kn1 11:1 cam 38.7,80.7 93.0,74.5 t
+moc_gay_nam kn1 11:2 cam 27.1,78.5 99.0,78.5 t
+moc_gay_nam kn1 11:3 cam 15.1,72.3 100.0,87.5 t
+moc_gay_nam kn1 11:4 cam 19.8,68.5 92.5,92.0 t
+moc_gay_nam kn1 11:5 cam 26.2,67.4 78.0,92.5 t
+moc_gay_nam kn1 11:9 cam 94.2,72.7 9.5,83.0 s
+moc_gay_nam kn1 12:9 cam 93.0,80.2 11.0,61.5 s
+moc_gay_nam kn1 14:1 cam 80.7,88.2 25.5,41.0 s
+moc_gay_nam kn1 14:3 cam 83.4,88.6 25.0,45.5 s
+moc_gay_nam kn2 1:5 cam 33.4,78.1 110.5,77.0 t
+moc_gay_nam kn2 1:6 cam 30.2,76.5 106.0,82.5 t
+moc_gay_nam kn2 1:7 cam 34.8,65.7 73.5,99.0 t
+moc_gay_nam kn2 1:8 cam 63.8,58.0 25.5,97.0
+moc_gay_nam kn2 2:0 cam 85.4,74.2 7.5,79.0 t
+moc_gay_nam kn2 2:1 cam 89.8,77.9 11.5,76.0 t
+moc_gay_nam kn2 2:2 cam 89.8,77.9 11.5,76.0 t
+moc_gay_nam kn2 2:3 cam 68.3,94.4 11.0,33.5 t
+moc_gay_nam kn2 4:0 cam 68.3,97.9 23.0,43.0 t
+moc_gay_nam kn2 6:5 cam 89.4,84.5 11.0,65.5 t
+moc_gay_nam kn2 6:6 cam 90.0,85.5 11.0,68.5 t
+moc_gay_nam kn2 6:7 cam 89.3,84.6 11.0,65.5 t
+moc_gay_nam kn2 6:8 cam 86.7,83.6 11.0,64.5 t
+moc_gay_nam kn2 6:9 cam 94.2,81.5 12.0,73.5 t
+moc_gay_nam kn2 7:0 cam 36.8,72.0 93.5,85.0 t
+moc_gay_nam kn2 7:1 cam 24.8,79.4 108.5,75.0 t
+moc_gay_nam kn2 7:2 cam 30.6,83.9 109.0,63.5 t
+moc_gay_nam kn2 7:3 cam 65.7,78.3 90.0,24.5 t
+moc_gay_nam kn2 9:0 cam 37.1,91.8 94.0,44.5 t
+moc_gay_nam kn2 11:4 cam 29.9,78.5 109.5,70.5 s
+moc_gay_nam kn2 11:5 cam 30.4,80.2 109.0,67.0 s
+moc_gay_nam kn2 11:6 cam 29.2,81.7 109.0,67.5 s
+moc_gay_nam kn2 11:7 cam 35.8,81.6 114.0,64.0 s
+moc_gay_nam kn2 11:8 cam 81.9,66.7 95.5,41.0 s
+moc_gay_nam kn2 11:9 cam 91.3,85.4 22.0,45.5 s
+moc_gay_nam kn2 12:3 cam 79.6,81.0 17.0,40.5 s
+moc_gay_nam kn2 14:0 cam 82.9,86.9 27.0,45.5 s
+moc_gay_nam kn4 1:7 cam 67.0,97.4 29.5,12.5
+moc_gay_nam kn4 1:8 cam 29.6,68.2 90.0,11.0 t
+moc_gay_nam kn4 1:9 cam 30.0,45.1 111.0,26.5 t
+moc_gay_nam kn4 2:0 cam 29.7,42.4 114.0,32.5 t
+moc_gay_nam kn4 2:1 cam 22.0,68.5 92.0,29.0 t
+moc_gay_nam kn4 2:3 cam 21.9,68.4 92.0,29.0 t
+moc_gay_nam kn4 2:4 cam 34.9,93.0 52.5,15.5 t
+moc_gay_nam kn4 2:5 cam 74.7,105.5 33.5,23.5
+moc_gay_nam kn4 2:6 cam 87.7,80.2 11.5,70.0 s
+moc_gay_nam kn4 2:9 cam 70.4,66.2 15.0,103.0
+moc_gay_nam kn4 3:3 cam 68.7,66.4 15.0,101.0
+moc_gay_nam kn4 3:8 cam 87.7,80.2 11.5,70.0 s
+moc_gay_nam kn4 3:9 cam 74.7,105.5 33.5,23.5
+moc_gay_nam kn4 4:1 cam 69.5,104.0 25.0,47.5 t
+moc_gay_nam kn4 6:6 cam 39.9,95.7 92.0,42.5 t
+moc_gay_nam kn4 6:7 cam 30.9,75.6 93.5,26.5 t
+moc_gay_nam kn4 6:8 cam 27.8,63.4 95.0,14.0 t
+moc_gay_nam kn4 6:9 cam 27.7,61.2 95.0,11.0 t
+moc_gay_nam kn4 7:0 cam 28.0,60.2 95.0,11.0 t
+moc_gay_nam kn4 7:2 cam 26.9,75.1 95.0,25.0 t
+moc_gay_nam kn4 7:3 cam 28.9,74.0 95.0,25.0 t
+moc_gay_nam kn4 7:4 cam 28.9,74.0 95.0,25.0 t
+moc_gay_nam kn4 7:5 cam 22.9,55.1 105.0,33.5 t
+moc_gay_nam kn4 7:6 cam 60.0,80.0 59.5,116.0 tn
+moc_gay_nam kn4 7:7 cam 61.5,80.0 61.0,116.0 tn
+moc_gay_nam kn4 7:8 cam 60.0,80.0 59.5,116.0 tn
+moc_gay_nam kn4 7:9 cam 60.0,79.0 59.5,115.0 tn
+moc_gay_nam kn4 8:0 cam 60.0,80.0 59.5,116.0 tn
+moc_gay_nam kn4 8:2 cam 60.0,80.0 59.5,116.0 tn
+moc_gay_nam kn4 8:7 cam 61.5,80.0 61.0,116.0 tn
+moc_gay_nam kn4 8:8 cam 27.4,62.3 102.0,95.0 t
+moc_gay_nam kn4 9:0 cam 40.0,99.3 94.0,46.5 t
+moc_gay_nam kn4 11:5 cam 40.0,95.0 87.0,29.5 s
+moc_gay_nam kn4 11:7 cam 99.5,59.2 42.0,12.5 s
+moc_gay_nam kn4 11:8 cam 99.3,55.9 42.0,14.5 s
+moc_gay_nam kn4 12:1 cam 99.3,66.8 39.0,24.0 s
+moc_gay_nam kn4 12:2 cam 99.3,66.8 39.0,24.0 s
+moc_gay_nam kn4 12:3 cam 86.4,79.2 57.0,16.0 s
+moc_gay_nam kn4 12:4 cam 86.4,79.2 57.0,16.0 s
+moc_gay_nam kn4 13:6 cam 80.4,101.7 66.0,29.0
+moc_gay_nam kn4 13:7 cam 80.0,101.7 70.0,26.5
+moc_gay_nam kn5 0:0 cam 63.4,100.0 19.0,43.5 t
+moc_gay_nam kn5 0:1 cam 77.1,35.4 10.0,83.0 s
+moc_gay_nam kn5 0:2 cam 73.4,103.9 79.0,42.5 t
+moc_gay_nam kn5 0:3 cam 73.8,104.1 78.0,42.5 t
+moc_gay_nam kn5 0:4 cam 73.8,103.7 78.0,44.0 t
+moc_gay_nam kn5 0:5 cam 73.8,103.5 78.0,44.0 t
+moc_gay_nam kn5 0:6 cam 73.6,103.9 73.5,43.5 t
+moc_gay_nam kn5 0:7 cam 73.0,103.2 66.5,43.0 s
+moc_gay_nam kn5 8:0 cam 33.3,93.9 89.0,46.5 t
+moc_gay_nam kn5 8:1 cam 56.4,98.1 37.0,23.5 t
+moc_gay_nam kn5 8:2 cam 34.7,100.7 28.5,38.0 t
+moc_gay_nam kn5 8:3 cam 34.2,100.7 30.0,39.5 t
+moc_gay_nam kn5 8:4 cam 34.2,100.7 30.0,39.5 t
+moc_gay_nam kn5 8:5 cam 34.3,101.4 30.0,41.0 t
+moc_gay_nam kn5 8:6 cam 34.1,101.0 30.0,39.5 t
+moc_gay_nam kn5 8:7 cam 34.1,101.0 30.0,39.5 t
+moc_gay_nam kn5 16:0 cam 80.4,89.9 23.0,47.5 s
+moc_gay_nam kn5 16:2 cam 77.6,98.9 83.5,36.0 t
+moc_gay_nam kn5 16:3 cam 77.9,98.1 83.5,36.0 t
+moc_gay_nam kn5 16:4 cam 77.9,98.1 83.5,36.0 t
+moc_gay_nam kn5 16:5 cam 77.8,98.1 83.5,36.0 t
+moc_gay_nam kn5 16:6 cam 77.9,99.1 83.5,37.5 t
+moc_gay_nam kn5 16:7 cam 77.9,99.1 83.5,37.5 t
+# soát bằng máy đo sót cây cũ (01/01/2027)
+hoa_dai_dao_nu kn2 0:9,1:3,1:4,2:4,8:0,8:2,9:6,9:8,17:4,17:6 co - cut=7
+hoa_dai_dao_nu kn3 3:8 co t cut=7
+hoa_dai_dao_nu kn4 6:5,6:6 co - cut=7
+hoa_dai_dao_nu kn5 1:8,1:9 co t cut=7
+kim_giao kn3 10:9 cam 150,112 30,104 s
+kim_giao kn3 11:11 cam 150,97 34,115 t
+kim_giao kn3 13:6-13:8,13:10,13:11 co t
+kim_giao kn4 6:10,6:11 co t
+kim_giao mot_tay 2:5-2:7 co t
+kim_giao_nu kn5 0:3,0:4 co t
+kim_giao_nu mot_tay 0:2-0:8 co t
+thuy_truong kn1 14:6 cam 44,71 44,5 t! an=38,17,50,46;30,28,58,46
+thuy_truong kn1 14:7,14:9,15:1,15:2 nhu kn1 14:6
+thuy_truong kn5 21:5,21:6,21:8 nhu kn1 14:6
+thuy_truong_nu kn4 5:1,5:2 cam 76,100 130,36 t
+thuy_truong_nu kn4 5:5 co s cut=5
+thuy_truong_nu kn4 5:6 co s cut=5 xoa=88,58,101,69 an=58,76,72,92
+thuy_truong_nu kn4 5:7-5:9 co s cut=5 xoa=88,58,101,69
+thuy_truong_nu kn5 0:4 co t cut=7
+thuy_quat kn1 8:3 co s
+moc_gay_nam kn4 2:5 co t an=44,56,62,72
+moc_gay_nam kn4 3:9 co t an=44,56,62,72
+kim_giao kn3 13:6-13:8 cam 83,115 171,91 t
+kim_giao kn3 13:10,13:11 cam 81,115 173,91 t
+thuy_quat kn1 8:9 tron 57,76 59,62 t
+thuy_quat kn1 8:4 tron 75,62 84,51 t tay=75,62,4
+# nhìn sau lưng lúc gồng: lưỡi, cán cũ còn ló ra hai bên người
+hoa_dai_dao_nu kn4 17:3-17:5,22:1-22:7 nhu kn4 17:2

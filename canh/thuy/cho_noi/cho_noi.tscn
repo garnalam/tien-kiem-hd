@@ -2867,7 +2867,8 @@ position = Vector3(-40.6, 0, -1.1)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Lối sang Liên Hoa Trạch đang được chuẩn bị."
+toi = "res://canh/thuy/lien_hoa_trach/lien_hoa_trach.tscn"
+cong_den = "Dong"
 vao = Vector3(3, 0, 0)
 huong_vao = "phai"
 

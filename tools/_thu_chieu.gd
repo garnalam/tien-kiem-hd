@@ -41,7 +41,7 @@ func _physics_process(_d: float) -> bool:
 			p0 = nv.position; nv._nap_hinh(BO_NV)
 			nv.gioi_han_min = Vector2(-200, -200); nv.gioi_han_max = Vector2(200, 200); nv.collision_mask = 0; nv.collision_layer = 0      # lớp 0: chạy xa không lọt cổng sang bản đồ khác
 			for b: Node in c.find_children("*", "CollisionObject3D", true, false): if b != nv: b.collision_layer = 0      # bãi thử trống: tường không cản quái
-		nv.position = p0; nv.huong = H[h]; nv.hinh.flip_h = h >= 3; nv.mau = 100.0; nv.trang_thai = nv.THUONG; nv.noi_luc = 100.0
+		nv.position = p0; nv.huong = H[h]; nv.hinh.flip_h = h >= 3; nv.mau = nv.mau_toi_da; nv.trang_thai = nv.THUONG; nv.noi_luc = 100.0
 		nv.van = Vector3.ZERO; nv.hoi_kn[BO_NV] = [0.0, 0.0, 0.0, 0.0, 0.0]
 		for x: Node in get_nodes_in_group("quai"): x.queue_free()
 	if t == 8 and i < 25:
@@ -49,7 +49,7 @@ func _physics_process(_d: float) -> bool:
 		for k in 3:
 			var q: Node3D = preload("res://chien_dau/quai.gd").new()
 			q.loai = "coc"; q.set("tran", nv.tran); q.set("nguoi", nv)
-			nv.tran.add_child(q); q.mau = 5000.0; ds.append(q)
+			nv.tran.add_child(q); q.mau = 50000.0; ds.append(q)
 			q.position = nv.position + V[h] * [2.2, 4.5, 6.5][k]
 	if t == 12 and i < 25: bam([KEY_1, KEY_2, KEY_3, KEY_4, KEY_5][so])
 	if i < 25:
@@ -82,7 +82,7 @@ func _physics_process(_d: float) -> bool:
 		if nv.trang_thai == nv.KY_NANG and (log_khung.is_empty() or log_khung[-1][1] != nv.chieu_nay.khung): log_khung.append([t - 12, nv.chieu_nay.khung])
 		if t > ([260, 900, 400, 440, 460][so] if BO_NV == "thuy_quat" else [340, 320, 900, 340, 520][so] if BO_NV == "hoa_dai_dao" else [380, 460, 660, 300, 320][so] if BO_NV == "hoa_dai_dao_nu" else [380, 460, 460, 400, 460][so] if BO_NV == "hoa_tieu4_nam" else [330, 620, 400, 420, 460][so] if BO_NV == "tho_riu" else 560 if BO_NV == "thuy_truong_nu" else 420 if so == 4 else 260):
 			var sot: int = nv.tran.get_children().filter(func(x): return x.get_script() and "chieu_" in x.get_script().resource_path).size()
-			print("chiêu ", so + 1, " ", H[h], "/", h, " đi ", (nv.position - p0).snapped(Vector3.ONE * 0.1), " mất máu ", ds.map(func(q): return roundi(5000 - q.mau)), " khung cuối ", log_khung[-1] if log_khung else "KHÔNG RA CHIÊU", " nội lực ", roundi(nv.noi_luc), " hồi ", snappedf(nv.hoi_kn[BO_NV][so], 0.1), " sót ", sot, " tt ", nv.trang_thai, " tấm ", nv.ten_dang)
+			print("chiêu ", so + 1, " ", H[h], "/", h, " đi ", (nv.position - p0).snapped(Vector3.ONE * 0.1), " mất máu ", ds.map(func(q): return roundi(50000 - q.mau)), " khung cuối ", log_khung[-1] if log_khung else "KHÔNG RA CHIÊU", " nội lực ", roundi(nv.noi_luc), " hồi ", snappedf(nv.hoi_kn[BO_NV][so], 0.1), " sót ", sot, " tt ", nv.trang_thai, " tấm ", nv.ten_dang)
 			t = 0; i += 1
 			for q in ds: q.queue_free()
 			ds = []
@@ -93,13 +93,13 @@ func _physics_process(_d: float) -> bool:
 		14: print("thiếu nội lực: tt ", nv.trang_thai, " (0)"); nv.noi_luc = 100.0; bam(KEY_1)
 		20: print("ra chiêu 1: tt ", nv.trang_thai, " (8)"); bam(KEY_L)
 		24: print("lướt lúc đang gồng: tt ", nv.trang_thai, " (8, không cắt được)")
-		26: nv.bat_tu = 0.0; nv.trung_don(10.0, Vector3(3, 0, 0)); print("trúng đòn giữa chiêu: tt ", nv.trang_thai, " máu ", nv.mau, " (8, 90)")
+		26: nv.bat_tu = 0.0; nv.trung_don(100.0, Vector3(3, 0, 0)); print("trúng đòn giữa chiêu: tt ", nv.trang_thai, " máu ", nv.mau, " (8, 900)")
 		120: print("xong: tt ", nv.trang_thai, " tấm ", nv.ten_dang); bam(KEY_1)
 		124: print("đang hồi: tt ", nv.trang_thai, " (0) hồi ", nv.hoi_kn[BO_NV][0]); bam(KEY_3)
 		214: print("đòn chiêu 3 xong? tt ", nv.trang_thai, " roi ", nv.chieu_nay.roi if is_instance_valid(nv.chieu_nay) else "-"); bam(KEY_J)
 		217: print("J cắt đuôi chiêu: tt ", nv.trang_thai, " (1) tấm ", nv.ten_dang)
 		260: bam(KEY_5)
-		280: nv.bat_tu = 0.0; nv.chieu_nay.mien = false; nv.nhay = 0.0; nv.trung_don(500.0, Vector3(3, 0, 0)); print("gục giữa chiêu 5: tt ", nv.trang_thai, " (5) tấm ", nv.ten_dang)
+		280: nv.bat_tu = 0.0; nv.chieu_nay.mien = false; nv.nhay = 0.0; nv.trung_don(5000.0, Vector3(3, 0, 0)); print("gục giữa chiêu 5: tt ", nv.trang_thai, " (5) tấm ", nv.ten_dang)
 		284: print("hiệu ứng bị huỷ: ", nv.tran.get_children().filter(func(x): return x.get_script() and "chieu_" in x.get_script().resource_path and x.so == 4).size(), " (0)")
 		480: print("sống lại: tt ", nv.trang_thai, " nội lực ", nv.noi_luc); bam(KEY_F2)
 		486: print("đổi sang ", nv.bo_hinh); bam(KEY_1)

@@ -12,12 +12,12 @@ const TAM_HU := {"kn_rn_chem": Vector2(10, 3)}
 const MAU := [Color(0.68, 0.48, 1.0), Color(0.82, 0.9, 1.0), Color(1.0, 0.78, 0.35), Color(1.0, 0.8, 0.38), Color(1.0, 0.86, 0.5)]
 const BAC := Color(0.82, 0.9, 1.0)
 
-# nhắm: giữa bầy trong ảnh động cách chỗ ra chiêu bao xa; co giãn tới đâu; người tới xa nhất; tới giây nào thì thôi nhắm lại (chiêu 2 và 5 không dời: bàn cờ trải từ chỗ anh quỳ)
+# nhắm: giữa bầy trong ảnh động cách chỗ ra chiêu bao xa; co giãn tới đâu; người tới xa nhất; tới giây nào thì thôi nhắm lại (chiêu 2 không dời; chiêu 5 cả bàn cờ dời theo con quái đang nhắm, anh quỳ giữa bàn cờ nên dời theo cùng)
 const GIUA := [4.6, 1.0, 4.2, 6.6, 5.0]
-const CO := [Vector2(0.62, 1.4), Vector2(1, 1), Vector2(0.6, 1.4), Vector2(0.45, 1.25), Vector2(1, 1)]
+const CO := [Vector2(0.62, 1.4), Vector2(1, 1), Vector2(0.6, 1.4), Vector2(0.45, 1.25), Vector2(0.6, 1.4)]
 const XA := [3.6, 1.6, 5.2, 8.6, 1.0]
 const NHAM := [0.5, 0.0, 0.45, 0.14, 0.0]
-const TOI_DU := [2.7, 1.0, 2.9, 0.0, 1.0]      # người tới bao xa thì đã dời đủ (chiêu 4 tính theo giờ chạy)
+const TOI_DU := [2.7, 1.0, 2.9, 0.0, 2.5]      # người tới bao xa thì đã dời đủ (chiêu 4 tính theo giờ chạy)
 const TAM_BAT := [5.4, 0.0, 6.0, 5.4, 6.6]    # bắt quái trong bao xa quanh giữa thế trận
 const LECH_GIU := [99.0, 0.0, 0.35, 0.45, 0.85]      # quái thật được đứng lệch chỗ của vai bao nhiêu m
 
@@ -66,10 +66,10 @@ func _vao(cach: float) -> void:
 		dai_tong[so] = GIAY_BUFF + 9.0
 	for a: Array in hu.QUAI[mat]:
 		p_quai.append(PackedInt32Array(a))
-	if so in [0, 2, 3]:
+	if so in [0, 2, 3, 4]:
 		_nham(1.0)
 	ke = 0.0
-	D = _dich(GIUA[so]) if so in [0, 2, 3] else Vector2.ZERO
+	D = _dich(GIUA[so]) if so in [0, 2, 3] or so == 4 and _co_dich() else Vector2.ZERO
 
 
 # ---------------------------------------------------------------- mỗi nhịp
@@ -141,7 +141,7 @@ func _giua_tran() -> Vector3:
 
 ## Người dời dần theo thế trận: tới chỗ đánh là dời đủ.
 func _doi_nguoi() -> Vector2:
-	if so in [1, 4]:
+	if so == 1:
 		return Vector2.ZERO
 	var u: float = clampf(absf(_di_goc(t)) / TOI_DU[so], 0.0, 1.0) if so != 3 else _em(clampf((t - hu.MOC[mat][4]) / maxf(hu.MOC[mat][3] - hu.MOC[mat][4], 0.1), 0.0, 1.0))
 	return _dd(D * u)
@@ -168,7 +168,7 @@ func _ve_nhip(k: int) -> void:
 			if m & 2 and not trong_c:
 				continue
 			if neo < 10:
-				n = _dat_mot(n, o, theo_ng if neo == 0 else tran_doi if neo == 1 else Vector2.ZERO, Vector3.ZERO, m, nhan / 1000, neo == 0 and trong_c)
+				n = _dat_mot(n, o, theo_ng if neo == 0 else tran_doi if neo == 1 or so == 4 else Vector2.ZERO, Vector3.ZERO, m, nhan / 1000, neo == 0 and trong_c)
 				continue
 			for v: Dictionary in vai:
 				if v.j == neo - 10:

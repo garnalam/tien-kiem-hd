@@ -46,6 +46,15 @@ xem_dong_tac/**
 !kho/**/*.txt
 !kho/**/*.json
 !kho/**/.gdignore
+# Chan lai lan nua: dong mo "!gen_ai/**/" o tren lam mat hieu luc cac dong dau tep
 __pycache__/
 gen_ai/**/chup/
 gen_ai/don_moi/hoa_dai_dao/dang/coN/
+
+# Ban nhap luc ve do, phac chieu, so tay tra cuu: vai nghin tep vun, game khong dung, chi de tren may
+gen_ai/trang_bi/
+gen_ai/trang_bi_pixellab/
+gen_ai/pixellab_tk_moi/
+gen_ai/phac_thao_hieu_ung/
+research_notes/
+reports/

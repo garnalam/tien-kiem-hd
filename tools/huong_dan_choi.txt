@@ -1,0 +1,33 @@
+TIÊN KIẾM HD - BẢN CHƠI THỬ
+
+CÁCH MỞ GAME
+1. Giải nén cả thư mục ra máy (đừng chạy thẳng trong tệp nén).
+2. Bấm đúp TienKiemHD.exe. Phải để TienKiemHD.pck nằm cùng thư mục với nó.
+3. Nếu Windows hiện bảng xanh "Windows protected your PC" thì bấm More info, rồi Run anyway.
+   Bảng này hiện vì game chưa có chữ ký số của nhà phát hành.
+
+MÁY CẦN CÓ
+- Windows 10 hoặc 11, bản 64 bit.
+- Card đồ họa có hỗ trợ Vulkan. Nếu game không mở được, hãy cập nhật driver card đồ họa.
+
+PHÍM
+W A S D hoặc mũi tên   đi lại (giữ Shift để chạy)
+J                      đánh thường, bấm liền 3 lần ra 3 đòn nối nhau
+K                      tuyệt chiêu
+1 2 3 4 5              kỹ năng
+L                      lướt
+E                      nói chuyện với người đứng gần
+N                      lên ngựa, xuống ngựa
+B                      túi đồ và trang bị
+T                      cây kỹ năng
+M                      bản đồ thế giới
+F2                     đổi nhân vật
+Esc                    đóng bảng đang mở
+
+SANG VÙNG KHÁC
+Tìm Phu Xe (người quấn khăn đỏ, đứng cạnh ngựa), bấm E, chọn "Đưa ta sang vùng khác"
+rồi bấm vào vùng muốn đến trên bản đồ.
+
+LƯU Ý
+- Đây là bản thử: chưa lưu tiến trình, tắt game là chơi lại từ đầu.
+- Chưa có kinh nghiệm thật. Muốn lên cấp để thử cây kỹ năng: mở bảng T rồi bấm F9.

@@ -14,10 +14,10 @@ ZD = 'gen_ai/ban_do/kim/nguoi/'
 # ten: (hoat canh rieng, huong, cac khung)
 NV = {'ban_da': ('rieng', 'south', range(8)), 'ban_tra': ('rieng', 'south', range(8)), 'tho_ren': ('dap_bua', 'south-west', range(1, 9)),
       'kiem_su': ('mua_kiem', 'south-west', range(1, 9)), 'de_tu_nam': ('dam_kiem', 'south-west', range(1, 9)), 'de_tu_nu': ('chem_kiem', 'south-west', range(1, 9)), 'quet_san': ('quet', 'south-west', range(1, 9)),   # vo duong
-      **{k: ('rieng', 'south', range(1, 9)) for k in ('co_thanh_loan', 'thiet_hoanh', 'truong_lao_ghi', 'linh_gac_gia', 'de_tu_kiem_gay')},   # NPC bam truyen vung Kim
+      **{k: ('rieng', 'south', range(1, 9)) for k in ('be_den_mo', 'co_thanh_loan', 'thiet_hoanh', 'truong_lao_ghi', 'linh_gac_gia', 'de_tu_kiem_gay')},   # NPC bam truyen vung Kim
       'tho_mo': ('cuoc', 'south-west', range(1, 9)), 'tho_day': ('day', 'south-west', [3, 4, 5, 6, 7, 8, 3, 4])}
 MOC = 'gen_ai/ban_do/moc/nguoi/'                             # vung Moc: cung cach lam, ZIP o thu muc rieng
-NV_MOC = {k: ('rieng', 'south', range(1, 9)) for k in ('linh_gac', 'thi_sinh_nam', 'thi_sinh_nu', 'hai_thuoc', 'phong_cuu_nuong', 'co_bach', 'cung_nu', 'quan_gia', 'lam_vuon', 'chu_thuoc', 'lao_gia_thuoc', 'trong_cay')}
+NV_MOC = {k: ('rieng', 'south', range(1, 9)) for k in ('be_tren_goc', 'linh_gac', 'thi_sinh_nam', 'thi_sinh_nu', 'hai_thuoc', 'phong_cuu_nuong', 'co_bach', 'cung_nu', 'quan_gia', 'lam_vuon', 'chu_thuoc', 'lao_gia_thuoc', 'trong_cay')}
 NV_MOC.update(cung_thu=('ban', 'east', range(1, 9)), con_nam=('danh', 'east', range(1, 9)), con_nu=('do', 'west', range(1, 9)), tuoi_cay=('rieng', 'west', range(1, 9))); NV.update(NV_MOC)
 NV_MOC.update(canh_tro=('cao_tro', 'south', range(1, 9)), bi_thuong=('rieng', 'south', range(1, 9))); NV.update(NV_MOC)   # Rung Tro
 THUY = 'gen_ai/ban_do/thuy/nguoi/'                          # vung Thuy
@@ -53,8 +53,9 @@ NV_HAC.update(ke_cam_hai=('rieng', 'south', range(1, 9)), nguoi_cham_lua=('rieng
 NV_HAC.update(chin_muoi_chin=('rieng', 'south', range(1, 9)), nguoi_that_nut=('rieng', 'south', [0, 1, 2, 3, 3, 7, 8, 8]), ganh_nuoc=('di', 'south', range(8))); NV.update(NV_HAC)   # Huyet Hoa
 NV_HAC.update(ba_giu_bep=('rieng', 'south', [0, 1, 2, 3, 3, 2, 1, 0]), trong_kieu=('di', 'south', range(8)), tre_trai=('rieng', 'south', range(1, 9)), va_luoi=('rieng', 'south', [0, 1, 2, 3, 4, 5, 6, 3])); NV.update(NV_HAC)   # Trai Luu Day
 NV_HAC.update(do_nuoc=('rieng', 'south', range(1, 9)), cat_say=('di', 'south', range(8))); NV.update(NV_HAC)   # Dam Doc
+TRAM = 'gen_ai/ban_do/phu_xe/'; NV_TRAM = dict(phu_xe=('rieng', 'south', range(1, 9))); NV.update(NV_TRAM)   # Phu Xe dua di cac vung (tools/phu_xe_ve.py)
 LOC_CHAM = ('nguoi_giu_quay', 'nguoi_that_nut', 'chan_bo')      # bo vai cham le roi ngoai nguoi (duoi 6 diem anh)
-DAU_TO = ('ke_cam_hai', 'ke_moi_toi',)
+DAU_TO = ('ke_cam_hai', 'ke_moi_toi', 'be_den_mo', 'be_tren_goc')
 QUAY_DONG = ('linh_ma_cung', 'linh_thach_son', 'dat_lac_da', 'keo_gau', 'linh_thanh', 'de_tu_tieu', 'cung_thu', 'con_nam', 'thi_truong', 'de_tu_truong_danh', 'de_tu_truong', 'de_tu_truong_nu', 'be_thuyen', 'co_lai_do', 'co_sen')                          # dong tac rieng ve huong dong: hang 'trai' lay hinh dong lat guong, de khi lat lai thi dung tay cam
 NGOI = ('ban_nam', 'ban_nu', 'ba_gia', 'thu_sinh', 'tieu_thu', 'tre_con')    # khan gia ngoi (Dai Tuyen Nguoi vung Moc): <ten>_ngoi, moi hang deu ngoi, hang 6 vo tay
 NGOI_TAY = {'ban_nam': (7, range(8, 16)), 'ban_nu': (5, range(6, 14)), 'ba_gia': (8, range(9, 17)), 'thu_sinh': (5, range(4, 12)), 'tieu_thu': (7, range(8, 16)), 'tre_con': (7, range(8, 16))}    # khan gia ngoi quay mat sang trai (Dai Tuyen Nguoi vung Thuy): khung ngoi yen, cac khung vo tay
@@ -62,7 +63,7 @@ THEM = {'tho_day': [('day', 'north-east', [3, 4, 5, 6, 7, 8, 3, 4])], 'hoc_tro_t
 
 
 def lam(ten):
-    z = zipfile.ZipFile((MOC if ten in NV_MOC else THUY if ten in NV_THUY else HOA if ten in NV_HOA else THO if ten in NV_THO else HAC if ten in NV_HAC else ZD) + ten + '.zip'); ds = z.namelist()
+    z = zipfile.ZipFile((TRAM if ten in NV_TRAM else MOC if ten in NV_MOC else THUY if ten in NV_THUY else HOA if ten in NV_HOA else THO if ten in NV_THO else HAC if ten in NV_HAC else ZD) + ten + '.zip'); ds = z.namelist()
     def anh(n):
         t = Image.open(io.BytesIO(z.read(n))).convert('RGBA')
         if ten not in LOC_CHAM: return t

@@ -22,7 +22,7 @@ func _process(delta: float) -> bool:
 		var muc := float(a[5]) if a.size() > 5 else -1.5
 		var rong := float(c[0])
 		var dai := float(c[1])
-		var an := ["Bien", "BaiCat", "NhanVat", "HaiAu", "ChumDen", "KhongKhi", "GioBien", "ToeNuoc", "DenTroi", "BotSui", "DoChay", "Xa", "VitBoi", "ChuonChuon", "ThuyenGiay", "QuatBay"]
+		var an := ["Bien", "BaiCat", "MatCat", "NhanVat", "HaiAu", "ChumDen", "KhongKhi", "GioBien", "ToeNuoc", "DenTroi", "BotSui", "DoChay", "Xa", "VitBoi", "ChuonChuon", "ThuyenGiay", "QuatBay"]
 		for n in current_scene.get_children():
 			var t := String(n.name)
 			var s: Script = n.get_script()

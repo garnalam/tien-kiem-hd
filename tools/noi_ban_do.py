@@ -15,7 +15,7 @@ CONG = {
     'quang_truong': [('Bac', 0, -8.3, 5, 1.6, 'ngu_hanh_dien', 'Nam', (0, 2.6), 'xuong', ''),
                      ('Tay', -21.5, 1.8, 1.6, 5, 'pho_tay', 'Dong', (2.6, 0), 'phai', ''),
                      ('Dong', 21.5, 1.8, 1.6, 5, 'cho_dong', 'Tay', (-2.6, 0), 'trai', ''),
-                     ('Nam', 0, 15.0, 5, 1.6, 'dich_tram', 'Bac', (0, -2.6), 'len', ''),
+                     ('Nam', 0, 41.0, 5, 1.6, 'dich_tram', 'Bac', (0, -7), 'len', ''),
                      ('DiaCung', 14.5, 10.5, 5.8, 5.8, '', '', (0, 0), '', CHUA_MO.format('Địa cung'))],
     'ngu_hanh_dien': [('Nam', 0, 14.6, 5, 1.6, 'quang_truong', 'Bac', (0, -2.6), 'len', ''),
                       ('Bac', 0, -3.9, 4, 1.6, 'hau_uyen', 'Nam', (2.8, 1.6), 'xuong', ''),   # toi lech dong: dan Hoa ngay duoi cua dien
@@ -33,17 +33,21 @@ CONG = {
                   ('Nam', 0, 21.0, 5, 1.6, '', '', (0, -2.6), '', CHUA_MO.format('Nam môn → Hoang Miếu'))],
 }
 NL = '\n'
-KT = dict(quang_truong=(48, 40), hau_uyen=(48, 196 / 3))       # rong x sau (don vi); con lai 48 x 48
+KT = dict(quang_truong=(48, 64), hau_uyen=(48, 196 / 3))       # rong x sau (don vi); con lai 48 x 48
 def kt(m): return KT.get(m, (48, 48))
+BO = {('quang_truong', 'dich_tram'): ['quay_ve']}               # vat cua map ben canh khong hien (da dua vao han trong map nay)
+GIU = {('quang_truong', 'dich_tram'): ['cong', 'tuong_thanh']}  # vat cao van hien du dung giua may quay va loi di
+TAM = dict(quang_truong=12)                                    # tam nen lech nam bao nhieu (Quang Truong noi dai ve nam: z -20..44)
+def mep(m, s): return TAM.get(m, 0) + s * kt(m)[1] / 2        # z mep nam (s=1) / mep bac (s=-1)
 
 
 def lech(m, cong):
     """Vi tri ban do ben kia (qua cong `cong` cua map m) so voi map m: hai mep sat nhau, hai cong thang hang."""
     t, x, z, w, d, toi, den = cong[:7]
     c2 = next(g for g in CONG[toi] if g[0] == den)
-    (W, D), (W2, D2) = kt(m), kt(toi)
+    W, W2 = kt(m)[0], kt(toi)[0]
     return {'Dong': ((W + W2) / 2, z - c2[2]), 'Tay': (-(W + W2) / 2, z - c2[2]),
-            'Bac': (x - c2[1], -(D + D2) / 2), 'Nam': (x - c2[1], (D + D2) / 2)}[t]
+            'Bac': (x - c2[1], mep(m, -1) - mep(toi, 1)), 'Nam': (x - c2[1], mep(m, 1) - mep(toi, -1))}[t]
 
 
 def them(map_, tscn):
@@ -65,12 +69,14 @@ def them(map_, tscn):
                  f'huong_vao = "{huong}"{NL}khoa = "{khoa}"')
         n.append(f'[node name="Vung" type="CollisionShape3D" parent="Cong/{t}"]{NL}position = Vector3(0, 1.5, 0){NL}shape = SubResource("hop_cong_{t}")')
     n.append('[node name="Ben" type="Node3D" parent="."]')             # mot phan ban do ben canh ngoai mep (chi de nhin)
-    W, D = kt(map_)
+    W = kt(map_)[0]
     for g in ds:
         if g[5]:
-            lx, lz = lech(map_, g)
+            lx, lz = lech(map_, g); sau = abs(mep(map_, 1 if g[0] == 'Nam' else -1))
             n.append(f'[node name="{g[5]}" type="Node3D" parent="Ben"]{NL}position = Vector3({lx:g}, 0, {lz:g}){NL}'
-                     f'script = ExtResource("s_ben"){NL}canh = "{canh(g[5])}"{NL}nua = Vector2({W / 2:g}, {D / 2:g})')
+                     f'script = ExtResource("s_ben"){NL}canh = "{canh(g[5])}"{NL}nua = Vector2({W / 2:g}, {sau:g})'
+                     + (f'{NL}bo = PackedStringArray({", ".join(chr(34) + k + chr(34) for k in BO[map_, g[5]])})' if (map_, g[5]) in BO else '')
+                     + (f'{NL}giu = PackedStringArray({", ".join(chr(34) + k + chr(34) for k in GIU[map_, g[5]])})' if (map_, g[5]) in GIU else ''))
     c = c.rstrip() + NL + NL + (NL + NL).join(n) + NL
     open(tscn, 'w', encoding='utf8', newline='\n').write(c)
     return len(ds)

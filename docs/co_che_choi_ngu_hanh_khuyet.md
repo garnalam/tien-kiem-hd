@@ -137,7 +137,9 @@ Không có hệ phép riêng phải học thêm. Chọn phái là có phép củ
 - Tẩy điểm: 3 lần đầu miễn phí, sau đó tốn bạc. Không tẩy khi đang đánh nhau.
 - Chiêu 1, 3, 4 gắn ấn. Chiêu 2 và 5 nổ ấn. Đây là lý do phải nghĩ về thứ tự ra chiêu.
 
-**Đã bỏ so với bản trước** vì trùng với cây kỹ năng: 5 điểm tiềm năng mỗi cấp (nay là ô chỉ số), 5 tầng của chiêu, hai lối chơi mở từ Trúc Cơ (nay là hai hướng của cây).
+**Điểm tiềm năng (chốt lại 28/12/2026):** mỗi cấp 3 điểm, cộng thẳng vào Ngoại lực (Công vật lí), Nội lực (Công phép), Thân pháp (Bạo kích, Nhanh nhẹn), Thể chất (Sinh lực). Con số nằm ở `nhan_vat/tu_vi.gd`. Thanh xanh dùng để ra chiêu nay gọi là Chân khí. Ô chỉ số của cây kỹ năng dự kiến đổi sang thứ điểm tiềm năng không cho.
+
+**Đã bỏ so với bản trước** vì trùng với cây kỹ năng: 5 tầng của chiêu, hai lối chơi mở từ Trúc Cơ (nay là hai hướng của cây).
 
 **Học thêm ngoài cây** chỉ có tâm pháp và khinh công, không có may rủi: thắng một cao thủ có tên, giúp đúng người, hoặc ghép đủ tàn quyển. Không dạy chiêu tấn công của phái khác, vì mỗi chiêu cần hình riêng cho từng nhân vật ở 3 hướng.
 
@@ -214,6 +216,8 @@ Giữ bốn bậc Luyện Khí, Trúc Cơ, Kim Đan, Nguyên Anh. Trong thế gi
 | **Trúc Cơ** | 16–30 | Chiêu 4, ô nối, chiêu 5, tâm pháp, đồ bậc Hiếm, **năm nước và nhánh truyện của hệ mình** |
 | **Kim Đan** | 31–45 | **Class nâng cao** và cây mới, chiêu mới thứ nhất, hợp kích, đồ bậc Quý, Hắc Vực vòng ngoài |
 | **Nguyên Anh** | 46–60 | Ngã rẽ, chiêu mới thứ hai, tuyệt chiêu, bậc đồ cao nhất, Phế Thành và Ma Cung |
+| **Hóa Thần** | 61–80 | Mở 29/12/2026 khi nâng giới hạn lên cấp 100. Chưa có truyện, chưa định mở gì |
+| **Luyện Hư** | 81–100 | Như trên |
 
 **Cảnh giới giới hạn ba thứ:**
 1. **Đồ được mặc và dùng.** Món nào cũng ghi "Cần: Trúc Cơ". Nhặt sớm thì cất được, chưa mặc được.

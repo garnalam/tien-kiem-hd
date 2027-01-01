@@ -13,7 +13,7 @@ const NGHI := [0.5, 0.6, 0.6, 0.7, 1.65]        # sau đòn chính bao lâu thì
 const ANH_TRANG := Color(0.6, 0.85, 1.0)
 const TAM := ["kn_trnu1_0", "kn_trnu2_0", "kn_trnu3_0", "kn_trnu4_0", "kn_trnu5_0", "kn_trnu_vo"]      # giữ sẵn trong bộ nhớ
 const TRAN_RONG := 3.4      # chiêu 5: bán kính trận (m)
-const GAN := [2.5, 3.6, 0.0, 2.5, 2.2]      # địch đứng gần thì chiêu rơi gần lại, gần nhất chừng này m
+const GAN := [0.0, 0.0, 0.0, 0.0, 0.0]      # địch đứng gần cỡ nào chiêu cũng rơi đúng vào nó
 const THEM := 1.5           # địch đứng xa thì rơi xa thêm, nhiều nhất chừng này m
 
 var xa_goc := 0.0           # chỗ rơi trong ảnh động duyệt cách cô bao nhiêu m (theo hướng chính)
@@ -33,6 +33,7 @@ func _init() -> void:
 	dai_tong = [3.0, 3.0, 3.0, 3.0, 6.0]
 	mau_sang = ANH_TRANG
 	tam_hu = {"kn_trnu_vo": Vector2(5, 5)}
+	gan_sat = [0.0, 0.0, 0.0, 0.0, 0.0]
 
 
 func _vao(cach: float) -> void:
@@ -47,7 +48,7 @@ func _tinh_keo() -> float:
 		return keo
 	var v := dich.position - goc
 	var d_ := absf(v.x) if mat == "trai" else absf(v.z)
-	return clampf(d_, GAN[so], xa_goc + THEM) - xa_goc
+	return clampf(d_, GAN[so], maxf(9.5, xa_goc + THEM)) - xa_goc
 
 
 func _doi_don() -> Vector2:

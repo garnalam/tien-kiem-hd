@@ -49,7 +49,7 @@ func _bo() -> void:
 			await _anh("bo_lao_%d" % k)
 		print("  đứng yên: ", _tt([y]), " người %.0f" % nv.mau, " ở ", nv.position)
 	print("lao được ", "%.1f" % y.position.distance_to(truoc))
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	for lan in 2:                                    # chờ nó khóa hướng rồi bước sang bên: phải trượt
 		while not (y.trang_thai == 2 and y.dong_ho > 0.85 and y.dong_ho < 1.0):
 			await process_frame
@@ -59,7 +59,7 @@ func _bo() -> void:
 		nv.position += Vector3(-y.huong_lao.z, 0, y.huong_lao.x) * 3.6
 		await _doi(1.3)
 		print("né lần ", lan, ": mất ", m - nv.mau, " ", _tt([y]))
-	y.trung_don(40, Vector3(3, 0, 0), true)
+	y.trung_don(400, Vector3(3, 0, 0), true)
 	await _doi(0.12)
 	await _anh("bo_dau")
 	nv.position = Vector3(20, 0.1, 0)
@@ -82,7 +82,7 @@ func _soi() -> void:
 		if k % 2 == 1:
 			await _anh("soi_%d" % k)
 	print("đánh: ", _tt(_quai("soi_co")), " người %.0f" % nv.mau)
-	nv.mau = 100
+	nv.mau = nv.mau_toi_da
 	nv.position = Vector3(16, 0.1, 9)                # đứng bên kia suối
 	await _doi(5.0)
 	print("qua suối: ", _tt(_quai("soi_co")), " người %.0f" % nv.mau)

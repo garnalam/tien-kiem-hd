@@ -3,11 +3,13 @@ extends "res://chien_dau/chieu_giao.gd"
 ## Điểm duyệt = điểm ảnh của ảnh động duyệt tính từ chân người lúc ra chiêu: x về phía trước (ngang) / sang phải (xuống, lên), y xuống màn hình.
 
 const NHIP := 0.03          # mỗi nhịp ghi của ảnh động duyệt
-const MX := 54.5            # một mét trên ảnh động duyệt: ngang, sâu, cao (một điểm ảnh của hình = 2)
-const MZ := 29.7
-const MY := 45.7
+var MX := 54.5              # một mét trên ảnh động duyệt: ngang, sâu, cao (một điểm ảnh của hình = 2)
+var MZ := 29.7
+var MY := 45.7
+var ti := 1.0               # người giờ to gấp mấy lần lúc duyệt chiêu (nhan_vat.gd CO_CHIEU): cả chiêu phóng theo
 const SHADER_MO := preload("res://chien_dau/hinh_mo.gdshader")
 
+var o_ve := 0               # đang vẽ hình thứ mấy trong bảng VE
 var trong_mo := false       # hình đang mờ thì hòa màu thật (trượng nữ), không lấm tấm hạt
 var ds_hu: Array            # bảng của 5 chiêu (chien_dau/truong_<nam|nu>_hu<n>.gd)
 var ten_tam := ""           # tên tấm hình: <ten_tam><chiêu>_<k>.png
@@ -27,6 +29,10 @@ var p_an: PackedInt32Array
 
 func _vao(_cach: float) -> void:
 	hu = ds_hu[so]
+	ti = nguoi.co_nguoi / nguoi.CO_CHIEU.get(nguoi.bo_hinh, nguoi.co_nguoi)
+	MX /= ti
+	MZ /= ti
+	MY /= ti
 	for i in hu.SO_TAM:
 		tam.append(load("res://chien_dau/%s%d_%d.png" % [ten_tam, so + 1, i]))
 	p_buoc = PackedInt32Array(hu.BUOC[mat])
@@ -61,7 +67,7 @@ func _lop_moi(i: int) -> Sprite3D:
 		var s := Sprite3D.new()
 		s.region_enabled = true
 		s.pixel_size = 0.0416667
-		s.scale = Vector3(0.88, 1.05, 1.0)
+		s.scale = Vector3(0.88 * ti, 1.05 * ti, 1.0)
 		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		s.top_level = true
@@ -75,6 +81,10 @@ func _lop_moi(i: int) -> Sprite3D:
 	return lop[i]
 
 
+var keo_chan_toi := 0.0     # người đang tới đâu trong ảnh động (m)
+var no_rong := 1.0          # nhân bán kính trúng của các đòn
+
+
 func _chay(delta: float) -> void:
 	var k := mini(int(t / NHIP), so_nhip - 1)
 	var u := clampf(t / NHIP - k, 0.0, 1.0)
@@ -85,6 +95,9 @@ func _chay(delta: float) -> void:
 	var fy := lerpf(ng[k * 3 + 1], ng[k2 * 3 + 1], u)
 	var fk := lerpf(ng[k * 3 + 2], ng[k2 * 3 + 2], u)
 	cao = maxf(0.0, (fk - fy) / MY)
+	keo_chan_toi = _toi_goc(Vector2(fx, fk))
+	if t < keo_chot:
+		_bam_dich(1.0 - exp(-10.0 * delta))
 	var dn := _doi_nguoi()
 	fx += dn.x
 	fk += dn.y
@@ -109,11 +122,11 @@ func _chay(delta: float) -> void:
 		if t < e[0] or not _mot_lan("don%d" % i):
 			continue
 		var trung := false
-		var doi := _doi_don()
+		var doi := _doi_don() + (_keo_o(_toi_goc(Vector2(e[1], e[2])), keo_chan_toi) if e[0] >= keo_tu else _keo_nguoi(keo_chan_toi))
 		if e[6] == 1:
 			trung = _doc_duong(absf((e[1] + doi.x) / MX if mat == "trai" else (e[2] + doi.y) / MZ), e[3], e[4], e[5], "don%d" % i)
 		else:
-			trung = _vung(_the_gioi(e[1] + doi.x, e[2] + doi.y, 0.0), e[3], e[4], e[5], "don%d" % i)
+			trung = _vung(_the_gioi(e[1] + doi.x, e[2] + doi.y, 0.0), e[3] * no_rong, e[4], e[5], "don%d" % i)
 		if trung:
 			_dung_hinh(0.03 if e[4] < 1.0 else 0.1)      # đòn nhỏ liên tục khựng ít cho khỏi lệch nhịp
 			tran.rung(0.12 + 0.12 * e[4])
@@ -130,6 +143,7 @@ func _ve_nhip(k: int) -> void:
 		var hk := p_nguoi[k * 3 + 2]
 		for j in range(b[k], b[k + 1]):
 			var o := j * 6
+			o_ve = j
 			var id := v[o]
 			var s := _lop_moi(n)
 			n += 1
@@ -142,7 +156,10 @@ func _ve_nhip(k: int) -> void:
 			var cx := float(v[o + 1])
 			var cy := float(v[o + 2])
 			var dk := v[o + 3]
-			var doi := _doi_cho(dk, cx, cy)
+			var doi := _doi_cho(dk, cx, cy) + _keo_hinh(k, id, cx, cy, dk, keo_chan_toi)
+			if doi.x == INF:      # hình này không dùng tới
+				s.visible = false
+				continue
 			cx += doi.x
 			cy += doi.y
 			var vl: ShaderMaterial = s.material_override
@@ -152,6 +169,7 @@ func _ve_nhip(k: int) -> void:
 			vl.set_shader_parameter("san", v[o + 5] * 0.01 if v[o + 5] > 0 else 0.06)      # hình nằm trên đất: tầng mấy
 			vl.set_shader_parameter("lui", 0.6 if dk == 9996 else 1.0)      # nổi: kéo về phía máy quay, đè lên cả quái đứng trước
 			var gk := float((hk - 3 if dk == 9999 else hk + 3 if dk == 9996 else dk) + (doi.y if theo_sat or dk < 9000 else 0.0))
+			gk = _sau_hinh(gk, dk, hk)
 			s.global_position = _the_gioi(cx, gk, (gk - cy) / MY)
 			vl.set_shader_parameter("tan", 1.0 - v[o + 4] / 100.0)
 			s.visible = true
@@ -164,9 +182,14 @@ func _doi_cho(_dk: int, _cx: float, _cy: float) -> Vector2:
 	return Vector2.ZERO
 
 
+## Đổi chỗ đứng trên đất của hình đang vẽ (o_ve) để nó nằm trước / sau thứ khác, trên màn vẫn ở chỗ cũ. gk: đang đứng đâu, dk: ghi trong bảng, hk: chân người.
+func _sau_hinh(gk: float, _dk: int, _hk: int) -> float:
+	return gk
+
+
 ## Dời chỗ chân người của nhịp này (chiêu chạy tới sát địch rồi mới đánh).
 func _doi_nguoi() -> Vector2:
-	return Vector2.ZERO
+	return _keo_nguoi(keo_chan_toi)
 
 
 ## Dời chỗ trúng đòn theo.
@@ -178,10 +201,7 @@ func _doi_don() -> Vector2:
 func _doc_duong(den: float, rong: float, nhan: float, hat: float, dot: String) -> bool:
 	var trung := false
 	for q: Node3D in _quai():
-		var w := q.position - goc
-		w.y = 0.0
-		var doc := w.dot(huong)
-		if doc < -0.5 or doc > den + 0.5 or (w - huong * doc).length() > rong or da.has([dot, q]):
+		if da.has([dot, q]) or not _tren_duong(q, -0.5, den + 0.5, rong):
 			continue
 		da[[dot, q]] = true
 		if _trung(q, nhan, huong * (5.0 if hat > 0.0 else 0.3), hat > 0.0, hat):

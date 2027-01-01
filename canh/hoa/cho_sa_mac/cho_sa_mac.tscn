@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://canh/phu_xe/tram_xe.tscn" id="tram_xe"]
 [ext_resource type="Texture2D" path="res://canh/hoa/cho_sa_mac/nen.png" id="nen"]
 [ext_resource type="Shader" path="res://canh/khong_khi/nen.gdshader" id="sh_nen"]
 [ext_resource type="PackedScene" path="res://canh/khong_khi/khong_khi.tscn" id="kk"]
@@ -2022,6 +2023,10 @@ xa_them = 0
 [node name="LoiDan" type="Node" parent="."]
 script = ExtResource("s_dan")
 chu = "Chợ Sa Mạc, Xích Thành. Đoàn buôn nào qua sa mạc cũng dừng ở đây."
+
+[node name="TramXe" parent="." instance=ExtResource("tram_xe")]
+position = Vector3(33.0, 0, -6.0)
+kieu = "ngua"
 
 [node name="Cong" type="Node3D" parent="."]
 

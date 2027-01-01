@@ -369,8 +369,9 @@ co_buom = false
 
 [node name="ChienDau" type="Node3D" parent="." node_paths=PackedStringArray("nguoi", "may_quay")]
 script = ExtResource("cd")
-tha_rieng = PackedVector3Array(-44, 0, 11.4, -36.6, 0, 18.6, -33.4, 0, 12, -29, 0, 18, 22, 0, 3, 31, 0, 7, 43, 0, 1.4, 35, 0, 13, 27.4, 0, -3.4)
-tha_loai = PackedStringArray("cuop", "cuop", "cuop", "cuop", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap")
+tha_rieng = PackedVector3Array(-41.9, 0.6, 18, -33.4, 0, 18.5, -49.9, 0.5, 16, -44.4, 0, 12, -38.9, 0, 12.5, -45.4, 2.5, 22, -37.4, 1.5, 23, -34.9, 0, 14, 30.1, 0, 14.5, 22.6, 0, 9.5, 30.6, 0, 6, 22.6, 0, 19, 37.6, 0, 11.5, 36.1, 0, 16.5, 20.1, 0, 13.5, 31.6, 0, 19.5, 33.1, 0, 10, 25.6, 0, 6)
+tha_loai = PackedStringArray("cuop", "cuop", "cuop", "cuop", "cuop", "cuop", "cuop", "cuop", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap", "bo_cap")
+vung_quai = PackedFloat32Array(-41, 17.5, 10, 6.5, 0, 28, 13, 11, 8, 0)
 hoi_sinh = 18.0
 vung_kieng = Array[Vector4]([Vector4(-23, 1, 14, 10.4)])
 cho_luc = Vector3(-39.6, 0, 15.0)
@@ -1738,7 +1739,8 @@ position = Vector3(-52.8, 0, -1)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường sang Ốc Đảo Lục Châu chưa mở."
+toi = "res://canh/hoa/luc_chau/luc_chau.tscn"
+cong_den = "Dong"
 vao = Vector3(4.4, 0, 0)
 huong_vao = "phai"
 
@@ -1751,7 +1753,8 @@ position = Vector3(52.8, 0, -11.8)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("s_cong")
-khoa = "Đường sang Cồn Cát Hát chưa mở."
+toi = "res://canh/hoa/con_cat_hat/con_cat_hat.tscn"
+cong_den = "Tay"
 vao = Vector3(-4.4, 0, 0)
 huong_vao = "trai"
 

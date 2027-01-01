@@ -33,6 +33,7 @@ const TIA := {
 	"xuong": [[-84, -27, 0.0, 5.2], [84, 27, 0.03, 5.2], [-68, -18, 0.07, 6.4], [68, 18, 0.10, 6.4], [-52, -9, 0.15, 5.4], [52, 9, 0.18, 5.4], [-40, -3, 0.23, 7.0], [40, 6, 0.26, 6.8]],
 	"len": [[-70, -27, 0.0, 5.2], [70, 27, 0.03, 5.2], [-50, -17, 0.07, 6.4], [50, 17, 0.10, 6.4], [-32, -9, 0.14, 5.4], [32, 9, 0.17, 5.4], [-14, -3, 0.21, 7.0], [14, 4, 0.24, 6.6]],
 }
+const LONG_GIUA := 5.9      # giữa chùm lông cách người bao xa trong ảnh động duyệt
 const TIA_BAY := 0.34
 # chiêu 3: khung đưa tay đón ưng, khung hạ tay, mũi giáo, chỗ ưng đậu trên tay
 const HT := {"trai": [17, 26, Vector2(62, -32), Vector2(33, -42)], "xuong": [13, 24, Vector2(4, 26), Vector2(34, -37)], "len": [15, 25, Vector2(-2, -70), Vector2(33, -45)]}
@@ -46,20 +47,24 @@ const KP := {"trai": [Vector2(20, -66), Vector2(-30, -330), 7.0, 10, 16], "xuong
 const KP_LAO := {"trai": 0.42, "xuong": 0.46, "len": 0.42}
 
 
+var xa_long := LONG_GIUA     # chiêu 2: giữa chùm lông rơi cách người bao xa
+
+
 func _init() -> void:
 	bang = KHUNG
 	tam_hu = TAM
 	cham = CHAM
 	nghi = NGHI
 	dai_tong = DAI_TONG
+	gan_sat = []
 
 
 func _vao(cach: float) -> void:
 	match so:
-		0: xa = clampf(cach - 0.9, 2.6, 5.6) if cach > 0.0 else 5.0
-		2: xa = clampf(cach + 1.0, 4.6, 8.5) if cach > 0.0 else 7.0
-		3: xa = clampf(cach, 3.6, 8.0) if cach > 0.0 else 5.4
-		4: xa = clampf(cach, 4.5, 9.0) if cach > 0.0 else float(KP[mat][2])
+		0: xa = clampf(cach - 1.1, 0.0, 8.5) if cach > 0.0 else 5.0
+		2: xa = minf(cach, 9.0) * 7.0 / (6.2 if mat == "trai" else 7.0) if cach > 0.0 else 7.0      # cú cào thứ hai trúng ngay con quái
+		3: xa = minf(cach, 10.0) if cach > 0.0 else 5.4
+		4: xa = minf(cach, 10.0) if cach > 0.0 else float(KP[mat][2])
 	cho = goc + huong * xa
 
 
@@ -112,8 +117,7 @@ func _cong_huong(a: Vector2, b: Vector2, c: Vector2, k: float) -> Vector2:
 func _vung2(tam: Vector3, rong: float, nhan: float, hat: float) -> bool:
 	var trung := false
 	for q: Node3D in _quai():
-		var w := q.position - tam
-		w.y = 0.0
+		var w := _lech_don(q, tam)
 		if w.length() > rong or da.get(["x2", q], 0) >= 2:
 			continue
 		da[["x2", q]] = da.get(["x2", q], 0) + 1
@@ -224,12 +228,12 @@ func _long_cong() -> void:
 	if _mot_lan("vung"):
 		tran.rung(0.35)
 		cho = goc2
-		_vung(goc2 + huong * 1.3, 2.2, 1.0, 0.0)
+		xa_long = minf(_nham_lai(), 10.0) if _co_dich() else LONG_GIUA
+		_vung(goc2 + huong * minf(1.3, xa_long), 2.2, 1.0, 0.0)
 	if u > 0.22 and _mot_lan("quet"):      # cả chùm lông quét qua hình quạt trước mặt
 		for q: Node3D in _quai():
-			var w := q.position - cho
-			w.y = 0.0
-			if w.length() < 7.6 and w.normalized().dot(huong) > 0.8:
+			var w := (_ao(q) - cho) * Vector3(1, 0, 1)
+			if w.length() < maxf(7.6, xa_long + 1.2) and (w.length() < 0.6 or w.normalized().dot(huong) > 0.8):
 				_trung(q, 0.7, huong * 1.0)
 	var rr := (112.0 if ngang else 100.0) * 1.6
 	var o := r * 2.0
@@ -242,7 +246,7 @@ func _long_cong() -> void:
 		var a := deg_to_rad(c[0])
 		var g := deg_to_rad(c[1])
 		var xa_: float = c[3]
-		var dat := cho + huong * xa_ * cos(g) + _ngang() * xa_ * sin(g)
+		var dat := cho + huong * _dat_lai(xa_ * cos(g), LONG_GIUA, xa_long, 1.6) + _ngang() * xa_ * sin(g)      # chùm lông cắm quanh con quái
 		var p0 := Vector2(o.x + sin(a) * rr, o.y - cos(a) * rr)
 		var p2 := _tren_man(cho, dat) + Vector2(0, -8)
 		var p1 := Vector2(p0.x * 0.5 + p2.x * 0.5 + signf(c[0]) * 26.0, p0.y * 0.6 + p2.y * 0.4)
@@ -358,7 +362,11 @@ func _thien_truy() -> void:
 		return
 	if _mot_lan("goi"):
 		cho = goc2
+		if _co_dich():
+			xa = _nham_lai()
 		tran.rung(0.1)
+	if u < -0.1 and _co_dich():      # đàn nhạn còn đang bay tới: bám theo con quái
+		xa = lerpf(xa, _nham_lai(), 0.2)
 	var cao_: float = b[1]
 	var roi_: float = b[2] / 30.0
 	var keo := roi_ + 0.12      # khép cánh + rơi
@@ -383,7 +391,7 @@ func _thien_truy() -> void:
 			var k := int(c * 14.0) % 8 if vo < 0.0 else 8 + int(vo * 18.0)
 			if k < 20:
 				var s := _neo("cam%d" % i, "kn_gu_cam", k, g + Vector3((2.0 / MX) * (1 if int(w * 40.0) % 2 else -1) if c < 0.12 else 0.0, 0, 0), Vector2(72, 127))
-				s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, 0.0) if k < 10 else Vector4.ZERO)      # mũi giáo ngập trong đất
+				s.material_override.set_shader_parameter("cat", Vector4(0, 1, 0, goc.y) if k < 10 else Vector4.ZERO)      # mũi giáo ngập trong đất
 			if vo >= 0.0 and _mot_lan("vo"):
 				tran.rung(0.4)
 				_vung(cho + huong * xa, 3.9, 1.3, 6.0)
@@ -424,12 +432,17 @@ func _kim_phuong() -> void:
 		return
 	if _mot_lan("goi"):
 		goc = goc2
+		if _co_dich():
+			xa = _nham_lai()
 		cho = goc + huong * xa
 		tran.rung(0.2)
 		_den(goc + Vector3(0, 3.5, 0.8), 4.0, 8.0, tc - t + 0.5)
 		_vung(goc, 2.6, 0.5, 0.0)
 	if int(v * 22.0) < 10:
 		_neo("vong", "kn_gu_vong5", int(v * 22.0), _mh(goc, Vector2(-40.0 if mat == "trai" else 0.0, 0), 0.0), Vector2(132, 72), true)
+	if u < 0.0 and _co_dich():      # phượng còn vỗ cánh trên đầu: bám theo con quái
+		xa = lerpf(xa, _nham_lai(), 0.2)
+		cho = goc + huong * xa
 	var tay: Vector2 = b[0] * 2.0
 	var tren: Vector2 = b[1]
 	var tam: String = "kn_gu_ph_" + DUOI[mat]
@@ -444,8 +457,7 @@ func _kim_phuong() -> void:
 	if u < lao:
 		_phuong_lao(u, lao, tren, tam, tu + 16)
 		for q: Node3D in _quai():      # phượng lao tới đâu quét trúng tới đó
-			var w := q.position - goc
-			w.y = 0.0
+			var w := (_ao(q) - goc) * Vector3(1, 0, 1)
 			var doc := w.dot(huong)
 			if not da.has(["lao", q]) and u > lao * 0.55 and doc > 0.5 and doc < xa * u / lao and (w - huong * doc).length() < 1.6:
 				da[["lao", q]] = true
@@ -457,8 +469,7 @@ func _kim_phuong() -> void:
 		tran.bui(cho)
 		_den(cho + Vector3(0, 2.5, 0.8), 7.0, 10.0, 0.8)
 		for q: Node3D in _quai():
-			var c := q.position - cho
-			c.y = 0.0
+			var c := _lech_don(q, cho)
 			c -= huong * clampf(c.dot(huong), -1.5, 0.0)      # con đứng ngay trước chỗ bổ xuống cũng trúng
 			if c.length() < 3.8 and _trung(q, 4.4, (c.normalized() if c.length() > 0.2 else huong) * 5.0, true, 10.0):
 				tran.no_vang(q.position + Vector3(0, 1.0, 0.2), 0.8)

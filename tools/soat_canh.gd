@@ -46,7 +46,8 @@ func _cham(sp: PhysicsDirectSpaceState3D, p: Vector3) -> Array:
 
 func _nguoi() -> Array:
 	var ds := []
-	for n in c.get_children():
+	var tram := c.get_node_or_null("TramXe")      # Phu Xe nằm trong trạm xe (canh/phu_xe/)
+	for n in c.get_children() + (tram.get_children() if tram else []):
 		if n.get_script() != null and "duong" in n and "anh" in n:
 			ds.append(n)
 	return ds
@@ -56,9 +57,10 @@ func _xuat() -> void:
 	var sp := c.get_world_3d().direct_space_state
 	var cam := c.get_node("MayQuay") as Camera3D
 	var vat := []
-	var vt := c.get_node_or_null("VatThe")
-	if vt:
-		for n in vt.get_children():
+	for vt in [c.get_node_or_null("VatThe"), c.get_node_or_null("TramXe")]:
+		if vt == null:
+			continue
+		for n in vt.get_children().filter(func(x): return x is StaticBody3D or vt.name == "VatThe"):
 			var b := _khung_hinh(n)
 			vat.append({"ten": str(n.name), "x": n.global_position.x, "z": n.global_position.z,
 				"lo": [b.position.x, b.position.y, b.position.z], "hi": [b.end.x, b.end.y, b.end.z]})
@@ -67,7 +69,7 @@ func _xuat() -> void:
 		var diem := []
 		var ds: PackedVector3Array = n.duong
 		if ds.size() < 2:
-			diem.append({"x": n.position.x, "z": n.position.z, "giay": 99.0, "nhin": "", "cham": _cham(sp, n.position)})
+			diem.append({"x": n.global_position.x, "z": n.global_position.z, "giay": 99.0, "nhin": "", "cham": _cham(sp, n.global_position)})
 		else:
 			for i in ds.size():
 				var g: float = n.dung_tai[i] if i < n.dung_tai.size() else 0.0

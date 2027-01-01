@@ -52,6 +52,7 @@ class Atlas:
         if khoa_ in s.co: return s.co[khoa_]
         if s.cur[0] + w + 2 > s.n: s.cur[0] = 0; s.cur[1] += s.cur[2] + 2; s.cur[2] = 0
         x, y = s.cur[0], s.cur[1]; assert y + h < s.n, 'day atlas'
+        for b_, c_ in (((0, 0, w, 1), (x, y - 1)), ((0, h - 1, w, h), (x, y + h)), ((0, 0, 1, h), (x - 1, y)), ((w - 1, 0, w, h), (x + w, y))): s.im.paste(im.crop(b_), c_)      # loang vien ra khe 1 px: mep manh khong bi lem vach sang nhap nhay
         s.im.paste(im, (x, y)); s.cur[0] += w + 2; s.cur[2] = max(s.cur[2], h); s.co[khoa_] = (x, y); return (x, y)
 
 
